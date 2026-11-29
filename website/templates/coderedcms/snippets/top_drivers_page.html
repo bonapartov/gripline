@@ -280,6 +280,21 @@
         </table>
     </div>
 
+    {% if unranked_drivers %}
+    <details id="unranked-drivers" class="mt-4"{% if highlight_unranked %} open{% endif %}>
+        <summary class="fw-bold py-2">Пилоты без места в рейтинге <span class="text-muted">({{ unranked_drivers|length }})</span></summary>
+        <p class="text-muted small mb-2">Здесь показаны пилоты, которым пока не хватает зачтённых стартов в этом классе или которые давно в нём не выступали. Место, балл и динамика для них не отображаются.</p>
+        <ul class="list-unstyled mb-0">
+            {% for entry in unranked_drivers %}
+            <li class="d-flex flex-wrap align-items-baseline gap-2 py-2 border-bottom border-secondary"{% if highlight_slug == entry.driver.slug %} id="glv2-highlighted-driver-row"{% endif %}>
+                <a href="{{ entry.driver.get_absolute_url }}" class="text-info">{{ entry.driver.full_name }}</a>
+                <span class="text-muted small">{% if entry.reason == 'few_starts' %}{{ entry.starts }} из {{ min_starts }} стартов для рейтинга{% else %}Давно не выступал в этом классе{% endif %}</span>
+            </li>
+            {% endfor %}
+        </ul>
+    </details>
+    {% endif %}
+
     </div><!-- /ratings-container -->
 
     <!-- Пояснение про рейтинг -->

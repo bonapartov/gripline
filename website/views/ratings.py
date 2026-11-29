@@ -886,6 +886,7 @@ def top_drivers_view(request):
                   if selected_class_id else 0)
 
     result_drivers = []
+    unranked_drivers = []
 
     for driver in drivers:
         if not selected_class_id:
@@ -903,8 +904,14 @@ def top_drivers_view(request):
         if not bt_data:
             continue
 
-        # Давно не выступал или мало стартов — не в таблице (rating_out_reason)
-        if rating_out_reason(bt_data, analytics_settings, min_starts):
+        # Эти пилоты видны отдельно, но не влияют на места и нормировку.
+        reason = rating_out_reason(bt_data, analytics_settings, min_starts)
+        if reason:
+            unranked_drivers.append({
+                'driver': driver,
+                'reason': reason,
+                'starts': int(bt_data.get('starts', 0) or 0),
+            })
             continue
 
         bt_score = bt_data.get('score', 0)
@@ -933,6 +940,11 @@ def top_drivers_view(request):
 
     selected_class = next((c for c in classes if c.id == selected_class_id), None)
     is_default_class = bool(classes) and selected_class_id == classes[0].id
+    unranked_context = {
+        'unranked_drivers': unranked_drivers,
+        'min_starts': min_starts,
+        'highlight_unranked': any(e['driver'].slug == highlight_slug for e in unranked_drivers),
+    }
 
     if not result_drivers:
         return render(request, "coderedcms/snippets/top_drivers_page.html", {
@@ -945,6 +957,7 @@ def top_drivers_view(request):
             "site": current_site,
             "page": None,
             "feedback_source": ("rating", selected_class_id),
+            **unranked_context,
         })
 
     # Байесовское сглаживание: новичков тянет к медиане класса или к их уровню
@@ -980,4 +993,5 @@ def top_drivers_view(request):
         "site": current_site,
         "page": None,
         "feedback_source": ("rating", selected_class_id),  # виджет «Обратная связь»
+        **unranked_context,
     })
