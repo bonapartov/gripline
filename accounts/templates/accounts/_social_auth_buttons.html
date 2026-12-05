@@ -7,7 +7,11 @@
         <span style="color:#6c757d;font-size:0.85rem;white-space:nowrap;">или войдите через</span>
         <hr style="flex:1;border-color:#2a2a35;margin:0;">
     </div>
-    <div style="display:flex;gap:0.75rem;">
+    <div style="display:flex;gap:0.75rem;align-items:flex-start;">
+        {% comment %}align-items:flex-start: у персонализированного VK-виджета
+        (когда VK узнал пользователя) под кнопкой есть ссылка «Войти в другой
+        аккаунт» — виджет выше кнопки Яндекса, и без flex-start stretch
+        раздувал бы кнопку Яндекса по высоте виджета.{% endcomment %}
         {% if social_auth.yandex_enabled %}
         <a href="{% url 'social:begin' 'yandex-oauth2' %}?role={{ role|default:'pilot' }}"
            style="flex:1;display:flex;align-items:center;justify-content:center;gap:0.5rem;background:#fc3f1d;color:#fff;padding:0.7rem 0.5rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.9rem;min-width:0;">
