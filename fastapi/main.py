@@ -18,7 +18,9 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    # Мобильному приложению CORS не нужен (запросы идут не из браузера).
+    # Список ограничен доменом сайта на случай будущих браузерных клиентов.
+    allow_origins=["https://gripline.ru"],
     allow_methods=["*"],
     allow_headers=["*"],
 )

@@ -103,10 +103,10 @@ def compare_drivers_view(request):
         rbc2 = driver2.rating_by_class or {}
         if isinstance(rbc1, str):
             try: rbc1 = json.loads(rbc1)
-            except: rbc1 = {}
+            except ValueError: rbc1 = {}
         if isinstance(rbc2, str):
             try: rbc2 = json.loads(rbc2)
-            except: rbc2 = {}
+            except ValueError: rbc2 = {}
         common_class_ids = set(rbc1.keys()) & set(rbc2.keys())
         if common_class_ids:
             use_class_str = (
@@ -356,7 +356,7 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     rbc = driver.rating_by_class or {}
     if isinstance(rbc, str):
         try: rbc = _json.loads(rbc)
-        except: rbc = {}
+        except ValueError: rbc = {}
     if rbc:
         # тот же расчёт и та же выборка, что в таблице рейтинга и на странице пилота
         best_class_str = max(rbc.keys(), key=lambda k: rbc[k].get('starts', 0))
