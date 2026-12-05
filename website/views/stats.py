@@ -926,6 +926,20 @@ def team_ratings_view(request):
     team_rows = []
     current_team_map = _compute_driver_current_teams()
 
+    # Пары (пилот, класс) из фактических результатов за команду. Классы пилота
+    # нельзя брать из rating_by_class: там история по ВСЕМ командам, и пилот,
+    # сменивший команду вместе с классом, отображался бы в новой команде ещё и
+    # в старом классе (05.12.2026: Романов в Sokol показывался в Микро, хотя
+    # ехал за Sokol только Мини — Микро был за SNC).
+    team_class_pairs = {}  # {team_id: {(driver_id, class_id_str)}}
+    for team_id, driver_id, class_id in (
+        RaceResult.objects
+        .filter(team_id__isnull=False)
+        .values_list('team_id', 'driver_id', 'group__race_class_id')
+        .distinct()
+    ):
+        team_class_pairs.setdefault(team_id, set()).add((driver_id, str(class_id)))
+
     for team in teams:
         active_drivers = list(Driver.objects.filter(
             id__in=_get_current_team_driver_ids(team, current_team_map)
@@ -935,6 +949,7 @@ def team_ratings_view(request):
             continue
 
         class_data = {}  # {class_name: {'scores': [], 'drivers': []}}
+        raced_pairs = team_class_pairs.get(team.id, set())
 
         for driver in active_drivers:
             rbc = driver.rating_by_class or {}
@@ -944,6 +959,8 @@ def team_ratings_view(request):
                 except Exception:
                     rbc = {}
             for class_id_str in rbc:
+                if (driver.id, class_id_str) not in raced_pairs:
+                    continue  # за эту команду в этом классе не стартовал
                 if class_id_str not in class_name_map:
                     continue  # класс только для приложения или удалён
                 norm = class_table(class_id_str).get(driver.id)

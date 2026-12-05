@@ -166,9 +166,13 @@ def test_transferred_leader_starts_above_middle():
 
 def test_team_ratings_use_class_table_scores(monkeypatch):
     """Командный рейтинг берёт балл пилота из таблицы класса (раньше у всех было 50)."""
+    import datetime as dt
     from django.test import RequestFactory
+    from django.utils import timezone
+    from wagtail.models import Locale, Page
     from website import views
-    from website.models import Team
+    from website.models import (EventOccurrence, EventPage, RaceClassResultGroup,
+                                RaceResult, Team, Track)
 
     klass = RaceClass.objects.create(name='RM Senior')
     strong = [_driver(f'Сильный{i}', 3.0 - i / 10, 10, 10, klass) for i in range(3)]
@@ -176,6 +180,21 @@ def test_team_ratings_use_class_table_scores(monkeypatch):
     t_strong = Team.objects.create(name='Быстрые', slug='fast')
     t_weak = Team.objects.create(name='Медленные', slug='slow')
     teams = {d.id: t_strong.id for d in strong} | {d.id: t_weak.id for d in weak}
+    # Колонки классов строятся по фактическим результатам за команду
+    # (fix 05.12.2026) — даём каждому пилоту старт за его команду.
+    Locale.objects.get_or_create(language_code='ru')
+    root = Page.get_first_root_node() or Page.add_root(title='Root', slug='root-scores')
+    track = Track.objects.create(name='Scores track', slug='scores-track', live=True)
+    when = timezone.make_aware(dt.datetime(2026, 9, 1, 9))
+    page = root.add_child(instance=EventPage(
+        title='ev-scores', slug='ev-scores', track=track, live=True,
+        first_published_at=when))
+    EventOccurrence.objects.create(event=page, start=when, end=when)
+    grp = RaceClassResultGroup.objects.create(page=page, race_class=klass)
+    for d in strong:
+        RaceResult.objects.create(group=grp, driver=d, team=t_strong, position=1, points=25)
+    for d in weak:
+        RaceResult.objects.create(group=grp, driver=d, team=t_weak, position=10, points=5)
     # После разбиения website/views на пакет функция живёт в website.views.stats
     # и берёт render/Site/помощники из глобалей своего модуля.
     stats_views = views.stats
@@ -189,3 +208,67 @@ def test_team_ratings_use_class_table_scores(monkeypatch):
     rows = captured['team_rows']
     assert [r['team'].name for r in rows] == ['Быстрые', 'Медленные']
     assert rows[0]['avg_score'] > 80 and rows[1]['avg_score'] < 20
+
+
+def test_team_ratings_shows_only_classes_raced_for_this_team(monkeypatch):
+    """Пилот отображается в команде только в классах, где стартовал ЗА НЕЁ.
+
+    Репорт 05.12.2026: Дмитрий Романов перешёл из SNC (где ехал Микро и Мини)
+    в Sokol (Мини) — на странице /team-ratings/ он показывался в Sokol в обоих
+    классах, потому что классы брались из rating_by_class (история по всем
+    командам), а не из фактических результатов за команду.
+    """
+    import datetime as dt
+    from django.test import RequestFactory
+    from django.utils import timezone
+    from wagtail.models import Locale, Page
+    from website import views
+    from website.models import (EventOccurrence, EventPage, RaceClassResultGroup,
+                                RaceResult, Team, Track)
+
+    Locale.objects.get_or_create(language_code='ru')
+    root = Page.get_first_root_node() or Page.add_root(title='Root', slug='root-tr')
+    track = Track.objects.create(name='TR track', slug='tr-track', live=True)
+    micro = RaceClass.objects.create(name='RM Micro')
+    mini = RaceClass.objects.create(name='RM Mini')
+
+    d = _driver('Романов', 2.0, 10, 10, mini)
+    rbc = dict(d.rating_by_class)
+    rbc[str(micro.id)] = {'score': 1.0, 'starts': 8,
+                          'last_race_date': (date.today() - timedelta(days=60)).isoformat()}
+    d.rating_by_class = rbc
+    d.save()
+
+    snc = Team.objects.create(name='SNC', slug='snc')
+    sokol = Team.objects.create(name='Sokol Racing Junior', slug='sokol')
+
+    def result(team, klass, when):
+        page = root.add_child(instance=EventPage(
+            title=f'ev-{team.slug}-{klass.id}', slug=f'ev-{team.slug}-{klass.id}',
+            track=track, live=True, first_published_at=when))
+        EventOccurrence.objects.create(event=page, start=when, end=when)
+        grp = RaceClassResultGroup.objects.create(page=page, race_class=klass)
+        RaceResult.objects.create(group=grp, driver=d, team=team, position=1, points=25)
+
+    old = timezone.make_aware(dt.datetime(2026, 6, 1, 9))
+    new = timezone.make_aware(dt.datetime(2026, 9, 1, 9))
+    result(snc, micro, old)   # Микро — только за старую команду
+    result(snc, mini, old)
+    result(sokol, mini, new)  # последний старт → текущая команда Sokol
+
+    stats_views = views.stats
+    captured = {}
+    monkeypatch.setattr(stats_views, 'render', lambda req, tpl, ctx: captured.update(ctx))
+    monkeypatch.setattr(stats_views.Site, 'find_for_request',
+                        staticmethod(lambda *a, **kw: None))
+
+    views.team_ratings_view(RequestFactory().get('/team-ratings/'))
+
+    sokol_row = next(r for r in captured['team_rows'] if r['team'].id == sokol.id)
+    classes = {c['name']: c for c in sokol_row['classes']}
+    assert 'RM Mini' in classes
+    assert 'RM Micro' not in classes  # за Sokol в Микро не стартовал
+    assert [x['driver'].id for x in classes['RM Mini']['drivers']] == [d.id]
+
+    # Контроль: текущая команда пилота — Sokol, в SNC он не попадает вовсе.
+    assert all(r['team'].id != snc.id for r in captured['team_rows'])
