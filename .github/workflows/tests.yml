@@ -1,0 +1,52 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: v
+          POSTGRES_PASSWORD: gripline
+          POSTGRES_DB: gripline_dev
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          # Как на проде (Ubuntu 24.04), не новее — иначе тестируем не то,
+          # на чём работает сайт.
+          python-version: '3.12'
+          cache: pip
+
+      # Системные библиотеки для WeasyPrint (генерация PDF в медиакитах).
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz-subset0
+
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+
+      # Пока информационно: ~2k замечаний гигиены (неиспользуемые импорты,
+      # сортировка импортов), блокировать CI по ним рано.
+      - run: ruff check .
+        continue-on-error: true
+
+      - run: pytest --no-cov -p no:cacheprovider
+        env:
+          POSTGRES_DB: gripline_dev
+          POSTGRES_USER: v
+          POSTGRES_PASSWORD: gripline
+          POSTGRES_HOST: localhost
