@@ -437,3 +437,6 @@ website/static/website/img/
 # Understand-Anything (граф знаний)
 .ua/
 /private_media/
+
+# Локальные настройки разработчика (не коммитить — импортируется из dev.py при наличии)
+mysite/settings/local.py

@@ -14,6 +14,12 @@ ssh "$SERVER" "cd $REMOTE_DIR && git pull origin main"
 echo "→ Устанавливаем зависимости..."
 ssh "$SERVER" "cd $REMOTE_DIR && source venv/bin/activate && pip install -r requirements.txt"
 
+echo "→ Проверяем, что миграции соответствуют моделям..."
+ssh "$SERVER" "cd $REMOTE_DIR && source venv/bin/activate && python manage.py makemigrations --check --dry-run"
+
+echo "→ Бэкап БД перед миграциями (храним 7 последних)..."
+ssh "$SERVER" "cd $REMOTE_DIR && mkdir -p /var/backups/gripline && DB_NAME=\$(grep -E '^POSTGRES_DB=' .env | cut -d= -f2-) && runuser -u postgres -- pg_dump -Fc \"\$DB_NAME\" > \"/var/backups/gripline/\$DB_NAME-\$(date +%Y%m%d-%H%M%S).dump\" && ls -t /var/backups/gripline/*.dump | tail -n +8 | xargs -r rm --"
+
 echo "→ Обновляем статику..."
 ssh "$SERVER" "cd $REMOTE_DIR && source venv/bin/activate && python manage.py collectstatic --noinput"
 

@@ -1,0 +1,8 @@
+# Dev/test tooling — на прод не ставится (там только requirements.txt).
+# Используется локально и в CI (.github/workflows/tests.yml).
+pytest==9.1.1
+pytest-django==4.14.0
+pytest-cov==7.1.0
+coverage==7.16.0
+ruff==0.17.6
+black==26.10.1

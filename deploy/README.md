@@ -1,14 +1,21 @@
-# Деплой Telegram ботов Gripline
+# Деплой Gripline
 
-## Локальная разработка
+Прод: VPS root@92.63.192.42, код в `/www/wwwroot/gripline.ru`, ветка `main`.
 
-```bash
-# Запуск ботов в screen
-./start_bots_local.sh
+- `deploy.sh` (в корне репозитория) — штатный деплой после `git push`: pull,
+  зависимости, проверка дрейфа миграций, бэкап БД в `/var/backups/gripline/`,
+  collectstatic, migrate, рестарт сервисов.
+- `nginx/gripline.conf` — основной server-блок сайта (копия
+  `/etc/nginx/sites-available/gripline`, каноничная версия — здесь).
+  X-Frame-Options выставляется только здесь (referer-логика для Вебвизора
+  Метрики), в Django глобальная XFrameOptionsMiddleware отключена.
+- `nginx/catchall.conf` — 301 на gripline.ru для чужих Host (default_server).
+- `nginx/setupkart.conf` — server-блок API SetupKart.
+- `systemd/gripline.service` — Django (gunicorn, 3 воркера).
+- `systemd/gripline-setupkart.service` — API SetupKart.
+- `systemd/gripline-feedback-bot.service` — бот обратной связи
+  (`manage.py run_feedback_bot`).
 
-# Остановка ботов
-./stop_bots_local.sh
-
-# Просмотр логов
-screen -r admin_bot
-# Ctrl+A затем D для отключения
+После правок конфигов на сервере: `nginx -t && systemctl reload nginx`,
+юниты: `systemctl daemon-reload && systemctl restart <unit>`. Копии на
+сервере и в репозитории держим синхронными — правим здесь, переносим туда.
