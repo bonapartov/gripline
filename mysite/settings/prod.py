@@ -110,3 +110,11 @@ CSRF_COOKIE_SECURE = True
 # HTTPS (11.10.2026) — стандартный год. Поддомены (INCLUDE_SUBDOMAINS) и preload
 # не включены: не все поддомены проверены на HTTPS.
 SECURE_HSTS_SECONDS = 31536000
+
+# OAuth-коллбэки (Yandex/VK ID) строятся по HTTPS — в base.py оставлен False
+# для локальной разработки. Код авторизации по открытому HTTP не ходит.
+SOCIAL_AUTH_REDIRECT_IS_HTTPS = True
+
+# Ссылки в письмах из Wagtail-админки (сброс пароля, уведомления модерации) —
+# иначе Wagtail подставляет localhost из base.py.
+WAGTAILADMIN_BASE_URL = 'https://gripline.ru'

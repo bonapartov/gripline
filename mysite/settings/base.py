@@ -94,7 +94,13 @@ MIDDLEWARE = [
     # FetchFromCacheMiddleware — но т.к. wagtailcache не кэширует POST-запросы
     # (сами login-вьюхи), порядок относительно него не критичен на практике.
     "axes.middleware.AxesMiddleware",
-    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    # X-Frame-Options выставляет nginx (deploy/nginx/gripline.conf): там
+    # referer-логика для Вебвизора Метрики (не слать заголовок, когда страницу
+    # фреймит webvisor/metrika). Django-мидлварь убрана 05.12.2026 — она слала
+    # DENY вторым заголовком рядом с nginx'овским SAMEORIGIN, а пара
+    # конфликтующих XFO браузером может игнорироваться целиком (и Вебвизор
+    # при этом всё равно ломался бы). Per-view декораторы xframe_options_*
+    # (превью в Wagtail-админке) работают и без мидлвари.
     "django.middleware.security.SecurityMiddleware",
     "mysite.security.ContentSecurityPolicyReportOnlyMiddleware",
     # CMS functionality
@@ -523,4 +529,9 @@ SOCIAL_AUTH_LOGOUT_REDIRECT_URL = '/choose-role/'
 SOCIAL_AUTH_FIELDS_STORED_IN_SESSION = ['role', 'pilot_id', 'team_id', 'team_name']
 
 SOCIAL_AUTH_USERNAME_IS_FULL_EMAIL = True
-SOCIAL_AUTH_REDIRECT_IS_HTTPS = False  # set True in prod settings
+SOCIAL_AUTH_REDIRECT_IS_HTTPS = False  # в prod.py переопределено на True
+
+# Переходная настройка Django 5.x → 6.0: URLField в формах по умолчанию
+# подставляет схему https (раньше — http). Включено заранее, чтобы убрать
+# RemovedInDjango60Warning и зафиксировать новое поведение.
+FORMS_URLFIELD_ASSUME_HTTPS = True
