@@ -1,0 +1,73 @@
+<style>
+    .kartpedia-shell {
+        min-height: 100vh;
+        background-color: var(--gl-surface-body);
+    }
+    .kartpedia-card {
+        height: 100%;
+        background-color: var(--gl-surface-card);
+        border: 1px solid var(--gl-border-card);
+    }
+    a .kartpedia-card {
+        transition: border-color 0.2s, transform 0.2s;
+    }
+    a:hover .kartpedia-card {
+        border-color: var(--gl-brand-yellow);
+        transform: translateY(-3px);
+    }
+    .kartpedia-muted {
+        color: var(--gl-fg-4);
+    }
+    .kartpedia-input {
+        background-color: var(--gl-surface-body);
+        border: 1px solid var(--gl-border-card);
+        color: var(--gl-fg-1);
+    }
+    .kartpedia-input:focus {
+        background-color: var(--gl-surface-body);
+        border-color: var(--gl-brand-yellow);
+        color: var(--gl-fg-1);
+        box-shadow: none;
+    }
+    .kartpedia-filter {
+        display: inline-block;
+        margin: 0 0.4rem 0.6rem 0;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--gl-border-divider);
+        border-radius: 4px;
+        color: var(--gl-fg-4);
+        text-decoration: none;
+    }
+    .kartpedia-filter:hover,
+    .kartpedia-filter.active {
+        border-color: var(--gl-brand-yellow);
+        color: var(--gl-fg-1);
+        text-decoration: none;
+    }
+    .kartpedia-section {
+        margin-top: 3rem;
+    }
+    .kartpedia-section h2 {
+        margin-bottom: 1.25rem;
+        font-size: 1.75rem;
+    }
+    .kartpedia-rule dt {
+        color: var(--gl-fg-4);
+        font-weight: 500;
+    }
+    .kartpedia-rule dd {
+        margin-bottom: 0.8rem;
+        color: var(--gl-fg-1);
+    }
+    @media (max-width: 767.98px) {
+        .kartpedia-shell {
+            padding-top: 2rem !important;
+        }
+        .kartpedia-shell h1 {
+            font-size: 2.25rem;
+        }
+        .kartpedia-section {
+            margin-top: 2rem;
+        }
+    }
+</style>

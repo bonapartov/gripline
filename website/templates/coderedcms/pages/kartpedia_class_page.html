@@ -1,0 +1,119 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+{% include "coderedcms/snippets/kartpedia_styles.html" %}
+<div class="container-fluid kartpedia-shell text-white py-5">
+    <div class="container">
+        <header class="mb-5">
+            <h1 class="display-4 fw-bold">{{ self.race_class.name }}</h1>
+            {% if self.race_class.kart_size %}
+                <p class="text-warning h5">{{ self.race_class.kart_size.name }}</p>
+            {% endif %}
+            {% if self.summary %}<div class="lead kartpedia-muted">{{ self.summary|linebreaks }}</div>{% endif %}
+            <p class="kartpedia-muted mb-0">
+                Стартов в базе: {{ class_stats.starts }} · пилотов: {{ class_stats.pilots }}.
+            </p>
+        </header>
+
+        {% if self.body %}<section class="mb-5">{% include_block self.body %}</section>{% endif %}
+
+        <section class="kartpedia-section">
+            <h2>Актуальные регламенты</h2>
+            <div class="row g-4">
+                {% for rule in current_rules %}
+                    <div class="col-lg-6">{% include "coderedcms/snippets/kartpedia_rule.html" with rule=rule %}</div>
+                {% endfor %}
+            </div>
+        </section>
+
+        {% if championships %}
+            <section class="kartpedia-section">
+                <h2>Чемпионаты и серии</h2>
+                <div class="list-group">
+                    {% for championship in championships %}
+                        <a href="{% pageurl championship %}" class="list-group-item list-group-item-action bg-dark text-white border-secondary">{{ championship.title }}</a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if stages %}
+            <section class="kartpedia-section">
+                <h2>Этапы с результатами</h2>
+                <div class="list-group">
+                    {% for stage in stages %}
+                        <a href="{% pageurl stage %}" class="list-group-item list-group-item-action bg-dark text-white border-secondary">
+                            {{ stage.title }}
+                            <span class="kartpedia-muted d-block">{{ stage.start_date|date:"d.m.Y" }}{% if stage.track %} · {{ stage.track.name }}{% endif %}</span>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if rating_entries %}
+            <section class="kartpedia-section">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h2>Актуальный рейтинг класса</h2>
+                    <a href="/top/drivers/?class={{ self.race_class_id }}" class="text-warning">Полный рейтинг</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-dark align-middle">
+                        <thead><tr><th>Место</th><th>Пилот</th><th>Рейтинг</th><th>Старты</th></tr></thead>
+                        <tbody>
+                        {% for entry in rating_entries %}
+                            <tr>
+                                <td>{{ entry.rank }}</td>
+                                <td><a href="{{ entry.driver.get_absolute_url }}" class="text-white">{{ entry.full_name }}</a></td>
+                                <td>{{ entry.smoothed|floatformat:1 }}</td>
+                                <td>{{ entry.starts }}</td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if transitions %}
+            <section class="kartpedia-section">
+                <h2>Рекомендуемые переходы</h2>
+                <p class="kartpedia-muted">Это редакционные рекомендации, а не автоматическое правило допуска. Возраст и условия перехода проверяйте в регламенте серии.</p>
+                <div class="row g-3">
+                    {% for transition in transitions %}
+                        <div class="col-md-6">
+                            <div class="card kartpedia-card"><div class="card-body">
+                                <h3 class="h5"><a href="{% pageurl transition.page %}" class="text-warning">{{ transition.to_class.name }}</a></h3>
+                                <p class="kartpedia-muted mb-0">{{ transition.note }}</p>
+                            </div></div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if articles %}
+            <section class="kartpedia-section">
+                <h2>Материалы Матчасти</h2>
+                <div class="list-group">
+                    {% for article in articles %}
+                        <a href="{% pageurl article %}" class="list-group-item list-group-item-action bg-dark text-white border-secondary">{{ article.title }}</a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if archived_rules %}
+            <section class="kartpedia-section">
+                <h2>Архив регламентов</h2>
+                <div class="row g-4">
+                    {% for rule in archived_rules %}
+                        <div class="col-lg-6">{% include "coderedcms/snippets/kartpedia_rule.html" with rule=rule %}</div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

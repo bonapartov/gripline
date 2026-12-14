@@ -1,6 +1,6 @@
 from wagtail_modeladmin.options import (ModelAdmin, ModelAdminGroup, modeladmin_register)
 from wagtail_modeladmin.helpers import PermissionHelper
-from .models import Driver, Team, Track, Chassis, TyreBrand, TyreType, Tyre, Engine, TeamStaff, TeamStaffMembership, AnalyticsSettings, EventIndexPage, StagePage, TelegramSettings, MaxSettings, VkSettings, WeatherSettings, TrackPageSettings, MailSettings, VpnSettings, SocialTag, ArticlePage, ChassisTypePreset, BalanceThreshold, BalanceDiagnosticRule, DataRequest
+from .models import Driver, Team, Track, Chassis, TyreBrand, TyreType, Tyre, Engine, TeamStaff, TeamStaffMembership, AnalyticsSettings, EventIndexPage, StagePage, TelegramSettings, MaxSettings, VkSettings, WeatherSettings, TrackPageSettings, MailSettings, VpnSettings, SocialTag, ArticlePage, ChassisTypePreset, BalanceThreshold, BalanceDiagnosticRule, DataRequest, KartSize, KartpediaClassPage
 from wagtail import hooks
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
@@ -146,6 +146,20 @@ class TyresGroup(ModelAdminGroup):
     menu_label = 'Шины'
     menu_icon = 'fa-tyre'
     items = (TyreBrandAdmin, TyreTypeAdmin, TyreAdmin)
+
+class KartSizeAdmin(ModelAdmin):
+    model = KartSize
+    menu_label = 'Типы картов'
+    menu_icon = 'doc-full'
+    list_display = ('name', 'slug')
+    search_fields = ('name',)
+
+
+class KartpediaGroup(ModelAdminGroup):
+    menu_label = 'Kartpedia'
+    menu_icon = 'doc-full'
+    items = (KartSizeAdmin,)
+
 
 class TrackPageSettingsAdmin(ModelAdmin):
     model = TrackPageSettings
@@ -332,6 +346,7 @@ modeladmin_register(TeamsGroup)
 modeladmin_register(EquipmentGroup)
 modeladmin_register(TyresGroup)
 modeladmin_register(TracksGroup)
+modeladmin_register(KartpediaGroup)
 modeladmin_register(AnalyticsGroup)
 modeladmin_register(BalanceGroup)
 modeladmin_register(DataRequestAdmin)
@@ -600,6 +615,18 @@ def customize_article_publish_menu(menu_items, request, context):
             menu_items[i] = PublishOnSiteMenuItem(order=item.order)
             menu_items.insert(i + 1, PublishEverywhereMenuItem(order=item.order))
             break
+
+@hooks.register('before_publish_page')
+def require_verified_kartpedia_rule(request, page):
+    if not isinstance(page, KartpediaClassPage) or page.has_verified_current_rule:
+        return
+    messages.error(
+        request,
+        'Публикация невозможна: добавьте актуальный регламент с датой проверки и источником.',
+    )
+    from django.shortcuts import redirect
+    return redirect('wagtailadmin_pages:edit', page.id)
+
 
 @hooks.register('after_publish_page')
 def send_announcements_on_publish_everywhere(request, page):

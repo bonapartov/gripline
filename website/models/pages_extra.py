@@ -553,6 +553,7 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
         'website.PulseIndexPage',
         'website.RatingInfoPage',
         'website.EventCalendarPage',
+        'website.KartpediaIndexPage',
     ]
     template = "coderedcms/pages/home_page.html"
 

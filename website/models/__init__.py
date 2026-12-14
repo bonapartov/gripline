@@ -15,6 +15,7 @@ from .content import *  # noqa: F401,F403
 from .feedback import *  # noqa: F401,F403
 from .dashboard import *  # noqa: F401,F403
 from .app import *  # noqa: F401,F403
+from .kartpedia import *  # noqa: F401,F403
 
 # Миграции ссылаются на эти функции по историческому пути website.models._*.
 # Сохраняем его, хотя определения живут в доменных модулях.

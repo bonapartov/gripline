@@ -1,0 +1,28 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+{% include "coderedcms/snippets/kartpedia_styles.html" %}
+<div class="container-fluid kartpedia-shell text-white py-5">
+    <div class="container">
+        <header class="mb-5 text-center">
+            <h1 class="display-4 fw-bold">{{ self.title }}</h1>
+            {% if self.body %}
+                <div class="mt-4 text-start">{% include_block self.body %}</div>
+            {% else %}
+                <p class="lead kartpedia-muted mx-auto" style="max-width: 800px;">
+                    Гоночные классы, проверенные регламенты и связи с чемпионатами, этапами и рейтингами GripLine.
+                </p>
+            {% endif %}
+        </header>
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+            <h2 class="h3 mb-0">Гоночные классы</h2>
+            {% if class_index %}
+                <a href="{% pageurl class_index %}" class="btn btn-outline-warning">Каталог и фильтры</a>
+            {% endif %}
+        </div>
+        {% include "coderedcms/snippets/kartpedia_class_cards.html" with pages=class_pages %}
+    </div>
+</div>
+{% endblock %}

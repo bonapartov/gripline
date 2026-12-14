@@ -56,6 +56,15 @@ class RaceClass(models.Model):
         "Только для приложения", default=False,
         help_text="Класс есть в приложении GripLine SetupKart, но не показывается на сайте (фильтры, рейтинги, "
                   "сравнения, /balance/). Например, X30 Junior/Senior — гонок с результатами в России нет.")
+    kart_size = models.ForeignKey(
+        'website.KartSize',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='race_classes',
+        verbose_name="Тип карта (Kartpedia)",
+        help_text="Размер и геометрия карта для Kartpedia. Не влияет на тип шасси для развесовки или SetupKart.",
+    )
 
     objects = RaceClassQuerySet.as_manager()
     sort_order = models.PositiveIntegerField(
@@ -94,7 +103,7 @@ class RaceClass(models.Model):
         help_text="Развесовка: переопределение пресета типа шасси. Пусто — берётся пресет.")
 
     panels = [
-        FieldPanel('name'), FieldPanel('app_only'), FieldPanel('sort_order'), FieldPanel('app_chassis_image'), FieldPanel('min_weight_kg'),
+        FieldPanel('name'), FieldPanel('app_only'), FieldPanel('kart_size'), FieldPanel('sort_order'), FieldPanel('app_chassis_image'), FieldPanel('min_weight_kg'),
         MultiFieldPanel([
             FieldPanel('chassis_type'),
             FieldRowPanel([FieldPanel('wheelbase_mm'), FieldPanel('track_front_mm'), FieldPanel('track_rear_mm')]),

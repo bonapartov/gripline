@@ -1,0 +1,45 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+{% include "coderedcms/snippets/kartpedia_styles.html" %}
+<div class="container-fluid kartpedia-shell text-white py-5">
+    <div class="container">
+        <h1 class="display-4 fw-bold text-center mb-4">{{ self.title }}</h1>
+
+        <form method="get" class="row g-2 justify-content-center mb-4" role="search">
+            {% if selected_size %}<input type="hidden" name="size" value="{{ selected_size }}">{% endif %}
+            {% if selected_championship %}<input type="hidden" name="champ" value="{{ selected_championship.id }}">{% endif %}
+            <div class="col-sm-8 col-lg-6">
+                <label for="kartpedia-search" class="visually-hidden">Поиск по названию класса</label>
+                <input id="kartpedia-search" type="search" name="q" value="{{ query }}" class="form-control kartpedia-input" placeholder="Поиск по названию класса">
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-warning">Найти</button>
+            </div>
+        </form>
+
+        <section class="mb-3" aria-label="Фильтр по типу карта">
+            <h2 class="h6 kartpedia-muted">Тип карта</h2>
+            <a href="?q={{ query|urlencode }}&amp;champ={% if selected_championship %}{{ selected_championship.id }}{% endif %}" class="kartpedia-filter{% if not selected_size %} active{% endif %}">Все типы</a>
+            {% for size in kart_sizes %}
+                <a href="?q={{ query|urlencode }}&amp;size={{ size.slug|urlencode }}&amp;champ={% if selected_championship %}{{ selected_championship.id }}{% endif %}" class="kartpedia-filter{% if selected_size == size.slug %} active{% endif %}">{{ size.name }}</a>
+            {% endfor %}
+        </section>
+
+        <section class="mb-4" aria-label="Фильтр по чемпионату">
+            <h2 class="h6 kartpedia-muted">Чемпионат</h2>
+            <a href="?q={{ query|urlencode }}&amp;size={{ selected_size|urlencode }}" class="kartpedia-filter{% if not selected_championship %} active{% endif %}">Все чемпионаты</a>
+            {% for championship in championships %}
+                <a href="?q={{ query|urlencode }}&amp;size={{ selected_size|urlencode }}&amp;champ={{ championship.id }}" class="kartpedia-filter{% if selected_championship.id == championship.id %} active{% endif %}">{{ championship.title }}</a>
+            {% endfor %}
+        </section>
+
+        {% if query or selected_size or selected_championship %}
+            <p><a href="{% pageurl self %}" class="text-warning">Сбросить все фильтры</a></p>
+        {% endif %}
+
+        {% include "coderedcms/snippets/kartpedia_class_cards.html" with pages=class_pages %}
+    </div>
+</div>
+{% endblock %}

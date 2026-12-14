@@ -1,0 +1,26 @@
+{% load wagtailcore_tags %}
+<div class="row g-4">
+    {% for class_page in pages %}
+        <div class="col-md-6 col-lg-4">
+            <a href="{% pageurl class_page %}" class="text-decoration-none text-white">
+                <article class="card kartpedia-card">
+                    <div class="card-body">
+                        {% if class_page.race_class.kart_size %}
+                            <div class="text-warning small mb-2">{{ class_page.race_class.kart_size.name }}</div>
+                        {% endif %}
+                        <h2 class="h4 card-title">{{ class_page.race_class.name }}</h2>
+                        {% if class_page.summary %}
+                            <p class="kartpedia-muted mb-0">{{ class_page.summary|linebreaksbr }}</p>
+                        {% endif %}
+                    </div>
+                </article>
+            </a>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="card kartpedia-card p-4 text-center">
+                <p class="kartpedia-muted mb-0">Опубликованных классов по этому запросу пока нет.</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
