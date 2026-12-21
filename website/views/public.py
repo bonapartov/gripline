@@ -5,14 +5,13 @@ from django.shortcuts import get_object_or_404
 from website.models import Ad, AdCategory, AdResponse
 from django.db.models import Q
 from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.urls import path
 from wagtail.snippets.views.snippets import SnippetViewSet
 from website.models import (
     Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
     Tyre, Engine,
 )
-from django.utils.timezone import now
 # Определение текущего сайта нужно для Header/Footer.
 from wagtail.models import Site
 from django.db.models import F, OuterRef, Subquery, Avg
@@ -638,7 +637,7 @@ def chassis_detail_view(request, slug):
 
     # Базовый queryset
     base_results = RaceResult.objects.filter(chassis_new=chassis).select_related(
-        'driver', 'team', 'group__page', 'group__race_class',
+        'driver', 'team', 'group__page', 'group__page__track', 'group__race_class',
         'group__tyre', 'group__tyre__brand', 'group__tyre__type'
     )
 
@@ -728,11 +727,17 @@ def chassis_detail_view(request, slug):
             })
     tyre_stats.sort(key=lambda x: x['win_rate'], reverse=True)
 
+    results_with_dates = results.annotate(
+        event_end=Subquery(
+            EventOccurrence.objects.filter(event_id=OuterRef('group__page_id'))
+            .order_by('-end').values('end')[:1]
+        )
+    )
     return render(request, "coderedcms/snippets/chassis_page.html", {
         "chassis": chassis,
         "object": chassis,
         "page": chassis,
-        "results": results.order_by('-group__page__last_published_at'),
+        "results": results_with_dates.order_by('-group__page__last_published_at'),
         "available_classes": available_classes,
         "available_tracks": available_tracks,
         "available_tyres": available_tyres,

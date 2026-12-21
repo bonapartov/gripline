@@ -299,9 +299,7 @@
                         {% for res in results %}
                         <tr>
                             <td class="align-middle text-muted">
-                                {% with occ=res.group.page.occurrences.all.first %}
-                                    {{ occ.end|date:"d.m.Y"|default:res.group.page.first_published_at|date:"d.m.Y" }}
-                                {% endwith %}
+                                {{ res.event_end|date:"d.m.Y"|default:res.group.page.first_published_at|date:"d.m.Y" }}
                             </td>
                             <td class="align-middle">
                                 <a href="{{ res.group.page.url }}" class="text-white text-decoration-none">
