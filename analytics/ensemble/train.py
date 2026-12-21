@@ -32,9 +32,10 @@ def calculate_ensemble_by_class(
     Returns:
         tuple: (ensemble_ratings, optimal_weights_by_class)
     """
-    from website.models import RaceClass
+    from website.models import AnalyticsSettings, RaceClass
 
     classes = RaceClass.objects.all()
+    min_common_drivers = AnalyticsSettings.get().ensemble_min_common_drivers
 
     ensemble_results = {}
     weights_by_class = {}
@@ -54,7 +55,7 @@ def calculate_ensemble_by_class(
         # Находим общих пилотов
         common_drivers = set(bt.keys()) & set(pr.keys())
 
-        if len(common_drivers) < 3:
+        if len(common_drivers) < min_common_drivers:
             logger.info(f"  Мало общих пилотов для класса {class_id}")
             continue
 

@@ -106,7 +106,6 @@ class SmartDriverWidget(ForeignKeyWidget):
                 last_name=last_name,
                 city=city
             )
-            print(f"--- Создан новый пилот: {new_driver} ---")
             return new_driver
 
         return None

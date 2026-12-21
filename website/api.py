@@ -216,7 +216,10 @@ def rebuild_pulse_cache():
 @csrf_exempt
 def pulse_data(request):
     year_param = request.GET.get('year')
-    year = int(year_param) if year_param else None
+    try:
+        year = int(year_param) if year_param else None
+    except (TypeError, ValueError):
+        year = None
     # Результаты меняются только при вводе данных — отдаём готовый JSON.
     # Чужие годы не кэшируем, чтобы перебором ?year= не плодить файлы.
     if not _pulse_cache_enabled() or not (year is None or 2000 <= year <= 2100):

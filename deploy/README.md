@@ -15,6 +15,8 @@
 - `systemd/gripline-setupkart.service` — API SetupKart.
 - `systemd/gripline-feedback-bot.service` — бот обратной связи
   (`manage.py run_feedback_bot`).
+- `manage.py` по умолчанию использует `mysite.settings.dev`; systemd-юниты,
+  `deploy.sh` и cron-команды должны явно задавать `DJANGO_SETTINGS_MODULE=mysite.settings.prod`.
 
 После правок конфигов на сервере: `nginx -t && systemctl reload nginx`,
 юниты: `systemctl daemon-reload && systemctl restart <unit>`. Копии на

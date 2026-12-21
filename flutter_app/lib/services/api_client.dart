@@ -46,12 +46,12 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> getMe() async {
-    final response = await _dio.get('/pilot/me');
+    final response = await _dio.get('/auth/me');
     return response.data as Map<String, dynamic>;
   }
 
   Future<Map<String, dynamic>> getPilotProfile() async {
-    final response = await _dio.get('/pilot/profile');
+    final response = await _dio.get('/pilots/me/profile');
     return response.data as Map<String, dynamic>;
   }
 }
