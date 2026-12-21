@@ -17,7 +17,7 @@ pip install -r requirements.txt && python manage.py migrate
 cp deploy/systemd/gripline-feedback-bot.service /etc/systemd/system/
 systemctl daemon-reload && systemctl enable --now gripline-feedback-bot
 # 3. Анонимизация по сроку хранения — cron раз в сутки
-#    15 4 * * * cd /www/wwwroot/gripline.ru && venv/bin/python manage.py feedback_cleanup
+#    15 4 * * * cd /www/wwwroot/gripline.ru && DJANGO_SETTINGS_MODULE=mysite.settings.prod venv/bin/python manage.py feedback_cleanup
 ```
 Дальше в админке: «Настройки бота» → токен, `ID админ-чата`, включить → «Сохранить» → «Проверить соединение» → «Тест админ-чата» → «Создать темы по категориям» (в супергруппе включены «Темы», у бота право «Управление темами»). Модераторов добавить в «Модераторы» — числовой Telegram ID человек узнаёт командой `/id` в личке с ботом. Бот пишет heartbeat раз в 30 с (индикатор в «Настройках бота»).
 
