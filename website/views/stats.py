@@ -65,7 +65,6 @@ def compare_drivers_view(request):
     filtered_drivers = all_drivers
     if class_id:
         # Оставляем только пилотов, у которых есть гонки в этом классе
-        from django.db.models import Count
         driver_ids = RaceResult.objects.filter(
             group__race_class_id=class_id
         ).values('driver_id').annotate(
@@ -284,8 +283,6 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     chart_data = []
 
     if other_driver:
-        from django.db.models import Count
-
         # Находим все группы, где есть оба пилота
         common_groups = RaceResult.objects.filter(
             driver__in=[driver, other_driver]
