@@ -569,7 +569,6 @@ class ChampionshipPage(TransliteratedSlugMixin, CoderedWebPage):
 
     def _hydrate_champions_cache(self, cached):
         """Разворачивает JSON-кэш (driver_id) обратно в объекты Driver — один bulk-запрос."""
-        from .people import Driver
 
         driver_ids = {
             c['driver_id']
@@ -601,8 +600,7 @@ class ChampionshipPage(TransliteratedSlugMixin, CoderedWebPage):
         Если year указан и чемпионат не завершён (is_completed=False) — только этапы за этот год
         Если чемпионат завершён (is_completed=True) — все этапы
         """
-        from django.db.models import Sum, Q
-        from django.utils import timezone
+        from django.db.models import Sum
         from .racing import RaceResult
         from .pages_extra import StagePage
 
@@ -686,10 +684,6 @@ class ChampionshipPage(TransliteratedSlugMixin, CoderedWebPage):
             }
 
         return result_data
-
-    def get_champion(self):
-        """Возвращает чемпиона (первое место в главном классе)"""
-        return self.champion_driver
 
     def get_context(self, request):
       context = super().get_context(request)

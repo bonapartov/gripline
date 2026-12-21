@@ -5,7 +5,7 @@ from django.shortcuts import get_object_or_404
 from website.models import Ad, AdCategory, AdResponse
 from django.db.models import Q
 from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.urls import path
 from wagtail.snippets.views.snippets import SnippetViewSet
 from website.models import (
@@ -40,7 +40,6 @@ def compare_drivers_view(request):
     """
     Страница сравнения двух пилотов
     """
-    from django.db.models import Count
     current_site = Site.find_for_request(request)
 
     # Получаем ID пилотов из GET-параметров
@@ -74,7 +73,6 @@ def compare_drivers_view(request):
         ).filter(count__gt=0).values_list('driver_id', flat=True)
 
         filtered_drivers = all_drivers.filter(id__in=driver_ids)
-        print(f"[INFO] Выбран класс {class_id}, найдено пилотов: {filtered_drivers.count()}")
 
     # Загружаем пилотов
     driver1 = None
@@ -197,7 +195,7 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     """
     Вспомогательная функция для получения статистики пилота
     """
-    from django.db.models import Count, Avg, Q, Min
+    from django.db.models import Min
     from website.models import RaceResult, EventOccurrence
 
     # Базовый queryset
@@ -397,7 +395,6 @@ def compare_models_view(request):
     current_site = Site.find_for_request(request)
 
     from website.models import Driver, RaceClass
-    from django.db.models import Q
 
     # Получаем класс для фильтрации
     class_id = request.GET.get('class')
@@ -510,7 +507,7 @@ def chassis_track_matrix_view(request):
     """
     current_site = Site.find_for_request(request)
 
-    from website.models import Chassis, Track, RaceResult, RaceClass
+    from website.models import RaceResult, RaceClass
     from django.db.models import Avg, Count, Q
 
     # Получаем все классы для вкладок
@@ -584,10 +581,9 @@ def weather_impact_view(request):
     """
     current_site = Site.find_for_request(request)
 
-    from website.models import RaceResult, Chassis, RaceClass, Driver, Track
+    from website.models import RaceResult, RaceClass, Driver
     from django.db.models import Avg, Count, Q, Sum
     import json
-    from django.utils import timezone
 
     # Получаем все классы для фильтра
     classes = list(RaceClass.objects.for_site())
@@ -795,7 +791,6 @@ def weather_impact_view(request):
         "site": current_site,
         "page": None,
     })
-from django.http import JsonResponse
 
 def drivers_api(request):
     """
@@ -826,7 +821,7 @@ def home_top_drivers_api(request):
     """AJAX endpoint: топ пилотов по классу для главной страницы."""
     import json, statistics as _stats
     from datetime import date as _date
-    from website.models import Driver, RaceResult, AnalyticsSettings
+    from website.models import Driver, RaceResult
 
     class_id = request.GET.get('class')
     if not class_id or not class_id.isdigit():
@@ -1025,7 +1020,6 @@ def teams_api(request):
 
 def chassis_api(request):
     """Возвращает список всех шасси в формате JSON для поиска"""
-    from website.models import Chassis
     chassis = Chassis.objects.all().order_by('name')
     data = {
         'items': [

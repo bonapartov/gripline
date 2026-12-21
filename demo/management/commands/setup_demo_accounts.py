@@ -3,6 +3,9 @@
 Запускать один раз на сервере после настройки проекта.
 Повторный запуск безопасен — пропускает уже существующих пользователей.
 """
+import os
+import secrets
+
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
 from django.utils import timezone
@@ -10,8 +13,12 @@ from django.utils.text import slugify
 from datetime import timedelta
 
 
-DEMO_PASSWORD = 'DemoGripline2026!'
+DEMO_PASSWORD_ENV = 'GRIPLINE_DEMO_PASSWORD'
 SLOT_COUNT = 10
+
+
+def demo_password():
+    return os.environ.get(DEMO_PASSWORD_ENV, '').strip() or secrets.token_urlsafe(12)
 
 STAFF_ROLES = [
     ('Демо Механик', 'Старший механик'),
@@ -40,7 +47,7 @@ class Command(BaseCommand):
             }
         )
         if created:
-            user.set_password(DEMO_PASSWORD)
+            user.set_password(demo_password())
             user.save()
             self.stdout.write(f'  Создан пользователь {email}')
         return user, created
