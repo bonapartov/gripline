@@ -647,14 +647,9 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
 
         top_drivers = []
         if selected_class_id:
-            import json, statistics as _stats
-            from datetime import date as _date
             from django.db.models import Count, Q
-            class_key = str(selected_class_id)
-            _as = AnalyticsSettings.get()
+            from website.views import _class_ranking_entries
             all_drivers = list(Driver.objects.exclude(rating_by_class={}).exclude(rating_by_class__isnull=True))
-            from website.views import ClassSmoother, class_min_starts, rating_out_reason
-            min_starts = class_min_starts(selected_class_id, all_drivers, _as)
 
             # Один запрос для всех статистик по классу
             race_stats = {
@@ -667,42 +662,15 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
                 )
             }
 
-            candidates = []
-            for driver in all_drivers:
-                rbc = driver.rating_by_class
-                if isinstance(rbc, str):
-                    try:
-                        rbc = json.loads(rbc)
-                    except (json.JSONDecodeError, ValueError, TypeError):
-                        rbc = {}
-                bt_data = rbc.get(class_key, {})
-                if not bt_data:
-                    continue
-
-                # Давно не выступал или мало стартов — не в таблице
-                if rating_out_reason(bt_data, _as, min_starts):
-                    continue
-
+            for entry in _class_ranking_entries(selected_class_id, all_drivers)[:5]:
+                driver = entry['driver']
                 s = race_stats.get(driver.id, {})
                 driver.race_count = s.get('race_count', 0)
                 driver.win_count = s.get('win_count', 0)
-                driver._bt_score = bt_data.get('score', 0)
-                driver._starts = bt_data.get('starts', 0)
-                driver._rating_entry = bt_data
-                candidates.append(driver)
-
-            if candidates:
-                smoother = ClassSmoother([d._bt_score for d in candidates], _as)
-                for d in candidates:
-                    d._smoothed = smoother.smooth(d._bt_score, d._starts, d._rating_entry)
-                candidates.sort(key=lambda x: x._smoothed, reverse=True)
-                min_s = candidates[-1]._smoothed
-                max_s = candidates[0]._smoothed
-                rng = max_s - min_s if max_s > min_s else 1
-                for i, d in enumerate(candidates, 1):
-                    d.rank = i
-                    d.normalized_rating = round((d._smoothed - min_s) / rng * 100, 1)
-                top_drivers = candidates[:5]
+                driver.rank = entry['rank']
+                driver.normalized_rating = entry['normalized']
+                driver._rating_entry = entry['entry']
+                top_drivers.append(driver)
 
         context['top_drivers'] = top_drivers
         context['classes'] = classes

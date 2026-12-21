@@ -432,7 +432,9 @@ gripline_old/
 .claude/
 .mimocode/
 PROJECT_ASSESSMENT.md
-website/static/website/img/
+# 404.webp и driver-placeholder.webp используются в шаблонах и должны быть в git;
+# 404.png — исходник, не подключённый в разметке.
+website/static/website/img/404.png
 
 # Understand-Anything (граф знаний)
 .ua/
@@ -440,3 +442,10 @@ website/static/website/img/
 
 # Локальные настройки разработчика (не коммитить — импортируется из dev.py при наличии)
 mysite/settings/local.py
+
+# Локальные артефакты и отчёты
+.gigatool/
+APK/
+diagnostics/
+GripLine_code_research.md
+GripLine_data_checks.md

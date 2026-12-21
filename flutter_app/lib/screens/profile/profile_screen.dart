@@ -192,7 +192,7 @@ class _PilotProfileCard extends ConsumerWidget {
                     Column(
                       children: [
                         Text(
-                          (profile.bestRating! * 100).toStringAsFixed(0),
+                          profile.bestRating!.toStringAsFixed(2),
                           style: const TextStyle(color: Color(0xFFE94560), fontWeight: FontWeight.bold, fontSize: 28),
                         ),
                         const Text('рейтинг', style: TextStyle(color: Colors.grey, fontSize: 11)),
@@ -225,7 +225,7 @@ class _RatingRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final score = ((data['score'] as num?)?.toDouble() ?? 0.0) * 100;
+    final score = (data['score'] as num?)?.toDouble() ?? 0.0;
     final starts = data['starts'] as int? ?? 0;
 
     return Padding(

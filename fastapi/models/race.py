@@ -57,6 +57,7 @@ class RaceClass(Base):
     id = Column(Integer, primary_key=True)
     name = Column(String)
     app_only = Column(Boolean, default=False)  # только для приложения SetupKart — не показывать (13.10.2026)
+    sort_order = Column(Integer, default=0)
 
 
 class Team(Base):

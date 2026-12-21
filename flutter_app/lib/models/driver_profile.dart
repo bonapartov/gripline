@@ -25,7 +25,7 @@ class DriverProfile extends Equatable {
     );
   }
 
-  // Лучший рейтинг среди всех классов (0–100)
+  // Лучший рейтинг среди всех классов (балл BT, как в rating_by_class)
   double? get bestRating {
     if (ratingByClass == null || ratingByClass!.isEmpty) return null;
     return ratingByClass!.values

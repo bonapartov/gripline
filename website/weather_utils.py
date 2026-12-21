@@ -1,5 +1,4 @@
 import requests
-import datetime
 import logging
 
 from django.core.cache import cache
@@ -8,11 +7,7 @@ from django.utils import timezone
 logger = logging.getLogger(__name__)
 
 def fetch_weather_data(latitude, longitude, target_date, target_time):
-    if target_date is None:
-            print("Ошибка: target_date is None")
-            return None
-    """
-    Запрашивает исторические данные о погоде у Open-Meteo
+    """Запрашивает исторические данные о погоде у Open-Meteo
 
     Args:
         latitude (float): Широта
@@ -23,6 +18,9 @@ def fetch_weather_data(latitude, longitude, target_date, target_time):
     Returns:
         dict: Словарь с погодными данными или None в случае ошибки
     """
+    if target_date is None:
+        logger.warning("target_date is None")
+        return None
 
     from .models import WeatherSettings
     settings_obj = WeatherSettings.get()

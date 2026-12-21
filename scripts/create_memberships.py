@@ -1,6 +1,15 @@
-# scripts/create_memberships.py
-from website.models import Team, Driver, TeamMembership
-from django.utils import timezone
+"""Ручной скрипт: создаёт активные TeamMembership для пилотов с результатами команды."""
+import os
+
+import django
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysite.settings.dev')
+django.setup()
+
+from django.utils import timezone  # noqa: E402
+
+from website.models import Driver, Team, TeamMembership  # noqa: E402
+
 
 def run():
     print("Создаем членства для существующих пилотов...")
@@ -26,6 +35,7 @@ def run():
         print(f"Команда {team.name}: добавлено {count} пилотов")
 
     print("Готово!")
+
 
 if __name__ == "__main__":
     run()

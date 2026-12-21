@@ -10,6 +10,7 @@ User=root
 Group=root
 WorkingDirectory=/www/wwwroot/gripline.ru
 Environment=PYTHONUNBUFFERED=1
+Environment="DJANGO_SETTINGS_MODULE=mysite.settings.prod"
 ExecStart=/www/wwwroot/gripline.ru/venv/bin/python manage.py run_feedback_bot
 # Смена токена/прокси/«Перезапустить бота» в админке завершает процесс с кодом 0,
 # systemd поднимает его с новыми параметрами.
