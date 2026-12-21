@@ -36,4 +36,6 @@ class Command(BaseCommand):
             champ.save()
             updated += 1
 
+        from website.services.analytics_caches import mark_cache_updated
+        mark_cache_updated('standings_updated_at')
         self.stdout.write(self.style.SUCCESS(f'Обновлено чемпионатов: {updated}'))

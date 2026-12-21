@@ -79,6 +79,12 @@ def attention_items(now=None):
     add('Заявки на участие в этапах', Application.objects.filter(status='submitted').count(),
         _url('applications_application_modeladmin_index', '?status__exact=submitted'))
 
+    from website.services.analytics_caches import stale_caches
+    stale = stale_caches()
+    add('Устаревшие кэши аналитики', len(stale), _url('analytics_dashboard'),
+        ', '.join(item['label'] for item in stale),
+        level='warn' if stale else None, digest=False)
+
     pd_open = DataRequest.objects.filter(status__in=('new', 'in_progress'))
     pd_count = pd_open.count()
     overdue = pd_open.filter(due_date__lt=today).count()

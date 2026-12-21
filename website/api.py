@@ -202,13 +202,16 @@ def clear_pulse_cache():
 
 def rebuild_pulse_cache():
     """Пересобрать кэш Пульса за все годы — из update_all_analytics."""
+    from website.services.analytics_caches import mark_cache_updated
     clear_pulse_cache()
     if not _pulse_cache_enabled():
+        mark_cache_updated('pulse_updated_at')
         return 0
     payload = _build_pulse_payload(None)
     cache.set(PULSE_CACHE_KEY.format('all'), JsonResponse(payload).content)
     for y in payload['filters']['years']:
         cache.set(PULSE_CACHE_KEY.format(y), JsonResponse(_build_pulse_payload(y)).content)
+    mark_cache_updated('pulse_updated_at')
     return 1 + len(payload['filters']['years'])
 
 

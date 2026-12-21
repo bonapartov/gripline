@@ -77,6 +77,14 @@ def check_mail():
     return ('Исходящая почта', 'warn', 'отправка писем выключена (кил-свитч)')
 
 
+def check_analytics_caches():
+    from website.services.analytics_caches import stale_caches
+    stale = stale_caches()
+    if not stale:
+        return ('Кэши аналитики', 'ok', 'актуальны')
+    return ('Кэши аналитики', 'warn', 'устарели: ' + ', '.join(item['label'] for item in stale))
+
+
 def _telegram_via_proxy(proxy_url):
     """End-to-end проба Bot API через прокси: (ok, задержка в секундах | None)."""
     import requests
@@ -123,7 +131,7 @@ def check_proxy():
 def collect_health(now=None, probe=None):
     now = now or timezone.now()
     probe = (not settings.DEBUG) if probe is None else probe
-    checks = [check_bot(now), check_backup(now), check_disk(), check_mail()]
+    checks = [check_bot(now), check_backup(now), check_disk(), check_mail(), check_analytics_caches()]
     if probe:
         checks += [check_proxy()]
     checks += job_checks(now)

@@ -8,17 +8,37 @@ import secrets
 
 from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.text import slugify
 from datetime import timedelta
 
 
 DEMO_PASSWORD_ENV = 'GRIPLINE_DEMO_PASSWORD'
+DEMO_EMAIL_DOMAIN = '@email.ru'
 SLOT_COUNT = 10
 
 
 def demo_password():
     return os.environ.get(DEMO_PASSWORD_ENV, '').strip() or secrets.token_urlsafe(12)
+
+
+def demo_users_queryset():
+    return User.objects.filter(
+        Q(email__startswith='demo_', email__endswith=DEMO_EMAIL_DOMAIN)
+        | Q(username__startswith='demo_', username__endswith=DEMO_EMAIL_DOMAIN)
+    )
+
+
+def rotate_demo_passwords(*, dry_run=False):
+    users = demo_users_queryset()
+    count = users.count()
+    if dry_run:
+        return count
+    for user in users.iterator():
+        user.set_password(demo_password())
+        user.save(update_fields=['password'])
+    return count
 
 STAFF_ROLES = [
     ('Демо Механик', 'Старший механик'),

@@ -20,4 +20,6 @@ class Command(BaseCommand):
             track.save()
             updated += 1
 
+        from website.services.analytics_caches import mark_cache_updated
+        mark_cache_updated('records_updated_at')
         self.stdout.write(self.style.SUCCESS(f'Обновлено трасс: {updated}'))

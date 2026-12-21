@@ -1,7 +1,7 @@
 """
 Сброс демо-аккаунтов в исходное состояние.
 Запускать ежедневно через cron:
-  0 3 * * * cd /www/wwwroot/gripline.ru && venv/bin/python manage.py reset_demo_accounts
+  0 3 * * * cd /www/wwwroot/gripline.ru && DJANGO_SETTINGS_MODULE=mysite.settings.prod venv/bin/python manage.py reset_demo_accounts
 """
 from django.core.management.base import BaseCommand
 from django.utils import timezone
@@ -18,7 +18,13 @@ class Command(BaseCommand):
             self._reset_organizer_data()
             self._reset_pilot_data()
             self._reset_team_data()
+            self._rotate_passwords()
         self.stdout.write(self.style.SUCCESS('Демо-данные сброшены.'))
+
+    def _rotate_passwords(self):
+        from demo.management.commands.setup_demo_accounts import rotate_demo_passwords
+        count = rotate_demo_passwords()
+        self.stdout.write(f'  Пароли демо-аккаунтов обновлены: {count}')
 
     def _release_slots(self):
         from demo.models import DemoSlot
@@ -103,8 +109,6 @@ class _SetupOrganizersOnly:
 
     def _create_demo_championships(self, profile, track, race_classes, slot_num):
         from organizers.models import Championship, Stage
-        from django.utils import timezone
-        from datetime import timedelta
 
         now = timezone.now()
 

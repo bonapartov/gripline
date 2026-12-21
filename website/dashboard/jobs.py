@@ -18,6 +18,8 @@ JOBS = {
     'send_document_reminders': ('Напоминания о сроке документов пилотов', 36 * HOUR),
     # cron раз в 3 часа (погода этапов из Open-Meteo в БД)
     'refresh_weather_widgets': ('Погода этапов (Open-Meteo)', 12 * HOUR),
+    # cron раз в сутки (архив в поля RaceClassResultGroup)
+    'backfill_weather': ('Погода результатов (архив)', 36 * HOUR),
     # cron раз в 10 минут: если молчит больше часа — cron или команда сломаны
     'daily_digest': ('Проверка утренней сводки', 1 * HOUR),
 }

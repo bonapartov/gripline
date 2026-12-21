@@ -1,4 +1,4 @@
-from django.db.models.signals import post_save
+from django.db.models.signals import post_delete, post_save
 from django.dispatch import receiver
 import logging
 from django.utils import timezone
@@ -47,6 +47,14 @@ def create_team_membership(sender, instance, created, **kwargs):
     if not was_active or created:
         logger.info('Членство подтверждено результатом: %s → %s',
                     instance.driver.full_name, instance.team.name)
+
+
+@receiver(post_save, sender=RaceResult)
+@receiver(post_delete, sender=RaceResult)
+def mark_analytics_caches_dirty(sender, instance, **kwargs):
+    """Любое изменение результата делает материализованные кэши аналитики устаревшими."""
+    from .services.analytics_caches import mark_caches_dirty
+    mark_caches_dirty()
 
 # ── Футер из админки ─────────────────────────────────────────────────────────
 # Футер сайта — сниппет CodeRed «Footers» (templates/coderedcms/snippets/footer.html).
