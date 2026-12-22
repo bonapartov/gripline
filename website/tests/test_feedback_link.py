@@ -197,3 +197,23 @@ def test_rating_page_passes_selected_class_to_widget(client, ready, site, db):
     Driver.objects.create(first_name='Иван', last_name='Иванов', rating_by_class={str(cls.pk): {'score': 0.5, 'starts': 6}})
     html = client.get(f'/top/drivers/?class={cls.pk}').content.decode()
     assert f'start=err_r_{cls.pk}' in html
+
+
+def test_telegram_channel_opens_topic_selection(ready):
+    html = render()
+    assert 'data-fb-open-telegram' in html
+    assert 'data-fb-telegram-back' in html
+    assert 'Выбрать тему в боте' in html
+    assert 'data-fb-telegram' in html
+
+
+def test_widget_has_max_button_only_when_link_configured(ready):
+    html = render()
+    assert 'Открыть чат в MAX' not in html and 'https://max.ru/join/test' not in html
+    cfg = FeedbackBotSettings.get()
+    cfg.max_url = 'https://max.ru/join/test'
+    cfg.save()
+    cache.delete('feedback_widget_config_v3')
+    html = render()
+    assert 'https://max.ru/join/test' in html
+    assert 'Открыть чат в MAX' in html

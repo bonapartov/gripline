@@ -7,10 +7,14 @@
   var panel = document.getElementById('glFeedbackPanel');
   var channels = panel.querySelector('[data-fb-channels]');
   var formWrap = panel.querySelector('[data-fb-form]');
+  var telegramWrap = panel.querySelector('[data-fb-telegram]');
   var form = panel.querySelector('[data-fb-form-element]');
   var openFormBtn = panel.querySelector('[data-fb-open-form]');
+  var openTelegramBtn = panel.querySelector('[data-fb-open-telegram]');
   var backBtn = panel.querySelector('[data-fb-back]');
+  var telegramBackBtn = panel.querySelector('[data-fb-telegram-back]');
   var lead = panel.querySelector('[data-fb-lead]');
+  var leadTelegram = panel.querySelector('[data-fb-lead-telegram]');
   var result = panel.querySelector('[data-fb-result]');
   var submitBtn = form ? form.querySelector('[type="submit"]') : null;
   var csrfInput = form ? form.querySelector('input[name="csrfmiddlewaretoken"]') : null;
@@ -38,18 +42,33 @@
     if (open) goal('feedback_widget_open');
   }
 
-  function showForm(open) {
+  function setScreen(screen) {
+    if (channels) channels.hidden = screen !== 'channels';
+    if (formWrap) formWrap.hidden = screen !== 'form';
+    if (telegramWrap) telegramWrap.hidden = screen !== 'telegram';
+    if (lead) lead.hidden = screen !== 'channels';
+    if (leadTelegram) leadTelegram.hidden = screen !== 'telegram';
+  }
+
+  function showChannels(focusEl) {
+    setScreen('channels');
+    if (focusEl) focusEl.focus();
+  }
+
+  function showForm() {
     if (!formWrap || !channels) return;
-    formWrap.hidden = !open;
-    channels.hidden = open;
-    if (lead) lead.hidden = open;
-    if (open) {
-      ensureCsrf();
-      var first = form.querySelector('select, textarea');
-      if (first) first.focus();
-    } else if (openFormBtn) {
-      openFormBtn.focus();
-    }
+    setScreen('form');
+    ensureCsrf();
+    var first = form.querySelector('select, textarea');
+    if (first) first.focus();
+  }
+
+  function showTelegram() {
+    if (!telegramWrap || !channels) return;
+    refreshLinks();
+    setScreen('telegram');
+    var first = telegramWrap.querySelector('.gl-fb__item');
+    if (first) first.focus();
   }
 
   function ensureCsrf() {
@@ -84,8 +103,10 @@
     if (link) goal('feedback_widget_click', { category: link.getAttribute('data-fb-category') });
   });
 
-  if (openFormBtn) openFormBtn.addEventListener('click', function () { showForm(true); });
-  if (backBtn) backBtn.addEventListener('click', function () { showForm(false); });
+  if (openFormBtn) openFormBtn.addEventListener('click', showForm);
+  if (backBtn) backBtn.addEventListener('click', function () { showChannels(openFormBtn); });
+  if (openTelegramBtn) openTelegramBtn.addEventListener('click', showTelegram);
+  if (telegramBackBtn) telegramBackBtn.addEventListener('click', function () { showChannels(openTelegramBtn); });
 
   if (form) {
     form.addEventListener('submit', function (e) {

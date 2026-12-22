@@ -53,7 +53,7 @@ body:has(.gl-cookie) .gl-fb { display: none; }
 .gl-fb__link { color: var(--gl-brand-cyan); text-decoration: none; }
 .gl-fb__link:hover { text-decoration: underline; }
 
-.gl-fb__form[hidden], [data-fb-channels][hidden] { display: none; }
+.gl-fb__form[hidden], [data-fb-channels][hidden], [data-fb-telegram][hidden] { display: none; }
 .gl-fb__back { background: transparent; border: 0; padding: 0; margin: 0 0 0.45rem; cursor: pointer; color: var(--gl-fg-4); font: inherit; font-size: 0.8rem; }
 .gl-fb__back:hover { color: var(--gl-fg-1); }
 .gl-fb__label { display: block; margin: 0.45rem 0 0.2rem; color: var(--gl-fg-4); font-size: 0.78rem; }
