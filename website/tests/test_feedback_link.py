@@ -30,9 +30,9 @@ def render(**ctx):
 
 @pytest.fixture(autouse=True)
 def clear_cache():
-    cache.delete('feedback_widget_config_v2')
+    cache.delete('feedback_widget_config_v3')
     yield
-    cache.delete('feedback_widget_config_v2')
+    cache.delete('feedback_widget_config_v3')
 
 
 @pytest.fixture
@@ -71,18 +71,27 @@ def test_inactive_category_and_missing_code_hidden(ready):
     FeedbackCategory.objects.filter(slug='i').update(is_active=False)
     FeedbackCategory.objects.create(slug='n', title='Без кода', deep_link_code='')
     html = render()
-    assert 'Предложение' not in html and 'Без кода' not in html
+    assert 'Предложение' not in html
+    assert 'data-fb-category="n"' not in html
 
 
-def test_hidden_when_bot_disabled_or_no_username_or_no_items(ready):
+def test_widget_form_works_without_bot(ready):
     FeedbackBotSettings.objects.update(is_enabled=False)
+    html = render()
+    assert 'glFeedback' in html and 'Написать на сайте' in html
+    assert 'data-fb-category=' not in html
+
+
+def test_hidden_when_no_channels_or_categories(ready):
+    FeedbackBotSettings.objects.update(is_enabled=False, web_form_enabled=False)
     assert 'glFeedback' not in render()
-    cache.delete('feedback_widget_config_v2')
-    FeedbackBotSettings.objects.update(is_enabled=True, bot_username='')
-    assert 'glFeedback' not in render()
-    cache.delete('feedback_widget_config_v2')
-    FeedbackBotSettings.objects.update(bot_username='gripline_support_bot')
+    cache.delete('feedback_widget_config_v3')
+    FeedbackBotSettings.objects.update(is_enabled=True, bot_username='', web_form_enabled=True)
+    assert 'glFeedback' in render()
+    cache.delete('feedback_widget_config_v3')
+    FeedbackBotSettings.objects.update(is_enabled=True, bot_username='gripline_support_bot', web_form_enabled=False)
     FeedbackCategory.objects.update(is_active=False)
+    cache.delete('feedback_widget_config_v3')
     assert 'glFeedback' not in render()
 
 

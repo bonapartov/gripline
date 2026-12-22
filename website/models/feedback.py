@@ -27,6 +27,18 @@ class FeedbackBotSettings(models.Model):
         help_text='Без @. Telegram требует, чтобы юзернейм бота заканчивался на «bot». '
                   'Используется в deep links с сайта.',
     )
+    web_form_enabled = models.BooleanField(
+        'Форма обратной связи на сайте включена', default=True,
+        help_text='Показывать в виджете форму отправки обращения прямо на сайте.',
+    )
+    max_url = models.URLField(
+        'Ссылка на MAX', blank=True,
+        help_text='Публичная ссылка на канал или чат MAX. Пусто — пункт не показывается.',
+    )
+    vk_url = models.URLField(
+        'Ссылка на VK', blank=True,
+        help_text='Публичная ссылка на сообщество или чат VK. Пусто — пункт не показывается.',
+    )
     use_vpn = models.BooleanField(
         'Использовать Xray/VPN', default=True,
         help_text='Прод блокирует прямые соединения к api.telegram.org. Адрес прокси — '
@@ -250,8 +262,40 @@ class Feedback(models.Model):
         (SOURCE_CHAMP, 'Чемпионат'), (SOURCE_HUB, 'Этап (общая страница)'), (SOURCE_RATING, 'Рейтинг (класс)'),
     ]
 
+    CHANNEL_TELEGRAM = 'telegram'
+    CHANNEL_WEB = 'web'
+    CHANNEL_APP = 'app'
+    CHANNEL_EMAIL = 'email'
+    CHANNEL_MAX = 'max'
+    CHANNEL_VK = 'vk'
+    CHANNEL_CHOICES = [
+        (CHANNEL_TELEGRAM, 'Telegram-бот'),
+        (CHANNEL_WEB, 'Форма на сайте'),
+        (CHANNEL_APP, 'Приложение SetupKart'),
+        (CHANNEL_EMAIL, 'E-mail'),
+        (CHANNEL_MAX, 'MAX'),
+        (CHANNEL_VK, 'VK'),
+    ]
+
+    CONTACT_EMAIL = 'email'
+    CONTACT_TELEGRAM = 'telegram'
+    CONTACT_MAX = 'max'
+    CONTACT_VK = 'vk'
+    CONTACT_OTHER = 'other'
+    CONTACT_KIND_CHOICES = [
+        (CONTACT_EMAIL, 'E-mail'),
+        (CONTACT_TELEGRAM, 'Telegram'),
+        (CONTACT_MAX, 'MAX'),
+        (CONTACT_VK, 'VK'),
+        (CONTACT_OTHER, 'Другое'),
+    ]
+
     # id — публичный номер обращения (№123)
     user = models.ForeignKey(FeedbackUser, null=True, blank=True, on_delete=models.SET_NULL, related_name='feedbacks', verbose_name='Пользователь')
+    channel = models.CharField('Канал', max_length=20, choices=CHANNEL_CHOICES, default=CHANNEL_TELEGRAM, db_index=True)
+    contact = models.CharField('Контакт для ответа', max_length=255, blank=True)
+    contact_kind = models.CharField('Тип контакта', max_length=20, choices=CONTACT_KIND_CHOICES, blank=True)
+    page_url = models.CharField('Страница обращения', max_length=500, blank=True)
     category = models.ForeignKey(FeedbackCategory, null=True, on_delete=models.SET_NULL, related_name='feedbacks', verbose_name='Категория')
     answers = models.JSONField('Ответы', default=dict, blank=True)
     source_kind = models.CharField('Источник (тип)', max_length=10, choices=SOURCE_CHOICES, blank=True)

@@ -5,7 +5,9 @@ from wagtail.api.v2.views import PagesAPIViewSet
 
 from . import views
 from .api import pulse_data  # Импортируем функцию напрямую
+from .feedback.public_views import feedback_csrf
 from .feedback.public_views import feedback_redirect
+from .feedback.public_views import web_feedback_submit
 from .import_utils import import_confirm
 from .import_utils import import_preview
 from .legal_views import data_request_view
@@ -80,6 +82,8 @@ urlpatterns = [
     path("api/home-top-drivers/", home_top_drivers_api, name="home_top_drivers_api"),
     path("legal/data-request/", data_request_view, name="data_request"),
     path("feedback/", feedback_redirect, name="feedback"),
+    path("feedback/send/", web_feedback_submit, name="feedback_submit"),
+    path("feedback/csrf/", feedback_csrf, name="feedback_csrf"),
     path('api/v2/', include([
         path('pages/', api_router.urls),  # Стандартный API Wagtail
         path('pulse/', pulse_data, name='pulse_api'),  # Наш кастомный эндпоинт

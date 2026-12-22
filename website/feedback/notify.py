@@ -15,6 +15,8 @@ import logging
 import threading
 
 from django.conf import settings
+from django.urls import NoReverseMatch
+from django.urls import reverse
 
 from . import tg_sync
 
@@ -95,6 +97,30 @@ def notify_data_request(obj):
         logger.exception('data-request #%s: уведомление в Telegram не подготовлено', obj.pk)
         return
     notify_admin_chat(text, f'data-request #{obj.pk}')
+
+
+def web_feedback_text(obj):
+    base = settings.BASE_URL.rstrip('/')
+    try:
+        url = base + reverse('website_feedback_modeladmin_inspect', args=[obj.pk])
+    except NoReverseMatch:
+        url = f'{base}/admin/website/feedback/inspect/{obj.pk}/'
+    category = html.escape(str(obj.category)) if obj.category else '—'
+    return (
+        f'💬 <b>Новое обращение №{obj.pk} с сайта</b>\n'
+        f'Категория: {category}\n'
+        f'Канал: {html.escape(obj.get_channel_display())}\n'
+        f'<a href="{html.escape(url, quote=True)}">Открыть в админке</a>'
+    )
+
+
+def notify_web_feedback(obj):
+    try:
+        text = web_feedback_text(obj)
+    except Exception:
+        logger.exception('web-feedback #%s: уведомление в Telegram не подготовлено', obj.pk)
+        return
+    notify_admin_chat(text, f'web-feedback #{obj.pk}')
 
 
 def send_user_message(chat_id, text_html):

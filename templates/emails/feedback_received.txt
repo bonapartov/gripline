@@ -1,0 +1,9 @@
+{% autoescape off %}[ОБРАЩЕНИЕ ПРИНЯТО]
+
+{{ title }}
+
+Здравствуйте! Ваше обращение №{{ number }} принято. Мы ответим на указанный адрес.
+
+{% include "emails/_rows.txt" %}
+{% endautoescape %}
+{% include "emails/_footer.txt" %}

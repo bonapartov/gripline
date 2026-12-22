@@ -103,6 +103,11 @@ class FeedbackBotSettingsAdmin(ModelAdmin):
                 FieldPanel('admin_chat_id'),
             ], heading='Подключение'),
             MultiFieldPanel([
+                FieldPanel('web_form_enabled'),
+                FieldPanel('max_url'),
+                FieldPanel('vk_url'),
+            ], heading='Каналы связи'),
+            MultiFieldPanel([
                 FieldPanel('rate_limit_per_hour'),
                 FieldPanel('max_text_length'),
                 FieldPanel('max_file_size_mb'),
@@ -130,9 +135,9 @@ class FeedbackAdmin(ModelAdmin):
     menu_label = 'Обращения'
     menu_icon = 'mail'
     permission_helper_class = ReadOnlyCreatePermissionHelper
-    list_display = ('id', 'category', 'status', 'user', 'created_at')
-    list_filter = ('status', 'category', 'created_at')
-    search_fields = ('id', 'user__username', 'user__display_name', 'messages__text')
+    list_display = ('id', 'category', 'channel', 'status', 'user', 'created_at')
+    list_filter = ('status', 'channel', 'category', 'created_at')
+    search_fields = ('id', 'user__username', 'user__display_name', 'contact', 'page_url', 'messages__text')
     inspect_view_enabled = True
     inspect_template_name = 'feedback/admin/feedback_inspect.html'
     # Содержимое обращения — только просмотр; правятся статус, исполнитель, заметка

@@ -49,6 +49,9 @@ def create_app_feedback(*, client_id, kind, text, contact_email='', app_version=
     }
     fb = Feedback.objects.create(
         user=user, category=app_category(),
+        channel=Feedback.CHANNEL_APP,
+        contact=contact_email or '',
+        contact_kind=Feedback.CONTACT_EMAIL if contact_email else '',
         answers={k: v for k, v in answers.items() if v},
         admin_note=f'E-mail для ответа: {contact_email}' if contact_email else 'E-mail не указан — ответить нельзя.',
     )

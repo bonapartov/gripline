@@ -16,24 +16,30 @@ from website.feedback import sources
 
 register = template.Library()
 
-CACHE_KEY = 'feedback_widget_config_v2'
+CACHE_KEY = 'feedback_widget_config_v3'
 CACHE_TTL = 60  # сек; страницы дополнительно кэширует wagtailcache — после правок нужен clear_wagtail_cache
 
 
 def _config():
-    """{'username': str, 'items': [...]} или None, если виджет показывать нельзя."""
+    """Конфигурация виджета: каналы связи, форма на сайте и Telegram-пункты.
+    Возвращает None, если виджет показывать нельзя."""
     cached = cache.get(CACHE_KEY)
     if cached is not None:
         return cached or None
+    from website.mail import admin_notify_email
     from website.models import FeedbackBotSettings
     from website.models import FeedbackCategory
     from website.models import FeedbackStep
     cfg = FeedbackBotSettings.get()
-    value = {}
-    if cfg.is_enabled and cfg.bot_username.strip():
-        with_context = set(
-            FeedbackStep.objects.filter(skip_if_source_set=True).values_list('category_id', flat=True)
-        )
+    categories = list(
+        FeedbackCategory.objects.filter(is_active=True).order_by('sort_order', 'id')
+    )
+    username = cfg.bot_username.strip().lstrip('@') if cfg.is_enabled else ''
+    with_context = set(
+        FeedbackStep.objects.filter(skip_if_source_set=True).values_list('category_id', flat=True)
+    )
+    items = []
+    if username:
         items = [
             {
                 'code': c.deep_link_code,
@@ -42,10 +48,30 @@ def _config():
                 'hint': c.widget_hint,
                 'context': c.pk in with_context,
             }
-            for c in FeedbackCategory.objects.filter(is_active=True).exclude(deep_link_code='')
+            for c in categories if c.deep_link_code
         ]
-        if items:
-            value = {'username': cfg.bot_username.strip().lstrip('@'), 'items': items}
+    form_enabled = bool(cfg.web_form_enabled and categories)
+    channels = {
+        'telegram_url': f'https://t.me/{username}' if username and (items or form_enabled) else '',
+        'email': admin_notify_email(),
+        'max_url': cfg.max_url.strip() if cfg.max_url else '',
+        'vk_url': cfg.vk_url.strip() if cfg.vk_url else '',
+    }
+    has_any = form_enabled or items or channels['telegram_url'] or channels['max_url'] or channels['vk_url']
+    if not has_any:
+        value = {}
+    else:
+        value = {
+            'username': username,
+            'items': items,
+            'form_enabled': form_enabled,
+            'categories': [
+                {'id': c.pk, 'title': c.title, 'emoji': c.emoji, 'hint': c.widget_hint}
+                for c in categories
+            ] if form_enabled else [],
+            'max_text_length': cfg.max_text_length,
+            'channels': channels,
+        }
     cache.set(CACHE_KEY, value, CACHE_TTL)
     return value or None
 
@@ -78,7 +104,8 @@ def _page_object(context):
 def feedback_widget(context):
     cfg = _config()
     if not cfg:
-        return {'items': []}
+        return {'items': [], 'form_enabled': False, 'categories': [], 'channels': {},
+                'source_kind': '', 'source_id': '', 'max_text_length': 2000}
     kind, pk = _page_object(context)
     letter = sources.KIND_TO_LETTER.get(kind) if kind else None
     items = []
@@ -92,4 +119,14 @@ def feedback_widget(context):
         else:
             url = f'https://t.me/{cfg["username"]}?start={it["code"]}'
         items.append({**it, 'url': url, 'template': template})
-    return {'items': items}
+    channels = dict(cfg['channels'])
+    channels['email_url'] = f'mailto:{channels["email"]}' if channels.get('email') else ''
+    return {
+        'items': items,
+        'form_enabled': cfg['form_enabled'],
+        'categories': cfg['categories'],
+        'channels': channels,
+        'source_kind': kind or '',
+        'source_id': pk or '',
+        'max_text_length': cfg['max_text_length'],
+    }

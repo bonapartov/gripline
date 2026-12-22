@@ -46,6 +46,29 @@ body:has(.gl-cookie) .gl-fb { display: none; }
 .gl-fb__item:hover { border-color: var(--gl-brand-yellow); }
 .gl-fb__item-title { display: block; color: var(--gl-fg-1); font-weight: 600; }
 .gl-fb__item-hint { display: block; margin-top: 0.15rem; color: var(--gl-fg-4); font-size: 0.8rem; }
+.gl-fb__item--button { width: 100%; text-align: left; cursor: pointer; font: inherit; }
+.gl-fb__list--channels { margin-top: 0.5rem; }
+.gl-fb__links { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; margin-top: 0.7rem; font-size: 0.78rem; }
+.gl-fb__links-label { color: var(--gl-fg-4); }
+.gl-fb__link { color: var(--gl-brand-cyan); text-decoration: none; }
+.gl-fb__link:hover { text-decoration: underline; }
+
+.gl-fb__form[hidden], [data-fb-channels][hidden] { display: none; }
+.gl-fb__back { background: transparent; border: 0; padding: 0; margin: 0 0 0.45rem; cursor: pointer; color: var(--gl-fg-4); font: inherit; font-size: 0.8rem; }
+.gl-fb__back:hover { color: var(--gl-fg-1); }
+.gl-fb__label { display: block; margin: 0.45rem 0 0.2rem; color: var(--gl-fg-4); font-size: 0.78rem; }
+.gl-fb__opt { color: var(--gl-fg-muted); font-size: 0.72rem; }
+.gl-fb__input { width: 100%; box-sizing: border-box; padding: 0.5rem 0.6rem; background: var(--gl-surface-body); color: var(--gl-fg-1); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-sm); font: inherit; font-size: 0.85rem; }
+.gl-fb__input:focus { outline: 2px solid var(--gl-brand-yellow); outline-offset: 1px; }
+.gl-fb__textarea { resize: vertical; min-height: 5rem; }
+.gl-fb__check { display: flex; gap: 0.45rem; align-items: flex-start; margin: 0.7rem 0; color: var(--gl-fg-4); font-size: 0.78rem; line-height: 1.35; }
+.gl-fb__check a { color: var(--gl-brand-cyan); }
+.gl-fb__submit { width: 100%; min-height: 40px; padding: 0.5rem 0.9rem; cursor: pointer; border: 0; border-radius: var(--gl-radius-sm); background: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); font: inherit; font-weight: 700; }
+.gl-fb__submit:hover { background: var(--gl-brand-yellow-hover); }
+.gl-fb__submit:disabled { opacity: 0.6; cursor: default; }
+.gl-fb__result { margin: 0.5rem 0 0; color: var(--gl-fg-4); font-size: 0.8rem; line-height: 1.35; }
+.gl-fb__result.is-error { color: var(--gl-signal-danger); }
+.gl-fb__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 @media (max-width: 767px) {
     .gl-fb__toggle-label { display: none; }  /* на телефоне — только иконка */

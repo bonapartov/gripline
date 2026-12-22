@@ -368,6 +368,9 @@ def anonymize_feedback(feedback):
     feedback.messages.all().delete()
     feedback.user = None
     feedback.answers = {}
+    feedback.contact = ''
+    feedback.contact_kind = ''
+    feedback.page_url = ''
     feedback.admin_note = ''
     feedback.anonymized_at = timezone.now()
     feedback.save()

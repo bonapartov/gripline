@@ -5,9 +5,12 @@
     <dl>
         <dt>Номер</dt><dd>№{{ instance.pk }}</dd>
         <dt>Категория</dt><dd>{{ instance.category|default:"—" }}</dd>
+        <dt>Канал</dt><dd>{{ instance.get_channel_display }}</dd>
         <dt>Статус</dt><dd>{{ instance.get_status_display }}{% if instance.assigned_to %} · {{ instance.assigned_to }}{% endif %}</dd>
         <dt>От</dt>
-        <dd>{% if instance.user %}{{ instance.user }} (id {{ instance.user.external_user_id }}, {{ instance.user.get_channel_display }}){% else %}данные удалены{% endif %}</dd>
+        <dd>{% if instance.user %}{{ instance.user }} (id {{ instance.user.external_user_id }}, {{ instance.user.get_channel_display }}){% elif instance.anonymized_at %}данные удалены{% else %}не авторизован{% endif %}</dd>
+        {% if instance.contact %}<dt>Контакт для ответа</dt><dd>{{ instance.contact }}{% if instance.contact_kind %} ({{ instance.get_contact_kind_display }}){% endif %}</dd>{% endif %}
+        {% if instance.page_url %}<dt>Страница</dt><dd><a href="{{ instance.page_url }}" target="_blank" rel="noopener nofollow">{{ instance.page_url }}</a></dd>{% endif %}
         {% if instance.source_kind %}<dt>Источник</dt><dd>{{ instance.get_source_kind_display }} #{{ instance.source_id }}</dd>{% endif %}
         <dt>Создано</dt><dd>{{ instance.created_at }}</dd>
         {% if instance.closed_at %}<dt>Закрыто</dt><dd>{{ instance.closed_at }}</dd>{% endif %}
