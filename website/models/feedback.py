@@ -3,6 +3,8 @@
 import datetime
 
 from django.core.exceptions import ValidationError
+from django.core.validators import MaxValueValidator
+from django.core.validators import MinValueValidator
 from django.db import models
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
@@ -30,6 +32,20 @@ class FeedbackBotSettings(models.Model):
     web_form_enabled = models.BooleanField(
         'Форма обратной связи на сайте включена', default=True,
         help_text='Показывать в виджете форму отправки обращения прямо на сайте.',
+    )
+    web_auto_reply_enabled = models.BooleanField(
+        'Автоответ на e-mail включён', default=True,
+        help_text='Если пользователь указал e-mail, отправлять ему подтверждение о принятии обращения.',
+    )
+    web_rate_limit_per_hour = models.PositiveIntegerField(
+        'Лимит обращений с сайта в час', default=5,
+        validators=[MinValueValidator(1), MaxValueValidator(100)],
+        help_text='Максимум обращений с одного IP за час. Сверх лимита — отказ 429.',
+    )
+    web_text_min_length = models.PositiveIntegerField(
+        'Минимальная длина сообщения с сайта, символов', default=10,
+        validators=[MinValueValidator(1), MaxValueValidator(1000)],
+        help_text='Короткие сообщения не принимаются; верхняя граница — «Макс. длина ответа» выше.',
     )
     max_url = models.URLField(
         'Ссылка на MAX', blank=True,
@@ -103,6 +119,13 @@ class FeedbackBotSettings(models.Model):
             raise ValidationError({'settings_refresh_sec': 'Минимум 10 секунд.'})
         if self.max_file_size_mb is not None and self.max_file_size_mb > 20:
             raise ValidationError({'max_file_size_mb': 'Bot API отдаёт файлы до 20 МБ.'})
+        if (
+            self.web_text_min_length is not None and self.max_text_length is not None
+            and self.web_text_min_length > self.max_text_length
+        ):
+            raise ValidationError({
+                'web_text_min_length': 'Минимальная длина сообщения не может быть больше максимальной.',
+            })
 
     # --- токен ---
     def set_token(self, plain):

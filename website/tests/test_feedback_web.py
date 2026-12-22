@@ -149,14 +149,17 @@ def test_honeypot_silently_accepted_without_save(env):
     assert mail.outbox == [] and telegram_calls == []
 
 
-def test_rate_limit_after_five_successful_submissions(env):
+def test_rate_limit_after_configured_submissions(env):
     cat, _ = env
+    cfg = FeedbackBotSettings.get()
+    cfg.web_rate_limit_per_hour = 2
+    cfg.save()
     client = Client()
-    for _ in range(5):
+    for _ in range(2):
         assert _post(client, cat, contact='').status_code == 200
     resp = _post(client, cat, contact='')
     assert resp.status_code == 429 and resp.json()['ok'] is False
-    assert Feedback.objects.count() == 5
+    assert Feedback.objects.count() == 2
 
 
 def test_unsafe_page_url_is_dropped(env):
@@ -192,6 +195,8 @@ def test_widget_shows_web_form_and_channel_links(env):
     cfg = FeedbackBotSettings.get()
     cfg.max_url = 'https://max.ru/join/test'
     cfg.vk_url = 'https://vk.com/gripline'
+    cfg.privacy_policy_url = 'https://gripline.ru/legal/privacy-custom/'
+    cfg.web_text_min_length = 12
     cfg.save()
     cache.delete('feedback_widget_config_v3')
     html = Template('{% load feedback_tags %}{% feedback_widget %}').render(Context({}))
@@ -201,6 +206,8 @@ def test_widget_shows_web_form_and_channel_links(env):
     assert 'https://max.ru/join/test' in html
     assert 'https://vk.com/gripline' in html
     assert 'mailto:admin@example.ru' in html
+    assert 'https://gripline.ru/legal/privacy-custom/' in html
+    assert 'minlength="12"' in html
     assert 'csrfmiddlewaretoken' in html
     # CSRF-токен не зашивается в кэшируемый HTML страницы
     assert 'value=""' in html.split('csrfmiddlewaretoken')[1][:40]
@@ -239,3 +246,25 @@ def test_privacy_policy_mentions_web_feedback_form():
     assert 'форму обратной связи на Сайте' in html
     assert '4.6.2.' in html
     assert 'формы обратной связи на Сайте' in html
+
+
+def test_auto_reply_can_be_disabled_in_settings(env):
+    cat, _ = env
+    cfg = FeedbackBotSettings.get()
+    cfg.web_auto_reply_enabled = False
+    cfg.save()
+    resp = _post(Client(), cat)
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data['ok'] and data['auto_reply'] is False
+    assert [m.to for m in mail.outbox] == [['admin@example.ru']]
+
+
+def test_min_text_length_comes_from_settings(env):
+    cat, _ = env
+    cfg = FeedbackBotSettings.get()
+    cfg.web_text_min_length = 30
+    cfg.save()
+    resp = _post(Client(), cat, text='Короткое сообщение.')
+    assert resp.status_code == 400
+    assert 'text' in resp.json()['errors']

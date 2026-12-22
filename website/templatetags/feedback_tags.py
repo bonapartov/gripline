@@ -70,6 +70,8 @@ def _config():
                 for c in categories
             ] if form_enabled else [],
             'max_text_length': cfg.max_text_length,
+            'min_text_length': cfg.web_text_min_length,
+            'privacy_policy_url': cfg.privacy_policy_url.strip() if cfg.privacy_policy_url else '',
             'channels': channels,
         }
     cache.set(CACHE_KEY, value, CACHE_TTL)
@@ -105,7 +107,8 @@ def feedback_widget(context):
     cfg = _config()
     if not cfg:
         return {'items': [], 'form_enabled': False, 'categories': [], 'channels': {},
-                'source_kind': '', 'source_id': '', 'max_text_length': 2000}
+                'source_kind': '', 'source_id': '', 'max_text_length': 2000,
+                'min_text_length': 1, 'privacy_policy_url': ''}
     kind, pk = _page_object(context)
     letter = sources.KIND_TO_LETTER.get(kind) if kind else None
     items = []
@@ -129,4 +132,6 @@ def feedback_widget(context):
         'source_kind': kind or '',
         'source_id': pk or '',
         'max_text_length': cfg['max_text_length'],
+        'min_text_length': cfg.get('min_text_length', 1),
+        'privacy_policy_url': cfg.get('privacy_policy_url', ''),
     }

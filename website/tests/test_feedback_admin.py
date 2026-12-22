@@ -39,7 +39,9 @@ def valid_post(**over):
         'max_files_per_feedback': 3, 'allowed_file_types': 'jpg, png, pdf',
         'retention_months': 12, 'privacy_policy_url': 'https://gripline.ru/legal/privacy/',
         'new_bot_token': '', 'digest_enabled': 'on', 'digest_time': '09:00',
-        'web_form_enabled': 'on', 'max_url': '', 'vk_url': '',
+        'web_form_enabled': 'on', 'web_auto_reply_enabled': 'on',
+        'web_rate_limit_per_hour': 5, 'web_text_min_length': 10,
+        'max_url': '', 'vk_url': '',
     }
     data.update(over)
     return data

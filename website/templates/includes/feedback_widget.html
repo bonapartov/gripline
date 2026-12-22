@@ -25,10 +25,10 @@
                     {% for c in categories %}<option value="{{ c.id }}">{% if c.emoji %}{{ c.emoji }} {% endif %}{{ c.title }}</option>{% endfor %}
                 </select>
                 <label class="gl-fb__label" for="glFbText">Сообщение</label>
-                <textarea class="gl-fb__input gl-fb__textarea" id="glFbText" name="text" rows="4" maxlength="{{ max_text_length }}" required></textarea>
+                <textarea class="gl-fb__input gl-fb__textarea" id="glFbText" name="text" rows="4" minlength="{{ min_text_length }}" maxlength="{{ max_text_length }}" required></textarea>
                 <label class="gl-fb__label" for="glFbContact">Контакт для ответа <span class="gl-fb__opt">необязательно</span></label>
                 <input class="gl-fb__input" id="glFbContact" type="text" name="contact" maxlength="255" autocomplete="email" placeholder="E-mail или ник в Telegram/MAX/VK">
-                <label class="gl-fb__check"><input type="checkbox" name="consent" required> Согласен на обработку персональных данных в соответствии с <a href="/legal/privacy/" target="_blank" rel="noopener">Политикой</a></label>
+                <label class="gl-fb__check"><input type="checkbox" name="consent" required> Согласен на обработку персональных данных в соответствии с {% if privacy_policy_url %}<a href="{{ privacy_policy_url }}" target="_blank" rel="noopener">Политикой</a>{% else %}Политикой конфиденциальности{% endif %}</label>
                 <button type="submit" class="gl-fb__submit">Отправить</button>
                 <p class="gl-fb__result" data-fb-result role="status"></p>
             </form>

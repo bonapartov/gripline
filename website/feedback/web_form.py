@@ -23,10 +23,7 @@ from . import notify
 
 logger = logging.getLogger('feedback')
 
-TEXT_MIN = 10
-EMAIL_PREVIEW = 800
-RATE_LIMIT = 5
-RATE_WINDOW = 3600
+RATE_WINDOW_SECONDS = 3600
 
 
 def _rate_key(ip):
@@ -34,7 +31,8 @@ def _rate_key(ip):
 
 
 def rate_limit_allows(ip):
-    return (cache.get(_rate_key(ip)) or 0) < RATE_LIMIT
+    limit = max(1, FeedbackBotSettings.get().web_rate_limit_per_hour or 1)
+    return (cache.get(_rate_key(ip)) or 0) < limit
 
 
 def consume_rate_limit(ip):
@@ -42,7 +40,7 @@ def consume_rate_limit(ip):
     try:
         cache.incr(key)
     except ValueError:
-        cache.set(key, 1, RATE_WINDOW)
+        cache.set(key, 1, RATE_WINDOW_SECONDS)
 
 
 def _detect_contact_kind(value):
@@ -98,15 +96,17 @@ class WebFeedbackForm(forms.Form):
         super().__init__(*args, **kwargs)
         cfg = FeedbackBotSettings.get()
         self.max_text_length = cfg.max_text_length
+        self.min_text_length = cfg.web_text_min_length
         self.fields['text'].max_length = self.max_text_length
         self.fields['text'].widget.attrs['maxlength'] = self.max_text_length
+        self.fields['text'].widget.attrs['minlength'] = self.min_text_length
         self.fields['category'].queryset = FeedbackCategory.objects.filter(is_active=True).order_by('sort_order', 'id')
         self.contact_kind = ''
 
     def clean_text(self):
         value = self.cleaned_data['text'].strip()
-        if len(value) < TEXT_MIN:
-            raise ValidationError('Опишите вопрос подробнее (хотя бы одной-двумя фразами).')
+        if len(value) < self.min_text_length:
+            raise ValidationError(f'Опишите вопрос подробнее (не менее {self.min_text_length} символов).')
         if len(value) > self.max_text_length:
             raise ValidationError(f'Сообщение слишком длинное (максимум {self.max_text_length} символов).')
         return value
@@ -167,8 +167,6 @@ def _admin_url(feedback):
 def notify_admins(feedback):
     notify.notify_web_feedback(feedback)
     preview = _feedback_text(feedback)
-    if len(preview) > EMAIL_PREVIEW:
-        preview = preview[:EMAIL_PREVIEW] + '…'
     subject = f'[Gripline] Новое обращение №{feedback.pk} с сайта'
     category = str(feedback.category) if feedback.category else '—'
     rows = [
@@ -193,11 +191,11 @@ def notify_admins(feedback):
 
 
 def send_auto_reply(feedback):
+    if not FeedbackBotSettings.get().web_auto_reply_enabled:
+        return False
     if feedback.contact_kind != Feedback.CONTACT_EMAIL or not feedback.contact:
         return False
     preview = _feedback_text(feedback)
-    if len(preview) > EMAIL_PREVIEW:
-        preview = preview[:EMAIL_PREVIEW] + '…'
     subject = f'Обращение №{feedback.pk} принято — Gripline'
     category = str(feedback.category) if feedback.category else '—'
     rows = [

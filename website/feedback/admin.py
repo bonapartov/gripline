@@ -104,12 +104,15 @@ class FeedbackBotSettingsAdmin(ModelAdmin):
             ], heading='Подключение'),
             MultiFieldPanel([
                 FieldPanel('web_form_enabled'),
+                FieldPanel('web_auto_reply_enabled'),
                 FieldPanel('max_url'),
                 FieldPanel('vk_url'),
             ], heading='Каналы связи'),
             MultiFieldPanel([
                 FieldPanel('rate_limit_per_hour'),
                 FieldPanel('max_text_length'),
+                FieldPanel('web_rate_limit_per_hour'),
+                FieldPanel('web_text_min_length'),
                 FieldPanel('max_file_size_mb'),
                 FieldPanel('max_files_per_feedback'),
                 FieldPanel('allowed_file_types'),
