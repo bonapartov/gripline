@@ -52,7 +52,8 @@ def world(db):
     RaceResult.objects.create(group=g_only_a, driver=a, position=1)
     return {'a': a, 'b': b, 'c': c, 'no_races': no_races,
             'mini': mini, 'junior': junior, 'senior': senior, 'only_a': only_a,
-            'g_mini': g_mini, 'g_junior': g_junior, 'g_senior': g_senior}
+            'g_mini': g_mini, 'g_junior': g_junior, 'g_senior': g_senior,
+            'page': page}
 
 
 def test_only_shared_classes_buttons(world):
@@ -76,6 +77,8 @@ def test_selected_class_filters_statistics(world):
     assert stats2['total_starts'] == 1 and stats2['wins'] == 0
     assert [t['name'] for t in stats1['track_stats']] == ['Трасса А']
     assert resp.context['h2h']['meetings'] == 1 and resp.context['h2h']['d1_wins'] == 1
+    assert resp.context['common_races_count'] == 1
+    assert 'Общих заездов нет' not in resp.content.decode()
 
 
 def test_class_without_shared_start_resets_second_driver(world):
@@ -131,3 +134,19 @@ def test_get_driver_stats_without_results_uses_global_count():
     assert stats['total_starts'] == 0
     assert stats['wins'] == 0
     assert stats['podiums'] == 0
+
+
+def test_common_class_without_common_races_shows_warning(world):
+    from website.models import RaceClassResultGroup
+    a, mini, page = world['a'], world['mini'], world['page']
+    other = Driver.objects.create(first_name='Другой', last_name='Пилот', slug='other-pilot')
+    group = RaceClassResultGroup.objects.create(page=page, race_class=mini)
+    RaceResult.objects.create(group=group, driver=other, position=1)
+    resp = Client().get('/compare-drivers/', {'driver1': a.pk, 'driver2': other.pk, 'class': mini.pk})
+    html = resp.content.decode()
+    assert resp.status_code == 200
+    assert resp.context['common_races_count'] == 0
+    assert resp.context['h2h'] is None
+    assert resp.context['stats1']['total_starts'] == 1
+    assert 'Общих заездов нет.' in html
+    assert 'не встречались в одном заезде' in html

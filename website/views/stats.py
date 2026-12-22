@@ -112,6 +112,7 @@ def compare_drivers_view(request):
     stats2 = None
     bt_prob = None
     h2h = None
+    common_races_count = 0
     if driver1 and driver2 and selected_class:
         stats1 = get_driver_stats(driver1, selected_class.id, all_drivers, driver2)
         stats2 = get_driver_stats(driver2, selected_class.id, all_drivers, driver1)
@@ -142,6 +143,7 @@ def compare_drivers_view(request):
             .filter(cnt=2)
             .values_list('group_id', flat=True)
         )
+        common_races_count = len(common_group_ids)
         if common_group_ids:
             all_h2h_results = RaceResult.objects.filter(
                 group_id__in=common_group_ids,
@@ -210,6 +212,7 @@ def compare_drivers_view(request):
         'class_names_by_id': {str(c.id): c.name for c in classes},
         'bt_prob': bt_prob,
         'h2h': h2h,
+        'common_races_count': common_races_count,
         'site': current_site,
         'page': None,
     }
