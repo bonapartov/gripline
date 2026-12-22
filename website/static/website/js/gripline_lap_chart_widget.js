@@ -103,9 +103,9 @@
   }
 
   function init(container, options) {
-    var stages = options.stages;
+    var stages = options.stages || 0;
     var maxPosition = options.maxPosition || 26;
-    var drivers = options.drivers;
+    var drivers = options.drivers || [];
     var posMin = 1, posMax = maxPosition;
 
     container.innerHTML = '';
@@ -172,9 +172,18 @@
       gAxis.appendChild(at);
     }
 
-    var selected = options.initialSelected != null
+    var present = {};
+    drivers.forEach(function (d) { present[d.num] = true; });
+    function keepPresent(set) {
+      var out = {};
+      Object.keys(set).forEach(function (num) {
+        if (present[num]) { out[num] = true; }
+      });
+      return out;
+    }
+    var selected = keepPresent(options.initialSelected != null
       ? toSelectedSet(options.initialSelected)
-      : toSelectedSet(drivers.length ? drivers[0].num : null);
+      : toSelectedSet(drivers.length ? drivers[0].num : null));
     var lineEls = {}, headEls = {}, chipEls = {};
 
     function isSelected(num) { return !!selected[num]; }
@@ -245,6 +254,11 @@
       });
       scrub.value = tt;
       var stageIdx = Math.round(tt);
+      if (!drivers.length) {
+        infoName.textContent = 'Нет данных хода гонки';
+        infoDelta.textContent = stageLabel(stageIdx);
+        return;
+      }
       var count = selectedCount();
       if (count === 0) { infoName.textContent = 'Выбери пилота'; infoDelta.textContent = stageLabel(stageIdx); return; }
       if (count > 1) {
@@ -254,6 +268,11 @@
       }
       var onlyNum = Number(Object.keys(selected)[0]);
       var d = drivers.filter(function (dd) { return dd.num === onlyNum; })[0];
+      if (!d) {
+        infoName.textContent = 'Выбери пилота';
+        infoDelta.textContent = stageLabel(stageIdx);
+        return;
+      }
       infoName.textContent = d.name + ' (№' + d.num + ')';
       var curPos = Math.round(lerp(d.pos[Math.floor(tt)], d.pos[Math.min(Math.floor(tt) + 1, stages)], tt - Math.floor(tt)));
       infoDelta.textContent = stageLabel(stageIdx) + ' — P' + curPos;
@@ -265,6 +284,7 @@
     // с которым модалка могла открыться) — как и раньше до multi-select,
     // ручной клик переключает ровно одного пилота.
     function select(num) {
+      if (!present[num]) { return; }
       selected = (selectedCount() === 1 && isSelected(num)) ? {} : toSelectedSet(num);
       render(parseFloat(scrub.value));
     }

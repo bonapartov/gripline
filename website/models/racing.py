@@ -4,6 +4,9 @@ import datetime
 
 from django import forms
 from django.db import models
+from django.db.models import Count
+from django.db.models import Max
+from django.db.models import Min
 from modelcluster.fields import ParentalKey
 from modelcluster.models import ClusterableModel
 from wagtail.admin.panels import FieldPanel
@@ -211,12 +214,22 @@ class RaceClassResultGroup(Orderable, ClusterableModel):
         return with_classification_order(self.class_results.all()).order_by('_unclassified', '-points', 'position')
 
     def lap_chart_race_numbers(self):
-        """race_number'ы, для которых есть данные LapPosition (сессия final) —
-        чтобы не рисовать кнопку «Ход гонки» там, где нечего показывать
-        (см. lap_chart_api в website/views.py)."""
-        driver_ids = self.lap_positions.filter(session_type='final').values_list('driver_id', flat=True)
+        """race_number'ы пилотов, которые lap_chart_api реально отдаст в финале:
+        непрерывная серия кругов 0..stages и заполненный race_number. Пилоты
+        с пропущенными кругами API пропускает (см. website/views/staff.py) —
+        кнопку «Ход гонки» для них показывать нельзя."""
+        positions = self.lap_positions.filter(session_type='final')
+        stages = positions.aggregate(max_lap=Max('lap'))['max_lap']
+        if stages is None:
+            return set()
+        complete_driver_ids = (
+            positions.values('driver_id')
+            .annotate(cnt=Count('lap'), first_lap=Min('lap'), last_lap=Max('lap'))
+            .filter(cnt=stages + 1, first_lap=0, last_lap=stages)
+            .values_list('driver_id', flat=True)
+        )
         return set(
-            self.class_results.filter(driver_id__in=driver_ids, race_number__isnull=False)
+            self.class_results.filter(driver_id__in=complete_driver_ids, race_number__isnull=False)
                                .exclude(race_number='')
                                .values_list('race_number', flat=True)
         )
