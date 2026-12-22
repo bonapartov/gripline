@@ -10,6 +10,7 @@ from django.http import HttpResponseRedirect
 from django.views.decorators.http import require_GET
 from wagtailcache.cache import nocache_page
 
+
 CODE_RE = re.compile(r'^[A-Za-z0-9]{1,10}$')
 
 

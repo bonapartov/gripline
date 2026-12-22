@@ -1,6 +1,14 @@
-from .user import AuthUser, UserProfile
 from .driver import Driver
-from .race import (
-    WagtailPage, ArticlePageDB, ChampionshipPageDB, StagePageDB, EventPageDB,
-    RaceClass, Team, TeamMembership, RaceClassResultGroup, RaceResult, PushToken,
-)
+from .race import ArticlePageDB
+from .race import ChampionshipPageDB
+from .race import EventPageDB
+from .race import PushToken
+from .race import RaceClass
+from .race import RaceClassResultGroup
+from .race import RaceResult
+from .race import StagePageDB
+from .race import Team
+from .race import TeamMembership
+from .race import WagtailPage
+from .user import AuthUser
+from .user import UserProfile

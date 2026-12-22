@@ -5,7 +5,8 @@ import pytest
 from django.contrib.auth.models import User
 from django.core.management import call_command
 
-from accounts.models import DriverClaim, UserProfile
+from accounts.models import DriverClaim
+from accounts.models import UserProfile
 from website.models import Driver
 from website.services.demo import without_demo
 

@@ -1,7 +1,13 @@
-from wagtail_modeladmin.options import ModelAdmin, ModelAdminGroup, modeladmin_register
 from django.utils.html import format_html
-from .models import TeamClaim, TeamManager, TeamJoinRequest
+from wagtail_modeladmin.options import ModelAdmin
+from wagtail_modeladmin.options import ModelAdminGroup
+from wagtail_modeladmin.options import modeladmin_register
+
 from website.models import TeamMembership
+
+from .models import TeamClaim
+from .models import TeamJoinRequest
+from .models import TeamManager
 
 
 class TeamClaimAdmin(ModelAdmin):

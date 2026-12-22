@@ -17,6 +17,7 @@ from concurrent.futures import TimeoutError as FutureTimeoutError
 from django.contrib.staticfiles import finders
 from django.template.loader import render_to_string
 
+
 # Синхронная генерация без очереди (раздел 7 ТЗ v1.0) — таймаут страхует
 # gunicorn-воркер от зависания на медленном/некорректном рендере.
 MEDIAKIT_TIMEOUT_SECONDS = 15

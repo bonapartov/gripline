@@ -3,16 +3,20 @@
 Обучение двухэтапной контекстной модели для разных классов.
 """
 
-import math
-import pandas as pd
-import numpy as np
 import logging
+import math
 from datetime import date as date_type
-from typing import Dict, Optional, Tuple
+from typing import Dict
+from typing import Optional
+from typing import Tuple
+
+import numpy as np
+import pandas as pd
 
 from analytics.context.weather_model import ContextAwareBradleyTerry
 from analytics.core.data_loader import DataLoader
 from analytics.core.results import ranked_rows
+
 
 logger = logging.getLogger(__name__)
 

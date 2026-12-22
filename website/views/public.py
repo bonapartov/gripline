@@ -1,38 +1,42 @@
 """Публичные страницы пилотов, команд, трасс, техники и сравнений."""
 
-from django.contrib.auth.decorators import login_required
+import zoneinfo
+
+from django.db.models import Count
+from django.db.models import OuterRef
+from django.db.models import Subquery
 from django.shortcuts import get_object_or_404
-from website.models import Ad, AdCategory, AdResponse
-from django.db.models import Q
-from django.contrib import messages
-from django.shortcuts import render, redirect
-from django.urls import path
-from wagtail.snippets.views.snippets import SnippetViewSet
-from website.models import (
-    Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
-    Tyre, Engine,
-)
+from django.shortcuts import render
+from django.utils import timezone
+
 # Определение текущего сайта нужно для Header/Footer.
 from wagtail.models import Site
-from django.db.models import F, OuterRef, Subquery, Avg
+
+from website.models import AnalyticsMetadata
+from website.models import Chassis
+from website.models import Driver
+from website.models import Engine
 from website.models import EventOccurrence
-from django.db import models
-from django.utils import timezone
-import zoneinfo
-from website.models import AnalyticsMetadata, AnalyticsSettings
-from datetime import timedelta
-from django.db.models import Max
-from website.models import TeamStaff, TeamStaffMembership
-from django.http import JsonResponse
-from django.db.models import Count
-from .common import (
-    _compute_driver_current_teams, _get_current_team_driver_ids,
-)
-from .ratings import (
-    _career_stat_percentiles, _class_stat_percentiles,
-    _get_driver_career_highlights, _get_driver_class_ratings,
-    _get_driver_track_records, _nearby_class_rivals, get_chassis_stats,
-)
+from website.models import RaceClass
+from website.models import RaceResult
+from website.models import Team
+from website.models import TeamStaff
+from website.models import TeamStaffMembership
+from website.models import Track
+from website.models import Tyre
+from website.models import TyreBrand
+from website.models import TyreType
+
+from .common import _compute_driver_current_teams
+from .common import _get_current_team_driver_ids
+from .ratings import _career_stat_percentiles
+from .ratings import _class_stat_percentiles
+from .ratings import _get_driver_career_highlights
+from .ratings import _get_driver_class_ratings
+from .ratings import _get_driver_track_records
+from .ratings import _nearby_class_rivals
+from .ratings import get_chassis_stats
+
 
 def public_training_sessions(driver):
     """Тренировки из приложения, которые пилот открыл на своей странице (website/setupkart/public.py)."""
@@ -287,11 +291,12 @@ def driver_detail_view(request, slug):
         key=lambda c: c[1]
     )
 
-    from website.schema import driver_person_dict, render_json_ld, _absolute_url
-
     # Локальный импорт — см. комментарий в DriverViewSet.get_urlpatterns()
     # про циклический импорт website.mediakit_views <-> website.views.
     from website.mediakit_views import _is_mediakit_owner
+    from website.schema import _absolute_url
+    from website.schema import driver_person_dict
+    from website.schema import render_json_ld
     can_view_mediakit = _is_mediakit_owner(request, driver)
 
     driver_schema_json_ld = render_json_ld(
@@ -460,12 +465,10 @@ def team_detail_view(request, slug):
 
     # Статистика и highlights команды (ЛК команды, разделы 5-6 ТЗ v1.0) —
     # переиспользуем уже вычисленный ростер team_drivers, не пересчитываем.
-    from website.services.team_stats import (
-        compute_team_highlights,
-        compute_team_history,
-        compute_team_stats,
-        team_results as _team_results,
-    )
+    from website.services.team_stats import compute_team_highlights
+    from website.services.team_stats import compute_team_history
+    from website.services.team_stats import compute_team_stats
+    from website.services.team_stats import team_results as _team_results
     team_race_results = _team_results(team, team_drivers)
     team_stats = compute_team_stats(team_race_results)
     team_highlights = compute_team_highlights(team, team_drivers, team_race_results)
@@ -487,8 +490,8 @@ def team_detail_view(request, slug):
         if user_driver is None:
             join_status = 'no_driver'
         else:
-            from website.models import TeamMembership
             from teams.models import TeamJoinRequest
+            from website.models import TeamMembership
             if TeamMembership.objects.filter(driver=user_driver, team=team, is_active=True).exists():
                 join_status = 'already_member'
             elif TeamJoinRequest.objects.filter(driver=user_driver, team=team, status='pending').exists():
@@ -498,7 +501,9 @@ def team_detail_view(request, slug):
     else:
         join_status = 'no_auth'
 
-    from website.schema import team_sportsteam_dict, render_json_ld, _absolute_url
+    from website.schema import _absolute_url
+    from website.schema import render_json_ld
+    from website.schema import team_sportsteam_dict
     from website.seo_meta import team_seo
 
     team_schema_json_ld = render_json_ld(
@@ -539,7 +544,8 @@ def track_detail_view(request, slug):
     track = get_object_or_404(Track, slug=slug)
     current_site = Site.find_for_request(request)
 
-    from website.models import ChampionshipPage, EventPage, EventOccurrence
+    from website.models import ChampionshipPage
+    from website.models import EventPage
 
     now = timezone.now()
 
@@ -601,7 +607,9 @@ def track_detail_view(request, slug):
 
     page_ctx = build_track_page(track, request.GET.get('class'), races_count=len(past_events))
 
-    from website.schema import track_place_dict, render_json_ld, _absolute_url
+    from website.schema import _absolute_url
+    from website.schema import render_json_ld
+    from website.schema import track_place_dict
 
     track_schema_json_ld = render_json_ld(track_place_dict(track, current_site))
     track_breadcrumb_items = [
@@ -642,7 +650,9 @@ def chassis_detail_view(request, slug):
     )
 
     # Получаем все возможные значения для фильтров
-    from website.models import RaceClass, Track, Tyre
+    from website.models import RaceClass
+    from website.models import Track
+    from website.models import Tyre
 
     available_classes = RaceClass.objects.filter(
         raceclassresultgroup__class_results__in=base_results

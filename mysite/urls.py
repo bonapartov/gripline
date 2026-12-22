@@ -1,20 +1,31 @@
-from django.contrib import admin
-from django.urls import include, path, re_path, reverse_lazy
-from django.views.generic import RedirectView
 from django.conf import settings
 from django.conf.urls.static import static
-from django.http import JsonResponse, HttpResponse
+from django.contrib import admin
 from django.contrib.auth import views as auth_views
-from accounts.views import VerifyingPasswordResetConfirmView
+from django.http import HttpResponse
+from django.http import JsonResponse
+from django.urls import include
+from django.urls import path
+from django.urls import re_path
+from django.urls import reverse_lazy
+from django.views.generic import RedirectView
 from wagtail.contrib.sitemaps import Sitemap as WagtailPagesSitemap
 from wagtail.contrib.sitemaps.views import sitemap as wagtail_sitemap_view
-from website.sitemaps import DriverSitemap, TeamSitemap
-from website.models import Driver, Chassis, RaceResult, Track
-from website.views import staff_detail_view, staff_api
-from website.views import rating_stats_api
-from demo.views import choose_role
+
+from accounts.views import VerifyingPasswordResetConfirmView
 from accounts.views import vk_id_redirect_landing
+from demo.views import choose_role
 from website.csp_views import csp_report
+from website.models import Chassis
+from website.models import Driver
+from website.models import RaceResult
+from website.models import Track
+from website.sitemaps import DriverSitemap
+from website.sitemaps import TeamSitemap
+from website.views import rating_stats_api
+from website.views import staff_api
+from website.views import staff_detail_view
+
 
 # Файл-верификация владения сайтом для Дзена (Управление → Новости → Экспорт)
 def zen_verification(request):

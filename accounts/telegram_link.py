@@ -12,6 +12,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 
+
 PREFIX = 'link-'
 LINK_TTL = timedelta(hours=1)
 

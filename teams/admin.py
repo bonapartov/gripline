@@ -1,7 +1,12 @@
 from django.contrib import admin
 from django.utils import timezone
-from .models import TeamManager, TeamClaim, TeamJoinRequest
+
 from website.models import TeamMembership
+
+from .models import TeamClaim
+from .models import TeamJoinRequest
+from .models import TeamManager
+
 
 @admin.register(TeamManager)
 class TeamManagerAdmin(admin.ModelAdmin):

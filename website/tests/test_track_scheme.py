@@ -9,6 +9,7 @@ import pytest
 
 from website.services import track_scheme as ts
 
+
 GEOM_JS = Path(__file__).resolve().parents[1] / 'static' / 'website' / 'js' / 'track_scheme_geom.js'
 
 

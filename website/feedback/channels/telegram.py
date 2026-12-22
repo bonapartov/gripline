@@ -10,20 +10,28 @@ import asyncio
 import html
 import io
 import logging
-from typing import Optional, Sequence
+from typing import Optional
+from typing import Sequence
 
 from aiogram import Bot
 from aiogram.client.default import DefaultBotProperties
 from aiogram.client.session.aiohttp import AiohttpSession
-from aiogram.exceptions import (
-    TelegramBadRequest, TelegramForbiddenError, TelegramRetryAfter,
-)
-from aiogram.types import ForceReply, FSInputFile, InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.exceptions import TelegramBadRequest
+from aiogram.exceptions import TelegramForbiddenError
+from aiogram.exceptions import TelegramRetryAfter
+from aiogram.types import ForceReply
+from aiogram.types import FSInputFile
+from aiogram.types import InlineKeyboardButton
+from aiogram.types import InlineKeyboardMarkup
 
 from website.feedback import service
-from website.feedback.channels.base import ChannelAdapter, DeliveryError
+from website.feedback.channels.base import ChannelAdapter
+from website.feedback.channels.base import DeliveryError
 from website.feedback.db import run_sync
-from website.models import FEEDBACK_CHANNEL_TELEGRAM, Feedback, FeedbackBotSettings
+from website.models import FEEDBACK_CHANNEL_TELEGRAM
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+
 
 logger = logging.getLogger('feedback')
 

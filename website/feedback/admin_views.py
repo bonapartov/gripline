@@ -3,13 +3,19 @@ import os
 from urllib.parse import quote
 
 from django.contrib.auth.decorators import login_required
-from django.http import FileResponse, Http404, HttpResponseForbidden, JsonResponse
+from django.http import FileResponse
+from django.http import Http404
+from django.http import HttpResponseForbidden
+from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from website.feedback import stats, tg_sync
-from website.models import FeedbackAttachment, FeedbackBotSettings
+from website.feedback import stats
+from website.feedback import tg_sync
+from website.models import FeedbackAttachment
+from website.models import FeedbackBotSettings
+
 
 HEARTBEAT_OK_SEC = 90
 

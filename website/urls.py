@@ -1,22 +1,32 @@
-from django.urls import path, include
-from .import_utils import import_preview, import_confirm
-from wagtail.api.v2.views import PagesAPIViewSet
+from django.urls import include
+from django.urls import path
 from wagtail.api.v2.router import WagtailAPIRouter
+from wagtail.api.v2.views import PagesAPIViewSet
+
 from . import views
-from .legal_views import data_request_view
-from .feedback.public_views import feedback_redirect
-from .track_scheme_views import track_scheme_pdf_view
 from .api import pulse_data  # Импортируем функцию напрямую
-from .views import (
-    DriverViewSet, TeamViewSet, TrackViewSet, ChassisViewSet,
-    TyreBrandViewSet, TyreTypeViewSet, TyreViewSet, EngineViewSet,
-    track_detail_view, chassis_detail_view, tyrebrand_detail_view,
-    tyretype_detail_view, tyre_detail_view, engine_detail_view,
-    drivers_api, teams_api, chassis_api, home_top_drivers_api,
-    compare_view, top_drivers_view, compare_models_view,
-    weights_table_view, tyre_analysis_view, chassis_track_matrix_view, weather_impact_view
-)
-from .models import EventCalendarPage
+from .feedback.public_views import feedback_redirect
+from .import_utils import import_confirm
+from .import_utils import import_preview
+from .legal_views import data_request_view
+from .track_scheme_views import track_scheme_pdf_view
+from .views import ChassisViewSet
+from .views import DriverViewSet
+from .views import EngineViewSet
+from .views import TeamViewSet
+from .views import TrackViewSet
+from .views import TyreBrandViewSet
+from .views import TyreTypeViewSet
+from .views import TyreViewSet
+from .views import chassis_track_matrix_view
+from .views import compare_models_view
+from .views import compare_view
+from .views import drivers_api
+from .views import home_top_drivers_api
+from .views import top_drivers_view
+from .views import weather_impact_view
+from .views import weights_table_view
+
 
 driver_viewset = DriverViewSet()
 team_viewset = TeamViewSet()

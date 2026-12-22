@@ -3,13 +3,16 @@
 Обучение ансамбля моделей для разных классов.
 """
 
-import pandas as pd
 import logging
-from typing import Dict, List, Optional, Tuple
+from typing import Dict
+from typing import Tuple
 
-from analytics.ensemble.model import EnsembleRanking
+import pandas as pd
+
 from analytics.core.data_loader import DataLoader
 from analytics.core.results import ranked_rows
+from analytics.ensemble.model import EnsembleRanking
+
 
 logger = logging.getLogger(__name__)
 
@@ -32,7 +35,8 @@ def calculate_ensemble_by_class(
     Returns:
         tuple: (ensemble_ratings, optimal_weights_by_class)
     """
-    from website.models import AnalyticsSettings, RaceClass
+    from website.models import AnalyticsSettings
+    from website.models import RaceClass
 
     classes = RaceClass.objects.all()
     min_common_drivers = AnalyticsSettings.get().ensemble_min_common_drivers

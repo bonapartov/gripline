@@ -4,26 +4,29 @@ Management-команда для обновления рейтингов пил�
 Запуск: python manage.py update_ratings [--alpha 0.1] [--damping 0.85] [--model bt|pr|ensemble|context|all]
 """
 
-from django.core.management.base import BaseCommand
-from django.db import transaction
-from django.utils import timezone
 import logging
 import sys
 from pathlib import Path
+
 import pandas as pd
-import numpy as np
+from django.core.management.base import BaseCommand
+from django.db import transaction
+from django.utils import timezone
+
 
 sys.path.append(str(Path(__file__).parent.parent.parent.parent))
 
+from analytics.bradley_terry.model import BradleyTerryLasso
+from analytics.context.train import train_context_model_by_class
 from analytics.core.data_loader import DataLoader
 from analytics.core.results import ranked_rows
-from analytics.bradley_terry.model import BradleyTerryLasso
-from analytics.pagerank.model import ModifiedPageRank
-from analytics.ensemble.model import EnsembleRanking
 from analytics.ensemble.train import calculate_ensemble_by_class
-from analytics.context.weather_model import ContextAwareBradleyTerry
-from analytics.context.train import train_context_model_by_class
-from website.models import Driver, Chassis, RaceClass, AnalyticsSettings
+from analytics.pagerank.model import ModifiedPageRank
+from website.models import AnalyticsSettings
+from website.models import Chassis
+from website.models import Driver
+from website.models import RaceClass
+
 
 logger = logging.getLogger(__name__)
 
@@ -109,7 +112,7 @@ class Command(BaseCommand):
         if options.get('inactive_threshold_days') is not None:
             settings.inactive_threshold_days = options['inactive_threshold_days']
 
-        self.stdout.write(f"Запуск обновления рейтингов")
+        self.stdout.write("Запуск обновления рейтингов")
         self.stdout.write(f"  Сущности: {entity}")
         self.stdout.write(f"  Модели: {model}")
         self.stdout.write(f"  alpha (БТ): {settings.bt_alpha}")
@@ -141,8 +144,9 @@ class Command(BaseCommand):
                 self._update_chassis_ratings(loader, model, settings)
 
             # ✅ Сохраняем дату последнего обновления в БД
-            from website.models import AnalyticsMetadata
             from django.utils import timezone
+
+            from website.models import AnalyticsMetadata
 
             obj, created = AnalyticsMetadata.objects.update_or_create(
                 key='last_updated',
@@ -200,13 +204,13 @@ class Command(BaseCommand):
             df_class = ranked_rows(all_class_rows)
 
             if df_class['group_id'].nunique() < settings.min_races_per_class:
-                self.stdout.write(f"      Недостаточно данных")
+                self.stdout.write("      Недостаточно данных")
                 continue
 
             df_comparisons = self._create_class_comparisons(all_class_rows, 'driver', settings)
 
             if len(df_comparisons) < settings.min_comparisons:
-                self.stdout.write(f"      Недостаточно сравнений")
+                self.stdout.write("      Недостаточно сравнений")
                 continue
 
             model = BradleyTerryLasso(alpha=settings.bt_alpha)
@@ -417,7 +421,6 @@ class Command(BaseCommand):
         """Обновляет рейтинги пилотов по контекстной модели."""
         self.stdout.write("  Context-Aware (с учётом погоды и шин):")
 
-        from analytics.context.train import train_context_model_by_class
 
         # Обучаем контекстную модель (двухэтапная: BT-рейтинги + контекст)
         ratings_by_class, weights_by_class = train_context_model_by_class(

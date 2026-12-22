@@ -22,6 +22,7 @@ from functools import wraps
 from django.core.cache import cache
 from django.http import HttpResponse
 
+
 logger = logging.getLogger("balance.ratelimit")
 
 MAX_KARTS_PER_OWNER = 50

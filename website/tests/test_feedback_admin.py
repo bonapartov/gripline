@@ -1,13 +1,15 @@
 """Админка бота обратной связи: настройки/токен, права, закрытые вложения."""
 import pytest
-from django.contrib.auth.models import Group, Permission, User
+from django.contrib.auth.models import Permission
+from django.contrib.auth.models import User
 from django.urls import reverse
 
 from website.feedback import service
-from website.models import (
-    Feedback, FeedbackAttachment, FeedbackBotSettings, FeedbackCategory, FeedbackStep,
-)
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackStep
 from website.tests.test_feedback_service import PNG  # noqa: F401
+
 
 FERNET = 'cmV6b2x2ZXpvbHZlenJlem9sdmV6b2x2ZXpvbHZlenI='
 TOKEN = '123456789:AAFabcdefghijklmnopqrstuvwxyz0123'

@@ -1,4 +1,3 @@
-from django.shortcuts import redirect
 
 
 def set_unusable_password(backend, user, response, *args, **kwargs):
@@ -17,7 +16,8 @@ def setup_onboarding(strategy, backend, user, response, *args, **kwargs):
     forwarded to the onboarding sessions so the onboarding views can
     pre-populate and skip the search step.
     """
-    from accounts.models import DriverClaim, UserProfile
+    from accounts.models import DriverClaim
+    from accounts.models import UserProfile
 
     UserProfile.objects.get_or_create(user=user)
 

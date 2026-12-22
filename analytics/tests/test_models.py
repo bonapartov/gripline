@@ -4,8 +4,9 @@
 """
 
 import unittest
+
 import pandas as pd
-import numpy as np
+
 from analytics.bradley_terry.model import BradleyTerryLasso
 
 

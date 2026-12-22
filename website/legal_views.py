@@ -14,14 +14,17 @@ import logging
 
 from django import forms
 from django.conf import settings
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.views.decorators.http import require_http_methods
 from wagtailcache.cache import nocache_page
 
 from .feedback.notify import notify_data_request
-from .mail import admin_notify_email, send_templated_mail
+from .mail import admin_notify_email
+from .mail import send_templated_mail
 from .models import DataRequest
 from .services.balance_limits import balance_ratelimit
+
 
 logger = logging.getLogger(__name__)
 

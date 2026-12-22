@@ -1,36 +1,26 @@
 """ViewSet'ы Wagtail для сниппетов: пилоты, команды, трассы и техника."""
 
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
-from website.models import Ad, AdCategory, AdResponse
-from django.db.models import Q
-from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import path
 from wagtail.snippets.views.snippets import SnippetViewSet
-from website.models import (
-    Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
-    Tyre, Engine,
-)
-from django.utils.timezone import now
+
+from website.models import Chassis
+from website.models import Driver
+from website.models import Engine
+from website.models import Team
+from website.models import Track
+from website.models import Tyre
+from website.models import TyreBrand
+from website.models import TyreType
+
 # Определение текущего сайта нужно для Header/Footer.
-from wagtail.models import Site
-from django.db.models import F, OuterRef, Subquery, Avg
-from website.models import EventOccurrence
-from django.db import models
-from django.utils import timezone
-import zoneinfo
-from website.models import AnalyticsMetadata, AnalyticsSettings
-from datetime import timedelta
-from django.db.models import Max
-from website.models import TeamStaff, TeamStaffMembership
-from django.http import JsonResponse
-from django.db.models import Count
-from .public import (
-    chassis_detail_view, driver_detail_view, engine_detail_view,
-    team_detail_view, track_detail_view, tyre_detail_view,
-    tyrebrand_detail_view, tyretype_detail_view,
-)
+from .public import chassis_detail_view
+from .public import driver_detail_view
+from .public import engine_detail_view
+from .public import team_detail_view
+from .public import track_detail_view
+from .public import tyre_detail_view
+from .public import tyrebrand_detail_view
+from .public import tyretype_detail_view
 
 
 # Классы для админки (Wagtail Snippets)

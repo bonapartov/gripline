@@ -1,10 +1,14 @@
 from django.contrib import admin
-from .models import (
-    Application, ApplicationApplicant, ApplicationPilot, ApplicationKart,
-    ApplicationMechanic, ApplicationAchievement,
-    StageDocument, ApplicationDocument,
-    StageOption, ApplicationOption, ApplicationPayment,
-)
+
+from .models import Application
+from .models import ApplicationApplicant
+from .models import ApplicationDocument
+from .models import ApplicationKart
+from .models import ApplicationMechanic
+from .models import ApplicationOption
+from .models import ApplicationPilot
+from .models import StageDocument
+from .models import StageOption
 
 
 class ApplicationPilotInline(admin.StackedInline):

@@ -1,16 +1,16 @@
 from unittest.mock import patch
 
 from django.core.exceptions import ValidationError
-from django.test import TestCase, override_settings
+from django.test import TestCase
+from django.test import override_settings
 
-from website.mail import (
-    DBConfiguredEmailBackend,
-    _ProxiedSMTP,
-    _ProxiedSMTP_SSL,
-    admin_notify_email,
-    default_from_email,
-)
-from website.models import MailSettings, VpnSettings
+from website.mail import DBConfiguredEmailBackend
+from website.mail import _ProxiedSMTP
+from website.mail import _ProxiedSMTP_SSL
+from website.mail import admin_notify_email
+from website.mail import default_from_email
+from website.models import MailSettings
+from website.models import VpnSettings
 
 
 class DefaultFromEmailTests(TestCase):

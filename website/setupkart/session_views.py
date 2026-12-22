@@ -13,7 +13,8 @@ from datetime import date
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import Http404
-from django.shortcuts import redirect, render
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from wagtailcache.cache import nocache_page
@@ -22,7 +23,9 @@ from website.models import AppSyncRecord
 
 from . import analytics
 from .public import purge_driver_page
-from .session_display import laps_summary, laptime, sections
+from .session_display import laps_summary
+from .session_display import laptime
+from .session_display import sections
 
 
 def _setup(record):
@@ -35,7 +38,8 @@ def _setup(record):
 
 
 def _managed_driver_ids(user):
-    from website.services.team_access import confirmed_driver_ids, managed_team_ids
+    from website.services.team_access import confirmed_driver_ids
+    from website.services.team_access import managed_team_ids
     return confirmed_driver_ids(managed_team_ids(user))
 
 

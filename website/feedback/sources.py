@@ -10,9 +10,11 @@
 """
 import re
 from dataclasses import dataclass
-from typing import Callable, Optional
+from typing import Callable
+from typing import Optional
 
 from django.conf import settings
+
 
 START_PARAM_RE = re.compile(r'^([A-Za-z0-9]+)(?:_([a-z])_(\d+))?$')
 

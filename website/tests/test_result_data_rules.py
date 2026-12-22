@@ -10,14 +10,21 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.http import HttpResponse
 from django.test import RequestFactory
 from django.utils import timezone
-from wagtail.models import Locale, Page
+from wagtail.models import Locale
+from wagtail.models import Page
 
 from analytics.core.data_loader import DataLoader
 from analytics.core.results import ranked_rows
 from website import import_utils as imp
 from website.management.commands.update_ratings import Command
-from website.models import (AnalyticsSettings, Driver, EventOccurrence, EventPage,
-                            RaceClass, RaceClassResultGroup, RaceResult, Track)
+from website.models import AnalyticsSettings
+from website.models import Driver
+from website.models import EventOccurrence
+from website.models import EventPage
+from website.models import RaceClass
+from website.models import RaceClassResultGroup
+from website.models import RaceResult
+from website.models import Track
 from website.services import track_stats
 from website.setupkart.records import records_by_track
 from website.views import _compute_all_track_records
@@ -253,6 +260,7 @@ def test_threshold_change_drops_previous_class_snapshot(world):
 
 def test_threshold_migration_updates_existing_setting_only_in_test_db(world):
     import importlib
+
     from django.apps import apps
     from django.db import connection
     s = AnalyticsSettings.get()

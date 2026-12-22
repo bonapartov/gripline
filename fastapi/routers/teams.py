@@ -1,8 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
 from database import get_db
-from models.race import Team, TeamMembership
 from models.driver import Driver
+from models.race import Team
+from models.race import TeamMembership
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+from fastapi import HTTPException
+
 
 router = APIRouter(prefix="/teams", tags=["teams"])
 
@@ -32,7 +37,7 @@ def get_team(team_id: int, db: Session = Depends(get_db)):
     memberships = (
         db.query(TeamMembership, Driver)
         .join(Driver, TeamMembership.driver_id == Driver.id)
-        .filter(TeamMembership.team_id == team_id, TeamMembership.is_active == True)
+        .filter(TeamMembership.team_id == team_id, TeamMembership.is_active)
         .all()
     )
 

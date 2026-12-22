@@ -17,7 +17,10 @@ def published_results():
 
 def with_classification_order(results):
     """Place unclassified entrants after classified results without inventing a place."""
-    from django.db.models import Case, IntegerField, Value, When
+    from django.db.models import Case
+    from django.db.models import IntegerField
+    from django.db.models import Value
+    from django.db.models import When
     return results.annotate(_unclassified=Case(
         When(position__lte=0, then=Value(1)),
         When(final_status__in=('DNS', 'DQ'), then=Value(1)),

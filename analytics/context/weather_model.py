@@ -8,12 +8,15 @@
         Это на порядок быстрее одноэтапной модели (5 признаков вместо N_пилотов+4).
 """
 
+import logging
+from typing import Dict
+from typing import Optional
+
 import numpy as np
 import pandas as pd
-from typing import Dict, Optional, Tuple
-import logging
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
+
 
 logger = logging.getLogger(__name__)
 

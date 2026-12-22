@@ -2,13 +2,18 @@
 import pytest
 from django.conf import settings
 from django.core.cache import cache
+from django.template import Context
+from django.template import Template
 from wagtail.coreutils import get_supported_content_language_variant
-from wagtail.models import Locale, Page, Site
-from django.template import Context, Template
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
 
-from website.models import (
-    Driver, FeedbackBotSettings, FeedbackCategory, FeedbackStep, Track,
-)
+from website.models import Driver
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackStep
+from website.models import Track
 
 
 @pytest.fixture
@@ -118,7 +123,8 @@ def test_driver_page_has_widget_with_pilot_context_and_cookie_banner(client, rea
 # ---- новые виды источников: чемпионат, хаб этапа, рейтинг класса ----
 
 def test_championship_and_stage_hub_context(ready):
-    from website.models import ChampionshipPage, StagePage
+    from website.models import ChampionshipPage
+    from website.models import StagePage
     assert 'start=err_c_5"' in render(page=ChampionshipPage(pk=5, title='Кубок'))
     assert 'start=err_h_7"' in render(page=StagePage(pk=7, title='Этап'))
 
@@ -144,8 +150,11 @@ def test_explicit_source_ignored_when_unknown_or_empty(ready):
 @pytest.fixture
 def pages(site):
     from datetime import timedelta
+
     from django.utils import timezone
-    from website.models import ChampionshipPage, StagePage
+
+    from website.models import ChampionshipPage
+    from website.models import StagePage
     champ = site.root_page.add_child(instance=ChampionshipPage(title='Кубок 2026', slug='kubok'))
     now = timezone.now()
     hub = champ.add_child(instance=StagePage(title='1 этап', slug='etap-1', start_date=now, end_date=now + timedelta(days=2)))
@@ -176,6 +185,6 @@ def test_start_param_parsing_new_kinds():
 def test_rating_page_passes_selected_class_to_widget(client, ready, site, db):
     from website.models import RaceClass
     cls = RaceClass.objects.create(name='Rotax Max Mini')
-    d = Driver.objects.create(first_name='Иван', last_name='Иванов', rating_by_class={str(cls.pk): {'score': 0.5, 'starts': 6}})
+    Driver.objects.create(first_name='Иван', last_name='Иванов', rating_by_class={str(cls.pk): {'score': 0.5, 'starts': 6}})
     html = client.get(f'/top/drivers/?class={cls.pk}').content.decode()
     assert f'start=err_r_{cls.pk}' in html

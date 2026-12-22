@@ -3,8 +3,10 @@ from datetime import timedelta
 import pytest
 from django.utils import timezone
 
-from website.dashboard import data, health
-from website.models import AnalyticsMetadata, RaceResult
+from website.dashboard import data
+from website.dashboard import health
+from website.models import AnalyticsMetadata
+from website.models import RaceResult
 from website.services import analytics_caches
 from website.signals import mark_analytics_caches_dirty
 

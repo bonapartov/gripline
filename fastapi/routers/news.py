@@ -1,7 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
 from database import get_db
-from models.race import WagtailPage, ArticlePageDB
+from models.race import ArticlePageDB
+from models.race import WagtailPage
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+from fastapi import HTTPException
+from fastapi import Query
+
 
 router = APIRouter(prefix="/news", tags=["news"])
 
@@ -19,7 +25,7 @@ def list_news(
     rows = (
         db.query(WagtailPage, ArticlePageDB)
         .join(ArticlePageDB, WagtailPage.id == ArticlePageDB.coderedpage_ptr_id)
-        .filter(WagtailPage.live == True, WagtailPage.content_type_id == ARTICLE_CT)
+        .filter(WagtailPage.live, WagtailPage.content_type_id == ARTICLE_CT)
         .order_by(WagtailPage.first_published_at.desc())
         .offset(offset)
         .limit(limit)
@@ -45,7 +51,7 @@ def get_article(article_id: int, db: Session = Depends(get_db)):
     """Статья по id."""
     page = db.query(WagtailPage).filter(
         WagtailPage.id == article_id,
-        WagtailPage.live == True,
+        WagtailPage.live,
         WagtailPage.content_type_id == ARTICLE_CT,
     ).first()
     if not page:

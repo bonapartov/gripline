@@ -27,15 +27,19 @@ from django.contrib.auth.decorators import login_required
 from django.core.cache import cache
 from django.db.models import F
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_POST
 from wagtailcache.cache import nocache_page
 
 from mysite.security import get_client_ip
 from website.models import AppDeviceToken
+
 
 SESSION_KEY = 'setupkart_login'
 PENDING_TTL = 15 * 60
@@ -216,8 +220,11 @@ def driver_ratings(driver, base):
 def driver_last_race(driver):
     """Матчасть с последнего этапа пилота по протоколу (29.10.2026): приложение заводит по ней карт —
     класс, шасси, двигатель и шины. Номера класса и двигателя — те же, что в справочнике приложения."""
-    from django.db.models import OuterRef, Subquery
-    from website.models import EventOccurrence, RaceResult
+    from django.db.models import OuterRef
+    from django.db.models import Subquery
+
+    from website.models import EventOccurrence
+    from website.models import RaceResult
     r = (RaceResult.objects.filter(driver=driver, group__page__live=True)
          .select_related('group__page', 'group__race_class', 'group__engine', 'group__tyre__brand', 'chassis_new')
          .annotate(event_date=Subquery(EventOccurrence.objects.filter(event_id=OuterRef('group__page_id'))

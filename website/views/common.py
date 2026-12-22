@@ -1,31 +1,10 @@
 """Общие помощники: актуальная команда пилота по последнему старту."""
 
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
-from website.models import Ad, AdCategory, AdResponse
-from django.db.models import Q
-from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import path
-from wagtail.snippets.views.snippets import SnippetViewSet
-from website.models import (
-    Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
-    Tyre, Engine,
-)
-from django.utils.timezone import now
+from website.models import Driver
+
 # Определение текущего сайта нужно для Header/Footer.
-from wagtail.models import Site
-from django.db.models import F, OuterRef, Subquery, Avg
 from website.models import EventOccurrence
-from django.db import models
-from django.utils import timezone
-import zoneinfo
-from website.models import AnalyticsMetadata, AnalyticsSettings
-from datetime import timedelta
-from django.db.models import Max
-from website.models import TeamStaff, TeamStaffMembership
-from django.http import JsonResponse
-from django.db.models import Count
+from website.models import RaceResult
 
 
 def _compute_driver_current_teams():

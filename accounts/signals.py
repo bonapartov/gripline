@@ -1,17 +1,22 @@
-from django.db import transaction
-from django.db.models.signals import post_save, post_delete, pre_save
-from django.contrib.auth.models import User
-from django.dispatch import receiver
 from django.conf import settings
+from django.contrib.auth.models import User
+from django.db import transaction
+from django.db.models.signals import post_delete
+from django.db.models.signals import post_save
+from django.db.models.signals import pre_save
+from django.dispatch import receiver
 from django.urls import reverse
-from .models import UserProfile
+
 from website.mail import send_templated_mail
+
+from .models import UserProfile
 
 
 def _sync_roles(user):
     """Пересчитывает roles/driver/team/verified для UserProfile на основе источников правды."""
-    from .models import DriverClaim
     from teams.models import TeamManager
+
+    from .models import DriverClaim
 
     profile, _ = UserProfile.objects.get_or_create(user=user)
 
@@ -178,7 +183,9 @@ def stash_old_driver_claim_status(sender, instance, **kwargs):
 
 def unique_driver_slug(first_name, last_name):
     import uuid
+
     from django.utils.text import slugify
+
     from website.models import Driver
 
     base = slugify(f"{first_name}-{last_name}", allow_unicode=True) or str(uuid.uuid4())[:8]

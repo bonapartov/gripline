@@ -3,17 +3,18 @@ import asyncio
 import logging
 
 from asgiref.sync import sync_to_async
-
 from django.core.management.base import BaseCommand
 
 from website.feedback import service
 from website.models import FeedbackBotSettings
 
+
 logger = logging.getLogger('feedback')
 
 
 async def _refresh_cards(feedbacks):
-    from website.feedback.channels.telegram import TelegramAdapter, build_bot
+    from website.feedback.channels.telegram import TelegramAdapter
+    from website.feedback.channels.telegram import build_bot
     cfg = await sync_to_async(FeedbackBotSettings.get)()
     token = cfg.get_token()
     if not token or not cfg.admin_chat_id:

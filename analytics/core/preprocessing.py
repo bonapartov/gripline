@@ -4,11 +4,13 @@
 Нормализация, кодирование категорий, создание признаков.
 """
 
-import numpy as np
-import pandas as pd
-from sklearn.preprocessing import StandardScaler, LabelEncoder
-from typing import Dict, List, Tuple
 import logging
+from typing import Dict
+
+import pandas as pd
+from sklearn.preprocessing import LabelEncoder
+from sklearn.preprocessing import StandardScaler
+
 
 logger = logging.getLogger(__name__)
 

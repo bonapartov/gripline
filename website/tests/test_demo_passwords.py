@@ -1,7 +1,6 @@
+import pytest
 from django.contrib.auth.models import User
 from django.core.management import call_command
-
-import pytest
 
 from demo.management.commands.setup_demo_accounts import rotate_demo_passwords
 

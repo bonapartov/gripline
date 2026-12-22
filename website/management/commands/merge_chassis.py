@@ -13,7 +13,8 @@
     python manage.py update_all_analytics --entity all --model all
 и опубликовать справочник приложения (меню «Приложение» → «Публикация»).
 """
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 from django.db import transaction
 
 from website.models import Chassis

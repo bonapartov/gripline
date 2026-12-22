@@ -2,8 +2,12 @@
 from django import forms
 from django.contrib.auth.models import User
 
-from .forms import KartForm, MechanicForm, PilotForm
-from .models import Application, ApplicationApplicant
+from .forms import KartForm
+from .forms import MechanicForm
+from .forms import PilotForm
+from .models import Application
+from .models import ApplicationApplicant
+
 
 _text = {'class': 'form-control'}
 

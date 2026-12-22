@@ -4,12 +4,13 @@
 Преобразует сырые данные из Django ORM в форматы, пригодные для моделей.
 """
 
-import pandas as pd
-import numpy as np
-from datetime import datetime
-from typing import Dict, List, Tuple, Optional
 import logging
+
+import numpy as np
+import pandas as pd
+
 from .results import ranked_rows
+
 
 logger = logging.getLogger(__name__)
 
@@ -32,14 +33,16 @@ class DataLoader:
         Загружает все необходимые данные из базы.
         Вызывается один раз при инициализации.
         """
-        from website.models import (
-            Chassis, Driver, Track, Tyre,
-        )
+        from website.models import Chassis
+        from website.models import Driver
+        from website.models import Track
+        from website.models import Tyre
 
         logger.info("Начинаем загрузку данных из БД...")
 
         # Загружаем все результаты с предзагрузкой связанных объектов
-        from website.services.race_results import published_results, result_datetime
+        from website.services.race_results import published_results
+        from website.services.race_results import result_datetime
         results = published_results().select_related(
             'driver',
             'chassis_new',

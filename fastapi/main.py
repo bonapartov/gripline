@@ -1,13 +1,15 @@
-from fastapi import FastAPI
-from fastapi.middleware.cors import CORSMiddleware
 from auth.router import router as auth_router
-from routers.pilots import router as pilots_router
+from fastapi.middleware.cors import CORSMiddleware
 from routers.championships import router as championships_router
-from routers.teams import router as teams_router
-from routers.news import router as news_router
 from routers.classes import router as classes_router
-from routers.push import router as push_router
 from routers.feed import router as feed_router
+from routers.news import router as news_router
+from routers.pilots import router as pilots_router
+from routers.push import router as push_router
+from routers.teams import router as teams_router
+
+from fastapi import FastAPI
+
 
 app = FastAPI(
     title="Gripline API",

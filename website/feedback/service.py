@@ -8,7 +8,8 @@ channels.base.ChannelAdapter. Все функции синхронные — а�
 """
 import logging
 import string
-from dataclasses import dataclass, field
+from dataclasses import dataclass
+from dataclasses import field
 from datetime import timedelta
 from typing import Optional
 
@@ -17,13 +18,21 @@ from django.core.files.base import ContentFile
 from django.db import transaction
 from django.utils import timezone
 
-from website.models import (
-    Feedback, FeedbackAttachment, FeedbackBotSettings, FeedbackCategory,
-    FeedbackDraft, FeedbackMessage, FeedbackModerator, FeedbackStep,
-    FeedbackText, FeedbackUser,
-)
-from . import autoreply, sources
+from website.models import Feedback
+from website.models import FeedbackAttachment
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackDraft
+from website.models import FeedbackMessage
+from website.models import FeedbackModerator
+from website.models import FeedbackStep
+from website.models import FeedbackText
+from website.models import FeedbackUser
+
+from . import autoreply
+from . import sources
 from .texts import DEFAULT_TEXTS
+
 
 logger = logging.getLogger('feedback')
 

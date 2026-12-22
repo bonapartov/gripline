@@ -4,12 +4,15 @@
 не выступавших: другая медиана для сглаживания и лишние пилоты выше → №4 в таблице,
 №5 на странице.
 """
-from datetime import date, timedelta
+from datetime import date
+from datetime import timedelta
 
 import pytest
 
-from website.models import Driver, RaceClass
+from website.models import Driver
+from website.models import RaceClass
 from website.views import _class_ranking_entries
+
 
 pytestmark = pytest.mark.django_db
 
@@ -55,12 +58,15 @@ def test_inactive_driver_gets_virtual_place_without_moving_others():
 
 def test_no_absence_penalty_before_first_start_in_class():
     """Пилот перешёл в класс позже — этапы класса до его дебюта не считаются пропусками."""
-    import pandas as pd
     from types import SimpleNamespace
+
+    import pandas as pd
+
     from website.management.commands.update_ratings import Command
 
     settings = SimpleNamespace(inactive_threshold_days=365, lambda_active=0.8, lambda_inactive=2.0)
-    d = lambda s: pd.Timestamp(s)
+    def d(s):
+        return pd.Timestamp(s)
     df = pd.DataFrame([
         # этап 1 — новичка ещё нет в классе
         {'group_id': 1, 'driver_id': 10, 'position': 1, 'date': d('2026-03-01')},
@@ -105,6 +111,7 @@ def test_small_class_shows_everyone_when_nobody_has_enough_starts():
 def test_transfer_prior_is_place_in_previous_class():
     """Лидер прошлого класса получает долю 1.0, только что начавший — без опоры."""
     from datetime import date as _d
+
     from website.management.commands.update_ratings import Command
 
     bt = {1: {10: 3.0, 11: 1.0, 12: 0.0}, 2: {10: 0.5, 13: 1.0}}
@@ -120,8 +127,10 @@ def test_transfer_prior_is_place_in_previous_class():
 
 def test_level_ignores_absences_after_leaving_class():
     """Уровень для перехода — без виртуальных поражений: ушедший лидер остаётся лидером."""
-    import pandas as pd
     from types import SimpleNamespace
+
+    import pandas as pd
+
     from website.management.commands.update_ratings import Command
 
     settings = SimpleNamespace(lambda_active=0.8)
@@ -167,12 +176,19 @@ def test_transferred_leader_starts_above_middle():
 def test_team_ratings_use_class_table_scores(monkeypatch):
     """Командный рейтинг берёт балл пилота из таблицы класса (раньше у всех было 50)."""
     import datetime as dt
+
     from django.test import RequestFactory
     from django.utils import timezone
-    from wagtail.models import Locale, Page
+    from wagtail.models import Locale
+    from wagtail.models import Page
+
     from website import views
-    from website.models import (EventOccurrence, EventPage, RaceClassResultGroup,
-                                RaceResult, Team, Track)
+    from website.models import EventOccurrence
+    from website.models import EventPage
+    from website.models import RaceClassResultGroup
+    from website.models import RaceResult
+    from website.models import Team
+    from website.models import Track
 
     klass = RaceClass.objects.create(name='RM Senior')
     strong = [_driver(f'Сильный{i}', 3.0 - i / 10, 10, 10, klass) for i in range(3)]
@@ -219,12 +235,19 @@ def test_team_ratings_shows_only_classes_raced_for_this_team(monkeypatch):
     командам), а не из фактических результатов за команду.
     """
     import datetime as dt
+
     from django.test import RequestFactory
     from django.utils import timezone
-    from wagtail.models import Locale, Page
+    from wagtail.models import Locale
+    from wagtail.models import Page
+
     from website import views
-    from website.models import (EventOccurrence, EventPage, RaceClassResultGroup,
-                                RaceResult, Team, Track)
+    from website.models import EventOccurrence
+    from website.models import EventPage
+    from website.models import RaceClassResultGroup
+    from website.models import RaceResult
+    from website.models import Team
+    from website.models import Track
 
     Locale.objects.get_or_create(language_code='ru')
     root = Page.get_first_root_node() or Page.add_root(title='Root', slug='root-tr')

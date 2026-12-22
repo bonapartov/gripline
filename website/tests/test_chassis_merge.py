@@ -5,7 +5,8 @@ import pytest
 from django.core.management import call_command
 from django.core.management.base import CommandError
 
-from website.models import Chassis, ChassisSocialLink
+from website.models import Chassis
+from website.models import ChassisSocialLink
 from website.setupkart import catalog
 
 

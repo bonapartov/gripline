@@ -12,4 +12,5 @@ class ApplicationsConfig(AppConfig):
         # Приложение стоит в INSTALLED_APPS раньше них, поэтому импортируем их явно.
         import accounts.signals  # noqa: F401
         import teams.signals  # noqa: F401
+
         from . import signals  # noqa: F401

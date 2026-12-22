@@ -1,7 +1,11 @@
-from datetime import datetime, timedelta, timezone
-from jose import JWTError, jwt
-from passlib.context import CryptContext
 import os
+from datetime import datetime
+from datetime import timedelta
+from datetime import timezone
+
+from jose import jwt
+from passlib.context import CryptContext
+
 
 # Без fallback на дефолт: строка "change-me-in-production" видна в публичном
 # репозитории, и если переменная окружения потеряется (пустой .env, забытый

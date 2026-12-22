@@ -4,15 +4,25 @@ import json
 
 import pytest
 from django.conf import settings
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth.models import Permission
+from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.utils import timezone
 from wagtail.coreutils import get_supported_content_language_variant
-from wagtail.models import Locale, Page, Site
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
 
-from website.models import Driver, EventOccurrence, EventPage, RaceClass, RaceClassResultGroup, RaceResult, Track
+from website.models import Driver
+from website.models import EventOccurrence
+from website.models import EventPage
+from website.models import RaceClass
+from website.models import RaceClassResultGroup
+from website.models import RaceResult
+from website.models import Track
 from website.services import track_stats as st
 from website.tests.test_track_scheme import scheme as make_scheme
+
 
 D1, D2 = datetime.date(2025, 6, 1), datetime.date(2026, 6, 14)
 

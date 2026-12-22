@@ -1,18 +1,25 @@
-from django.contrib import admin
-from import_export.admin import ImportExportModelAdmin
-from import_export import resources, fields
-from import_export.widgets import ForeignKeyWidget
-from .models import RaceResult, Driver, Team, RaceClassResultGroup, DriverResource, Chassis
-from .services.driver_names import clean_name, find_drivers_by_name
-from django.urls import path
-from django.contrib.admin.views.decorators import staff_member_required
-from django.contrib import messages
-from django.core.management import call_command
-from django.shortcuts import render
-from django.utils.html import format_html
 import io
 import sys
-from datetime import datetime
+
+from django.contrib import admin
+from django.contrib import messages
+from django.contrib.admin.views.decorators import staff_member_required
+from django.core.management import call_command
+from django.shortcuts import render
+from django.urls import path
+from import_export import fields
+from import_export import resources
+from import_export.admin import ImportExportModelAdmin
+from import_export.widgets import ForeignKeyWidget
+
+from .models import Chassis
+from .models import Driver
+from .models import RaceClassResultGroup
+from .models import RaceResult
+from .models import Team
+from .services.driver_names import clean_name
+from .services.driver_names import find_drivers_by_name
+
 
 # ============= АНАЛИТИЧЕСКАЯ ПАНЕЛЬ =============
 @staff_member_required
@@ -20,7 +27,9 @@ def analytics_dashboard(request):
     context = {}
 
     # Статистика
-    from .models import Driver, Chassis, RaceResult
+    from .models import Chassis
+    from .models import Driver
+    from .models import RaceResult
     context['total_pilots'] = Driver.objects.count()
     context['total_chassis'] = Chassis.objects.count()
     context['total_races'] = RaceResult.objects.count()
@@ -209,7 +218,9 @@ def get_urls_with_analytics():
 
 admin.site.get_urls = get_urls_with_analytics
 
-from .models import TeamStaff, TeamStaffMembership
+from .models import TeamStaff
+from .models import TeamStaffMembership
+
 
 @admin.register(TeamStaff)
 class TeamStaffAdmin(admin.ModelAdmin):
@@ -236,7 +247,11 @@ class TeamStaffMembershipAdmin(admin.ModelAdmin):
 # (Блоки 2-4). Регистрация здесь — как TeamManager/TeamClaim в teams/admin.py,
 # для служебного доступа, не для управления контентом.
 
-from .models import Kart, TeamRosterEntry, Setup, Ballast
+from .models import Ballast
+from .models import Kart
+from .models import Setup
+from .models import TeamRosterEntry
+
 
 class BallastInline(admin.TabularInline):
     model = Ballast

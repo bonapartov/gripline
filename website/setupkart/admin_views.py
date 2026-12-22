@@ -1,17 +1,27 @@
 """Админка «Приложение»: обзор, предложения пользователей, публикация справочников."""
 from django.contrib import messages
 from django.http import HttpResponseForbidden
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
-from website.models import (
-    AppCatalogVersion, AppDiagnosticReport, AppEngineSparkPlug, AppParameter, AppSuggestion, Chassis, Engine, Track, TyreBrand,
-)
+from website.models import AppCatalogVersion
+from website.models import AppDiagnosticReport
+from website.models import AppEngineSparkPlug
+from website.models import AppParameter
+from website.models import AppSuggestion
+from website.models import Chassis
+from website.models import Engine
+from website.models import Track
+from website.models import TyreBrand
+
 from . import catalog
 from .api import tracks_payload
 from .spec import expand
+
 
 PERM = 'website.change_appparameter'
 

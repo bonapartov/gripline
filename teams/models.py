@@ -1,8 +1,9 @@
-from django.db import models
 from django.contrib.auth.models import User
-from website.models import Team, Driver
-from wagtail.snippets.models import register_snippet
-from django.utils import timezone
+from django.db import models
+
+from website.models import Driver
+from website.models import Team
+
 
 class TeamManager(models.Model):
     """Кто управляет командой (капитан, менеджер)"""

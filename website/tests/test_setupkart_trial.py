@@ -6,7 +6,9 @@ import pytest
 from django.core.cache import cache
 from django.utils import timezone
 
-from website.models import AppProSettings, AppTrialDevice
+from website.models import AppProSettings
+from website.models import AppTrialDevice
+
 
 URL = '/api/setupkart/trial/'
 DEV = 'a' * 64
@@ -115,6 +117,7 @@ def test_config_carries_offline_grace(client):
 
 def test_cleanup_removes_devices_silent_longer_than_retention(client):
     from django.core.management import call_command
+
     from website.models import ScheduledJobRun
     pro = AppProSettings.get()
     pro.trial_retention_months = 24

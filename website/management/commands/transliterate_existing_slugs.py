@@ -13,7 +13,8 @@ from django.db import transaction
 from django.utils.text import slugify
 from unidecode import unidecode
 from wagtail.contrib.redirects.models import Redirect
-from wagtail.models import Page, Site
+from wagtail.models import Page
+from wagtail.models import Site
 
 
 def _is_ascii(value):

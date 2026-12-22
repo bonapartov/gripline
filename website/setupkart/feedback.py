@@ -9,15 +9,20 @@ import logging
 import threading
 
 from django.conf import settings
-from django.db import connections, transaction
+from django.db import connections
+from django.db import transaction
 from django.urls import reverse
 
-from website.feedback import service, tg_sync
+from website.feedback import service
+from website.feedback import tg_sync
 from website.feedback.notify import _delivery_params
-from website.mail import admin_notify_email, send_templated_mail
-from website.models import (
-    APP_FEEDBACK_CATEGORY_SLUG, FEEDBACK_CHANNEL_SETUPKART, Feedback, FeedbackCategory,
-)
+from website.mail import admin_notify_email
+from website.mail import send_templated_mail
+from website.models import APP_FEEDBACK_CATEGORY_SLUG
+from website.models import FEEDBACK_CHANNEL_SETUPKART
+from website.models import Feedback
+from website.models import FeedbackCategory
+
 
 logger = logging.getLogger(__name__)
 

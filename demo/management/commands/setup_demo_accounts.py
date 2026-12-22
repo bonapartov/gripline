@@ -5,13 +5,13 @@
 """
 import os
 import secrets
+from datetime import timedelta
 
-from django.core.management.base import BaseCommand
 from django.contrib.auth.models import User
+from django.core.management.base import BaseCommand
 from django.db.models import Q
 from django.utils import timezone
 from django.utils.text import slugify
-from datetime import timedelta
 
 
 DEMO_PASSWORD_ENV = 'GRIPLINE_DEMO_PASSWORD'
@@ -78,8 +78,10 @@ class Command(BaseCommand):
 
     def _create_organizer_slots(self):
         from demo.models import DemoSlot
-        from organizers.models import OrganizerProfile, Championship
-        from website.models import RaceClass, Track
+        from organizers.models import Championship
+        from organizers.models import OrganizerProfile
+        from website.models import RaceClass
+        from website.models import Track
 
         self.stdout.write('Организаторы...')
 
@@ -100,7 +102,8 @@ class Command(BaseCommand):
                 self._create_demo_championships(profile, track, race_classes, i)
 
     def _create_demo_championships(self, profile, track, race_classes, slot_num):
-        from organizers.models import Championship, Stage
+        from organizers.models import Championship
+        from organizers.models import Stage
 
         now = timezone.now()
         for c in range(1, 3):
@@ -145,12 +148,11 @@ class Command(BaseCommand):
     # ------------------------------------------------------------------
 
     def _create_pilot_slots(self):
+        from accounts.models import DriverClaim
+        from accounts.models import UserProfile
         from demo.models import DemoSlot
-        from accounts.models import UserProfile, DriverClaim
-        from website.models import Driver, RaceClass
 
         self.stdout.write('Пилоты...')
-        race_classes = list(RaceClass.objects.all())
         drivers = []
 
         for i in range(1, SLOT_COUNT + 1):
@@ -207,10 +209,13 @@ class Command(BaseCommand):
     # ------------------------------------------------------------------
 
     def _create_team_slots(self, pilot_drivers):
+        from accounts.models import UserProfile
         from demo.models import DemoSlot
         from teams.models import TeamManager
-        from website.models import Team, TeamMembership, TeamStaff, TeamStaffMembership, RaceClass
-        from accounts.models import UserProfile
+        from website.models import RaceClass
+        from website.models import TeamMembership
+        from website.models import TeamStaff
+        from website.models import TeamStaffMembership
 
         self.stdout.write('Команды...')
         race_classes = list(RaceClass.objects.all()[:4])

@@ -17,7 +17,10 @@ from django.conf import settings
 from django.utils import timezone
 
 from .models import MaxSettings
-from .social_tags import get_active_tags_for_page, get_auto_tags_for_page, get_category_tag_for_page
+from .social_tags import get_active_tags_for_page
+from .social_tags import get_auto_tags_for_page
+from .social_tags import get_category_tag_for_page
+
 
 logger = logging.getLogger('max_announce')
 

@@ -16,7 +16,9 @@ import logging
 from django.conf import settings
 from django.urls import reverse
 
-from website.mail import admin_notify_email, send_templated_mail
+from website.mail import admin_notify_email
+from website.mail import send_templated_mail
+
 
 logger = logging.getLogger(__name__)
 

@@ -5,7 +5,10 @@ import tempfile
 from django.contrib.auth import authenticate
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import Client, RequestFactory, TestCase, override_settings
+from django.test import Client
+from django.test import RequestFactory
+from django.test import TestCase
+from django.test import override_settings
 
 from .models import PilotDocument
 

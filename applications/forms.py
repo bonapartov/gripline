@@ -1,8 +1,10 @@
 from django import forms
-from .models import (
-    Application, ApplicationApplicant, ApplicationPilot,
-    ApplicationKart, ApplicationMechanic,
-)
+
+from .models import ApplicationApplicant
+from .models import ApplicationKart
+from .models import ApplicationMechanic
+from .models import ApplicationPilot
+
 
 _text = {'class': 'form-control'}
 _date = {'class': 'form-control', 'type': 'date'}

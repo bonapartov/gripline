@@ -20,6 +20,7 @@ Catmull-Rom (alpha = 0.5): на неравномерных точках (OpenStr
 """
 import math
 
+
 VIEW_W = 640
 VIEW_H_MIN, VIEW_H_MAX = 240, 480
 LEGACY_VIEW_H = 400

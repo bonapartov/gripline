@@ -17,18 +17,26 @@ setupkart-account-sync).
 пусто: в ЛК сессия видна только владельцу.
 """
 import json
-from datetime import datetime, timezone as dt_timezone
+from datetime import datetime
+from datetime import timezone as dt_timezone
 
 from django.db import transaction
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_POST
 from wagtailcache.cache import nocache_page
 
-from website.models import APP_SYNC_TABLES, AppSyncRecord, AppSyncRecordVersion, Track
+from website.models import APP_SYNC_TABLES
+from website.models import AppSyncRecord
+from website.models import AppSyncRecordVersion
+from website.models import Track
 
-from .auth import _limited, _unauthorized, token_of
+from .auth import _limited
+from .auth import _unauthorized
+from .auth import token_of
+
 
 MAX_BODY = 5 * 1024 * 1024
 MAX_ROWS = 500
@@ -231,6 +239,7 @@ def push(request):
                 public_drivers.add(record.driver_id)
     if public_drivers:
         from website.models import Driver
+
         from .public import purge_driver_page
         for driver in Driver.objects.filter(pk__in=public_drivers):
             purge_driver_page(driver)

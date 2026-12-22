@@ -1,7 +1,8 @@
 """Постоянные типы документов, хранилище ЛК пилота и напоминания о сроке."""
 import shutil
 import tempfile
-from datetime import date, timedelta
+from datetime import date
+from datetime import timedelta
 from unittest import mock
 
 from django.contrib.auth.models import User
@@ -15,10 +16,16 @@ from accounts.models import PilotDocument
 from organizers.forms import StageDocumentForm
 from website.models import FeedbackBotSettings
 
-from . import document_kinds, reminders, vault
-from .models import (Application, ApplicationPilot, DocumentReminder, DocumentReminderSettings,
-                     StageDocument)
+from . import document_kinds
+from . import reminders
+from . import vault
+from .models import Application
+from .models import ApplicationPilot
+from .models import DocumentReminder
+from .models import DocumentReminderSettings
+from .models import StageDocument
 from .test_wizard import WizardFixture
+
 
 LICENSE, POA, INSURANCE = document_kinds.LICENSE, document_kinds.POWER_OF_ATTORNEY, document_kinds.INSURANCE
 
@@ -276,7 +283,8 @@ class ReminderTests(MediaMixin, WizardFixture):
 
     def _team_with_manager(self, driver, manager_email='mgr@example.com', active=True, confirmed=True):
         from teams.models import TeamManager
-        from website.models import Team, TeamMembership
+        from website.models import Team
+        from website.models import TeamMembership
         team = Team.objects.create(name=f'Команда {manager_email}', slug=manager_email.split('@')[0])
         TeamMembership.objects.create(
             team=team, driver=driver, is_active=active,
@@ -372,7 +380,9 @@ class TelegramLinkTests(WizardFixture):
 
 class NavbarBadgeTests(MediaMixin, WizardFixture):
     def test_counts_expired_and_near_documents(self):
-        from accounts.templatetags.document_alert_tags import document_alert_count
+        from accounts.templatetags.document_alert_tags import (
+            document_alert_count,
+        )
         user = User.objects.create_user('pilot@example.com', 'pilot@example.com', 'pw')
         today = timezone.localdate()
         for days, kind in ((-1, LICENSE), (5, INSURANCE), (300, POA)):

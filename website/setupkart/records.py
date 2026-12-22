@@ -10,6 +10,7 @@ from django.conf import settings
 from website.models import RaceResult
 from website.services.demo import DEMO_DRIVER_SLUG_PREFIX
 
+
 SESSION_LABELS = {'qual': 'Квалификация', 'pre_final': 'Предфинал', 'final': 'Финал'}
 
 

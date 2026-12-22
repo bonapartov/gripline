@@ -8,11 +8,18 @@ from django.test import TestCase
 from django.utils import timezone
 
 from accounts.models import DriverClaim
-from organizers.models import Championship, OrganizerProfile, Stage
+from organizers.models import Championship
+from organizers.models import OrganizerProfile
+from organizers.models import Stage
 from teams.models import TeamClaim
-from website.models import Driver, RaceClass, Team
+from website.models import Driver
+from website.models import RaceClass
+from website.models import Team
 
-from .models import Application, StageDocument, StageOption
+from .models import Application
+from .models import StageDocument
+from .models import StageOption
+
 
 PILOT = {
     'last_name': 'Новиков', 'first_name': 'Пётр', 'middle_name': '', 'citizenship': 'Россия', 'birth_date': '2000-05-01',
@@ -26,7 +33,9 @@ class WizardFixture(TestCase):
     def setUp(self):
         from django.conf import settings
         from wagtail.coreutils import get_supported_content_language_variant
-        from wagtail.models import Locale, Page, Site
+        from wagtail.models import Locale
+        from wagtail.models import Page
+        from wagtail.models import Site
         Locale.objects.get_or_create(language_code=get_supported_content_language_variant(settings.LANGUAGE_CODE))
         Site.objects.create(hostname='testserver', root_page=Page.add_root(title='Root', slug='root'), is_default_site=True)
         org_user = User.objects.create_user('org', 'org@example.com', 'x')
@@ -204,7 +213,9 @@ class LoggedInWizardTests(WizardFixture):
 
     def test_step3_with_organizer_tyres(self, deliver):
         """Регресс прода 14.10: у Tyre нет поля name — шаг ③ падал 500, если организатор задал шины."""
-        from website.models import Tyre, TyreBrand, TyreType
+        from website.models import Tyre
+        from website.models import TyreBrand
+        from website.models import TyreType
         brand = TyreBrand.objects.create(name='MG')
         tyre = Tyre.objects.create(brand=brand, type=TyreType.objects.create(name=TyreType._meta.get_field('name').choices[0][0]))
         self.stage.championship.default_tyres.set([tyre])
@@ -284,7 +295,9 @@ class PasswordResetVerifiesEmailTests(WizardFixture):
         from django.contrib.auth.tokens import default_token_generator
         from django.utils.encoding import force_bytes
         from django.utils.http import urlsafe_base64_encode
-        from accounts.verification import is_email_verified, mark_unverified
+
+        from accounts.verification import is_email_verified
+        from accounts.verification import mark_unverified
         user = User.objects.create_user('n@example.com', 'n@example.com', 'random-unknown')
         mark_unverified(user)
         uid = urlsafe_base64_encode(force_bytes(user.pk))

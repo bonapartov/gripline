@@ -4,11 +4,13 @@
 Основана на работе: "A Lasso-based Bradley–Terry model for ranking"
 """
 
+import logging
+from typing import Dict
+
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from typing import Dict, List, Tuple, Optional
-import logging
+
 
 logger = logging.getLogger(__name__)
 
@@ -109,7 +111,6 @@ class BradleyTerryLasso:
             weights = np.concatenate([weights, weights_extra])
 
         # Обучаем логистическую регрессию с L1-штрафом
-        from sklearn.linear_model import LogisticRegression
 
         self.model = LogisticRegression(
             C=1.0 / self.alpha,

@@ -2,8 +2,10 @@
 Интерфейс канала связи. Ядро (website/feedback/service.py) знает только
 его — ничего про Telegram. Второй канал (MAX, VK) = ещё один адаптер.
 """
-from abc import ABC, abstractmethod
-from typing import Optional, Sequence
+from abc import ABC
+from abc import abstractmethod
+from typing import Optional
+from typing import Sequence
 
 
 class DeliveryError(Exception):

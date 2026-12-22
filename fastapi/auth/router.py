@@ -1,11 +1,19 @@
-from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
-from sqlalchemy.orm import Session
-from pydantic import BaseModel
 from database import get_db
-from models.user import AuthUser, UserProfile
-from auth.jwt import verify_password, create_access_token, decode_token
+from fastapi.security import OAuth2PasswordBearer
+from fastapi.security import OAuth2PasswordRequestForm
 from jose import JWTError
+from models.user import AuthUser
+from models.user import UserProfile
+from sqlalchemy.orm import Session
+
+from auth.jwt import create_access_token
+from auth.jwt import decode_token
+from auth.jwt import verify_password
+from fastapi import APIRouter
+from fastapi import Depends
+from fastapi import HTTPException
+from fastapi import status
+
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -26,7 +34,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
     """Авторизация: username + password → JWT на 7 дней."""
     user = db.query(AuthUser).filter(
         AuthUser.username == form_data.username,
-        AuthUser.is_active == True,
+        AuthUser.is_active,
     ).first()
 
     if not user or not verify_password(form_data.password, user.password):
@@ -51,7 +59,7 @@ def refresh_token(token: str = Depends(oauth2_scheme), db: Session = Depends(get
     except (JWTError, TypeError):
         raise HTTPException(status_code=401, detail="Невалидный токен")
 
-    user = db.query(AuthUser).filter(AuthUser.id == user_id, AuthUser.is_active == True).first()
+    user = db.query(AuthUser).filter(AuthUser.id == user_id, AuthUser.is_active).first()
     if not user:
         raise HTTPException(status_code=401, detail="Пользователь не найден")
 

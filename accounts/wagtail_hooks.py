@@ -1,5 +1,7 @@
-from wagtail_modeladmin.options import ModelAdmin, modeladmin_register
 from django.utils.html import format_html
+from wagtail_modeladmin.options import ModelAdmin
+from wagtail_modeladmin.options import modeladmin_register
+
 from .models import DriverClaim
 
 

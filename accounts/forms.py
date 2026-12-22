@@ -1,11 +1,14 @@
+import os
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from website.models import Driver, DriverSocialLink
-from wagtail.images.models import Image
 from PIL import Image as PILImage
-import os
+
+from website.models import Driver
+from website.models import DriverSocialLink
+
 
 def validate_image_file(value):
     """Проверяет, что файл является изображением допустимого формата"""

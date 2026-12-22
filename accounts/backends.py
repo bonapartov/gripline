@@ -1,5 +1,5 @@
-from social_core.backends.yandex import YandexOAuth2
 from social_core.backends.oauth import BaseOAuth2PKCE
+from social_core.backends.yandex import YandexOAuth2
 
 
 class GriplineYandexOAuth2(YandexOAuth2):

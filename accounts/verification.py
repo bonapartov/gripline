@@ -14,6 +14,7 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.utils.encoding import force_str
 from django.utils.http import urlsafe_base64_decode
 
+
 logger = logging.getLogger(__name__)
 
 NEUTRAL_RESEND_MESSAGE = 'Если такой аккаунт ожидает подтверждения, мы отправили письмо. Проверьте почту.'
@@ -89,6 +90,7 @@ def handle_existing_email(email, request):
     Заблокированному — ничего. Возвращает True, если адрес занят."""
     from django.conf import settings
     from django.urls import reverse
+
     from website.mail import send_templated_mail
 
     users = list(User.objects.filter(email__iexact=(email or '').strip()))

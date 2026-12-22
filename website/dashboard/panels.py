@@ -2,7 +2,8 @@
 from django.utils import timezone
 from wagtail.admin.ui.components import Component
 
-from . import data, health
+from . import data
+from . import health
 
 
 class DashboardPanel(Component):

@@ -5,8 +5,10 @@ import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from PIL import Image
 
-from website.models import AppChassisImage, RaceClass
-from website.setupkart import catalog, chassis_images
+from website.models import AppChassisImage
+from website.models import RaceClass
+from website.setupkart import catalog
+from website.setupkart import chassis_images
 
 
 @pytest.fixture(autouse=True)
@@ -110,6 +112,7 @@ def test_menu_items_present(admin_client):
 def test_help_image_goes_to_catalog(admin_client):
     from wagtail.images import get_image_model
     from wagtail.models import Collection
+
     from website.models import AppHelpImage
     img = get_image_model()(title='колонка', file=png(600, 900), collection=Collection.get_first_root_node())
     img.save()
@@ -125,7 +128,9 @@ def test_help_image_goes_to_catalog(admin_client):
 def test_tyre_compounds_go_to_catalog_in_order_with_photo(admin_client):
     from wagtail.images import get_image_model
     from wagtail.models import Collection
-    from website.models import AppTyreCompound, TyreBrand
+
+    from website.models import AppTyreCompound
+    from website.models import TyreBrand
     img = get_image_model()(title='мягкая', file=png(800, 800), collection=Collection.get_first_root_node())
     img.save()
     vega = TyreBrand.objects.create(name='Vega', live=True, show_in_app=True)
@@ -155,6 +160,7 @@ def test_carburetor_image_goes_to_engine_payload():
     """Картинка карбюратора у двигателя (вкладка «Приложение») — в справочнике у этого двигателя (09.10.2026)."""
     from wagtail.images import get_image_model
     from wagtail.models import Collection
+
     from website.models import Engine
     from website.tests.test_setupkart_catalog import rotax_seeded
     engine = rotax_seeded()

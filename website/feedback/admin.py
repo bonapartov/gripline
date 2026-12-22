@@ -5,19 +5,25 @@ from django import forms
 from django.contrib.admin.utils import quote
 from django.shortcuts import redirect
 from django.urls import reverse
-from django.utils.html import format_html
 from wagtail.admin.forms import WagtailAdminModelForm
 from wagtail.admin.menu import MenuItem
-from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel, ObjectList
+from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import InlinePanel
+from wagtail.admin.panels import MultiFieldPanel
+from wagtail.admin.panels import ObjectList
 from wagtail_modeladmin.helpers import PermissionHelper
-from wagtail_modeladmin.options import ModelAdmin, ModelAdminGroup
+from wagtail_modeladmin.options import ModelAdmin
+from wagtail_modeladmin.options import ModelAdminGroup
 from wagtail_modeladmin.views import IndexView
 
 from website.feedback import crypto
-from website.models import (
-    Feedback, FeedbackAttachment, FeedbackBotSettings, FeedbackCategory,
-    FeedbackModerator, FeedbackText, FeedbackUser,
-)
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackModerator
+from website.models import FeedbackText
+from website.models import FeedbackUser
+
 
 TOKEN_RE = re.compile(r'^\d{5,}:[A-Za-z0-9_-]{20,}$')
 

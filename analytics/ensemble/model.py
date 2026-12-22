@@ -4,12 +4,15 @@
 Комбинирует Брэдли-Терри и PageRank для получения более точных прогнозов.
 """
 
+import logging
+from typing import Dict
+
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Tuple, Optional
-import logging
 from scipy.optimize import minimize
-from sklearn.metrics import accuracy_score, log_loss
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import log_loss
+
 
 logger = logging.getLogger(__name__)
 

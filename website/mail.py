@@ -30,12 +30,13 @@ use_proxy по умолчанию ВЫКЛЮЧЕН, прямое соедине�
 прокси централизован в website.models.VpnSettings (раздел «VPN» в
 админке) — MailSettings хранит только галочку, не дублирует URL.
 """
-from smtplib import SMTP, SMTP_SSL
+from smtplib import SMTP
+from smtplib import SMTP_SSL
+from urllib.parse import urlparse
 
 import socks
 from django.conf import settings
 from django.core.mail.backends.smtp import EmailBackend as SMTPEmailBackend
-from urllib.parse import urlparse
 
 
 def _mail_settings():

@@ -9,6 +9,7 @@ from django.http import HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
+
 logger = logging.getLogger('gripline.csp')
 
 # Реальный отчёт браузера — компактный JSON (несколько полей: blocked-uri,

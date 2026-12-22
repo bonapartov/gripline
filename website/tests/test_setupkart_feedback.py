@@ -5,11 +5,17 @@ import pytest
 from django.core import mail
 from django.core.cache import cache
 
-from website.feedback import service, tg_sync
+from website.feedback import service
+from website.feedback import tg_sync
 from website.feedback.channels.base import DeliveryError
-from website.feedback.channels.telegram import TelegramAdapter, _card_sync
-from website.models import APP_FEEDBACK_CATEGORY_SLUG, Feedback, FeedbackBotSettings, FeedbackCategory
+from website.feedback.channels.telegram import TelegramAdapter
+from website.feedback.channels.telegram import _card_sync
+from website.models import APP_FEEDBACK_CATEGORY_SLUG
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
 from website.setupkart import feedback as app_feedback
+
 
 FERNET = 'cmV6b2x2ZXpvbHZlenJlem9sdmV6b2x2ZXpvbHZlenI='
 TOKEN = '123456789:AAFabcdefghijklmnopqrstuvwxyz0123'

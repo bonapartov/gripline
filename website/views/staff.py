@@ -1,31 +1,33 @@
 """Страницы сотрудников, шинный анализ, объявления и API статистики."""
 
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
-from website.models import Ad, AdCategory, AdResponse
-from django.db.models import Q
+
 from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import path
-from wagtail.snippets.views.snippets import SnippetViewSet
-from website.models import (
-    Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
-    Tyre, Engine,
-)
-from django.utils.timezone import now
+from django.contrib.auth.decorators import login_required
+from django.db.models import Count
+from django.db.models import Q
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
+
 # Определение текущего сайта нужно для Header/Footer.
 from wagtail.models import Site
-from django.db.models import F, OuterRef, Subquery, Avg
+
+from website.models import Ad
+from website.models import AdCategory
+from website.models import AdResponse
+from website.models import AnalyticsSettings
+from website.models import Chassis
+from website.models import Driver
 from website.models import EventOccurrence
-from django.db import models
-from django.utils import timezone
-import zoneinfo
-from website.models import AnalyticsMetadata, AnalyticsSettings
-from datetime import timedelta
-from django.db.models import Max
-from website.models import TeamStaff, TeamStaffMembership
-from django.http import JsonResponse
-from django.db.models import Count
+from website.models import RaceClass
+from website.models import RaceResult
+from website.models import TeamStaff
+from website.models import TeamStaffMembership
+from website.models import Track
+from website.models import Tyre
+from website.models import TyreBrand
+from website.models import TyreType
 
 
 def staff_detail_view(request, slug):
@@ -94,7 +96,7 @@ def matrix_cell_detail_api(request):
     win_rate = round(wins / total * 100, 1) if total > 0 else 0
 
     # Топ-5 пилотов на этом шасси/трассе
-    from django.db.models import Count, Q
+    from django.db.models import Count
     top_drivers = results.values(
         'driver__id',
         'driver__first_name',
@@ -163,9 +165,11 @@ def tyre_analysis_view(request):
     """
     current_site = Site.find_for_request(request)
 
-    from website.models import Chassis, Tyre, RaceResult, RaceClass, TyreBrand, TyreType
-    from django.db.models import Count, Q, Avg
-    import json
+
+
+    from website.models import Chassis
+    from website.models import RaceClass
+    from website.models import RaceResult
 
     # Получаем все классы для фильтра
     classes = list(RaceClass.objects.for_site())
@@ -448,8 +452,9 @@ def ads_favorite(request, ad_id):
     return redirect('ads_detail', ad_id=ad.id)
 
 def rating_stats_api(request):
-    from website.models import AnalyticsSettings, AnalyticsMetadata, UpdateLog
     from django.utils import timezone as tz
+
+    from website.models import UpdateLog
 
     drivers = Driver.objects.exclude(rating_score__isnull=True)
     drivers_with_count = drivers.annotate(race_count=Count('raceresult'))
@@ -504,7 +509,9 @@ def lap_chart_api(request, group_id):
     что при импорте lap_chart — см. import_utils.py::_build_lap_chart_entries).
     """
     from collections import defaultdict
-    from website.models import RaceClassResultGroup, LapPosition
+
+    from website.models import LapPosition
+    from website.models import RaceClassResultGroup
 
     session_type = request.GET.get('session', 'final')
     if session_type not in ('final', 'pre_final'):

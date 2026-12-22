@@ -1,7 +1,8 @@
 """Утренняя сводка в Telegram. Cron раз в 10 минут:
   */10 * * * * cd /www/wwwroot/gripline.ru && venv/bin/python manage.py daily_digest >> /var/log/gripline-digest.log 2>&1
 Команда сама проверяет время из настроек бота («Утренняя сводка») и не шлёт дважды в день."""
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 from django.utils import timezone
 
 from website.dashboard import digest

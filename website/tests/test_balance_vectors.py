@@ -11,6 +11,7 @@ import pytest
 from website.models import BalanceThreshold
 from website.services import balance_calc as bc
 
+
 VECTORS = json.loads((Path(__file__).parent / 'fixtures' / 'balance_vectors.json').read_text())
 THRESHOLDS = {k: BalanceThreshold(metric=k, **{f: Decimal(str(v)) for f, v in t.items()})
               for k, t in VECTORS['thresholds'].items()}

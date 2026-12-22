@@ -1,13 +1,22 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
-from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy.orm import Session
-from sqlalchemy import and_
-from database import get_db
-from models.user import AuthUser, UserProfile
-from models.driver import Driver
-from models.race import RaceClass, RaceClassResultGroup, RaceResult, WagtailPage, TeamMembership, Team
 from auth.jwt import decode_token
+from database import get_db
+from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
+from models.driver import Driver
+from models.race import RaceClass
+from models.race import RaceClassResultGroup
+from models.race import RaceResult
+from models.race import Team
+from models.race import TeamMembership
+from models.race import WagtailPage
+from models.user import AuthUser
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+from fastapi import HTTPException
+from fastapi import Query
+
 
 router = APIRouter(prefix="/pilots", tags=["pilots"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
@@ -93,7 +102,7 @@ def get_pilot(pilot_id: int, db: Session = Depends(get_db)):
     # Текущая команда (активная)
     membership = (
         db.query(TeamMembership)
-        .filter(TeamMembership.driver_id == pilot_id, TeamMembership.is_active == True)
+        .filter(TeamMembership.driver_id == pilot_id, TeamMembership.is_active)
         .first()
     )
     team_info = None
@@ -131,7 +140,7 @@ def get_pilot_results(
         .join(RaceClassResultGroup, RaceResult.group_id == RaceClassResultGroup.id)
         .join(WagtailPage, RaceClassResultGroup.page_id == WagtailPage.id)
         .join(RaceClass, RaceClassResultGroup.race_class_id == RaceClass.id)
-        .filter(RaceResult.driver_id == pilot_id, WagtailPage.live == True)
+        .filter(RaceResult.driver_id == pilot_id, WagtailPage.live)
     )
     if class_id:
         query = query.filter(RaceClassResultGroup.race_class_id == class_id)

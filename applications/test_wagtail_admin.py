@@ -3,15 +3,23 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth.models import Permission
+from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
 
-from applications.models import (
-    Application, ApplicationApplicant, ApplicationDocument, ApplicationOption,
-    ApplicationKart, ApplicationMechanic, ApplicationPayment, ApplicationPilot, StageDocument, StageOption,
-)
-from organizers.models import Championship, OrganizerProfile, Stage
+from applications.models import Application
+from applications.models import ApplicationApplicant
+from applications.models import ApplicationDocument
+from applications.models import ApplicationMechanic
+from applications.models import ApplicationOption
+from applications.models import ApplicationPayment
+from applications.models import ApplicationPilot
+from applications.models import StageDocument
+from applications.models import StageOption
+from organizers.models import Championship
+from organizers.models import OrganizerProfile
+from organizers.models import Stage
 
 
 @pytest.fixture

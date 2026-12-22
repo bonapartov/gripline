@@ -5,19 +5,26 @@ from datetime import timedelta
 from io import StringIO
 
 import pytest
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth.models import Permission
+from django.contrib.auth.models import User
 from django.core.cache import cache
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.utils import timezone
 
 from accounts.models import DriverClaim
-from website.dashboard import data, digest, health, jobs
+from website.dashboard import data
+from website.dashboard import digest
+from website.dashboard import health
+from website.dashboard import jobs
 from website.feedback import notify
-from website.models import (
-    DataRequest, Feedback, FeedbackBotSettings, FeedbackCategory, FeedbackMessage,
-    ScheduledJobRun, UpdateLog,
-)
+from website.models import DataRequest
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackMessage
+from website.models import ScheduledJobRun
+from website.models import UpdateLog
 
 
 @pytest.fixture(autouse=True)
@@ -30,7 +37,9 @@ def site(db):
     # --no-migrations → стартового дерева Wagtail нет; главная админки читает Site/корень
     from django.conf import settings as dj_settings
     from wagtail.coreutils import get_supported_content_language_variant
-    from wagtail.models import Locale, Page, Site
+    from wagtail.models import Locale
+    from wagtail.models import Page
+    from wagtail.models import Site
     Locale.objects.get_or_create(language_code=get_supported_content_language_variant(dj_settings.LANGUAGE_CODE))
     root = Page.add_root(title='Root', slug='root')
     return Site.objects.create(hostname='testserver', root_page=root, is_default_site=True)
@@ -57,7 +66,8 @@ def test_record_job_success_and_failure(db):
 
 def test_job_checks_levels(db):
     now = timezone.now()
-    by_label = lambda: {label: (lvl, text) for label, lvl, text in jobs.job_checks(now)}
+    def by_label():
+        return {label: (lvl, text) for label, lvl, text in jobs.job_checks(now)}
     assert by_label()['Очистка обращений бота (ПД)'][0] == 'unknown'          # ещё не запускалась — нейтрально
     ScheduledJobRun.objects.create(name='feedback_cleanup', last_success_at=now - timedelta(hours=2))
     assert by_label()['Очистка обращений бота (ПД)'][0] == 'ok'
@@ -173,7 +183,7 @@ def test_attention_counts_and_levels(db, admin_user):
     late = DataRequest.objects.create(request_type='deletion', contact='a@b.c', text='x' * 12, is_confirmed=True)
     DataRequest.objects.filter(pk=late.pk).update(due_date=timezone.localdate() - timedelta(days=1))
     cat = FeedbackCategory.objects.create(slug='c', title='C')
-    fresh = Feedback.objects.create(category=cat)
+    Feedback.objects.create(category=cat)
     stale = Feedback.objects.create(category=cat)
     Feedback.objects.filter(pk=stale.pk).update(created_at=now - timedelta(hours=72))
     answered = Feedback.objects.create(category=cat, status='in_work')
@@ -269,7 +279,8 @@ def test_digest_due_logic(db):
     cfg.digest_time = datetime.time(9, 0)
     tz = timezone.get_current_timezone()
     day = datetime.date(2026, 10, 7)
-    at = lambda h, m=0: datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
+    def at(h, m=0):
+        return datetime.datetime(day.year, day.month, day.day, h, m, tzinfo=tz)
     assert digest.digest_due(cfg, at(8, 59)) is False             # рано
     assert digest.digest_due(cfg, at(9, 0)) is True
     assert digest.digest_due(cfg, at(15)) is True                  # пропустили окно — всё равно отправим

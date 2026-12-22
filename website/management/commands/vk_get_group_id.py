@@ -11,7 +11,8 @@
 """
 import requests
 from django.conf import settings
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 
 from website.vk import VK_API_BASE_URL
 

@@ -1,6 +1,7 @@
 from django import template
 from django.utils.safestring import mark_safe
 
+
 register = template.Library()
 
 _SAFE_TAGS = {'p', 'br', 'b', 'strong', 'i', 'em', 'u', 'ul', 'ol', 'li', 'a', 'h3', 'h4', 'h5', 'blockquote', 'span'}
@@ -26,7 +27,9 @@ def breadcrumb_schema(context):
     для view без Wagtail-страницы, например driver_page.html) либо строит его
     из page.get_ancestors() для обычных Wagtail-страниц.
     """
-    from website.schema import build_breadcrumb_items, breadcrumb_list_dict, render_json_ld
+    from website.schema import breadcrumb_list_dict
+    from website.schema import build_breadcrumb_items
+    from website.schema import render_json_ld
 
     items = context.get('breadcrumb_items')
     if not items:
@@ -178,7 +181,8 @@ def ru_word(value, arg):
 def site_footers(context):
     """Футеры (сниппеты CodeRed), подключённые к сайту, с непустым содержимым. Пустой список —
     шаблон footer.html показывает встроенный запасной футер."""
-    from coderedcms.models import Footer, LayoutSettings
+    from coderedcms.models import Footer
+    from coderedcms.models import LayoutSettings
     request = context.get('request')
     if request is None:
         return []

@@ -13,8 +13,13 @@ import json
 
 import filetype
 from django.core.cache import cache
-from django.http import FileResponse, Http404, HttpResponse, HttpResponseForbidden, JsonResponse
-from django.shortcuts import get_object_or_404, render
+from django.http import FileResponse
+from django.http import Http404
+from django.http import HttpResponse
+from django.http import HttpResponseForbidden
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import render
 from django.utils import timezone
 from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
@@ -24,7 +29,9 @@ from wagtailcache.cache import nocache_page
 
 from website.models import Track
 from website.services import track_scheme
-from website.services.pdf import MediakitTimeoutError, render_track_scheme_pdf
+from website.services.pdf import MediakitTimeoutError
+from website.services.pdf import render_track_scheme_pdf
+
 
 PERM = 'website.change_track'
 REFERENCE_MAX_BYTES = 15 * 1024 * 1024

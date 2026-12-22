@@ -10,7 +10,10 @@ from collections import defaultdict
 
 from django.utils import timezone
 
-from .session_display import PARTS, laptime, profile_sections
+from .session_display import PARTS
+from .session_display import laptime
+from .session_display import profile_sections
+
 
 TEMP_WINDOW = 5  # «похожая погода»: ±5 °C
 

@@ -6,7 +6,8 @@ from django.conf import settings
 from django.templatetags.static import static
 from django.utils.safestring import mark_safe
 
-from website.services import track_scheme, track_stats
+from website.services import track_scheme
+from website.services import track_stats
 
 
 def _kart_scale():

@@ -10,12 +10,10 @@ from collections import defaultdict
 
 from django.utils import timezone
 
-from website.services.team_stats import (
-    compute_team_highlights,
-    compute_team_stats,
-    team_results,
-    team_roster,
-)
+from website.services.team_stats import compute_team_highlights
+from website.services.team_stats import compute_team_stats
+from website.services.team_stats import team_results
+from website.services.team_stats import team_roster
 
 
 def _result_date(result):

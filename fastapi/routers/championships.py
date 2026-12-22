@@ -1,11 +1,17 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy.orm import Session
 from database import get_db
-from models.race import (
-    WagtailPage, ChampionshipPageDB, StagePageDB, EventPageDB,
-    RaceClassResultGroup, RaceResult, RaceClass,
-)
 from models.driver import Driver
+from models.race import ChampionshipPageDB
+from models.race import RaceClass
+from models.race import RaceClassResultGroup
+from models.race import RaceResult
+from models.race import StagePageDB
+from models.race import WagtailPage
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+from fastapi import HTTPException
+
 
 router = APIRouter(tags=["championships"])
 
@@ -21,7 +27,7 @@ def list_championships(db: Session = Depends(get_db)):
     rows = (
         db.query(WagtailPage, ChampionshipPageDB)
         .join(ChampionshipPageDB, WagtailPage.id == ChampionshipPageDB.coderedpage_ptr_id)
-        .filter(WagtailPage.live == True, WagtailPage.content_type_id == CHAMPIONSHIP_CT)
+        .filter(WagtailPage.live, WagtailPage.content_type_id == CHAMPIONSHIP_CT)
         .order_by(WagtailPage.first_published_at.desc())
         .all()
     )
@@ -42,7 +48,7 @@ def get_championship(championship_id: int, db: Session = Depends(get_db)):
     """Детали чемпионата."""
     page = db.query(WagtailPage).filter(
         WagtailPage.id == championship_id,
-        WagtailPage.live == True,
+        WagtailPage.live,
         WagtailPage.content_type_id == CHAMPIONSHIP_CT,
     ).first()
     if not page:
@@ -71,7 +77,7 @@ def get_championship_stages(championship_id: int, db: Session = Depends(get_db))
     """Этапы чемпионата."""
     page = db.query(WagtailPage).filter(
         WagtailPage.id == championship_id,
-        WagtailPage.live == True,
+        WagtailPage.live,
     ).first()
     if not page:
         raise HTTPException(status_code=404, detail="Чемпионат не найден")
@@ -83,7 +89,7 @@ def get_stage(stage_id: int, db: Session = Depends(get_db)):
     """Результаты этапа — все классы и пилоты."""
     page = db.query(WagtailPage).filter(
         WagtailPage.id == stage_id,
-        WagtailPage.live == True,
+        WagtailPage.live,
         WagtailPage.content_type_id == STAGE_CT,
     ).first()
     if not page:
@@ -95,7 +101,7 @@ def get_stage(stage_id: int, db: Session = Depends(get_db)):
     events = (
         db.query(WagtailPage)
         .filter(
-            WagtailPage.live == True,
+            WagtailPage.live,
             WagtailPage.content_type_id == EVENT_CT,
             WagtailPage.depth == page.depth + 1,
             WagtailPage.path.like(page.path + "%"),
@@ -166,7 +172,7 @@ def _get_stages_for_championship(championship_id: int, db: Session):
         db.query(WagtailPage, StagePageDB)
         .join(StagePageDB, WagtailPage.id == StagePageDB.coderedpage_ptr_id)
         .filter(
-            WagtailPage.live == True,
+            WagtailPage.live,
             WagtailPage.content_type_id == STAGE_CT,
             WagtailPage.depth == champ_page.depth + 1,
             WagtailPage.path.like(champ_page.path + "%"),

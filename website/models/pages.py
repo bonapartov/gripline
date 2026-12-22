@@ -1,40 +1,30 @@
 """Страницы Wagtail: статьи, события, чемпионаты, архивы."""
 
-from django.contrib.auth.models import User
-from coderedcms.forms import CoderedFormField
-from coderedcms.models import (
-    CoderedArticleIndexPage, CoderedArticlePage, CoderedEmail,
-    CoderedEventIndexPage, CoderedEventOccurrence, CoderedEventPage,
-    CoderedFormPage, CoderedLocationIndexPage, CoderedLocationPage,
-    CoderedWebPage)
-from modelcluster.fields import ParentalKey, ParentalManyToManyField
-from import_export import resources, fields
-from import_export.widgets import ForeignKeyWidget
-from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
-from django.utils import timezone
-from modelcluster.models import ClusterableModel
-from wagtail.api import APIField
-from wagtail.snippets.models import register_snippet
-from wagtail.admin.panels import FieldPanel, FieldRowPanel, HelpPanel, InlinePanel, MultiFieldPanel, ObjectList, Panel, TabbedInterface
-from wagtail.admin.forms.pages import WagtailAdminPageForm
-from wagtail.models import DraftStateMixin, RevisionMixin, PreviewableMixin, Orderable
-from django.urls import reverse
-from django.utils.text import slugify
-from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned, ValidationError
-from unidecode import unidecode
-import datetime
-from wagtail.models import Page
-from django.db.models import Count, Q
-from django import forms
-from datetime import timedelta
-from zoneinfo import ZoneInfo
-from django.http import HttpResponse
-from wagtail.fields import StreamField
+
 from coderedcms.blocks import CONTENT_STREAMBLOCKS
 from coderedcms.blocks.html_blocks import RichTextBlock as CrxRichTextBlock
+from coderedcms.models import CoderedArticleIndexPage
+from coderedcms.models import CoderedArticlePage
+from coderedcms.models import CoderedEventIndexPage
+from coderedcms.models import CoderedEventOccurrence
+from coderedcms.models import CoderedEventPage
+from coderedcms.models import CoderedWebPage
+from django import forms
+from django.contrib.auth.models import User
+from django.db import models
+from django.utils.html import format_html
+from django.utils.html import format_html_join
+from django.utils.text import slugify
+from modelcluster.fields import ParentalKey
+from modelcluster.fields import ParentalManyToManyField
+from unidecode import unidecode
+from wagtail.admin.forms.pages import WagtailAdminPageForm
+from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import InlinePanel
+from wagtail.api import APIField
+from wagtail.fields import StreamField
+from wagtail.models import Page
 from wagtailmarkdown.blocks import MarkdownBlock
-from django.utils.html import format_html, format_html_join
 from wagtailseo.models import SeoType
 
 from .people import Driver
@@ -403,6 +393,7 @@ class EventPage(TransliteratedSlugMixin, CoderedEventPage):
         """Все RaceResult этой страницы across все классы (race_class_groups) —
         используется в мини-таблице протокола (website/includes/event_results_mini_table.html)."""
         from website.services.race_results import with_classification_order
+
         from .racing import RaceResult
         return with_classification_order(RaceResult.objects.filter(group__page=self)).select_related(
             'driver', 'team', 'group__race_class'
@@ -600,9 +591,7 @@ class ChampionshipPage(TransliteratedSlugMixin, CoderedWebPage):
         Если year указан и чемпионат не завершён (is_completed=False) — только этапы за этот год
         Если чемпионат завершён (is_completed=True) — все этапы
         """
-        from django.db.models import Sum
         from .racing import RaceResult
-        from .pages_extra import StagePage
 
         # Получаем все StagePage (этапы) этого чемпионата
         stages = self.get_children().live().specific()
@@ -687,7 +676,9 @@ class ChampionshipPage(TransliteratedSlugMixin, CoderedWebPage):
 
     def get_context(self, request):
       context = super().get_context(request)
-      from .racing import RaceClass, RaceClassResultGroup, RaceResult
+      from .racing import RaceClass
+      from .racing import RaceClassResultGroup
+      from .racing import RaceResult
 
       # Получаем ВСЕ дочерние StagePage (этапы) этого чемпионата
       all_stages = self.get_children().live().specific()

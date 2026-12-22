@@ -10,7 +10,10 @@ from wagtail.models import Page
 
 from .models import ArticlePage
 from .social_tags import get_auto_tags_for_page
-from .vk import VK_TEXT_LIMIT, get_vk_message_overhead, send_to_vk
+from .vk import VK_TEXT_LIMIT
+from .vk import get_vk_message_overhead
+from .vk import send_to_vk
+
 
 DOUBLE_CLICK_GUARD_SECONDS = 10
 

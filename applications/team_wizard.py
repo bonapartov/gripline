@@ -14,7 +14,9 @@ import logging
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.utils import timezone
 from wagtailcache.cache import nocache_page
 
@@ -22,9 +24,17 @@ from organizers.models import Stage
 from website.services.balance_limits import ratelimit_post
 
 from . import health_consent
-from .models import Application, ApplicationApplicant, ApplicationOption, ApplicationPilot, TeamStageEntry
-from .wizard import _related, finalize_submission
-from .wizard_forms import StepKartForm, StepMechanicForm, StepPilotForm
+from .models import Application
+from .models import ApplicationApplicant
+from .models import ApplicationOption
+from .models import ApplicationPilot
+from .models import TeamStageEntry
+from .wizard import _related
+from .wizard import finalize_submission
+from .wizard_forms import StepKartForm
+from .wizard_forms import StepMechanicForm
+from .wizard_forms import StepPilotForm
+
 
 STEPS = [(1, 'Состав'), (2, 'Пилоты'), (3, 'Проверка')]
 PILOT_FIELDS = ['last_name', 'first_name', 'middle_name', 'birth_date', 'citizenship', 'sport_rank',
@@ -601,6 +611,7 @@ def review(request, entry_id):
 def notify_team_submitted(entry, applications, user):
     """Одно письмо организатору и одно менеджеру на всю отправку, а не по письму на пилота."""
     from website.mail import send_templated_mail
+
     from .views import _app_link
     stage = entry.stage
     rows = [('Команда', entry.team.name), ('Этап', stage.title), ('Чемпионат', stage.championship.title)]

@@ -1,6 +1,12 @@
 from django import forms
-from .models import Championship, Stage
-from website.models import CompetitionType, RaceClass, Tyre 
+
+from website.models import CompetitionType
+from website.models import RaceClass
+from website.models import Tyre
+
+from .models import Championship
+from .models import Stage
+
 
 # organizers/forms.py
 class ChampionshipForm(forms.ModelForm):
@@ -165,9 +171,10 @@ class StageOptionForm(forms.ModelForm):
             'is_active': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
         }
 
+from django import forms as django_forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from django import forms as django_forms
+
 
 class OrganizerRegistrationForm(UserCreationForm):
     email = django_forms.EmailField(required=True)

@@ -29,11 +29,13 @@ frozen-модели миграций (treebeard path/depth/numchild) — изв�
 from datetime import date
 from pathlib import Path
 
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 from wagtail.contrib.redirects.models import Redirect
 from wagtail.models import Site
 
 from website.models import WebPage
+
 
 LEGAL_DIR = Path(__file__).resolve().parents[2] / "legal_pages"
 

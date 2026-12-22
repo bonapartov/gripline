@@ -1,5 +1,8 @@
-from sqlalchemy import Column, Integer, String, JSON
 from database import Base
+from sqlalchemy import JSON
+from sqlalchemy import Column
+from sqlalchemy import Integer
+from sqlalchemy import String
 
 
 class Driver(Base):

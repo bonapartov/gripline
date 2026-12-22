@@ -3,9 +3,10 @@
 Запускать ежедневно через cron:
   0 3 * * * cd /www/wwwroot/gripline.ru && DJANGO_SETTINGS_MODULE=mysite.settings.prod venv/bin/python manage.py reset_demo_accounts
 """
+from datetime import timedelta
+
 from django.core.management.base import BaseCommand
 from django.utils import timezone
-from datetime import timedelta
 
 
 class Command(BaseCommand):
@@ -22,7 +23,9 @@ class Command(BaseCommand):
         self.stdout.write(self.style.SUCCESS('Демо-данные сброшены.'))
 
     def _rotate_passwords(self):
-        from demo.management.commands.setup_demo_accounts import rotate_demo_passwords
+        from demo.management.commands.setup_demo_accounts import (
+            rotate_demo_passwords,
+        )
         count = rotate_demo_passwords()
         self.stdout.write(f'  Пароли демо-аккаунтов обновлены: {count}')
 
@@ -35,8 +38,7 @@ class Command(BaseCommand):
 
     def _reset_organizer_data(self):
         from demo.models import DemoSlot
-        from organizers.models import Championship, Stage
-        from applications.models import Application
+        from organizers.models import Championship
 
         slots = DemoSlot.objects.filter(slot_type='organizer').select_related('user')
         for slot in slots:
@@ -48,7 +50,6 @@ class Command(BaseCommand):
             Championship.objects.filter(organizer=profile, is_demo=True).delete()
 
         # Пересоздаём через ту же логику что и setup
-        from django.core.management import call_command
         # Вызываем только часть с организаторами
         cmd = _SetupOrganizersOnly()
         cmd.stdout = self.stdout
@@ -57,8 +58,8 @@ class Command(BaseCommand):
         self.stdout.write('  Данные организаторов восстановлены.')
 
     def _reset_pilot_data(self):
-        from demo.models import DemoSlot
         from applications.models import Application
+        from demo.models import DemoSlot
 
         slots = DemoSlot.objects.filter(slot_type='pilot').select_related('user')
         count = 0
@@ -68,8 +69,8 @@ class Command(BaseCommand):
         self.stdout.write(f'  Удалено заявок пилотов: {count}')
 
     def _reset_team_data(self):
-        from demo.models import DemoSlot
         from applications.models import Application
+        from demo.models import DemoSlot
 
         slots = DemoSlot.objects.filter(slot_type='team').select_related('user')
         count = 0
@@ -85,9 +86,9 @@ class _SetupOrganizersOnly:
     """Вспомогательный класс — только создание чемпионатов организаторов."""
 
     def _create_organizer_slots(self):
-        from demo.models import DemoSlot
-        from organizers.models import OrganizerProfile, Championship
-        from website.models import RaceClass, Track
+        from organizers.models import OrganizerProfile
+        from website.models import RaceClass
+        from website.models import Track
 
         race_classes = list(RaceClass.objects.all()[:3])
         track = Track.objects.filter(live=True).first()
@@ -108,7 +109,8 @@ class _SetupOrganizersOnly:
             self._create_demo_championships(profile, track, race_classes, i)
 
     def _create_demo_championships(self, profile, track, race_classes, slot_num):
-        from organizers.models import Championship, Stage
+        from organizers.models import Championship
+        from organizers.models import Stage
 
         now = timezone.now()
 

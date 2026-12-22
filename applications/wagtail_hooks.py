@@ -7,22 +7,29 @@
 меняются — их отдают только serve_document/serve_receipt (см. model_rows).
 Сама группа меню — organizers/wagtail_hooks.py (OrganizersGroup).
 """
-from django.db import models as dj_models
-from django.utils.html import format_html
-from django.utils.text import capfirst
-from wagtail.admin.panels import FieldPanel, ObjectList
-from wagtail_modeladmin.helpers import PermissionHelper
-from wagtail_modeladmin.options import ModelAdmin
 from django import forms
-from django.contrib import messages
+from django.db import models as dj_models
 from django.db import transaction
 from django.forms import inlineformset_factory
-from wagtail_modeladmin.views import EditView, InspectView
+from django.utils.html import format_html
+from django.utils.text import capfirst
+from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import ObjectList
+from wagtail_modeladmin.helpers import PermissionHelper
+from wagtail_modeladmin.options import ModelAdmin
+from wagtail_modeladmin.views import EditView
+from wagtail_modeladmin.views import InspectView
 
-from .forms import ApplicantForm, KartForm, MechanicForm, PilotForm
-from .models import (
-    Application, ApplicationAchievement, ApplicationDocument, ApplicationOption, ApplicationPayment,
-)
+from .forms import ApplicantForm
+from .forms import KartForm
+from .forms import MechanicForm
+from .forms import PilotForm
+from .models import Application
+from .models import ApplicationAchievement
+from .models import ApplicationDocument
+from .models import ApplicationOption
+from .models import ApplicationPayment
+
 
 STATUS_COLORS = {
     'draft': ('#6c757d', '#fff'),

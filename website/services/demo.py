@@ -14,6 +14,7 @@ def search_drivers(query, limit=10):
     """Поиск опубликованных (не демо) пилотов по фамилии/имени: каждое слово запроса должно
     встретиться в фамилии или имени. full_name у Driver — свойство, по нему фильтровать нельзя."""
     from django.db.models import Q
+
     from website.models import Driver
     words = (query or '').split()[:3]
     if not words or len(' '.join(words)) < 2:

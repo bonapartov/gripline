@@ -4,9 +4,12 @@ from django.contrib.auth.models import User
 from django.core import mail
 
 from accounts.models import DriverClaim
-from teams.models import TeamClaim, TeamManager
+from teams.models import TeamClaim
+from teams.models import TeamManager
 from website import claim_notify
-from website.models import Driver, Team
+from website.models import Driver
+from website.models import Team
+
 
 ADMIN_SUBJECTS = ('[Gripline] Новая заявка на управление пилотом', '[Gripline] Новая заявка от команды')
 

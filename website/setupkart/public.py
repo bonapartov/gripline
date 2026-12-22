@@ -12,6 +12,7 @@ from website.models import AppSyncRecord
 
 from .session_display import laptime
 
+
 PUBLIC_LIMIT = 30
 
 
@@ -43,6 +44,7 @@ def purge_driver_page(driver):
     if driver is None:
         return
     import re
+
     from wagtailcache.cache import clear_cache
     # clear_cache принимает регулярные выражения по ключам кэша (полный адрес страницы).
     try:

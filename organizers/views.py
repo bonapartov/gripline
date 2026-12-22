@@ -1,30 +1,41 @@
 import logging
-from functools import wraps
-from django.views.decorators.http import require_POST
-from accounts.verification import (NEUTRAL_RESEND_MESSAGE, confirm_email, is_email_verified, mark_unverified,
-                                   handle_existing_email, resend_verification_emails, user_from_token)
-from django.shortcuts import render, redirect, get_object_or_404
 from datetime import datetime
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth import authenticate, login
+from functools import wraps
+
 from django.contrib import messages
+from django.contrib.auth import authenticate
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from wagtail.models import Page
-from website.models import ChampionshipPage, StagePage, EventPage, RaceClass
-from website.mail import send_templated_mail
-from .models import OrganizerProfile, Championship, Stage, OrganizerSettings
-from .forms import ChampionshipForm, StageForm, OrganizerRegistrationForm
-from django.conf import settings
 from django.contrib.auth.tokens import default_token_generator
-from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
-from django.utils.encoding import force_bytes, force_str
-from django.http import HttpResponseRedirect
-from django.urls import reverse
-from wagtail.models import Collection
-from wagtail.images.models import Image as WagtailImage
-from wagtail.documents.models import Document as WagtailDocument
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
 from django.utils.text import slugify
-import time
+from django.views.decorators.http import require_POST
+from wagtail.models import Page
+
+from accounts.verification import NEUTRAL_RESEND_MESSAGE
+from accounts.verification import confirm_email
+from accounts.verification import handle_existing_email
+from accounts.verification import is_email_verified
+from accounts.verification import mark_unverified
+from accounts.verification import resend_verification_emails
+from accounts.verification import user_from_token
+from website.mail import send_templated_mail
+from website.models import EventPage
+from website.models import RaceClass
+
+from .forms import ChampionshipForm
+from .forms import OrganizerRegistrationForm
+from .forms import StageForm
+from .models import Championship
+from .models import OrganizerProfile
+from .models import OrganizerSettings
+from .models import Stage
+
 
 def active_organizer_required(view):
     """Кабинет и все действия организатора — только для одобренного профиля:
@@ -130,9 +141,6 @@ def dashboard(request):
 
 @active_organizer_required
 def championship_create(request):
-    import logging
-    logger = logging.getLogger(__name__)
-    
     profile = request.user.organizer_profile
 
     if request.method == "POST":
@@ -178,7 +186,8 @@ def championship_create(request):
                 championship.save()
             
             # Создание Wagtail страницы
-            from website.models import ChampionshipPage, SeasonArchivePage
+            from website.models import ChampionshipPage
+            from website.models import SeasonArchivePage
             parent_page = (
                 Page.objects.filter(slug="championships").first()
                 or SeasonArchivePage.objects.live().first()
@@ -263,7 +272,7 @@ def organizer_register(request):
                 send_organizer_verification_email(user, request)
                 messages.success(request, 'Регистрация почти завершена! Проверьте почту.')
                 return redirect('organizers:organizer_verification_sent')
-            except Exception as e:
+            except Exception:
                 user.delete()
                 logging.getLogger(__name__).exception('organizer register: письмо подтверждения не отправлено')
                 messages.error(request, 'Не удалось отправить письмо. Попробуйте позже.')
@@ -338,8 +347,8 @@ def organizer_resend_verification(request):
 
 def _sync_event_pages_for_classes(championship, old_class_ids, new_class_ids):
     """Создаёт EventPages для новых классов и удаляет для убранных."""
-    from django.utils.text import slugify
-    from website.models import EventPage, EventOccurrence, RaceClassResultGroup, RaceClass
+    from website.models import EventOccurrence
+    from website.models import RaceClassResultGroup
 
     added = new_class_ids - old_class_ids
     removed = old_class_ids - new_class_ids
@@ -485,8 +494,11 @@ def championship_delete(request, pk):
 @active_organizer_required
 def championship_reg_settings(request, pk):
     """Общие настройки регистрации чемпионата (документы и опции для всех этапов)."""
-    from applications.models import ChampionshipDocument, ChampionshipOption, StageDocument, StageOption
-    from .forms import StageDocumentForm, StageOptionForm
+    from applications.models import ChampionshipDocument
+    from applications.models import ChampionshipOption
+
+    from .forms import StageDocumentForm
+    from .forms import StageOptionForm
 
     championship = get_object_or_404(Championship, pk=pk, organizer__user=request.user)
 
@@ -598,6 +610,7 @@ def _sync_to_stage(existing, sources, fields, make, retire, extra=None):
 def _sync_championship_docs_to_stages(championship):
     """Синхронизирует документы чемпионата со всеми будущими этапами."""
     from django.utils import timezone
+
     from applications.models import StageDocument
     sources = list(championship.championship_documents.all())
     for stage in championship.stages.filter(start_date__gt=timezone.now()):
@@ -609,6 +622,7 @@ def _sync_championship_docs_to_stages(championship):
 def _sync_championship_opts_to_stages(championship):
     """Синхронизирует опции чемпионата со всеми будущими этапами."""
     from django.utils import timezone
+
     from applications.models import StageOption
     sources = list(championship.championship_options.all())
     for stage in championship.stages.filter(start_date__gt=timezone.now()):
@@ -674,10 +688,13 @@ def stage_delete(request, pk):
 @active_organizer_required
 def stage_settings(request, pk):
     """Настройка регистрации этапа: документы, доп. опции, зарезервированные номера"""
-    from .forms import StageDocumentForm, StageOptionForm
-    from applications.models import StageDocument, StageOption
-
     from django.utils import timezone
+
+    from applications.models import StageDocument
+    from applications.models import StageOption
+
+    from .forms import StageDocumentForm
+    from .forms import StageOptionForm
     stage = get_object_or_404(Stage, pk=pk, championship__organizer__user=request.user)
     stage_started = stage.start_date <= timezone.now()
 
@@ -750,8 +767,9 @@ def stage_settings(request, pk):
 @active_organizer_required
 def stage_registrations(request, stage_id):
     """Список заявок на этап (только для организатора)."""
-    from .models import Stage
     from applications.models import Application
+
+    from .models import Stage
     stage = get_object_or_404(Stage, pk=stage_id, championship__organizer__user=request.user)
 
     # Черновики (мастер не пройден) организатору не показываем — только их число: они
@@ -801,8 +819,8 @@ def stage_registrations(request, stage_id):
 
 @active_organizer_required
 def stage_numbers(request, stage_id):
+
     from .models import Stage
-    from applications.models import Application
 
     stage = get_object_or_404(Stage, pk=stage_id, championship__organizer__user=request.user)
 
@@ -851,8 +869,10 @@ def stage_numbers(request, stage_id):
 @active_organizer_required
 def reassign_number(request, stage_id):
     from django.http import JsonResponse
-    from .models import Stage
+
     from applications.models import Application
+
+    from .models import Stage
 
     if request.method != 'POST':
         return JsonResponse({'success': False, 'error': 'Method not allowed'}, status=405)
@@ -892,9 +912,10 @@ def reassign_number(request, stage_id):
 
 @active_organizer_required
 def stage_finance(request, stage_id):
+
+    from applications.models import Application
+
     from .models import Stage
-    from applications.models import Application, ApplicationPayment
-    from django.db.models import Sum, Count, Q
 
     settings_obj = OrganizerSettings.objects.first()
     if not (settings_obj and settings_obj.payments_enabled):

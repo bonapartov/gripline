@@ -1,8 +1,10 @@
 from django.urls import path
+
 from applications import team_wizard
 from website.setupkart import session_views
 
 from . import views
+
 
 app_name = 'teams'
 

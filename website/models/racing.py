@@ -1,46 +1,25 @@
 """Классы гонок, группы результатов и результаты."""
 
-from django.contrib.auth.models import User
-from coderedcms.forms import CoderedFormField
-from coderedcms.models import (
-    CoderedArticleIndexPage, CoderedArticlePage, CoderedEmail,
-    CoderedEventIndexPage, CoderedEventOccurrence, CoderedEventPage,
-    CoderedFormPage, CoderedLocationIndexPage, CoderedLocationPage,
-    CoderedWebPage)
-from modelcluster.fields import ParentalKey, ParentalManyToManyField
-from import_export import resources, fields
-from import_export.widgets import ForeignKeyWidget
-from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
-from django.utils import timezone
-from modelcluster.models import ClusterableModel
-from wagtail.api import APIField
-from wagtail.snippets.models import register_snippet
-from wagtail.admin.panels import FieldPanel, FieldRowPanel, HelpPanel, InlinePanel, MultiFieldPanel, ObjectList, Panel, TabbedInterface
-from wagtail.admin.forms.pages import WagtailAdminPageForm
-from wagtail.models import DraftStateMixin, RevisionMixin, PreviewableMixin, Orderable
-from django.urls import reverse
-from django.utils.text import slugify
-from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned, ValidationError
-from unidecode import unidecode
 import datetime
-from wagtail.models import Page
-from django.db.models import Count, Q
+
 from django import forms
-from datetime import timedelta
-from zoneinfo import ZoneInfo
-from django.http import HttpResponse
-from wagtail.fields import StreamField
-from coderedcms.blocks import CONTENT_STREAMBLOCKS
-from coderedcms.blocks.html_blocks import RichTextBlock as CrxRichTextBlock
-from wagtailmarkdown.blocks import MarkdownBlock
-from django.utils.html import format_html, format_html_join
-from wagtailseo.models import SeoType
+from django.db import models
+from modelcluster.fields import ParentalKey
+from modelcluster.models import ClusterableModel
+from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import FieldRowPanel
+from wagtail.admin.panels import HelpPanel
+from wagtail.admin.panels import InlinePanel
+from wagtail.admin.panels import MultiFieldPanel
+from wagtail.models import Orderable
+from wagtail.snippets.models import register_snippet
 
 from .balance import ChassisTypePreset
-from .equipment import Engine, Tyre
+from .equipment import Engine
+from .equipment import Tyre
 from .pages import EventPage
-from .people import Driver, Team
+from .people import Driver
+from .people import Team
 
 
 class RaceClassQuerySet(models.QuerySet):

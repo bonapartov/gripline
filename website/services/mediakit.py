@@ -7,16 +7,21 @@
 """
 import datetime
 
-from django.db.models import Count, OuterRef, Subquery
+from django.db.models import Count
+from django.db.models import OuterRef
+from django.db.models import Subquery
 from django.utils import timezone
 
-from website.models import AnalyticsSettings, EventOccurrence, RaceResult
-from website.services.highlights import fallback_highlights, is_finished, stability_highlight
-from website.views import (
-    _get_driver_best_title,
-    _get_driver_class_ratings,
-    _get_driver_track_records,
-)
+from website.models import AnalyticsSettings
+from website.models import EventOccurrence
+from website.models import RaceResult
+from website.services.highlights import fallback_highlights
+from website.services.highlights import is_finished
+from website.services.highlights import stability_highlight
+from website.views import _get_driver_best_title
+from website.views import _get_driver_class_ratings
+from website.views import _get_driver_track_records
+
 
 # Сколько записей показываем в новых блоках «Титулы и достижения» / «Рекорды
 # круга» (добавлены по референсу вёрстки — раздел 8 ТЗ мокапа не описывал их

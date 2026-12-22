@@ -1,8 +1,11 @@
 """Уведомление админ-чата о новом обращении по ПД."""
 import pytest
 
-from website.feedback import notify, tg_sync
-from website.models import DataRequest, FeedbackBotSettings
+from website.feedback import notify
+from website.feedback import tg_sync
+from website.models import DataRequest
+from website.models import FeedbackBotSettings
+
 
 FERNET = 'cmV6b2x2ZXpvbHZlenJlem9sdmV6b2x2ZXpvbHZlenI='
 TOKEN = '123456789:AAFabcdefghijklmnopqrstuvwxyz0123'

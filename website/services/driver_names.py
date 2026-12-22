@@ -9,6 +9,7 @@ import re
 
 from ..models import Driver
 
+
 # Латинские буквы, визуально неотличимые от кириллических.
 _LATIN_TO_CYRILLIC = str.maketrans({
     'A': 'А', 'B': 'В', 'C': 'С', 'E': 'Е', 'H': 'Н', 'K': 'К', 'M': 'М',

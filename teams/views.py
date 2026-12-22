@@ -1,38 +1,53 @@
-from django.urls import reverse
-from django.shortcuts import render, redirect
-from django.contrib import messages
-from django.contrib.auth import login
-from django.db.models import Q
-from .forms import TeamRegistrationForm
-from website.models import Team, Driver, TeamSocialLink, TeamMembership
 import logging
-from website.mail import send_templated_mail
-from website.services.balance_limits import ratelimit_post
-from accounts.verification import (NEUTRAL_RESEND_MESSAGE, confirm_email, is_email_verified, mark_unverified,
-                                   handle_existing_email, resend_verification_emails, user_from_token)
-from .models import TeamClaim
-from django.contrib.auth import authenticate, login as auth_login
-
-from django.contrib.auth.decorators import login_required
-from .models import TeamManager, TeamJoinRequest, TeamInvitation
-from django.shortcuts import get_object_or_404
-from django import forms
-from django.utils import timezone
 from datetime import timedelta
-from website.models import RaceResult
-from django.db.models import Max
+
+from django import forms
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import authenticate
+from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout
-from website.models import TeamStaff, TeamStaffMembership, TeamStaffSocialLink
-from django.db import IntegrityError, transaction
-from wagtail.images.models import Image
-from website.services.team_access import confirmed_driver_ids, has_confirmed_membership
+from django.contrib.auth.decorators import login_required
 
 # ========== EMAIL VERIFICATION ==========
 from django.contrib.auth.tokens import default_token_generator
-from django.contrib.auth.models import User
-from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
-from django.utils.encoding import force_bytes, force_str
-from django.conf import settings
+from django.db import transaction
+from django.db.models import Max
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.encoding import force_bytes
+from django.utils.http import urlsafe_base64_encode
+from wagtail.images.models import Image
+
+from accounts.verification import NEUTRAL_RESEND_MESSAGE
+from accounts.verification import confirm_email
+from accounts.verification import handle_existing_email
+from accounts.verification import is_email_verified
+from accounts.verification import mark_unverified
+from accounts.verification import resend_verification_emails
+from accounts.verification import user_from_token
+from website.mail import send_templated_mail
+from website.models import Driver
+from website.models import RaceResult
+from website.models import Team
+from website.models import TeamMembership
+from website.models import TeamSocialLink
+from website.models import TeamStaff
+from website.models import TeamStaffMembership
+from website.models import TeamStaffSocialLink
+from website.services.balance_limits import ratelimit_post
+from website.services.team_access import confirmed_driver_ids
+from website.services.team_access import has_confirmed_membership
+
+from .forms import TeamRegistrationForm
+from .models import TeamClaim
+from .models import TeamInvitation
+from .models import TeamJoinRequest
+from .models import TeamManager
+
 
 logger = logging.getLogger(__name__)
 
@@ -374,8 +389,9 @@ def dashboard(request):
         driver_classes.sort(key=lambda x: x['last_date'], reverse=True)
 
         # Добавляем пилотов без результатов — по классу из членства
-        from website.models import TeamMembership as TM
         from django.utils import timezone as tz
+
+        from website.models import TeamMembership as TM
         for driver in drivers:
             if driver.id not in drivers_with_results:
                 membership = TM.objects.filter(driver=driver, team=team, is_active=True).select_related('race_class').first()
@@ -490,7 +506,7 @@ def dashboard(request):
             'manager_teams': manager_teams if len(manager_teams) > 1 else [],
         })
 
-    except Exception as e:
+    except Exception:
         logger.exception('team dashboard: ошибка')
         messages.error(request, 'Не удалось загрузить кабинет. Попробуйте обновить страницу.')
         return redirect('/')
@@ -973,7 +989,6 @@ def join_team(request, team_slug):
 def team_driver_search(request):
     """AJAX-поиск пилотов по имени."""
     from django.http import JsonResponse
-    from website.models import Driver
 
     from website.services.demo import search_drivers
     results = [{'id': d.pk, 'name': d.full_name} for d in search_drivers(request.GET.get('q', '').strip())]

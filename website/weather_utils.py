@@ -1,8 +1,9 @@
-import requests
 import logging
 
+import requests
 from django.core.cache import cache
 from django.utils import timezone
+
 
 logger = logging.getLogger(__name__)
 
@@ -175,7 +176,8 @@ OPEN_METEO_FAILS_TO_PAUSE = 2
 
 def open_meteo_proxies():
     """Прокси для Open-Meteo — галочка «Использовать Xray/VPN» в «Настройках погоды», адрес — VpnSettings."""
-    from .models import VpnSettings, WeatherSettings
+    from .models import VpnSettings
+    from .models import WeatherSettings
     if not WeatherSettings.get().use_vpn:
         return None
     url = VpnSettings.get().effective_url()

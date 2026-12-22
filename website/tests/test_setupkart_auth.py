@@ -1,7 +1,8 @@
 """Вход в приложение GripLine SetupKart аккаунтом сайта (17.10.2026)."""
 import re
 import secrets
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs
+from urllib.parse import urlparse
 
 import pytest
 from django.contrib.auth.models import User
@@ -10,8 +11,13 @@ from django.utils import timezone
 
 from accounts.models import DriverClaim
 from teams.models import TeamManager
-from website.models import AppDeviceToken, Driver, Team, TeamMembership
-from website.setupkart.auth import SESSION_KEY, challenge_of
+from website.models import AppDeviceToken
+from website.models import Driver
+from website.models import Team
+from website.models import TeamMembership
+from website.setupkart.auth import SESSION_KEY
+from website.setupkart.auth import challenge_of
+
 
 START = '/api/setupkart/auth/start/'
 COMPLETE = '/api/setupkart/auth/complete/'
@@ -27,7 +33,9 @@ def env(db, settings):
     settings.WAGTAIL_CACHE = False
     from django.conf import settings as dj
     from wagtail.coreutils import get_supported_content_language_variant
-    from wagtail.models import Locale, Page, Site
+    from wagtail.models import Locale
+    from wagtail.models import Page
+    from wagtail.models import Site
     Locale.objects.get_or_create(language_code=get_supported_content_language_variant(dj.LANGUAGE_CODE))
     Site.objects.create(hostname='testserver', root_page=Page.add_root(title='Root', slug='root'), is_default_site=True)
 
@@ -192,6 +200,7 @@ def test_account_payload_driver_and_team_pilots(client):
 def test_account_payload_driver_ratings(client, monkeypatch):
     """Рейтинг по классам — из той же функции, что страница пилота; вне таблицы — без места, с причиной."""
     import datetime
+
     from website import views
     user = make_user()
     driver = Driver.objects.create(first_name='Иван', last_name='Петров')
@@ -232,10 +241,20 @@ def test_account_payload_driver_ratings(client, monkeypatch):
 def test_account_payload_driver_last_race(client):
     """Матчасть последнего этапа по протоколу — для карта в приложении; черновики этапов не в счёт."""
     from datetime import timedelta
+
     from django.utils import timezone
     from wagtail.models import Page
-    from website.models import (Chassis, Engine, EventOccurrence, EventPage, RaceClass, RaceClassResultGroup,
-                                RaceResult, Tyre, TyreBrand, TyreType)
+
+    from website.models import Chassis
+    from website.models import Engine
+    from website.models import EventOccurrence
+    from website.models import EventPage
+    from website.models import RaceClass
+    from website.models import RaceClassResultGroup
+    from website.models import RaceResult
+    from website.models import Tyre
+    from website.models import TyreBrand
+    from website.models import TyreType
     user = make_user()
     driver = Driver.objects.create(first_name='Иван', last_name='Петров')
     profile = user.profile

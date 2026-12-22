@@ -15,7 +15,9 @@ from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth.models import User
 from django.db import transaction
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 from wagtailcache.cache import nocache_page
@@ -24,13 +26,18 @@ from organizers.models import Stage
 from website.services.balance_limits import ratelimit_post
 
 from . import vault
-from .forms import prefill_from_profile, save_to_profile
-from .models import (
-    Application, ApplicationApplicant, ApplicationDocument, ApplicationOption, ApplicationPayment,
-)
-from .wizard_forms import (
-    StepApplicantForm, StepKartForm, StepMechanicForm, StepParticipationForm, StepPilotForm,
-)
+from .forms import prefill_from_profile
+from .forms import save_to_profile
+from .models import Application
+from .models import ApplicationApplicant
+from .models import ApplicationOption
+from .models import ApplicationPayment
+from .wizard_forms import StepApplicantForm
+from .wizard_forms import StepKartForm
+from .wizard_forms import StepMechanicForm
+from .wizard_forms import StepParticipationForm
+from .wizard_forms import StepPilotForm
+
 
 STEPS = [(1, 'Участие и класс'), (2, 'Пилот'), (3, 'Карт и заявитель'), (4, 'Опции'), (5, 'Проверка')]
 LAST_STEP = len(STEPS)
@@ -407,6 +414,7 @@ def _claim_team(application, user):
 
 def _notify_participant_submitted(application):
     from website.mail import send_templated_mail
+
     from .views import _app_link
     try:
         stage, user = application.stage, application.submitted_by
@@ -447,7 +455,8 @@ def _step_review(request, stage, application):
     if request.method == 'POST':
         if application.wizard_step < LAST_STEP - 1:
             return redirect(_step_url(stage, application.wizard_step + 1, application))
-        from .views import _duplicate_application, _notify_organizer_submitted
+        from .views import _duplicate_application
+        from .views import _notify_organizer_submitted
         duplicate = _duplicate_application(stage, request.user, application.submitted_by_type,
                                            application.race_class_id)
         if duplicate and duplicate != application and duplicate.status != 'draft':

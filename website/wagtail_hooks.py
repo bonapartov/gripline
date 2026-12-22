@@ -1,30 +1,72 @@
-from wagtail_modeladmin.options import (ModelAdmin, ModelAdminGroup, modeladmin_register)
-from wagtail_modeladmin.helpers import PermissionHelper
-from .models import Driver, Team, Track, Chassis, TyreBrand, TyreType, Tyre, Engine, TeamStaff, TeamStaffMembership, AnalyticsSettings, EventIndexPage, StagePage, TelegramSettings, MaxSettings, VkSettings, WeatherSettings, TrackPageSettings, MailSettings, VpnSettings, SocialTag, ArticlePage, ChassisTypePreset, BalanceThreshold, BalanceDiagnosticRule, DataRequest
-from wagtail import hooks
+import wagtail.admin.rich_text.editors.draftail.features as draftail_features
+from django.contrib import messages
+from django.templatetags.static import static
+from django.urls import path
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.html import escape
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.urls import path, reverse
-from .import_utils import import_results, import_preview, import_confirm, import_add_driver
-from wagtail.admin.menu import MenuItem, Menu, SubmenuMenuItem
-from wagtail.admin.action_menu import ActionMenuItem, PublishMenuItem
-from django.contrib import messages
-from django.utils import timezone
-from .admin_views import analytics_dashboard, analytics_status
-from .telegram_admin_views import telegram_status, telegram_send
-from .telegram import send_to_telegram
-from .max_admin_views import max_status, max_send
-from .max import send_to_max
-from .vk_admin_views import vk_status, vk_send
-from .vk import send_to_vk
-from .feedback.admin import FeedbackGroup
-from .feedback import admin_views as feedback_admin_views
-import wagtail.admin.rich_text.editors.draftail.features as draftail_features
 from draftjs_exporter.dom import DOM
-from wagtail.admin.rich_text.converters.html_to_contentstate import InlineEntityElementHandler
+from wagtail import hooks
+from wagtail.admin.action_menu import ActionMenuItem
+from wagtail.admin.action_menu import PublishMenuItem
+from wagtail.admin.menu import Menu
+from wagtail.admin.menu import MenuItem
+from wagtail.admin.menu import SubmenuMenuItem
+from wagtail.admin.rich_text.converters.html_to_contentstate import (
+    InlineEntityElementHandler,
+)
 from wagtail.rich_text import LinkHandler
-from django.utils.html import escape
-from django.templatetags.static import static
+from wagtail_modeladmin.helpers import PermissionHelper
+from wagtail_modeladmin.options import ModelAdmin
+from wagtail_modeladmin.options import ModelAdminGroup
+from wagtail_modeladmin.options import modeladmin_register
+
+from .admin_views import analytics_dashboard
+from .admin_views import analytics_status
+from .feedback import admin_views as feedback_admin_views
+from .feedback.admin import FeedbackGroup
+from .import_utils import import_add_driver
+from .import_utils import import_confirm
+from .import_utils import import_preview
+from .import_utils import import_results
+from .max import send_to_max
+from .max_admin_views import max_send
+from .max_admin_views import max_status
+from .models import AnalyticsSettings
+from .models import ArticlePage
+from .models import BalanceDiagnosticRule
+from .models import BalanceThreshold
+from .models import Chassis
+from .models import ChassisTypePreset
+from .models import DataRequest
+from .models import Driver
+from .models import Engine
+from .models import EventIndexPage
+from .models import MailSettings
+from .models import MaxSettings
+from .models import SocialTag
+from .models import StagePage
+from .models import Team
+from .models import TeamStaff
+from .models import TeamStaffMembership
+from .models import TelegramSettings
+from .models import Track
+from .models import TrackPageSettings
+from .models import Tyre
+from .models import TyreBrand
+from .models import TyreType
+from .models import VkSettings
+from .models import VpnSettings
+from .models import WeatherSettings
+from .telegram import send_to_telegram
+from .telegram_admin_views import telegram_send
+from .telegram_admin_views import telegram_status
+from .vk import send_to_vk
+from .vk_admin_views import vk_send
+from .vk_admin_views import vk_status
+
 
 class DriverAdmin(ModelAdmin):
     model = Driver
@@ -131,8 +173,9 @@ class EquipmentGroup(ModelAdminGroup):
 
     def get_submenu_items(self):
         # «Картинки шасси» (для приложения) — рядом с «Шасси»; класс пункта меню и права — из раздела «Приложение».
-        from .setupkart.chassis_images import PERM
         from wagtail.admin.menu import MenuItem as _MenuItem
+
+        from .setupkart.chassis_images import PERM
 
         class _Item(_MenuItem):
             def is_shown(self, request):
@@ -338,7 +381,13 @@ modeladmin_register(DataRequestAdmin)
 
 
 # ---------- Приложение GripLine SetupKart (ТЗ приложения §13.3) ----------
-from .models import AppChassisAdvice, AppHelpImage, AppTyreAnalysisSettings, AppParameter, AppProSettings, AppSyncSettings, AppTrialDevice  # noqa: E402
+from .models import AppChassisAdvice  # noqa: E402
+from .models import AppHelpImage  # noqa: E402
+from .models import AppParameter  # noqa: E402
+from .models import AppProSettings  # noqa: E402
+from .models import AppSyncSettings  # noqa: E402
+from .models import AppTrialDevice  # noqa: E402
+from .models import AppTyreAnalysisSettings  # noqa: E402
 from .setupkart import admin_views as setupkart_admin_views  # noqa: E402
 from .setupkart import chassis_images as setupkart_chassis_images  # noqa: E402
 

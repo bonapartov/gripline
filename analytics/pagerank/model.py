@@ -6,12 +6,15 @@
 - Учитывает силу соперников и разницу в позициях
 """
 
+import logging
+from typing import Dict
+from typing import List
+from typing import Tuple
+
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Tuple, Optional
-import logging
 from scipy import sparse
-from scipy.sparse.linalg import eigs
+
 
 logger = logging.getLogger(__name__)
 

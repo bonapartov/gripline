@@ -8,14 +8,19 @@
 import re
 
 import pytest
-from django.test import Client
 from django.contrib.auth.models import User
 from django.core import mail
+from django.test import Client
 
 from accounts.models import DriverClaim
-from website.feedback import notify, tg_sync
-from website.models import Driver, FeedbackBotSettings, Team
-from teams.models import TeamClaim, TeamManager
+from teams.models import TeamClaim
+from teams.models import TeamManager
+from website.feedback import notify
+from website.feedback import tg_sync
+from website.models import Driver
+from website.models import FeedbackBotSettings
+from website.models import Team
+
 
 FERNET = 'cmV6b2x2ZXpvbHZlenJlem9sdmV6b2x2ZXpvbHZlenI='
 TOKEN = '123456789:AAFabcdefghijklmnopqrstuvwxyz0123'
@@ -195,9 +200,9 @@ def banned(db):
 
 def test_blocked_account_is_not_reactivated_by_verification_link_or_resend(client, banned, tg, commit, monkeypatch):
     from django.contrib.auth.tokens import default_token_generator
+    from django.http import HttpResponse
     from django.utils.encoding import force_bytes
     from django.utils.http import urlsafe_base64_encode
-    from django.http import HttpResponse
     monkeypatch.setattr('accounts.views.render', lambda request, template, *a, **kw: HttpResponse(template))
     uid, token = urlsafe_base64_encode(force_bytes(banned.pk)), default_token_generator.make_token(banned)
     with commit():

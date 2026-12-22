@@ -6,11 +6,20 @@ from django.core import mail
 from django.test import TestCase
 from django.utils import timezone
 
-from organizers.models import Championship, OrganizerProfile, Stage
+from organizers.models import Championship
+from organizers.models import OrganizerProfile
+from organizers.models import Stage
 from teams.models import TeamManager
-from website.models import Driver, RaceClass, Team, TeamMembership
+from website.models import Driver
+from website.models import RaceClass
+from website.models import Team
+from website.models import TeamMembership
 
-from .models import Application, StageDocument, StageOption, TeamStageEntry
+from .models import Application
+from .models import StageDocument
+from .models import StageOption
+from .models import TeamStageEntry
+
 
 PILOT = {'last_name': '', 'first_name': '', 'middle_name': '', 'citizenship': 'Россия', 'birth_date': '1999-03-02',
          'sport_rank': '', 'license_number': '', 'email': '', 'phone': '+79990001122', 'city': 'Гатчина',
@@ -24,7 +33,9 @@ class TeamWizardFixture(TestCase):
     def setUp(self):
         from django.conf import settings
         from wagtail.coreutils import get_supported_content_language_variant
-        from wagtail.models import Locale, Page, Site
+        from wagtail.models import Locale
+        from wagtail.models import Page
+        from wagtail.models import Site
         Locale.objects.get_or_create(language_code=get_supported_content_language_variant(settings.LANGUAGE_CODE))
         Site.objects.create(hostname='testserver', root_page=Page.add_root(title='Root', slug='root'), is_default_site=True)
         org_user = User.objects.create_user('org', 'org@example.com', 'x')
@@ -318,6 +329,7 @@ class Stage2Fixture(TeamWizardFixture):
     @classmethod
     def setUpClass(cls):
         import tempfile
+
         from django.test import override_settings
         super().setUpClass()
         cls._media_root = tempfile.mkdtemp()
@@ -452,7 +464,8 @@ class TeamWizardStage2Tests(Stage2Fixture):
         self.assertEqual(page.status_code, 200)
 
     def test_documents_of_pilot_without_confirmed_account_are_held_and_move_to_cabinet(self):
-        from accounts.models import DriverClaim, PilotDocument
+        from accounts.models import DriverClaim
+        from accounts.models import PilotDocument
         entry = self.sent(self.d2)                                   # у d2 нет подтверждённого аккаунта
         row = entry.applications.get().documents.get(stage_document=self.license)
         self.client.post(f'/applications/document/{row.id}/upload/', {'file': self.pdf(), 'expiry_date': '2030-01-01'})
@@ -486,6 +499,7 @@ class TeamWizardStage2Tests(Stage2Fixture):
 
     def test_held_document_older_than_cabinet_one_is_dropped_on_attach(self):
         from accounts.models import PilotDocument
+
         from .vault import attach_held_documents
         old = PilotDocument.objects.create(driver=self.d1, kind='license', name='Лицензия', file=self.pdf())
         newer = self.vault_license()                 # уже в ЛК d1, загружен позже

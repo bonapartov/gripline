@@ -5,6 +5,7 @@
 """
 import requests
 
+
 TIMEOUT = 15
 
 
@@ -56,7 +57,9 @@ def create_category_topics(cfg):
     (создано, [ошибки]). Нужны супергруппа с включёнными темами и право
     бота «Управление темами»."""
     from django.db.models import Q
-    from website.models import APP_FEEDBACK_CATEGORY_SLUG, FeedbackCategory
+
+    from website.models import APP_FEEDBACK_CATEGORY_SLUG
+    from website.models import FeedbackCategory
     if not cfg.admin_chat_id:
         raise TelegramApiError('ID админ-чата не задан.')
     created, errors = 0, []

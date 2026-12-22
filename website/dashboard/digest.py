@@ -10,7 +10,10 @@ from django.conf import settings
 from django.utils import timezone
 
 from website.feedback import notify
-from . import data, health
+
+from . import data
+from . import health
+
 
 DIGEST_WINDOW = timedelta(hours=24)
 

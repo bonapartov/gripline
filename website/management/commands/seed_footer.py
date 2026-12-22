@@ -10,10 +10,13 @@
 Ссылки, телефон и e-mail из Настроек организатора вставляются в HTML на момент запуска
 (в сниппете шаблонные теги не работают) — дальше правятся прямо в блоке.
 """
-from coderedcms.models import Footer, FooterOrderable, LayoutSettings
+from coderedcms.models import Footer
+from coderedcms.models import FooterOrderable
+from coderedcms.models import LayoutSettings
 from django.core.management.base import BaseCommand
 from django.template.loader import render_to_string
 from wagtail.models import Site
+
 
 SNIPPET_NAME = 'футер'
 

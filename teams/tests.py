@@ -10,16 +10,28 @@ from django.contrib.auth.models import User
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
-from wagtail.models import Locale, Page, Site
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
 
 from accounts.models import DriverClaim
-from website.models import (Driver, EventPage, RaceClass, RaceClassResultGroup,
-                            RaceResult, Team, TeamMembership, Track)
-from website.services.team_access import (allowed_driver_ids, can_access_team_vault,
-                                         confirmed_memberships, has_confirmed_membership,
-                                         is_team_manager)
+from website.models import Driver
+from website.models import EventPage
+from website.models import RaceClass
+from website.models import RaceClassResultGroup
+from website.models import RaceResult
+from website.models import Team
+from website.models import TeamMembership
+from website.models import Track
+from website.services.team_access import allowed_driver_ids
+from website.services.team_access import can_access_team_vault
+from website.services.team_access import confirmed_memberships
+from website.services.team_access import has_confirmed_membership
+from website.services.team_access import is_team_manager
 
-from .models import TeamInvitation, TeamJoinRequest, TeamManager
+from .models import TeamInvitation
+from .models import TeamJoinRequest
+from .models import TeamManager
 
 
 def make_user(email='mgr@example.com'):

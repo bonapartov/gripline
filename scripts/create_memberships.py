@@ -3,12 +3,15 @@ import os
 
 import django
 
+
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'mysite.settings.dev')
 django.setup()
 
 from django.utils import timezone  # noqa: E402
 
-from website.models import Driver, Team, TeamMembership  # noqa: E402
+from website.models import Driver  # noqa: E402
+from website.models import Team  # noqa: E402
+from website.models import TeamMembership  # noqa: E402
 
 
 def run():

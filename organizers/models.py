@@ -1,10 +1,15 @@
-from django.dispatch import receiver
-from django.db import models
 from django.contrib.auth.models import User
-from website.models import Track, RaceClass, CompetitionType
-from django.db.models.signals import post_save, post_delete, pre_delete
-from wagtail.models import Page
+from django.db import models
+from django.db.models.signals import post_delete
+from django.db.models.signals import post_save
+from django.db.models.signals import pre_delete
+from django.dispatch import receiver
 from django.utils.text import slugify
+from wagtail.models import Page
+
+from website.models import CompetitionType
+from website.models import Track
+
 
 class OrganizerProfile(models.Model):
     STATUS_CHOICES = [
@@ -230,7 +235,6 @@ class Stage(models.Model):
         """Возвращает список номеров доступных для выбора.
         Если передан race_class — исключает только номера занятые в этом классе;
         диапазон зависит от варианта участия (number_range)."""
-        from applications.models import Application
         all_numbers = set(self.number_range(participation))
         reserved = set(self.reserved_start_numbers or [])
         qs = self.active_applications().filter(start_number__isnull=False)
@@ -284,7 +288,10 @@ class OrganizerSettings(models.Model):
 @receiver(post_save, sender=Stage)
 def sync_wagtail_stage(sender, instance, created, **kwargs):
     """Создаёт или обновляет StagePage и EventPage для этапа"""
-    from website.models import StagePage, EventPage, EventOccurrence, RaceClassResultGroup
+    from website.models import EventOccurrence
+    from website.models import EventPage
+    from website.models import RaceClassResultGroup
+    from website.models import StagePage
     
     if instance.championship.is_demo:
         return
@@ -336,7 +343,7 @@ def sync_wagtail_stage(sender, instance, created, **kwargs):
                 end=instance.end_date,
             )
             
-            group = RaceClassResultGroup.objects.create(
+            RaceClassResultGroup.objects.create(
                 page=event_page,
                 race_class=race_class,
             )
@@ -345,7 +352,8 @@ def sync_wagtail_stage(sender, instance, created, **kwargs):
 
             # Копируем документы и опции с чемпионата если registration_mode='all'
             if instance.championship.registration_mode == Championship.REG_MODE_ALL:
-                from applications.models import ChampionshipDocument, ChampionshipOption, StageDocument, StageOption
+                from applications.models import StageDocument
+                from applications.models import StageOption
                 for doc in instance.championship.championship_documents.all():
                     StageDocument.objects.create(
                         stage=instance, source=doc, kind=doc.kind, name=doc.name, description=doc.description,

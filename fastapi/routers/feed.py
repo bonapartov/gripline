@@ -1,11 +1,18 @@
-from fastapi import APIRouter, Depends
-from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy.orm import Session
-from database import get_db
-from models.race import WagtailPage, ArticlePageDB, RaceClassResultGroup, RaceResult, RaceClass
-from models.driver import Driver
 from auth.jwt import decode_token
+from database import get_db
+from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
+from models.driver import Driver
+from models.race import ArticlePageDB
+from models.race import RaceClass
+from models.race import RaceClassResultGroup
+from models.race import RaceResult
+from models.race import WagtailPage
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+
 
 router = APIRouter(prefix="/feed", tags=["feed"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login", auto_error=False)
@@ -42,7 +49,7 @@ def get_feed(
             .join(WagtailPage, RaceClassResultGroup.page_id == WagtailPage.id)
             .join(RaceClass, RaceClassResultGroup.race_class_id == RaceClass.id)
             .join(Driver, RaceResult.driver_id == Driver.id)
-            .filter(RaceResult.driver_id == driver_id, WagtailPage.live == True)
+            .filter(RaceResult.driver_id == driver_id, WagtailPage.live)
             .order_by(WagtailPage.first_published_at.desc())
             .limit(5)
             .all()
@@ -64,7 +71,7 @@ def get_feed(
     news_rows = (
         db.query(WagtailPage, ArticlePageDB)
         .join(ArticlePageDB, WagtailPage.id == ArticlePageDB.coderedpage_ptr_id)
-        .filter(WagtailPage.live == True, WagtailPage.content_type_id == ARTICLE_CT)
+        .filter(WagtailPage.live, WagtailPage.content_type_id == ARTICLE_CT)
         .order_by(WagtailPage.first_published_at.desc())
         .limit(10)
         .all()

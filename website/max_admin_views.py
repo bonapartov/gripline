@@ -8,9 +8,12 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from wagtail.models import Page
 
+from .max import MAX_TEXT_LIMIT
+from .max import get_max_message_overhead
+from .max import send_to_max
 from .models import ArticlePage
 from .social_tags import get_auto_tags_for_page
-from .max import MAX_TEXT_LIMIT, get_max_message_overhead, send_to_max
+
 
 DOUBLE_CLICK_GUARD_SECONDS = 10
 

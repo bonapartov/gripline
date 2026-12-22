@@ -14,7 +14,8 @@ class Command(BaseCommand):
 
     def handle(self, *args, dry_run=False, **options):
         from website.dashboard.jobs import record_job
-        from website.models import AppProSettings, AppTrialDevice
+        from website.models import AppProSettings
+        from website.models import AppTrialDevice
 
         months = AppProSettings.get().trial_retention_months
         old = AppTrialDevice.objects.filter(last_seen_at__lt=timezone.now() - timedelta(days=30 * months))

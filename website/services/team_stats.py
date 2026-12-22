@@ -18,11 +18,18 @@ _team_best_title): титулы не привязаны к команде в м�
 команду — это честный «у нас в составе есть чемpion», не приписывание
 чужого результата команде.
 """
-from django.db.models import Count, OuterRef, Subquery
+from django.db.models import Count
+from django.db.models import OuterRef
+from django.db.models import Subquery
 
-from website.models import AnalyticsSettings, EventOccurrence, RaceResult
-from website.services.highlights import fallback_highlights, is_finished, stability_highlight
-from website.views import _get_current_team_driver_ids, _get_driver_best_title
+from website.models import AnalyticsSettings
+from website.models import EventOccurrence
+from website.models import RaceResult
+from website.services.highlights import fallback_highlights
+from website.services.highlights import is_finished
+from website.services.highlights import stability_highlight
+from website.views import _get_current_team_driver_ids
+from website.views import _get_driver_best_title
 
 
 def team_roster(team, current_team_map=None):

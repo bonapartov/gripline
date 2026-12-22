@@ -1,7 +1,10 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy.orm import Session
 from database import get_db
 from models.race import RaceClass
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+
 
 router = APIRouter(prefix="/classes", tags=["classes"])
 

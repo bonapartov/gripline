@@ -11,8 +11,13 @@ class Command(BaseCommand):
     help = 'Resync missing Wagtail pages for championships and stages'
 
     def handle(self, *args, **options):
-        from organizers.models import Championship, Stage
-        from website.models import ChampionshipPage, StagePage, EventPage, EventOccurrence, RaceClassResultGroup, SeasonArchivePage
+        from organizers.models import Championship
+        from website.models import ChampionshipPage
+        from website.models import EventOccurrence
+        from website.models import EventPage
+        from website.models import RaceClassResultGroup
+        from website.models import SeasonArchivePage
+        from website.models import StagePage
 
         # Найти родительскую страницу для чемпионатов
         parent_page = (
@@ -85,7 +90,7 @@ class Command(BaseCommand):
                         sp.add_child(instance=ep)
                         ep.save_revision().publish()
                         EventOccurrence.objects.create(event=ep, start=stage.start_date, end=stage.end_date)
-                        group = RaceClassResultGroup.objects.create(page=ep, race_class=race_class)
+                        RaceClassResultGroup.objects.create(page=ep, race_class=race_class)
                         pass  # default_tyres is M2M — no single tyre auto-assignment
                         self.stdout.write(self.style.SUCCESS(f'      EventPage создан: {race_class.name}'))
                     continue
@@ -127,7 +132,7 @@ class Command(BaseCommand):
                         end=stage.end_date,
                     )
 
-                    group = RaceClassResultGroup.objects.create(page=ep, race_class=race_class)
+                    RaceClassResultGroup.objects.create(page=ep, race_class=race_class)
                     pass  # default_tyres is M2M — no single tyre auto-assignment
 
                     self.stdout.write(f'      EventPage: {race_class.name}')

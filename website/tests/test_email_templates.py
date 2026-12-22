@@ -2,7 +2,10 @@ from types import SimpleNamespace as NS
 
 from django.contrib.auth.models import User
 from django.core import mail
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import RequestFactory
+from django.test import TestCase
+from django.test import override_settings
+
 
 LOGO = 'website/images/email/gripline-logo.png'
 
@@ -56,8 +59,9 @@ class EmailTemplatesTests(TestCase):
         self.assertIn('Задать новый пароль', html)
 
     def test_claim_emails_escape_admin_comment(self):
-        from accounts.signals import (send_driver_claim_approved_email, send_driver_claim_pending_email,
-                                      send_driver_claim_rejected_email)
+        from accounts.signals import send_driver_claim_approved_email
+        from accounts.signals import send_driver_claim_pending_email
+        from accounts.signals import send_driver_claim_rejected_email
         send_driver_claim_pending_email(self.user, NS(driver=self.driver))
         send_driver_claim_approved_email(self.user, self.driver)
         send_driver_claim_rejected_email(self.user, NS(driver=self.driver, admin_comment='<b>нет</b> лицензии'))
@@ -85,7 +89,8 @@ class EmailTemplatesTests(TestCase):
         return NS(id=318, stage=stage, pilot=NS(full_name='Иван Смирнов'), submitted_by=self.user)
 
     def test_application_notices_all_kinds(self):
-        from applications.views import _NOTICES, _notify
+        from applications.views import _NOTICES
+        from applications.views import _notify
         doc = NS(name='Медицинская справка')
         for kind in _NOTICES:
             _notify(self._application(), kind, comment='<script>x</script>', document=doc)
@@ -176,10 +181,15 @@ class EmailLinksWorkTests(TestCase):
 
     def test_every_internal_link_resolves(self):
         from urllib.parse import urlparse
-        from django.urls import Resolver404, resolve
-        from accounts.signals import send_driver_claim_approved_email, send_driver_claim_pending_email
+
+        from django.urls import Resolver404
+        from django.urls import resolve
+
         from accounts.models import DriverClaim
-        from applications.views import _NOTICES, _notify
+        from accounts.signals import send_driver_claim_approved_email
+        from accounts.signals import send_driver_claim_pending_email
+        from applications.views import _NOTICES
+        from applications.views import _notify
         from teams.views import _send_team_invitation_email
 
         user = User.objects.create_user('ivan', 'ivan@example.ru', 'pass-12345')
@@ -236,8 +246,10 @@ class TemplateUrlNamesTests(TestCase):
         # 'teams:resend_verification' — просроченная ссылка подтверждения команды давала 500
         import re
         from pathlib import Path
+
         from django.conf import settings
-        from django.urls import NoReverseMatch, reverse
+        from django.urls import NoReverseMatch
+        from django.urls import reverse
 
         pattern = re.compile(r"{%\s*url\s+['\"]([\w:-]+)['\"]\s*%}")
         roots = ['templates', 'accounts/templates', 'teams/templates', 'organizers/templates',

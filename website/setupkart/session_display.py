@@ -8,6 +8,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
+
 PROFILE = Path(__file__).with_name('app_profile_common.json')
 COMPOSITE = {'pressure4', 'balance4', 'tyre_temps4'}
 SKIP = {'photo', 'computed'}

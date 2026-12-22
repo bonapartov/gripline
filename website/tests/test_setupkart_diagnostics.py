@@ -6,6 +6,7 @@ from django.core.cache import cache
 from website.feedback import notify
 from website.models import AppDiagnosticReport
 
+
 URL = '/api/setupkart/diagnostics/'
 
 

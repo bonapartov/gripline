@@ -3,18 +3,25 @@ from datetime import timedelta
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import TestCase
+from django.test import override_settings
 from django.utils import timezone
 
 from accounts.models import DriverClaim
-from applications.models import (
-    Application, ApplicationDocument, ApplicationOption, ChampionshipDocument, ChampionshipOption,
-    StageDocument, StageOption,
-)
+from applications.models import Application
+from applications.models import ApplicationDocument
+from applications.models import ApplicationOption
+from applications.models import ChampionshipDocument
+from applications.models import ChampionshipOption
+from applications.models import StageDocument
+from applications.models import StageOption
 from website.models import RaceClass
 
-from .models import Championship, OrganizerProfile, Stage
-from .views import _sync_championship_docs_to_stages, _sync_championship_opts_to_stages
+from .models import Championship
+from .models import OrganizerProfile
+from .models import Stage
+from .views import _sync_championship_docs_to_stages
+from .views import _sync_championship_opts_to_stages
 
 
 class OrganizerFixture(TestCase):
@@ -22,7 +29,9 @@ class OrganizerFixture(TestCase):
         # --no-migrations → дерева Wagtail нет, а шаблоны кабинета читают LayoutSettings сайта.
         from django.conf import settings
         from wagtail.coreutils import get_supported_content_language_variant
-        from wagtail.models import Locale, Page, Site
+        from wagtail.models import Locale
+        from wagtail.models import Page
+        from wagtail.models import Site
         Locale.objects.get_or_create(language_code=get_supported_content_language_variant(settings.LANGUAGE_CODE))
         Site.objects.create(hostname='testserver', root_page=Page.add_root(title='Root', slug='root'),
                             is_default_site=True)
@@ -307,7 +316,8 @@ class AdminCardsTests(OrganizerFixture):
         self.client.force_login(self.admin)
 
     def test_application_card_edits_all_registration_sections(self):
-        from applications.models import ApplicationPayment, ApplicationPilot, StageOption
+        from applications.models import ApplicationPayment
+        from applications.models import ApplicationPilot
         app = self.application(status='submitted', entry_fee_amount=1000)
         ApplicationPilot.objects.create(application=app, first_name='Иван', last_name='Петров')
         ApplicationPayment.objects.create(application=app, amount=1000)

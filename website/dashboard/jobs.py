@@ -9,6 +9,7 @@ from datetime import timedelta
 
 from django.utils import timezone
 
+
 HOUR = 3600
 # имя -> (подпись, через сколько секунд без успешного запуска считаем сбоем)
 JOBS = {

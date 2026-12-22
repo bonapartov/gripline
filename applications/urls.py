@@ -1,5 +1,8 @@
 from django.urls import path
-from . import views, wizard
+
+from . import views
+from . import wizard
+
 
 app_name = 'applications'
 

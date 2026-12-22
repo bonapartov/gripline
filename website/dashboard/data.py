@@ -5,9 +5,12 @@
 from datetime import timedelta
 
 from django.contrib.auth.models import User
-from django.db.models import Exists, OuterRef
-from django.urls import NoReverseMatch, reverse
+from django.db.models import Exists
+from django.db.models import OuterRef
+from django.urls import NoReverseMatch
+from django.urls import reverse
 from django.utils import timezone
+
 
 PERIODS = [('visit', 'С прошлого визита'), ('day', '24 часа'), ('week', '7 дней')]
 VISIT_GAP = timedelta(minutes=30)   # пауза, после которой заход считается новым визитом
@@ -54,12 +57,14 @@ def window_start(period, visit_since, now=None):
 
 def attention_items(now=None):
     """Очереди, которые ждут действия. level: fail (просрочено) | warn (ждёт) | ok (пусто)."""
+    from wagtail.models import Page
+
     from accounts.models import DriverClaim
     from applications.models import Application
     from teams.models import TeamClaim
-    from wagtail.models import Page
-    from website.models import DataRequest, Feedback
     from website.feedback.stats import OPEN_STATUSES
+    from website.models import DataRequest
+    from website.models import Feedback
 
     now = now or timezone.now()
     today = timezone.localdate(now)
@@ -107,11 +112,13 @@ def attention_items(now=None):
 # ---------- 2. Что нового ----------
 
 def news_since(since):
+    from wagtail.models import Page
+
     from accounts.models import DriverClaim
     from applications.models import Application
     from teams.models import TeamClaim
-    from wagtail.models import Page
-    from website.models import DataRequest, Feedback
+    from website.models import DataRequest
+    from website.models import Feedback
 
     rows = [
         ('Новых регистраций', User.objects.filter(date_joined__gte=since).count()),
@@ -128,8 +135,9 @@ def news_since(since):
 # ---------- 4. Рейтинг ----------
 
 def rating_block(now=None):
-    from wagtail.models import Page
-    from website.models import EventPage, RaceResult, UpdateLog
+    from website.models import EventPage
+    from website.models import RaceResult
+    from website.models import UpdateLog
 
     now = now or timezone.now()
     last = UpdateLog.objects.filter(status='success').first()
@@ -167,7 +175,10 @@ def rating_block(now=None):
 
 def site_summary():
     from wagtail.models import Page
-    from website.models import Driver, RaceResult, Team
+
+    from website.models import Driver
+    from website.models import RaceResult
+    from website.models import Team
 
     return [
         {'label': 'Пилотов', 'count': Driver.objects.count()},

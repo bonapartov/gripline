@@ -1,9 +1,14 @@
-from datetime import date, timedelta
+from datetime import date
+from datetime import timedelta
 
 import pytest
-from wagtail.models import Locale, Page, Site
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
 
-from website.models import AnalyticsSettings, Driver, RaceClass
+from website.models import AnalyticsSettings
+from website.models import Driver
+from website.models import RaceClass
 
 
 @pytest.mark.django_db
@@ -25,7 +30,7 @@ def test_public_rating_explains_unranked_without_changing_places(client):
 
     ranked = [driver(f'experienced-{i}', 3) for i in range(5)]
     rookie = driver('rookie', 2)
-    inactive = driver('inactive', 4, old=True)
+    driver('inactive', 4, old=True)
     outsider = driver('other-class', 2, race_class=other)
     response = client.get('/top/drivers/', {'class': klass.pk, 'highlight': rookie.slug})
     assert response.status_code == 200

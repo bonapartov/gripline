@@ -4,9 +4,11 @@ Driver/Team — не Wagtail Page: штатный Wagtail-sitemap (coderedcms.ur
 только из Page.objects.live() и их не видит. Подключены рядом с ним в mysite/urls.py.
 """
 from django.contrib.sitemaps import Sitemap
-from django.db.models import Max, Q
+from django.db.models import Max
+from django.db.models import Q
 
-from website.models import Driver, Team
+from website.models import Driver
+from website.models import Team
 from website.services.demo import without_demo
 
 

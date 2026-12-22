@@ -3,13 +3,15 @@
 Обучение модели PageRank для разных сущностей.
 """
 
-import pandas as pd
 import logging
-from typing import Dict, List, Optional
+from typing import Dict
 
-from analytics.pagerank.model import ModifiedPageRank
+import pandas as pd
+
 from analytics.core.data_loader import DataLoader
 from analytics.core.results import ranked_rows
+from analytics.pagerank.model import ModifiedPageRank
+
 
 logger = logging.getLogger(__name__)
 

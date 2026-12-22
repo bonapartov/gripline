@@ -10,7 +10,12 @@ load_rows() читает БД, остальное — чистые функци�
 import datetime
 import statistics
 from collections import defaultdict
-from .race_results import SESSIONS, published_results, result_datetime, valid_sessions
+
+from .race_results import SESSIONS
+from .race_results import published_results
+from .race_results import result_datetime
+from .race_results import valid_sessions
+
 
 SESSION_LABELS = {key: label for key, label, *_ in SESSIONS}
 LEADERS_LIMIT = 5

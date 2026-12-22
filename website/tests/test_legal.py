@@ -2,15 +2,19 @@
 from datetime import date
 
 import pytest
+from django.conf import settings
 from django.core import mail
 from django.core.cache import cache
 from django.core.management import call_command
-from django.core.management.base import CommandError
-from django.conf import settings
 from wagtail.coreutils import get_supported_content_language_variant
-from wagtail.models import Locale, Page, Site
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
 
-from website.models import DataRequest, WebPage, add_working_days
+from website.models import DataRequest
+from website.models import WebPage
+from website.models import add_working_days
+
 
 URL = '/legal/data-request/'
 VALID = {

@@ -1,11 +1,15 @@
-from fastapi import APIRouter, Depends, HTTPException
-from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy.orm import Session
-from pydantic import BaseModel
-from database import get_db
-from models.race import PushToken
 from auth.jwt import decode_token
+from database import get_db
+from fastapi.security import OAuth2PasswordBearer
 from jose import JWTError
+from models.race import PushToken
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from fastapi import APIRouter
+from fastapi import Depends
+from fastapi import HTTPException
+
 
 router = APIRouter(prefix="/push", tags=["push"])
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")

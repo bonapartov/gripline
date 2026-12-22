@@ -4,11 +4,16 @@
 Содержит метрики и функции сравнения.
 """
 
-import numpy as np
-import pandas as pd
-from sklearn.metrics import accuracy_score, log_loss, mean_absolute_error
-from typing import Dict, List, Tuple
 import logging
+from typing import Dict
+from typing import List
+from typing import Tuple
+
+import numpy as np
+from sklearn.metrics import accuracy_score
+from sklearn.metrics import log_loss
+from sklearn.metrics import mean_absolute_error
+
 
 logger = logging.getLogger(__name__)
 

@@ -18,6 +18,7 @@ from django.conf import settings
 
 from . import tg_sync
 
+
 logger = logging.getLogger('feedback')
 
 SEND_TIMEOUT = 8

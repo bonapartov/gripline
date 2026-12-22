@@ -1,18 +1,25 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth.decorators import login_required
+from django.conf import settings
 from django.contrib import messages
-from django.http import FileResponse, Http404, JsonResponse
+from django.contrib.auth.decorators import login_required
+from django.http import FileResponse
+from django.http import Http404
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
-from django.conf import settings
-
 from wagtailcache.cache import nocache_page
 
+from organizers.models import Stage
 from website.mail import send_templated_mail
 from website.services.balance_limits import ratelimit_post
-from organizers.models import Stage
-from . import health_consent, vault
-from .models import Application, ApplicationDocument, ApplicationPayment
+
+from . import health_consent
+from . import vault
+from .models import Application
+from .models import ApplicationDocument
+from .models import ApplicationPayment
 
 
 _NOTICES = {

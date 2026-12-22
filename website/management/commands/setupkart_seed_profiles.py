@@ -12,10 +12,15 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
-from django.core.management.base import BaseCommand, CommandError
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 from django.db import transaction
 
-from website.models import AppEngineField, AppEngineSparkPlug, AppParameter, Engine
+from website.models import AppEngineField
+from website.models import AppEngineSparkPlug
+from website.models import AppParameter
+from website.models import Engine
+
 
 SEED = Path(__file__).resolve().parents[2] / 'setupkart' / 'seed_engines.json'
 FAMILIES = ('rotax', 'iame', 'vortex', 'tm', 'honda', 'briggs')

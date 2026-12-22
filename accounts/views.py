@@ -1,32 +1,50 @@
-from django.shortcuts import render, redirect, get_object_or_404
+import json
+import logging
+
 from django.contrib import messages
-from django.contrib.auth import login, authenticate, logout
+from django.contrib.admin.views.decorators import staff_member_required
+from django.contrib.auth import authenticate
+from django.contrib.auth import login
+from django.contrib.auth import logout
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.tokens import default_token_generator
 from django.contrib.auth.models import User
-from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode, url_has_allowed_host_and_scheme
-from django.utils.encoding import force_bytes, force_str
-from django.conf import settings
-from django.db.models import Q
-from .forms import RegistrationForm, DriverProfileForm, SocialLinkFormSet
-from website.models import Driver
-from website.mail import send_templated_mail
-from website.services.balance_limits import ratelimit_post
-from .verification import (NEUTRAL_RESEND_MESSAGE, confirm_email, is_email_verified, mark_unverified,
-                           handle_existing_email, resend_verification_emails, user_from_token)
-from .models import DriverClaim, PilotDocument, SocialAuthSettings
-from wagtail.images.models import Image
+from django.contrib.auth.tokens import default_token_generator
 from django.db import transaction
-from django.utils import timezone
-from django.http import JsonResponse, FileResponse, HttpResponse
-from wagtailcache.cache import nocache_page
+from django.http import FileResponse
+from django.http import HttpResponse
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.urls import reverse
+from django.utils import timezone
+from django.utils.encoding import force_bytes
+from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.http import urlsafe_base64_encode
 from django.views.decorators.csrf import csrf_exempt
-from django.contrib.admin.views.decorators import staff_member_required
-import json
+from wagtail.images.models import Image
+from wagtailcache.cache import nocache_page
 
-import logging
+from website.mail import send_templated_mail
+from website.models import Driver
+from website.services.balance_limits import ratelimit_post
+
+from .forms import DriverProfileForm
+from .forms import RegistrationForm
+from .forms import SocialLinkFormSet
+from .models import DriverClaim
+from .models import PilotDocument
+from .models import SocialAuthSettings
+from .verification import NEUTRAL_RESEND_MESSAGE
+from .verification import confirm_email
+from .verification import handle_existing_email
+from .verification import is_email_verified
+from .verification import mark_unverified
+from .verification import resend_verification_emails
+from .verification import user_from_token
+
+
 logger = logging.getLogger(__name__)
 
 
@@ -99,7 +117,9 @@ def verify_email(request, uidb64, token):
     candidates = _pilot_candidates(user)
     if candidates.exists():
         if first_time:
-            from website.claim_notify import notify_admins_registration_without_claim
+            from website.claim_notify import (
+                notify_admins_registration_without_claim,
+            )
             transaction.on_commit(lambda: notify_admins_registration_without_claim(
                 user, user.first_name, user.last_name, profile.city, candidates.count()))
         messages.success(request, 'Email подтверждён! Теперь выберите своего пилота.')
@@ -209,7 +229,10 @@ def login_view(request):
 
 def _documents_context(request):
     """Контекст блока «Мои документы» (accounts/_documents_card.html)."""
-    from applications import document_kinds, health_consent, reminders
+    from applications import document_kinds
+    from applications import health_consent
+    from applications import reminders
+
     from . import telegram_link
     profile = getattr(request.user, 'profile', None)
     return {
@@ -280,9 +303,9 @@ def profile(request):
                 form = DriverProfileForm(instance=driver, profile=profile)
                 formset = SocialLinkFormSet(instance=driver)
 
-            from teams.models import TeamInvitation
-            from organizers.models import Stage as OrgStage
             from applications.models import Application
+            from organizers.models import Stage as OrgStage
+            from teams.models import TeamInvitation
             pending_invitations = TeamInvitation.objects.filter(
                 driver=driver, status='pending'
             ).select_related('team', 'race_class')
@@ -375,7 +398,10 @@ def process_claim_api(request):
     return JsonResponse({'success': False, 'error': 'Method not allowed'})
 
 
-from website.models import Ad, AdResponse, AdFavorite
+from website.models import Ad
+from website.models import AdFavorite
+from website.models import AdResponse
+
 
 @login_required
 def my_responses(request):
@@ -423,7 +449,8 @@ def upload_pilot_document(request):
     if not profile:
         return JsonResponse({'error': 'Профиль не найден'}, status=404)
 
-    from applications import document_kinds, vault
+    from applications import document_kinds
+    from applications import vault
     kind = request.POST.get('kind') or document_kinds.OTHER
     if kind not in dict(document_kinds.VAULT_CHOICES):
         return JsonResponse({'error': 'Неизвестный тип документа'}, status=400)
@@ -554,8 +581,8 @@ def telegram_disconnect(request):
 # ─── Яндекс OAuth ────────────────────────────────────────────────────────────
 
 def _redirect_by_role(user, request=None):
-    from teams.models import TeamManager, TeamClaim
-    from organizers.models import OrganizerProfile as OrgProfile
+    from teams.models import TeamClaim
+    from teams.models import TeamManager
 
     org = getattr(user, 'organizer_profile', None)
     has_organizer_active = org is not None and org.status == 'active'
@@ -675,7 +702,8 @@ def vk_id_widget_complete(request):
         if value:
             request.session[field] = value
 
-    from social_django.utils import load_strategy, load_backend
+    from social_django.utils import load_backend
+    from social_django.utils import load_strategy
     strategy = load_strategy(request)
     backend = load_backend(strategy, 'vk-id', redirect_uri=None)
 
@@ -717,6 +745,7 @@ def yandex_search_drivers(request):
     if len(q) < 2:
         return JsonResponse({'results': []})
     from django.db.models import Q as DQ
+
     from website.services.demo import without_demo
     drivers = without_demo(Driver.objects.filter(
         DQ(first_name__icontains=q) | DQ(last_name__icontains=q)
@@ -831,7 +860,8 @@ def yandex_pilot_onboarding(request):
 
 @login_required
 def yandex_team_onboarding(request):
-    from teams.models import TeamClaim as _TC, TeamManager as _TM
+    from teams.models import TeamClaim as _TC
+    from teams.models import TeamManager as _TM
     has_claim = _TC.objects.filter(user=request.user).exists()
     if not request.session.get('yandex_onboarding') and has_claim:
         return redirect('teams:dashboard')
@@ -839,8 +869,9 @@ def yandex_team_onboarding(request):
     # Auto-create team from name entered in choose-role modal before OAuth
     preselected_team_name = request.session.pop('yandex_preselected_team_name', None)
     if preselected_team_name and request.method == 'GET':
+        from teams.models import TeamClaim as TC
+        from teams.models import TeamManager as TM
         from website.models import Team as WebTeam
-        from teams.models import TeamClaim as TC, TeamManager as TM
         # Команду и менеджера создаст сигнал при подтверждении заявки админом (teams/signals.py)
         TC.objects.create(
             user=request.user,
@@ -875,8 +906,9 @@ def yandex_team_onboarding(request):
             pass
 
     if request.method == 'POST':
+        from teams.models import TeamClaim as TC
+        from teams.models import TeamManager as TM
         from website.models import Team as WebTeam
-        from teams.models import TeamClaim as TC, TeamManager as TM
         action = request.POST.get('action')
 
         if action == 'select':

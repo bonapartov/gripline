@@ -1,6 +1,9 @@
 from django.urls import path
 
-from . import api, auth, sync
+from . import api
+from . import auth
+from . import sync
+
 
 urlpatterns = [
     path('config/', api.config, name='setupkart_api_config'),

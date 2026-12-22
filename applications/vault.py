@@ -19,7 +19,8 @@ import os
 from django.core.files.base import ContentFile
 from django.utils import timezone
 
-from . import document_kinds, health_consent
+from . import document_kinds
+from . import health_consent
 
 
 def vault_profile(application):

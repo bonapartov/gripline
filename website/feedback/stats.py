@@ -10,12 +10,16 @@
 import statistics
 from datetime import timedelta
 
-from django.db.models import Count, Min, Q
+from django.db.models import Count
+from django.db.models import Min
+from django.db.models import Q
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 
 from website.models import Feedback
+
 from . import sources
+
 
 PERIODS = [(7, '7 дней'), (30, '30 дней'), (90, '90 дней'), (365, 'Год'), (0, 'Всё время')]
 DEFAULT_PERIOD = 30

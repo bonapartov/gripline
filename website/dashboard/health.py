@@ -7,14 +7,17 @@ import glob
 import os
 import shutil
 import time
-from datetime import datetime, timedelta
+from datetime import datetime
+from datetime import timedelta
 from urllib.parse import urlparse
 
 from django.conf import settings
 from django.core.cache import cache
 from django.utils import timezone
 
-from .jobs import human_age, job_checks
+from .jobs import human_age
+from .jobs import job_checks
+
 
 LEVEL_ORDER = {'ok': 0, 'unknown': 1, 'warn': 2, 'fail': 3}
 LEVEL_ICON = {'ok': '✅', 'unknown': '⚪', 'warn': '⚠️', 'fail': '🔴'}
@@ -105,7 +108,8 @@ def _telegram_via_proxy(proxy_url):
 
 
 def check_proxy():
-    from website.models import FeedbackBotSettings, VpnSettings
+    from website.models import FeedbackBotSettings
+    from website.models import VpnSettings
     if not FeedbackBotSettings.get().use_vpn:
         return ('Прокси для Telegram', 'unknown', 'не используется')
     url = VpnSettings.get().effective_url()

@@ -1,4 +1,5 @@
-from django.test import Client, SimpleTestCase
+from django.test import Client
+from django.test import SimpleTestCase
 
 from mysite.security import build_csp_header_value
 

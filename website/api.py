@@ -3,17 +3,23 @@ from collections import defaultdict
 
 from django.conf import settings
 from django.core.cache import cache
-from django.db.models import F, Window
+from django.db.models import F
+from django.db.models import Window
 from django.db.models.functions import RowNumber
-from django.http import HttpResponse, JsonResponse
+from django.http import HttpResponse
+from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET
 
-from .models import (
-    ChampionshipPage, Track, RaceResult, CompetitionType,
-    StagePage, EventPage, RaceClassResultGroup, RaceClass,
-)
 from organizers.models import Stage as OrgStage
+
+from .models import ChampionshipPage
+from .models import EventPage
+from .models import RaceClass
+from .models import RaceClassResultGroup
+from .models import RaceResult
+from .models import StagePage
+from .models import Track
 
 
 PULSE_CACHE_KEY = 'pulse:v1:{}'
@@ -345,7 +351,6 @@ def _build_pulse_payload(year):
     champ_map = {c.id: c for c in list(all_champs)}
     stage_groups = []
     for cid in ordered_champ_ids:
-        group_stages = stages_by_champ[cid]
         champ_page = champ_map.get(cid)
         if not champ_page:
             continue

@@ -1,10 +1,16 @@
 """Рекорды трасс для приложения SetupKart: пересчёт хранит результат-рекорд, tracks/ отдаёт подробности."""
 import pytest
-from django.utils import timezone
 from django.core.management import call_command
+from django.utils import timezone
 from wagtail.models import Page
 
-from website.models import Chassis, Driver, EventPage, RaceClass, RaceClassResultGroup, RaceResult, Track
+from website.models import Chassis
+from website.models import Driver
+from website.models import EventPage
+from website.models import RaceClass
+from website.models import RaceClassResultGroup
+from website.models import RaceResult
+from website.models import Track
 from website.setupkart.api import tracks_payload
 
 

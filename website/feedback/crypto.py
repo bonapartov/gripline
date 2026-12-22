@@ -5,7 +5,8 @@
 БД шифртекстом (FeedbackBotSettings.bot_token_encrypted), расшифровывается
 в момент использования и нигде не логируется.
 """
-from cryptography.fernet import Fernet, InvalidToken
+from cryptography.fernet import Fernet
+from cryptography.fernet import InvalidToken
 from django.conf import settings
 
 

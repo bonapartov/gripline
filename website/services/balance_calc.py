@@ -9,9 +9,12 @@
 
 Все веса — Decimal (поля модели DecimalField, шаг 0.1 кг).
 """
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP
+from decimal import Decimal
 
-from website.models import BalanceDiagnosticRule, BalanceThreshold
+from website.models import BalanceDiagnosticRule
+from website.models import BalanceThreshold
+
 
 CORNER_LABELS = {
     "lf": "левый перед",

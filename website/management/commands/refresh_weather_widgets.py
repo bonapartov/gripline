@@ -24,8 +24,10 @@ class Command(BaseCommand):
             self.stdout.write(info['message'])
 
     def _targets(self):
-        from website.models import RaceClassResultGroup, StagePage
-        from website.weather_utils import group_weather_target, stage_weather_target
+        from website.models import RaceClassResultGroup
+        from website.models import StagePage
+        from website.weather_utils import group_weather_target
+        from website.weather_utils import stage_weather_target
         for stage in StagePage.objects.live().select_related('track'):
             t = stage_weather_target(stage)
             if t:
@@ -39,7 +41,8 @@ class Command(BaseCommand):
 
     def _run(self, force):
         from website.models import WeatherWidgetSnapshot
-        from website.weather_utils import fetch_weather_widget, weather_category
+        from website.weather_utils import fetch_weather_widget
+        from website.weather_utils import weather_category
 
         today = timezone.localdate()
         existing = {(s.namespace, s.object_id, s.target_date): s for s in WeatherWidgetSnapshot.objects.all()}

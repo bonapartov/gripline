@@ -1,6 +1,9 @@
 from django.urls import path
-from . import views
+
 from website.setupkart import session_views
+
+from . import views
+
 
 app_name = 'accounts'
 

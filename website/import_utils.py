@@ -1,14 +1,24 @@
 import csv
 import io
-from decimal import Decimal, InvalidOperation
 import math
+from decimal import Decimal
+from decimal import InvalidOperation
+
 from django import forms
-from django.shortcuts import render, redirect
 from django.contrib import messages
 from django.http import JsonResponse
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.views.decorators.http import require_POST
-from .models import Driver, Team, RaceResult, Chassis, LapPosition
-from .services.driver_names import clean_name, find_drivers_by_name
+
+from .models import Chassis
+from .models import Driver
+from .models import LapPosition
+from .models import RaceResult
+from .models import Team
+from .services.driver_names import clean_name
+from .services.driver_names import find_drivers_by_name
+
 
 SESSION_CONFIGS = {
     'combined': {

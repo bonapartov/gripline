@@ -13,6 +13,7 @@ from django.core.cache import cache
 
 from website.feedback import sources
 
+
 register = template.Library()
 
 CACHE_KEY = 'feedback_widget_config_v2'
@@ -24,7 +25,9 @@ def _config():
     cached = cache.get(CACHE_KEY)
     if cached is not None:
         return cached or None
-    from website.models import FeedbackBotSettings, FeedbackCategory, FeedbackStep
+    from website.models import FeedbackBotSettings
+    from website.models import FeedbackCategory
+    from website.models import FeedbackStep
     cfg = FeedbackBotSettings.get()
     value = {}
     if cfg.is_enabled and cfg.bot_username.strip():
@@ -52,7 +55,11 @@ def _page_object(context):
 
     Вьюха без Wagtail-страницы может явно задать источник в контексте:
     feedback_source=('rating', <pk>) — так страница рейтинга передаёт выбранный класс."""
-    from website.models import ChampionshipPage, Driver, EventPage, StagePage, Track
+    from website.models import ChampionshipPage
+    from website.models import Driver
+    from website.models import EventPage
+    from website.models import StagePage
+    from website.models import Track
     explicit = context.get('feedback_source')
     if explicit and explicit[0] in sources.KIND_TO_LETTER and explicit[1]:
         return explicit

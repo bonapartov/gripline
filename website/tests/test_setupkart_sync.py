@@ -8,8 +8,16 @@ from django.core.cache import cache
 from django.utils import timezone
 
 from teams.models import TeamManager
-from website.models import AppDeviceToken, AppSyncRecord, AppSyncRecordVersion, Driver, Team, TeamMembership, Track
-from website.setupkart.auth import TOKEN_PREFIX, _hash
+from website.models import AppDeviceToken
+from website.models import AppSyncRecord
+from website.models import AppSyncRecordVersion
+from website.models import Driver
+from website.models import Team
+from website.models import TeamMembership
+from website.models import Track
+from website.setupkart.auth import TOKEN_PREFIX
+from website.setupkart.auth import _hash
+
 
 PUSH = '/api/setupkart/sync/push/'
 PULL = '/api/setupkart/sync/pull/'
@@ -21,7 +29,9 @@ def env(db, settings):
     settings.WAGTAIL_CACHE = False
     from django.conf import settings as dj
     from wagtail.coreutils import get_supported_content_language_variant
-    from wagtail.models import Locale, Page, Site
+    from wagtail.models import Locale
+    from wagtail.models import Page
+    from wagtail.models import Site
     Locale.objects.get_or_create(language_code=get_supported_content_language_variant(dj.LANGUAGE_CODE))
     Site.objects.create(hostname='testserver', root_page=Page.add_root(title='Root', slug='root'), is_default_site=True)
 
@@ -395,9 +405,15 @@ def test_stranger_cannot_open_or_change(client):
 def _event_with_result(driver, track, day, position=3, best=59800):
     """Этап на трассе [track] в день [day] с результатом пилота в протоколе."""
     import datetime
+
     from django.utils import timezone as tz
     from wagtail.models import Page
-    from website.models import EventOccurrence, EventPage, RaceClass, RaceClassResultGroup, RaceResult
+
+    from website.models import EventOccurrence
+    from website.models import EventPage
+    from website.models import RaceClass
+    from website.models import RaceClassResultGroup
+    from website.models import RaceResult
     root = Page.objects.get(depth=1)
     event = root.add_child(instance=EventPage(title='1 этап', slug='stage-1', track=track))
     start = tz.make_aware(datetime.datetime.combine(day, datetime.time(9)))
@@ -450,8 +466,9 @@ def test_analytics_and_compare_pages(client):
 
 
 def test_public_trainings_only_when_pilot_allows():
-    from website.setupkart.public import training_sessions
     from django.test import Client
+
+    from website.setupkart.public import training_sessions
     client = Client()
     pilot, driver, manager = _team_setup()
     push(client, token_for(pilot), sessions=[session_row('own', driver_id=driver.pk)])
@@ -468,6 +485,7 @@ def test_public_trainings_only_when_pilot_allows():
 def test_trainings_never_reach_rating_data():
     """Рейтинг считается только по протоколам: загрузчик аналитики не знает о сессиях приложения."""
     import inspect
+
     from analytics.core import data_loader
     src = inspect.getsource(data_loader)
     assert 'AppSyncRecord' not in src and 'app_sessions' not in src

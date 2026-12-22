@@ -3,7 +3,8 @@ import sys
 
 from django.core import mail
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import TestCase
+from django.test import override_settings
 
 from website.log import ThrottledAdminEmailHandler
 from website.models import MailSettings

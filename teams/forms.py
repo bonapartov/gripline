@@ -1,8 +1,13 @@
+
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from website.models import Team, TeamStaff, TeamSocialLink, TeamStaffSocialLink
-import uuid
+
+from website.models import Team
+from website.models import TeamSocialLink
+from website.models import TeamStaff
+from website.models import TeamStaffSocialLink
+
 
 class TeamRegistrationForm(UserCreationForm):
     email = forms.EmailField(required=True, label="Email")

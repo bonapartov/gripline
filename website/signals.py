@@ -1,9 +1,12 @@
-from django.db.models.signals import post_delete, post_save
-from django.dispatch import receiver
 import logging
+
+from django.db.models.signals import post_delete
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django.utils import timezone
 
-from .models import RaceResult, TeamMembership
+from .models import RaceResult
+from .models import TeamMembership
 
 
 logger = logging.getLogger(__name__)
@@ -69,7 +72,8 @@ def _clear_page_cache(**kwargs):
 
 
 def _connect_footer_cache_signals():
-    from coderedcms.models import Footer, FooterOrderable
+    from coderedcms.models import Footer
+    from coderedcms.models import FooterOrderable
     from django.db.models.signals import post_delete
     for model in (Footer, FooterOrderable):
         post_save.connect(_clear_page_cache, sender=model, dispatch_uid=f'footer_cache_save_{model.__name__}')
@@ -85,6 +89,7 @@ def _purge_track_page(sender, instance, **kwargs):
     if not instance.slug:
         return
     import re
+
     from wagtailcache.cache import clear_cache
     try:
         clear_cache([r'^https?://[^/]+' + re.escape(instance.get_absolute_url()) + r'.*$'])
@@ -102,7 +107,8 @@ def _purge_all_track_pages(sender, **kwargs):
 
 
 def _connect_track_cache_signal():
-    from .models import Track, TrackPageSettings
+    from .models import Track
+    from .models import TrackPageSettings
     post_save.connect(_purge_track_page, sender=Track, dispatch_uid='purge_track_page')
     post_save.connect(_purge_all_track_pages, sender=TrackPageSettings, dispatch_uid='purge_all_track_pages')
 
@@ -124,6 +130,7 @@ def _clear_pulse_cache(**kwargs):
 
 def _connect_pulse_cache_signal():
     from django.db.models.signals import post_delete
+
     from organizers.models import Stage as OrgStage
     post_save.connect(_clear_pulse_cache, sender=OrgStage, dispatch_uid='pulse_cache_orgstage_save')
     post_delete.connect(_clear_pulse_cache, sender=OrgStage, dispatch_uid='pulse_cache_orgstage_del')

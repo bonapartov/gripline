@@ -1,7 +1,10 @@
 from django.db import transaction
-from django.db.models.signals import post_save, pre_save
+from django.db.models.signals import post_save
+from django.db.models.signals import pre_save
 from django.dispatch import receiver
-from .models import TeamClaim, TeamManager
+
+from .models import TeamClaim
+from .models import TeamManager
 
 
 @receiver(pre_save, sender=TeamClaim)
@@ -48,8 +51,9 @@ def create_team_manager_on_approval(sender, instance, created=False, **kwargs):
 @receiver(post_save, sender=TeamClaim)
 def notify_on_team_claim_save(sender, instance, created, **kwargs):
     """Админу — о новой заявке; менеджеру — о приёме, подтверждении и отказе."""
-    from accounts.signals import (send_team_claim_approved_email, send_team_claim_pending_email,
-                                  send_team_claim_rejected_email)
+    from accounts.signals import send_team_claim_approved_email
+    from accounts.signals import send_team_claim_pending_email
+    from accounts.signals import send_team_claim_rejected_email
 
     if created:
         if instance.status == 'pending':

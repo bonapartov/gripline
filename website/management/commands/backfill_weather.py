@@ -10,6 +10,7 @@
 """
 
 from django.core.management.base import BaseCommand
+
 from website.dashboard.jobs import record_job
 from website.models import RaceClassResultGroup
 from website.weather_utils import fetch_weather_data

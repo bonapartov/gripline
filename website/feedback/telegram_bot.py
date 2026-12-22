@@ -18,17 +18,28 @@ import time
 from dataclasses import dataclass
 from typing import Optional
 
-from aiogram import Dispatcher, F, Router
-from aiogram.filters import Command, CommandObject, CommandStart
-from aiogram.types import CallbackQuery, Message, ReactionTypeEmoji
+from aiogram import Dispatcher
+from aiogram import F
+from aiogram import Router
+from aiogram.filters import Command
+from aiogram.filters import CommandObject
+from aiogram.filters import CommandStart
+from aiogram.types import CallbackQuery
+from aiogram.types import Message
+from aiogram.types import ReactionTypeEmoji
 from django.utils import timezone
 
 from accounts import telegram_link
-from website.feedback import service, sources
+from website.feedback import service
+from website.feedback import sources
 from website.feedback.channels.base import DeliveryError
+from website.feedback.channels.telegram import TelegramAdapter
+from website.feedback.channels.telegram import build_bot
 from website.feedback.db import run_sync
-from website.feedback.channels.telegram import TelegramAdapter, build_bot
-from website.models import Feedback, FeedbackBotSettings, FeedbackStep
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+from website.models import FeedbackStep
+
 
 logger = logging.getLogger('feedback')
 
@@ -112,7 +123,8 @@ class FeedbackTelegramBot:
 
     async def _present(self, user, outcome):
         """Показать пользователю результат шага сценария."""
-        T = lambda key, **v: run_sync(service.text, key, **v)
+        def T(key, **v):
+            return run_sync(service.text, key, **v)
         kind, step = outcome.kind, outcome.step
         if kind == 'ask':
             await self._ask(user, step)
@@ -137,7 +149,8 @@ class FeedbackTelegramBot:
             await self._notify_admin(outcome.feedback)
 
     async def _ask(self, user, step):
-        T = lambda key: run_sync(service.text, key)
+        def T(key):
+            return run_sync(service.text, key)
         rows = []
         if step.type == FeedbackStep.TYPE_ATTACHMENT:
             rows.append([(await T('btn_done'), 'done')])
@@ -216,7 +229,8 @@ class FeedbackTelegramBot:
             user = await self._user(message.from_user)
             if user.is_banned:
                 return
-            T = lambda key: run_sync(service.text, key)
+            def T(key):
+                return run_sync(service.text, key)
             rows = [[(await T('btn_forget_yes'), 'forget:yes'), (await T('btn_forget_no'), 'forget:no')]]
             await self.adapter.send_message(user, await T('forget_confirm'), rows)
 

@@ -3,8 +3,9 @@
 Запуск: python3 manage.py create_test_users
 """
 from django.conf import settings
-from django.core.management.base import BaseCommand, CommandError
 from django.contrib.auth.models import User
+from django.core.management.base import BaseCommand
+from django.core.management.base import CommandError
 
 
 class Command(BaseCommand):
@@ -27,7 +28,8 @@ class Command(BaseCommand):
         self._create_team()
 
     def _create_pilot(self):
-        from accounts.models import UserProfile, DriverClaim
+        from accounts.models import DriverClaim
+        from accounts.models import UserProfile
         from website.models import Driver
 
         email = 'test_pilot@gripline.test'
@@ -88,7 +90,7 @@ class Command(BaseCommand):
             ))
         else:
             self.stdout.write(self.style.WARNING(
-                f'  Пилот test_pilot уже существует — профиль и claim обновлены'
+                '  Пилот test_pilot уже существует — профиль и claim обновлены'
             ))
 
     def _create_team(self):

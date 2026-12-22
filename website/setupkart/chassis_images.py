@@ -11,13 +11,17 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.http import HttpResponseForbidden
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.views.decorators.http import require_POST
 from PIL import Image as PILImage
 from wagtail.images import get_image_model
 from wagtail.models import Collection
 
-from website.models import AppChassisImage, RaceClass
+from website.models import AppChassisImage
+from website.models import RaceClass
+
 
 PERM = 'website.change_appparameter'
 MAX_UPLOAD = 8 * 1024 * 1024

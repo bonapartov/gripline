@@ -3,13 +3,15 @@
 (медиа-кит пилота) — то же самое, владение проверяется через TeamManager
 вместо UserProfile.driver.
 """
-from django.http import HttpResponse, HttpResponseForbidden
+from django.http import HttpResponse
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404
 from wagtail.models import Site
 from wagtailcache.cache import nocache_page
 
 from website.models import Team
-from website.services.pdf import MediakitTimeoutError, render_team_mediakit_pdf
+from website.services.pdf import MediakitTimeoutError
+from website.services.pdf import render_team_mediakit_pdf
 from website.services.team_mediakit import build_mediakit_context
 
 

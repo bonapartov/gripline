@@ -10,7 +10,9 @@ wagtailseo/meta.html выводит теги только для Wagtail-стр�
 перечисление фактов уходит в description, и только того, что есть на странице.
 """
 
-from website.schema import _absolute_image_url, _absolute_url
+from website.schema import _absolute_image_url
+from website.schema import _absolute_url
+
 
 BRAND = "Gripline"
 
@@ -241,7 +243,8 @@ def stage_page_description(page):
 
 
 def championship_page_description(page):
-    from website.models import RaceClass, StagePage
+    from website.models import RaceClass
+    from website.models import StagePage
 
     stages = StagePage.objects.child_of(page).live()
     parts = [f"{page.title} — соревнования по картингу."]

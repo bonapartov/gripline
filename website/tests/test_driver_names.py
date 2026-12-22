@@ -2,7 +2,9 @@ from django.test import TestCase
 
 from website.import_utils import find_drivers
 from website.models import Driver
-from website.services.driver_names import clean_name, find_drivers_by_name, name_key
+from website.services.driver_names import clean_name
+from website.services.driver_names import find_drivers_by_name
+from website.services.driver_names import name_key
 
 
 # «Ленcкий» с латинской «c» (как в протоколе РАФ) — собираем явно, чтобы тест не зависел от кодировки файла

@@ -1,14 +1,21 @@
 import shutil
 import tempfile
+from datetime import timedelta
 
 from django.contrib.auth.models import User
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase, override_settings
+from django.test import TestCase
+from django.test import override_settings
 from django.utils import timezone
-from datetime import timedelta
 
-from organizers.models import Championship, OrganizerProfile, Stage
-from .models import Application, ApplicationDocument, ApplicationPayment, StageDocument
+from organizers.models import Championship
+from organizers.models import OrganizerProfile
+from organizers.models import Stage
+
+from .models import Application
+from .models import ApplicationDocument
+from .models import ApplicationPayment
+from .models import StageDocument
 
 
 class ApplicationFileAccessTests(TestCase):

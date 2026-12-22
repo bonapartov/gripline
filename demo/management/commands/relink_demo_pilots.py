@@ -14,6 +14,7 @@ DriverClaim.driver / UserProfile.driver — SET_NULL, поэтому заявк�
 """
 from django.core.management.base import BaseCommand
 
+
 SLOT_COUNT = 10
 
 
@@ -21,9 +22,13 @@ class Command(BaseCommand):
     help = 'Пересоздаёт карточки демо-пилотов и привязывает к ним заявки/профили (идемпотентно)'
 
     def handle(self, *args, **options):
-        from accounts.models import DriverClaim, UserProfile
         from django.contrib.auth.models import User
-        from demo.management.commands.setup_demo_accounts import Command as SetupCommand
+
+        from accounts.models import DriverClaim
+        from accounts.models import UserProfile
+        from demo.management.commands.setup_demo_accounts import (
+            Command as SetupCommand,
+        )
 
         helper = SetupCommand()
         fixed = 0

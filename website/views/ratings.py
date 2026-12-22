@@ -1,37 +1,26 @@
 """Расчёт рейтинга пилотов: сглаживание, места, статистика и рекорды."""
 
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
-from website.models import Ad, AdCategory, AdResponse
+from django.db.models import Avg
+from django.db.models import Count
+from django.db.models import OuterRef
 from django.db.models import Q
-from django.contrib import messages
-from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import path
-from wagtail.snippets.views.snippets import SnippetViewSet
-from website.models import (
-    Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
-    Tyre, Engine,
-)
-from django.utils.timezone import now
+from django.db.models import Subquery
+from django.shortcuts import render
+from django.utils import timezone
+
 # Определение текущего сайта нужно для Header/Footer.
 from wagtail.models import Site
-from django.db.models import F, OuterRef, Subquery, Avg
-from website.models import EventOccurrence
-from django.db import models
-from django.utils import timezone
-import zoneinfo
-from website.models import AnalyticsMetadata, AnalyticsSettings
-from datetime import timedelta
-from django.db.models import Max
-from website.models import TeamStaff, TeamStaffMembership
-from django.http import JsonResponse
-from django.db.models import Count
 
+from website.models import AnalyticsSettings
+from website.models import Driver
+from website.models import EventOccurrence
+from website.models import RaceClass
+from website.models import RaceResult
+from website.models import Track
 
 
 def get_chassis_stats(chassis, class_id=None):
     """Вспомогательная функция для получения статистики шасси с фильтром по классу"""
-    from django.db.models import Q
 
     # Базовый queryset
     results = RaceResult.objects.filter(chassis_new=chassis)
@@ -67,7 +56,6 @@ def _compute_form_trend(driver_id, class_id, window=None):
     N берётся из AnalyticsSettings.trend_window.
     """
     from django.db.models import Count
-    from website.models import AnalyticsSettings
 
     if window is None:
         window = AnalyticsSettings.get().trend_window
@@ -205,7 +193,6 @@ def _class_ranking_entries(class_id, all_drivers, keep_driver_id=None):
     и местом, которое занял бы; места остальных от этого не меняются.
     """
     import json
-    from website.models import AnalyticsSettings
 
     class_id_str = str(class_id)
     settings = AnalyticsSettings.get()
@@ -408,7 +395,6 @@ def _career_stat_percentiles(driver, total_starts, wins, podiums, poles, finishe
     тайлы просто не покажут подпись (сами счётчики при этом видны всегда).
     DNF ratio — обратное направление: меньше значит лучше.
     """
-    from website.models import AnalyticsSettings
 
     threshold = AnalyticsSettings.get().min_races_per_class
     if total_starts < threshold:
@@ -456,8 +442,10 @@ def _get_driver_class_ratings(driver):
     rank, total, normalized BT score (0-100), form trend, gaps to neighbours.
     Uses same Bayesian smoothing (AnalyticsSettings.bayes_c) as top_drivers_view.
     """
-    import json, statistics as _stats
-    from datetime import datetime, timezone as dt_timezone
+    import json
+    import statistics as _stats
+    from datetime import datetime
+    from datetime import timezone as dt_timezone
 
     rbc = driver.rating_by_class or {}
     if isinstance(rbc, str):
@@ -516,8 +504,10 @@ def _get_driver_class_ratings(driver):
         for r in all_class_results:
             d = class_driver_stats.setdefault(r['driver_id'], {'starts': 0, 'wins': 0, 'podiums': 0})
             d['starts'] += 1
-            if r['position'] == 1: d['wins'] += 1
-            if r['position'] <= 3: d['podiums'] += 1
+            if r['position'] == 1:
+                d['wins'] += 1
+            if r['position'] <= 3:
+                d['podiums'] += 1
         win_pcts_all = [s['wins']/s['starts']*100 for s in class_driver_stats.values() if s['starts'] >= 3]
         podium_pcts_all = [s['podiums']/s['starts']*100 for s in class_driver_stats.values() if s['starts'] >= 3]
         median_win_pct = round(_stats.median(win_pcts_all), 1) if win_pcts_all else 0
@@ -624,7 +614,8 @@ def _compute_all_track_records():
     """
     from collections import defaultdict
 
-    from website.services.race_results import published_results, result_datetime
+    from website.services.race_results import published_results
+    from website.services.race_results import result_datetime
     all_results = published_results().select_related(
         'driver', 'group__race_class', 'group__page'
     ).prefetch_related('group__page__occurrences')
@@ -685,7 +676,6 @@ def _compute_driver_track_records_live(driver):
     для _get_driver_track_records(), пока команда update_track_records ни разу
     не запускалась (Track.records_cache везде пуст) — тяжёлая версия, считает
     всё вживую на каждый вызов."""
-    from website.models import Driver
 
     all_records = _compute_all_track_records()
     current_year = timezone.now().year
@@ -855,12 +845,13 @@ def top_drivers_view(request):
     Страница с топ-пилотами (главный рейтинг — Bradley-Terry с байесовским сглаживанием).
     """
     import json
-    import statistics
-    from datetime import date, timedelta
 
     current_site = Site.find_for_request(request)
 
-    from website.models import Driver, RaceClass, RaceResult, AnalyticsSettings
+    from website.models import AnalyticsSettings
+    from website.models import Driver
+    from website.models import RaceClass
+    from website.models import RaceResult
 
     all_classes = [
         c for c in RaceClass.objects.for_site()

@@ -6,11 +6,13 @@ from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
 from django.http import HttpResponse
-from django.template import Context, Template
+from django.template import Context
+from django.template import Template
 
 from accounts.models import DriverClaim
 from teams.models import TeamClaim
-from website.models import Driver, Team
+from website.models import Driver
+from website.models import Team
 
 
 @pytest.fixture(autouse=True)
@@ -146,7 +148,6 @@ def test_register_mail_failure_does_not_leak_exception_text(client, monkeypatch)
     def boom(*a, **kw):
         raise OSError('smtp.secret.internal:587 refused')
     monkeypatch.setattr('teams.views.send_team_verification_email', boom)
-    captured = {}
     monkeypatch.setattr('teams.views.render', lambda request, template, ctx=None, **kw: HttpResponse(template))
     from django.contrib.messages import get_messages
     r = client.post('/teams/register/', {'email': 'boss@example.ru', 'team_name': 'X',

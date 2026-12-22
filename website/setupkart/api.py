@@ -19,15 +19,22 @@ from django.http import JsonResponse
 from django.utils import timezone
 from django.utils.dateparse import parse_datetime
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_POST
 from wagtailcache.cache import nocache_page
 
 from mysite.security import get_client_ip
-from website.models import (
-    APP_ENGINE_FIELD_CHOICES, APP_PARAMETER_CHOICES, AppProSettings, AppSuggestion, AppSyncSettings, AppTrialDevice,
-    Engine, Track,
-)
+from website.models import APP_ENGINE_FIELD_CHOICES
+from website.models import APP_PARAMETER_CHOICES
+from website.models import AppProSettings
+from website.models import AppSuggestion
+from website.models import AppSyncSettings
+from website.models import AppTrialDevice
+from website.models import Engine
+from website.models import Track
+
 from .catalog import latest_version
+
 
 logger = logging.getLogger(__name__)
 
@@ -147,7 +154,11 @@ def config(request):
 def feedback(request):
     """Обратная связь из приложения → бот (своя тема) + письмо администратору (ТЗ приложения §13.2)."""
     from website.feedback import service
-    from .feedback import CATEGORY_LABELS, TEXT_MAX, create_app_feedback, notify_admins
+
+    from .feedback import CATEGORY_LABELS
+    from .feedback import TEXT_MAX
+    from .feedback import create_app_feedback
+    from .feedback import notify_admins
 
     ip = get_client_ip(request)
     if _limited(f'setupkart:fb:ip:{ip}', 10, 3600):

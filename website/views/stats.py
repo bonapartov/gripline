@@ -1,39 +1,33 @@
 """Таблицы рейтинга, сравнение пилотов, статистика и публичные API."""
 
-from django.contrib.auth.decorators import login_required
-from django.shortcuts import get_object_or_404
-from website.models import Ad, AdCategory, AdResponse
+from django.db.models import Avg
+from django.db.models import Count
+from django.db.models import OuterRef
 from django.db.models import Q
-from django.contrib import messages
-from django.shortcuts import render, redirect
-from django.urls import path
-from wagtail.snippets.views.snippets import SnippetViewSet
-from website.models import (
-    Driver, Team, RaceResult, RaceClass, Track, Chassis, TyreBrand, TyreType,
-    Tyre, Engine,
-)
-from django.utils.timezone import now
+from django.db.models import Subquery
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import render
+from django.utils import timezone
+
 # Определение текущего сайта нужно для Header/Footer.
 from wagtail.models import Site
-from django.db.models import F, OuterRef, Subquery, Avg
-from website.models import EventOccurrence
-from django.db import models
-from django.utils import timezone
-import zoneinfo
-from website.models import AnalyticsMetadata, AnalyticsSettings
-from datetime import timedelta
-from django.db.models import Max
-from website.models import TeamStaff, TeamStaffMembership
-from django.http import JsonResponse
-from django.db.models import Count
-from .common import (
-    _compute_driver_current_teams, _get_current_team_driver_ids,
-)
-from .ratings import (
-    ClassSmoother, _class_ranking_entries, class_min_starts,
-    rating_out_reason,
-)
 
+from website.models import AnalyticsSettings
+from website.models import Chassis
+from website.models import Driver
+from website.models import EventOccurrence
+from website.models import RaceClass
+from website.models import RaceResult
+from website.models import Team
+from website.models import Track
+
+from .common import _compute_driver_current_teams
+from .common import _get_current_team_driver_ids
+from .ratings import ClassSmoother
+from .ratings import _class_ranking_entries
+from .ratings import class_min_starts
+from .ratings import rating_out_reason
 
 
 def compare_drivers_view(request):
@@ -95,15 +89,20 @@ def compare_drivers_view(request):
     # --- BT вероятность победы ---
     bt_prob = None
     if driver1 and driver2:
-        import json, math
+        import json
+        import math
         rbc1 = driver1.rating_by_class or {}
         rbc2 = driver2.rating_by_class or {}
         if isinstance(rbc1, str):
-            try: rbc1 = json.loads(rbc1)
-            except ValueError: rbc1 = {}
+            try:
+                rbc1 = json.loads(rbc1)
+            except ValueError:
+                rbc1 = {}
         if isinstance(rbc2, str):
-            try: rbc2 = json.loads(rbc2)
-            except ValueError: rbc2 = {}
+            try:
+                rbc2 = json.loads(rbc2)
+            except ValueError:
+                rbc2 = {}
         common_class_ids = set(rbc1.keys()) & set(rbc2.keys())
         if common_class_ids:
             use_class_str = (
@@ -195,7 +194,9 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     Вспомогательная функция для получения статистики пилота
     """
     from django.db.models import Min
-    from website.models import RaceResult, EventOccurrence
+
+    from website.models import EventOccurrence
+    from website.models import RaceResult
 
     # Базовый queryset
     results = RaceResult.objects.filter(driver=driver)
@@ -350,8 +351,10 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     import json as _json
     rbc = driver.rating_by_class or {}
     if isinstance(rbc, str):
-        try: rbc = _json.loads(rbc)
-        except ValueError: rbc = {}
+        try:
+            rbc = _json.loads(rbc)
+        except ValueError:
+            rbc = {}
     if rbc:
         # тот же расчёт и та же выборка, что в таблице рейтинга и на странице пилота
         best_class_str = max(rbc.keys(), key=lambda k: rbc[k].get('starts', 0))
@@ -391,7 +394,8 @@ def compare_models_view(request):
     """
     current_site = Site.find_for_request(request)
 
-    from website.models import Driver, RaceClass
+    from website.models import Driver
+    from website.models import RaceClass
 
     # Получаем класс для фильтрации
     class_id = request.GET.get('class')
@@ -474,7 +478,8 @@ def weights_table_view(request):
     """
     Возвращает актуальные веса контекстной модели для отображения в таблице
     """
-    from website.models import Driver, RaceClass
+    from website.models import Driver
+    from website.models import RaceClass
 
     # Берём первый класс (например, Mini) для демонстрации
     # Можно сделать выбор класса через GET-параметр, но пока упростим
@@ -504,8 +509,9 @@ def chassis_track_matrix_view(request):
     """
     current_site = Site.find_for_request(request)
 
-    from website.models import RaceResult, RaceClass
-    from django.db.models import Avg, Count, Q
+
+    from website.models import RaceClass
+    from website.models import RaceResult
 
     # Получаем все классы для вкладок
     all_classes = RaceClass.objects.for_site()
@@ -578,9 +584,11 @@ def weather_impact_view(request):
     """
     current_site = Site.find_for_request(request)
 
-    from website.models import RaceResult, RaceClass, Driver
-    from django.db.models import Avg, Count, Q, Sum
     import json
+
+    from website.models import Driver
+    from website.models import RaceClass
+    from website.models import RaceResult
 
     # Получаем все классы для фильтра
     classes = list(RaceClass.objects.for_site())
@@ -794,7 +802,6 @@ def drivers_api(request):
     Возвращает список всех пилотов в формате JSON для поиска
     """
     from website.models import Driver
-
     from website.services.demo import without_demo
     drivers = without_demo(Driver.objects.all()).order_by('last_name', 'first_name')
 
@@ -816,9 +823,10 @@ def drivers_api(request):
 
 def home_top_drivers_api(request):
     """AJAX endpoint: топ пилотов по классу для главной страницы."""
-    import json, statistics as _stats
-    from datetime import date as _date
-    from website.models import Driver, RaceResult
+    import json
+
+    from website.models import Driver
+    from website.models import RaceResult
 
     class_id = request.GET.get('class')
     if not class_id or not class_id.isdigit():
@@ -891,7 +899,7 @@ def home_top_drivers_api(request):
 
 def team_ratings_view(request):
     """Командный рейтинг — агрегация BT-рейтингов пилотов по командам."""
-    import json, statistics as _stats
+    import json
 
     current_site = Site.find_for_request(request)
 

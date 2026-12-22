@@ -1,13 +1,14 @@
-from django.db import models
 from django.contrib.auth.models import User
-from django.utils import timezone
 from django.contrib.postgres.fields import ArrayField
-from website.models import Driver, Team
-from wagtail.contrib.settings.models import BaseGenericSetting
+from django.db import models
 from wagtail.admin.panels import FieldPanel
+from wagtail.contrib.settings.models import BaseGenericSetting
 from wagtail.contrib.settings.registry import register_setting
 
 from applications import document_kinds
+from website.models import Driver
+from website.models import Team
+
 
 class UserProfile(models.Model):
     """Расширение стандартной модели User"""

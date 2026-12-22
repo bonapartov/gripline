@@ -1,8 +1,10 @@
-from django.shortcuts import redirect, render
-from django.contrib.auth import login
 from django.contrib import messages
+from django.contrib.auth import login
 from django.http import HttpResponseRedirect
+from django.shortcuts import redirect
+from django.shortcuts import render
 from django.urls import reverse
+
 from .models import DemoSlot
 
 

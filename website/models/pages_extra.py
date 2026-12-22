@@ -1,50 +1,26 @@
 """Страницы двигателей, обновлений, рейтинга, календаря и главная."""
 
-from django.contrib.auth.models import User
-from coderedcms.forms import CoderedFormField
-from coderedcms.models import (
-    CoderedArticleIndexPage, CoderedArticlePage, CoderedEmail,
-    CoderedEventIndexPage, CoderedEventOccurrence, CoderedEventPage,
-    CoderedFormPage, CoderedLocationIndexPage, CoderedLocationPage,
-    CoderedWebPage)
-from modelcluster.fields import ParentalKey, ParentalManyToManyField
-from import_export import resources, fields
-from import_export.widgets import ForeignKeyWidget
-from django.core.validators import MaxValueValidator, MinValueValidator
-from django.db import models
-from django.utils import timezone
-from modelcluster.models import ClusterableModel
-from wagtail.api import APIField
-from wagtail.snippets.models import register_snippet
-from wagtail.admin.panels import FieldPanel, FieldRowPanel, HelpPanel, InlinePanel, MultiFieldPanel, ObjectList, Panel, TabbedInterface
-from wagtail.admin.forms.pages import WagtailAdminPageForm
-from wagtail.models import DraftStateMixin, RevisionMixin, PreviewableMixin, Orderable
-from django.urls import reverse
-from django.utils.text import slugify
-from django.core.exceptions import ObjectDoesNotExist, MultipleObjectsReturned, ValidationError
-from unidecode import unidecode
-import datetime
-from wagtail.models import Page
-from django.db.models import Count, Q
-from django import forms
 from datetime import timedelta
-from zoneinfo import ZoneInfo
-from django.http import HttpResponse
-from wagtail.fields import StreamField
-from coderedcms.blocks import CONTENT_STREAMBLOCKS
-from coderedcms.blocks.html_blocks import RichTextBlock as CrxRichTextBlock
-from wagtailmarkdown.blocks import MarkdownBlock
-from django.utils.html import format_html, format_html_join
-from wagtailseo.models import SeoType
+
+from coderedcms.models import CoderedWebPage
+from django.db import models
+from django.db.models import Count
+from django.utils import timezone
+from wagtail.admin.panels import FieldPanel
+from wagtail.models import Page
 
 from .equipment import Engine
-from .pages import (
-    ArticlePage, ChampionshipPage, ColorSwatchWidget, EventPage,
-    TechArticleIndexPage, TransliteratedSlugMixin,
-)
-from .pages_content import AnalyticsMetadata, AnalyticsSettings
+from .pages import ArticlePage
+from .pages import ChampionshipPage
+from .pages import ColorSwatchWidget
+from .pages import EventPage
+from .pages import TechArticleIndexPage
+from .pages import TransliteratedSlugMixin
+from .pages_content import AnalyticsMetadata
 from .people import Driver
-from .racing import CompetitionType, RaceClass, RaceResult
+from .racing import CompetitionType
+from .racing import RaceClass
+from .racing import RaceResult
 
 
 class EngineIndexPage(TransliteratedSlugMixin, CoderedWebPage):
@@ -138,9 +114,9 @@ class PulseIndexPage(TransliteratedSlugMixin, CoderedWebPage):
 
     def get_context(self, request):
         context = super().get_context(request)
-        from django.utils import timezone
-        from .pages import ChampionshipPage, EventPage
-        from .racing import CompetitionType, RaceClass, RaceResult
+        from .racing import CompetitionType
+        from .racing import RaceClass
+        from .racing import RaceResult
 
         # Получаем все чемпионаты
         championships = ChampionshipPage.objects.live().public().specific()
@@ -207,12 +183,12 @@ class RatingInfoPage(TransliteratedSlugMixin, CoderedWebPage):
     def get_context(self, request):
         context = super().get_context(request)
 
-        from .pages_content import AnalyticsMetadata
-        from .people import Driver
-        from .racing import RaceClass, RaceResult
-        from django.db.models import Count
         import zoneinfo
         from datetime import datetime
+
+        from .people import Driver
+        from .racing import RaceClass
+        from .racing import RaceResult
 
         # Дата последнего обновления
         try:
@@ -277,11 +253,7 @@ class EventCalendarPage(TransliteratedSlugMixin, CoderedWebPage):
     ]
     def get_context(self, request):
         context = super().get_context(request)
-        from .pages import ChampionshipPage, EventPage
-        from .racing import CompetitionType
         from django.utils import timezone
-        from django.db.models import Q
-        from datetime import timedelta
 
         # Получаем все типы соревнований для фильтров
         context['competition_types'] = CompetitionType.objects.all()
@@ -558,8 +530,6 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
 
     def get_context(self, request):
         context = super().get_context(request)
-        from django.utils import timezone
-        from datetime import timedelta
 
         # Используем московское время для всех сравнений
         now = timezone.localtime()
@@ -646,7 +616,9 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
 
         top_drivers = []
         if selected_class_id:
-            from django.db.models import Count, Q
+            from django.db.models import Count
+            from django.db.models import Q
+
             from website.views import _class_ranking_entries
             all_drivers = list(Driver.objects.exclude(rating_by_class={}).exclude(rating_by_class__isnull=True))
 
@@ -759,7 +731,6 @@ class StagePage(TransliteratedSlugMixin, CoderedWebPage):
         - 'current' — идёт сейчас
         - 'past' — завершён
         """
-        from django.utils import timezone
         now = timezone.localtime()
 
         if self.start_date > now:
@@ -861,8 +832,8 @@ class StagePage(TransliteratedSlugMixin, CoderedWebPage):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         try:
-            from organizers.models import Stage
             from applications.models import Application
+            from organizers.models import Stage
             org_stage = Stage.objects.filter(wagtail_page=self).first()
             if org_stage:
                 context['org_stage'] = org_stage

@@ -1,16 +1,19 @@
+import datetime
 import json
 import os
 import subprocess
 import sys
 import tempfile
-import datetime
 
 from django.contrib.admin.views.decorators import staff_member_required
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
 
-from website.models import Driver, Chassis, RaceResult, UpdateLog
+from website.models import Chassis
+from website.models import Driver
+from website.models import RaceResult
+from website.models import UpdateLog
 
 
 _TASK_FILE = os.path.join(tempfile.gettempdir(), 'analytics_task.json')
@@ -106,7 +109,7 @@ def analytics_status(request):
 
         if not running:
             log_text = '\n'.join(lines)
-            status = 'error' if any('Error' in l or 'Traceback' in l for l in lines) else 'success'
+            status = 'error' if any('Error' in line or 'Traceback' in line for line in lines) else 'success'
             UpdateLog.objects.create(status=status, message=log_text[:500])
             _write_task({'pid': pid, 'running': False})
 

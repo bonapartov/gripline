@@ -1,13 +1,21 @@
 """Сборка справочников приложения из админки, проверка и публикация версией (ТЗ приложения §13.3)."""
 from django.db import transaction
-from django.db.models import Count, Max
+from django.db.models import Count
+from django.db.models import Max
 
-from website.models import (
-    APP_ENGINE_FIELD_CHOICES, APP_PARAMETER_CHOICES, AppCatalogVersion, AppParameter, Chassis, Engine,
-    TyreBrand,
-)
+from website.models import APP_ENGINE_FIELD_CHOICES
+from website.models import APP_PARAMETER_CHOICES
+from website.models import AppCatalogVersion
+from website.models import AppParameter
+from website.models import Chassis
+from website.models import Engine
+from website.models import TyreBrand
+
 from . import chassis_images
-from .spec import expand, spec_errors, to_profile_field
+from .spec import expand
+from .spec import spec_errors
+from .spec import to_profile_field
+
 
 SCHEMA = 1
 FIELD_LABELS = dict(APP_ENGINE_FIELD_CHOICES)
@@ -168,7 +176,9 @@ def _balance_payload():
     /balance/). Формулы — в приложении (третья копия: Python/JS/Dart, сверяются общими контрольными
     примерами website/tests/fixtures/balance_vectors.json)."""
     from django.conf import settings
-    from website.models import BalanceDiagnosticRule, BalanceThreshold
+
+    from website.models import BalanceDiagnosticRule
+    from website.models import BalanceThreshold
     base = settings.BASE_URL.rstrip('/')
 
     def zone(t):
@@ -198,6 +208,7 @@ ADVICE_RENDITION = 'max-800x800|format-webp|webpquality-85'
 def _chassis_advice_payload():
     """Советы по поведению карта (12.10.2026): советы с правилами «симптом × фаза → сила, эффект, условия»."""
     from django.conf import settings
+
     from website.models import AppChassisAdvice
     base = settings.BASE_URL.rstrip('/')
     out = []

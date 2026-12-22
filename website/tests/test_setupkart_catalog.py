@@ -5,12 +5,19 @@ import pytest
 from django.core.cache import cache
 from django.core.management import call_command
 
-from website.models import (
-    AppCatalogVersion, AppEngineField, AppEngineSparkPlug, AppParameter, AppSuggestion, Chassis, Engine, RaceClass,
-    Track, TyreBrand,
-)
+from website.models import AppCatalogVersion
+from website.models import AppEngineField
+from website.models import AppEngineSparkPlug
+from website.models import AppParameter
+from website.models import AppSuggestion
+from website.models import Chassis
+from website.models import Engine
+from website.models import RaceClass
+from website.models import Track
+from website.models import TyreBrand
 from website.setupkart import catalog
-from website.setupkart.spec import expand, spec_errors
+from website.setupkart.spec import expand
+from website.setupkart.spec import spec_errors
 
 
 @pytest.fixture(autouse=True)
@@ -134,7 +141,8 @@ def test_payload_contains_only_flagged_and_live_records():
     assert p['race_classes'] == [{'id': rc.pk, 'name': 'Rotax Junior', 'sort_order': 10, 'min_weight_kg': 145.0,
                                   'geometry': {'wheelbase_mm': None, 'track_front_mm': None, 'track_rear_mm': None}}]
     assert p['balance'] == {'thresholds': {}, 'class_thresholds': {}, 'rules': {}}, 'пустая «Развесовка» — пустые пороги и правила'
-    from website.models import BalanceDiagnosticRule, BalanceThreshold
+    from website.models import BalanceDiagnosticRule
+    from website.models import BalanceThreshold
     BalanceThreshold.objects.create(metric='front_rear', green_min=42.5, green_max=43.5, yellow_min=42, yellow_max=44)
     BalanceDiagnosticRule.objects.create(condition='front_high', text='Перегружен перед')
     balance = catalog.build_payload()['balance']
@@ -157,7 +165,8 @@ def test_cannot_publish_engine_without_fields():
 @pytest.mark.django_db
 def test_electric_engine_published_without_carburetor():
     """Электромотор (Rotax E10): публикуется без полей карбюратора, в справочнике — признак electric."""
-    from website.models import AppEngineSparkPlug, RaceClass
+    from website.models import AppEngineSparkPlug
+    from website.models import RaceClass
     e10 = make_engine('Rotax E10', app_electric=True)
     rc = RaceClass.objects.create(name='E-10 МИНИ')
     e10.app_race_classes.add(rc)
@@ -222,7 +231,8 @@ def test_tracks_api_only_flagged_with_coordinates(client):
 @pytest.mark.django_db
 def test_suggestions_api(client):
     e = rotax_seeded()
-    post = lambda body: client.post('/api/setupkart/suggestions/', body, content_type='application/json')
+    def post(body):
+        return client.post('/api/setupkart/suggestions/', body, content_type='application/json')
     assert post({'field_key': 'spark_plug', 'value': ' NGK  BR9ES ', 'engine_id': e.pk, 'client_id': 'a'}).status_code == 201
     assert post({'field_key': 'spark_plug', 'value': 'NGK BR9ES', 'engine_id': e.pk, 'client_id': 'b'}).status_code == 200
     s = AppSuggestion.objects.get()
@@ -235,8 +245,9 @@ def test_suggestions_api(client):
 
 @pytest.mark.django_db
 def test_suggestions_rate_limited_per_client(client):
-    post = lambda: client.post('/api/setupkart/suggestions/', {'field_key': 'tyre_make', 'value': 'Mojo', 'client_id': 'c1'},
-                               content_type='application/json')
+    def post():
+        return client.post('/api/setupkart/suggestions/', {'field_key': 'tyre_make', 'value': 'Mojo', 'client_id': 'c1'},
+                                   content_type='application/json')
     codes = [post().status_code for _ in range(31)]
     assert codes[-1] == 429 and 429 not in codes[:30]
 
@@ -293,14 +304,9 @@ def test_admin_pages_forbidden_without_permission(client, django_user_model):
 
 def test_spec_models_have_no_field_named_prefix():
     """Поле «prefix» перекрывает служебный form.prefix — Wagtail ломает разметку инлайн-панели."""
-    from website.models import AppEngineField, AppParameter, AppEngineSparkPlug
-    for model in (AppEngineField, AppParameter, AppEngineSparkPlug):
-        assert 'prefix' not in {f.name for f in model._meta.get_fields()}, model.__name__
-
-
-def test_spec_models_have_no_field_named_prefix():
-    """Поле «prefix» перекрывает служебный form.prefix — Wagtail ломает разметку инлайн-панели."""
-    from website.models import AppEngineField, AppParameter, AppEngineSparkPlug
+    from website.models import AppEngineField
+    from website.models import AppEngineSparkPlug
+    from website.models import AppParameter
     for model in (AppEngineField, AppParameter, AppEngineSparkPlug):
         assert 'prefix' not in {f.name for f in model._meta.get_fields()}, model.__name__
 
@@ -342,9 +348,10 @@ def test_config_share_message_link_from_admin(client):
 
 @pytest.mark.django_db
 def test_config_splash_image_from_admin(client):
-    from wagtail.images.tests.utils import get_test_image_file
     from wagtail.images import get_image_model
+    from wagtail.images.tests.utils import get_test_image_file
     from wagtail.models import Collection
+
     from website.models import AppSyncSettings
     if not Collection.get_first_root_node():
         Collection.add_root(name='Root')
@@ -359,7 +366,8 @@ def test_config_splash_image_from_admin(client):
 
 @pytest.mark.django_db
 def test_track_suggestion_needs_coordinates_and_groups_by_name(client):
-    post = lambda body: client.post('/api/setupkart/suggestions/', body, content_type='application/json')
+    def post(body):
+        return client.post('/api/setupkart/suggestions/', body, content_type='application/json')
     assert post({'field_key': 'track', 'value': 'Картодром Х', 'client_id': 'c1'}).status_code == 400
     assert post({'field_key': 'track', 'value': 'Картодром Х', 'latitude': 95, 'longitude': 37, 'client_id': 'c1'}).status_code == 400
     assert post({'field_key': 'track', 'value': 'Картодром Х', 'latitude': 55.1, 'longitude': 37.2,
@@ -407,7 +415,8 @@ def test_config_pro_defaults_off_and_admin_changes(client):
     assert pro['features']['karts'] == {'limit': 1}
     assert pro['features']['compare'] == {'tier': 'pro'}
     assert pro['features']['share_setup'] == {'tier': 'free'}
-    from website.models import AppProFeature, AppProSettings
+    from website.models import AppProFeature
+    from website.models import AppProSettings
     s = AppProSettings.get()
     s.enabled, s.price_text = True, '990 ₽'
     s.save()
@@ -422,7 +431,9 @@ def test_config_pro_defaults_off_and_admin_changes(client):
 @pytest.mark.django_db
 def test_pro_feature_validation():
     from django.core.exceptions import ValidationError
-    from website.models import AppProFeature, AppProSettings
+
+    from website.models import AppProFeature
+    from website.models import AppProSettings
     s = AppProSettings.get()
     with pytest.raises(ValidationError):
         AppProFeature(settings=s, key='compare', tier='pro', free_limit=3).clean()
@@ -433,7 +444,8 @@ def test_pro_feature_validation():
 
 @pytest.mark.django_db
 def test_pro_admin_page_opens_and_saves(client, django_user_model):
-    from wagtail.models import Locale, Page
+    from wagtail.models import Locale
+    from wagtail.models import Page
     if not Locale.objects.exists():
         Locale.objects.create(language_code='ru')
     if not Page.objects.filter(depth=1).exists():
@@ -450,9 +462,13 @@ def test_pro_admin_page_opens_and_saves(client, django_user_model):
 def test_class_balance_thresholds_in_catalog_but_not_on_site_calculator():
     """Эталон класса (11.10.2026): в справочнике приложения — отдельно по классу; /balance/ — только общие."""
     from decimal import Decimal as D
+
     from django.core.exceptions import ValidationError
-    from django.db import IntegrityError, transaction
-    from website.models import BalanceThreshold, RaceClass
+    from django.db import IntegrityError
+    from django.db import transaction
+
+    from website.models import BalanceThreshold
+    from website.models import RaceClass
     from website.services.balance_calc import load_thresholds
     rc = RaceClass.objects.create(name='Микро')
     BalanceThreshold.objects.create(metric='front_rear', green_min=D('42.5'), green_max=D('43.5'),
@@ -477,7 +493,8 @@ def test_class_balance_thresholds_in_catalog_but_not_on_site_calculator():
 
 def test_no_intermediate_tyres():
     """В картинге шины — слик или дождь; «промежуточных» нет (убраны 11.10.2026 по просьбе владельца)."""
-    from website.models import APP_TYRE_KIND_CHOICES, TyreType
+    from website.models import APP_TYRE_KIND_CHOICES
+    from website.models import TyreType
     assert [k for k, _ in APP_TYRE_KIND_CHOICES] == ['slick', 'wet']
     assert [k for k, _ in TyreType.TYRE_TYPE_CHOICES] == ['slick', 'wet']
 
@@ -570,7 +587,8 @@ def test_chassis_params_and_pro_features(client):
 def test_chassis_advice_in_payload_and_validated():
     """Советы по поведению карта (12.10.2026): совет без правил не уходит; пары полей разворачиваются;
     «Установить» без значения и кнопка без поля — ошибки публикации."""
-    from website.models import AppChassisAdvice, AppChassisRule
+    from website.models import AppChassisAdvice
+    from website.models import AppChassisRule
     a = AppChassisAdvice.objects.create(code='camber_more', title='Камбер в «+»', target='camber', action='inc')
     AppChassisAdvice.objects.create(code='no_rules', title='Без правил')
     AppChassisRule.objects.create(advice=a, symptom='understeer', phase='middle', level='weak', group='front_grip_up')
@@ -591,7 +609,8 @@ def test_chassis_advice_in_payload_and_validated():
 def test_track_direction_compound_temp_and_fuel_mix_in_payloads():
     """12.10.2026: направление движения у трассы — в /tracks/; рабочая температура состава и пропорция смеси
     двигателя — в справочнике."""
-    from website.models import AppTyreCompound, Track
+    from website.models import AppTyreCompound
+    from website.models import Track
     from website.setupkart.api import tracks_payload
     t = Track.objects.create(name='Трасса', show_in_app=True, live=True, latitude=55.0, longitude=37.0,
                              app_direction='ccw')
@@ -609,7 +628,8 @@ def test_track_direction_compound_temp_and_fuel_mix_in_payloads():
 @pytest.mark.django_db
 def test_class_geometry_and_tyre_analysis_in_payload():
     """12.10.2026: база и колея класса (класс → пресет типа шасси) и пороги анализа шин — в справочнике."""
-    from website.models import AppTyreAnalysisSettings, ChassisTypePreset
+    from website.models import AppTyreAnalysisSettings
+    from website.models import ChassisTypePreset
     e = rotax_seeded()
     mini = RaceClass.objects.create(name='Мини', chassis_type='junior')
     e.app_race_classes.add(mini)
@@ -667,7 +687,8 @@ def test_float_carb_in_payload_and_validated():
 @pytest.mark.django_db
 def test_vhsh_carb_in_payload_and_validated():
     """13.10.2026: Dell'Orto VHSH по погоде (TM KZ) — модели двигателя и настройки в справочнике."""
-    from website.models import AppEngineVhshSetup, AppEngineVhshVariant
+    from website.models import AppEngineVhshSetup
+    from website.models import AppEngineVhshVariant
     e = rotax_seeded()
     assert next(x for x in catalog.build_payload()['engines'] if x['id'] == e.pk)['vhsh_carb'] is None
     AppEngineVhshVariant.objects.create(engine=e, name='KZ R1', engine_factor='1.0125', is_default=True)

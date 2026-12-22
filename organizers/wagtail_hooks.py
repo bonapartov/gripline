@@ -1,12 +1,20 @@
 from django import forms
 from django.contrib.auth.models import User
 from django.db import transaction
-from wagtail.admin.panels import FieldPanel, ObjectList
+from wagtail.admin.panels import FieldPanel
+from wagtail.admin.panels import ObjectList
 from wagtail_modeladmin.helpers import PermissionHelper
-from wagtail_modeladmin.options import ModelAdmin, ModelAdminGroup, modeladmin_register
+from wagtail_modeladmin.options import ModelAdmin
+from wagtail_modeladmin.options import ModelAdminGroup
+from wagtail_modeladmin.options import modeladmin_register
 from wagtail_modeladmin.views import EditView
+
 from applications.wagtail_hooks import ApplicationAdmin
-from .models import OrganizerProfile, Championship, Stage, OrganizerSettings
+
+from .models import Championship
+from .models import OrganizerProfile
+from .models import OrganizerSettings
+from .models import Stage
 
 
 class OrganizerUserForm(forms.ModelForm):

@@ -10,7 +10,11 @@ from wagtail.models import Page
 
 from .models import ArticlePage
 from .social_tags import get_auto_tags_for_page
-from .telegram import CAPTION_LIMIT, MESSAGE_LIMIT, get_message_overhead, send_to_telegram
+from .telegram import CAPTION_LIMIT
+from .telegram import MESSAGE_LIMIT
+from .telegram import get_message_overhead
+from .telegram import send_to_telegram
+
 
 DOUBLE_CLICK_GUARD_SECONDS = 10
 

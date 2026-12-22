@@ -10,7 +10,9 @@ from django.core.management import call_command
 from django.utils import timezone
 
 from website import weather_utils
-from website.models import ScheduledJobRun, WeatherWidgetSnapshot
+from website.models import ScheduledJobRun
+from website.models import WeatherWidgetSnapshot
+
 
 TARGET = ('stage', 1, (43.6, 39.7, None))
 

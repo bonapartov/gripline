@@ -2,12 +2,17 @@
 from datetime import timedelta
 
 import pytest
-from django.contrib.auth.models import Permission, User
+from django.contrib.auth.models import Permission
+from django.contrib.auth.models import User
 from django.urls import reverse
 from django.utils import timezone
 
-from website.feedback import service, stats
-from website.models import Feedback, FeedbackCategory, FeedbackMessage, FeedbackUser
+from website.feedback import service
+from website.feedback import stats
+from website.models import Feedback
+from website.models import FeedbackCategory
+from website.models import FeedbackMessage
+from website.models import FeedbackUser
 
 
 @pytest.fixture(autouse=True)

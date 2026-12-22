@@ -6,8 +6,11 @@
 import pytest
 from django.template.loader import render_to_string
 
-from website.models import Driver, Team
-from website.seo_meta import driver_seo, team_seo
+from website.models import Driver
+from website.models import Team
+from website.seo_meta import driver_seo
+from website.seo_meta import team_seo
+
 
 pytestmark = pytest.mark.django_db
 
@@ -94,6 +97,7 @@ def test_rating_title_per_class_and_canonical():
 
 def test_track_title_skips_city_already_in_name():
     from datetime import datetime
+
     from website.models import Track
     from website.seo_meta import track_seo
 
@@ -118,6 +122,7 @@ def test_empty_twitter_site_not_rendered():
 
 def test_with_championship_not_repeated():
     from types import SimpleNamespace
+
     from website.seo_meta import _with_championship
 
     champ = SimpleNamespace(title="Зимний кубок")

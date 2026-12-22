@@ -12,6 +12,7 @@ from django.conf import settings
 from django.core import signing
 from django.urls import reverse
 
+
 logger = logging.getLogger(__name__)
 
 SALT = 'team-entry-decline'
@@ -120,9 +121,11 @@ def notify_pilot_entered(application):
 
 def notify_declined(application):
     """Пилот отказался: письмо всем менеджерам команды и организатору этапа."""
-    from website.mail import send_templated_mail
     from teams.models import TeamManager
-    from .views import _app_link, _notify_organizer_withdrawn
+    from website.mail import send_templated_mail
+
+    from .views import _app_link
+    from .views import _notify_organizer_withdrawn
     _notify_organizer_withdrawn(application)
     entry, stage, pilot = application.team_entry, application.stage, application.pilot
     link = _base_url() + reverse('teams:team_entry_review', args=[entry.id])

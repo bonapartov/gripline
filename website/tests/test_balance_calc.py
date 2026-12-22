@@ -16,33 +16,30 @@ from decimal import Decimal
 
 from django.test import TestCase
 
-from website.models import (
-    BalanceDiagnosticRule,
-    BalanceThreshold,
-    Chassis,
-    ChassisTypePreset,
-    Driver,
-    Kart,
-    RaceClass,
-    Setup,
-)
-from website.services.balance_calc import (
-    apply_ballasts,
-    ballast_deltas,
-    center_of_gravity,
-    classify_all,
-    classify_metric,
-    compare_setups,
-    compute_metrics,
-    diagnose,
-    evaluate_setup,
-    kart_only_weight,
-    load_diagnostic_rules,
-    min_weight_status,
-    target_center_of_gravity,
-    validate_ballast_weight,
-    validate_corners,
-)
+from website.models import BalanceDiagnosticRule
+from website.models import BalanceThreshold
+from website.models import Chassis
+from website.models import ChassisTypePreset
+from website.models import Driver
+from website.models import Kart
+from website.models import RaceClass
+from website.models import Setup
+from website.services.balance_calc import apply_ballasts
+from website.services.balance_calc import ballast_deltas
+from website.services.balance_calc import center_of_gravity
+from website.services.balance_calc import classify_all
+from website.services.balance_calc import classify_metric
+from website.services.balance_calc import compare_setups
+from website.services.balance_calc import compute_metrics
+from website.services.balance_calc import diagnose
+from website.services.balance_calc import evaluate_setup
+from website.services.balance_calc import kart_only_weight
+from website.services.balance_calc import load_diagnostic_rules
+from website.services.balance_calc import min_weight_status
+from website.services.balance_calc import target_center_of_gravity
+from website.services.balance_calc import validate_ballast_weight
+from website.services.balance_calc import validate_corners
+
 
 D = Decimal
 

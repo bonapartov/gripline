@@ -1,16 +1,20 @@
 """Ядро бота обратной связи (website/feedback/service.py) — без Telegram."""
-import io
 from datetime import timedelta
 
 import pytest
-from django.test import override_settings
 from django.utils import timezone
 
-from website.feedback import crypto, service, sources
-from website.models import (
-    Feedback, FeedbackAttachment, FeedbackBotSettings, FeedbackCategory,
-    FeedbackDraft, FeedbackModerator, FeedbackStep, FeedbackUser,
-)
+from website.feedback import crypto
+from website.feedback import service
+from website.feedback import sources
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackDraft
+from website.models import FeedbackModerator
+from website.models import FeedbackStep
+from website.models import FeedbackUser
+
 
 # минимальный валидный PNG 1x1
 PNG = bytes.fromhex(

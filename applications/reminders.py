@@ -23,6 +23,7 @@ from django.utils import timezone
 
 from . import document_kinds
 
+
 logger = logging.getLogger(__name__)
 
 
@@ -33,7 +34,9 @@ def _base_url():
 def due(today=None, days=None):
     """[(документ, срок в днях, дней осталось)] — кому пора напомнить сегодня."""
     from accounts.models import PilotDocument
-    from .models import DocumentReminder, DocumentReminderSettings
+
+    from .models import DocumentReminder
+    from .models import DocumentReminderSettings
     today = today or timezone.localdate()
     days = days if days is not None else DocumentReminderSettings.get().days()
     if not days:
@@ -173,7 +176,9 @@ def telegram_text(doc, left):
 def send_all(today=None, dry_run=False):
     """Отправляет напоминания. Возвращает (отправлено, ошибок, строки для лога)."""
     from website.feedback import notify
-    from .models import DocumentReminder, DocumentReminderSettings
+
+    from .models import DocumentReminder
+    from .models import DocumentReminderSettings
     cfg = DocumentReminderSettings.get()
     if not cfg.enabled:
         return 0, 0, ['напоминания выключены в настройках']

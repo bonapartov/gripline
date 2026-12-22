@@ -1,10 +1,13 @@
+from datetime import date
+from datetime import timedelta
+
+from django.contrib.auth.models import User
 from django.db import models
 from django.db.models import Q
-from django.contrib.auth.models import User
 from django.utils import timezone
-from datetime import date, timedelta
 
 from . import document_kinds
+
 
 # Сколько черновик держит стартовый номер и место в лимите после последнего сохранения шага.
 # Брошенный черновик не удаляется: вернувшись, человек продолжит, если номер ещё свободен.

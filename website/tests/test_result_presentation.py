@@ -1,7 +1,14 @@
 import pytest
 from django.template.loader import render_to_string
-from wagtail.models import Locale, Page, Site
-from website.models import Driver, EventPage, RaceClass, RaceClassResultGroup, RaceResult
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
+
+from website.models import Driver
+from website.models import EventPage
+from website.models import RaceClass
+from website.models import RaceClassResultGroup
+from website.models import RaceResult
 
 
 @pytest.mark.parametrize('position,status,label', [(1,'','1'), (3,'DNF','3'),

@@ -4,14 +4,16 @@
 без пакета) — см. CLAUDE.md → «Медиа-кит пилота». Логика — в
 website/services/mediakit.py (контекст) и website/services/pdf.py (рендер).
 """
-from django.http import HttpResponse, HttpResponseForbidden
+from django.http import HttpResponse
+from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404
 from wagtail.models import Site
 from wagtailcache.cache import nocache_page
 
 from website.models import Driver
 from website.services.mediakit import build_mediakit_context
-from website.services.pdf import MediakitTimeoutError, render_mediakit_pdf
+from website.services.pdf import MediakitTimeoutError
+from website.services.pdf import render_mediakit_pdf
 
 
 def _is_mediakit_owner(request, driver):

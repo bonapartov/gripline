@@ -7,19 +7,31 @@ from types import SimpleNamespace
 import pytest
 from aiogram import Bot
 from aiogram.client.session.base import BaseSession
-from aiogram.methods import (
-    AnswerCallbackQuery, DeleteMessage, EditMessageText, GetFile, GetMe, GetUpdates, SendDocument,
-    SendMessage, SetMessageReaction,
-)
-from aiogram.types import CallbackQuery, Chat, File, Message, Update, User
+from aiogram.methods import EditMessageText
+from aiogram.methods import GetFile
+from aiogram.methods import GetMe
+from aiogram.methods import GetUpdates
+from aiogram.methods import SendDocument
+from aiogram.methods import SendMessage
+from aiogram.methods import SetMessageReaction
+from aiogram.types import CallbackQuery
+from aiogram.types import Chat
+from aiogram.types import File
+from aiogram.types import Message
+from aiogram.types import Update
+from aiogram.types import User
 
-from website.feedback import service, sources
+from website.feedback import service
+from website.feedback import sources
 from website.feedback import telegram_bot
-from website.models import (
-    Feedback, FeedbackBotSettings, FeedbackCategory, FeedbackModerator,
-    FeedbackStep, FeedbackUser,
-)
+from website.models import Feedback
+from website.models import FeedbackBotSettings
+from website.models import FeedbackCategory
+from website.models import FeedbackModerator
+from website.models import FeedbackStep
+from website.models import FeedbackUser
 from website.tests.test_feedback_service import PNG
+
 
 TOKEN = '123456789:AAFabcdefghijklmnopqrstuvwxyz0123'
 ADMIN_CHAT = -1001234567890
@@ -568,8 +580,9 @@ def test_pending_is_consumed_by_first_message(env):
 
 def test_start_link_connects_site_account(env):
     from django.contrib.auth.models import User
-    from accounts import telegram_link
     from django.utils import timezone
+
+    from accounts import telegram_link
     user = User.objects.create_user('pilot-link@example.com', 'pilot-link@example.com', 'pw')
     token = 'x' * 32
     type(user.profile).objects.filter(pk=user.profile.pk).update(
