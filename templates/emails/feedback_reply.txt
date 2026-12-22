@@ -1,0 +1,11 @@
+{% autoescape off %}[ОТВЕТ НА ОБРАЩЕНИЕ]
+
+{{ title }}
+
+Здравствуйте! По вашему обращению №{{ number }} есть ответ:
+
+{{ reply }}
+
+{% include "emails/_rows.txt" %}
+{% endautoescape %}
+{% include "emails/_footer.txt" %}

@@ -1,23 +1,32 @@
 """Админ-эндпоинты бота обратной связи (регистрируются в wagtail_hooks.py)."""
+import logging
 import os
 from urllib.parse import quote
 
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
 from django.http import FileResponse
 from django.http import Http404
 from django.http import HttpResponseForbidden
 from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
+from django.shortcuts import redirect
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from website.feedback import replies
 from website.feedback import stats
 from website.feedback import tg_sync
+from website.models import Feedback
 from website.models import FeedbackAttachment
 from website.models import FeedbackBotSettings
 
 
 HEARTBEAT_OK_SEC = 90
+logger = logging.getLogger('feedback')
 
 
 def _can_change(user):
@@ -122,6 +131,27 @@ def attachment_download(request, pk):
     response['X-Content-Type-Options'] = 'nosniff'
     response['Cache-Control'] = 'private, no-store'
     return response
+
+
+@login_required
+@require_POST
+def feedback_reply(request, pk):
+    if not request.user.has_perm('website.change_feedback'):
+        return HttpResponseForbidden()
+    feedback = get_object_or_404(Feedback, pk=pk)
+    try:
+        msg = replies.reply_to_feedback(feedback, request.POST.get('reply_text', ''), request.user)
+    except ValidationError as exc:
+        messages.error(request, ' '.join(exc.messages))
+    except Exception:
+        logger.exception('Ответ по обращению №%s не отправлен', feedback.pk)
+        messages.error(request, 'Не удалось отправить ответ — проверьте логи.')
+    else:
+        if msg.delivered:
+            messages.success(request, f'Ответ отправлен на {feedback.contact} и сохранён в диалоге.')
+        else:
+            messages.warning(request, 'Ответ сохранён в диалоге, но письмо не отправлено — проверьте настройки почты и лог.')
+    return redirect(reverse('website_feedback_modeladmin_inspect', args=[feedback.pk]))
 
 
 @login_required

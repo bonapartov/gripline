@@ -1,8 +1,11 @@
 """Форма обратной связи на сайте: валидация, сохранение, письма и CSRF."""
 import pytest
+from django.contrib.auth.models import Permission
+from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
 from django.test import Client
+from django.urls import reverse
 
 from website.feedback import service
 from website.models import Feedback
@@ -268,3 +271,85 @@ def test_min_text_length_comes_from_settings(env):
     resp = _post(Client(), cat, text='Короткое сообщение.')
     assert resp.status_code == 400
     assert 'text' in resp.json()['errors']
+
+
+def _admin_feedback(env, contact='user@example.ru'):
+    cat, _ = env
+    resp = _post(Client(), cat, contact=contact)
+    assert resp.status_code == 200
+    return Feedback.objects.get(pk=resp.json()['number'])
+
+
+def _admin_client(username='admin_reply'):
+    admin = User.objects.create_superuser(username, f'{username}@example.ru', 'pw')
+    client = Client()
+    client.force_login(admin)
+    return admin, client
+
+
+def test_admin_reply_sends_email_and_records_message(env):
+    fb = _admin_feedback(env)
+    mail.outbox.clear()
+    admin, client = _admin_client()
+    inspect_url = f'/admin/website/feedback/inspect/{fb.pk}/'
+    html = client.get(inspect_url).content.decode()
+    assert 'Ответить на e-mail' in html and 'user@example.ru' in html
+    resp = client.post(reverse('feedback_reply', args=[fb.pk]), {'reply_text': 'Проверили, исправили.'})
+    assert resp.status_code == 302
+    msg = fb.messages.get(direction=FeedbackMessage.DIR_OUT)
+    assert msg.text == 'Проверили, исправили.'
+    assert msg.delivered is True and msg.created_by_id == admin.pk
+    fb.refresh_from_db()
+    assert fb.status == Feedback.STATUS_IN_WORK
+    assert len(mail.outbox) == 1
+    reply = mail.outbox[0]
+    assert reply.to == ['user@example.ru']
+    assert 'Ответ на обращение' in reply.subject
+    html_body = dict((t, ct) for ct, t in reply.alternatives)['text/html']
+    assert 'Проверили, исправили.' in html_body
+    assert '{{' not in html_body + reply.body and '{%' not in html_body + reply.body
+    page = client.get(inspect_url).content.decode()
+    assert 'Проверили, исправили.' in page and str(admin) in page
+
+
+def test_admin_reply_only_for_email_contact(env):
+    fb = _admin_feedback(env, contact='@pilot')
+    _, client = _admin_client()
+    inspect_url = f'/admin/website/feedback/inspect/{fb.pk}/'
+    html = client.get(inspect_url).content.decode()
+    assert 'Ответить на e-mail' not in html
+    assert 'ответьте вручную' in html
+    resp = client.post(reverse('feedback_reply', args=[fb.pk]), {'reply_text': 'Ответ'})
+    assert resp.status_code == 302
+    assert not fb.messages.filter(direction=FeedbackMessage.DIR_OUT).exists()
+
+
+def test_admin_reply_requires_change_permission(env):
+    fb = _admin_feedback(env)
+    user = User.objects.create_user('mod_reply', password='pw')
+    user.user_permissions.add(
+        Permission.objects.get(codename='access_admin'),
+        Permission.objects.get(codename='view_feedback'),
+    )
+    client = Client()
+    client.force_login(user)
+    resp = client.post(reverse('feedback_reply', args=[fb.pk]), {'reply_text': 'Ответ'})
+    assert resp.status_code == 403
+    assert not fb.messages.filter(direction=FeedbackMessage.DIR_OUT).exists()
+
+
+def test_admin_reply_handles_mail_failure(env, monkeypatch):
+    fb = _admin_feedback(env)
+    mail.outbox.clear()
+    _, client = _admin_client()
+
+    def boom(*args, **kwargs):
+        raise RuntimeError('smtp down')
+    monkeypatch.setattr('website.feedback.replies.send_templated_mail', boom)
+    resp = client.post(reverse('feedback_reply', args=[fb.pk]), {'reply_text': 'Ответ после сбоя'})
+    assert resp.status_code == 302
+    msg = fb.messages.get(direction=FeedbackMessage.DIR_OUT)
+    assert msg.delivered is False and msg.text == 'Ответ после сбоя'
+    assert mail.outbox == []
+    page = client.get(f'/admin/website/feedback/inspect/{fb.pk}/').content.decode()
+    assert 'не доставлено' in page

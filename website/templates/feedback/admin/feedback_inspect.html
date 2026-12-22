@@ -29,10 +29,22 @@
 
     <h3>Диалог</h3>
     {% for msg in instance.messages.all %}
-        <p><strong>{% if msg.direction == 'in' %}Пользователь{% else %}{{ msg.moderator|default:"Модератор" }}{% endif %}</strong>
+        <p><strong>{% if msg.direction == 'in' %}Пользователь{% elif msg.created_by %}{{ msg.created_by }}{% else %}{{ msg.moderator|default:"Модератор" }}{% endif %}</strong>
            <small>{{ msg.created_at }}{% if msg.direction == 'out' and not msg.delivered %} · не доставлено{% endif %}</small><br>
            <span style="white-space:pre-wrap">{{ msg.text }}</span></p>
     {% empty %}<p>—</p>{% endfor %}
+
+    {% if instance.contact_kind == 'email' and instance.contact %}
+    <h3>Ответить на e-mail</h3>
+    <form method="post" action="{% url 'feedback_reply' instance.pk %}" style="max-width: 720px;">
+        {% csrf_token %}
+        <p>Ответ уйдёт на <strong>{{ instance.contact }}</strong> и сохранится в диалоге.</p>
+        <textarea name="reply_text" rows="6" required style="width:100%; box-sizing:border-box;"></textarea>
+        <p><button type="submit" class="button bicolor button--primary">Отправить ответ</button></p>
+    </form>
+    {% elif instance.contact %}
+    <p>Контакт для ответа: <strong>{{ instance.contact }}</strong> ({{ instance.get_contact_kind_display }}). Автоматическая отправка доступна только на e-mail — ответьте вручную.</p>
+    {% endif %}
 
     {% if instance.admin_note %}<h3>Заметка</h3><p style="white-space:pre-wrap">{{ instance.admin_note }}</p>{% endif %}
 {% endblock %}

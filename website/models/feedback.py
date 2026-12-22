@@ -2,6 +2,7 @@
 
 import datetime
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator
 from django.core.validators import MinValueValidator
@@ -393,6 +394,10 @@ class FeedbackMessage(models.Model):
     feedback = models.ForeignKey(Feedback, on_delete=models.CASCADE, related_name='messages')
     direction = models.CharField(max_length=3, choices=DIRECTION_CHOICES)
     moderator = models.ForeignKey(FeedbackModerator, null=True, blank=True, on_delete=models.SET_NULL)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL,
+        related_name='+', verbose_name='Ответил администратор',
+    )
     text = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     delivered = models.BooleanField(default=False)

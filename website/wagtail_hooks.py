@@ -745,6 +745,7 @@ def register_import_urls():
         path('feedback-bot/digest-now/', feedback_admin_views.bot_digest_now, name='feedback_bot_digest_now'),
         path('feedback-bot/create-topics/', feedback_admin_views.bot_create_topics, name='feedback_bot_create_topics'),
         path('feedback-bot/attachment/<int:pk>/', feedback_admin_views.attachment_download, name='feedback_attachment'),
+        path('feedback/<int:pk>/reply/', feedback_admin_views.feedback_reply, name='feedback_reply'),
         path('article/<int:page_id>/telegram-status/', telegram_status, name='article_telegram_status'),
         path('article/<int:page_id>/telegram-send/', telegram_send, name='article_telegram_send'),
         path('article/<int:page_id>/max-status/', max_status, name='article_max_status'),
