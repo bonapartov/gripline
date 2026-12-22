@@ -91,7 +91,7 @@ class _UserHeader extends StatelessWidget {
       children: [
         CircleAvatar(
           radius: 36,
-          backgroundColor: const Color(0xFFE94560).withOpacity(0.2),
+          backgroundColor: const Color(0xFFE94560).withValues(alpha: 0.2),
           child: Text(
             username.substring(0, 1).toUpperCase(),
             style: const TextStyle(color: Color(0xFFE94560), fontSize: 28, fontWeight: FontWeight.bold),
@@ -128,9 +128,9 @@ class _Badge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.2),
+        color: color.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.5)),
+        border: Border.all(color: color.withValues(alpha: 0.5)),
       ),
       child: Text(label, style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w600)),
     );
@@ -167,50 +167,53 @@ class _PilotProfileCard extends ConsumerWidget {
         return Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(profile.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),
-                        if (profile.city != null) ...[
-                          const SizedBox(height: 4),
-                          Row(
-                            children: [
-                              const Icon(Icons.location_on_outlined, size: 14, color: Colors.grey),
-                              const SizedBox(width: 4),
-                              Text(profile.city!, style: const TextStyle(color: Colors.grey, fontSize: 13)),
-                            ],
-                          ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(profile.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),
+                          if (profile.city != null) ...[
+                            const SizedBox(height: 4),
+                            Row(
+                              children: [
+                                const Icon(Icons.location_on_outlined, size: 14, color: Colors.grey),
+                                const SizedBox(width: 4),
+                                Text(profile.city!, style: const TextStyle(color: Colors.grey, fontSize: 13)),
+                              ],
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
-                  ),
-                  if (profile.bestRating != null) ...[
-                    Column(
-                      children: [
-                        Text(
-                          profile.bestRating!.toStringAsFixed(2),
-                          style: const TextStyle(color: Color(0xFFE94560), fontWeight: FontWeight.bold, fontSize: 28),
-                        ),
-                        const Text('рейтинг', style: TextStyle(color: Colors.grey, fontSize: 11)),
-                      ],
-                    ),
+                    if (profile.bestRating != null) ...[
+                      Column(
+                        children: [
+                          Text(
+                            profile.bestRating!.toStringAsFixed(2),
+                            style: const TextStyle(color: Color(0xFFE94560), fontWeight: FontWeight.bold, fontSize: 28),
+                          ),
+                          const Text('рейтинг', style: TextStyle(color: Colors.grey, fontSize: 11)),
+                        ],
+                      ),
+                    ],
                   ],
+                ),
+                if (profile.ratingByClass != null && profile.ratingByClass!.isNotEmpty) ...[
+                  const Divider(height: 24, color: Colors.white12),
+                  const Text('Рейтинг по классам', style: TextStyle(color: Colors.grey, fontSize: 12)),
+                  const SizedBox(height: 8),
+                  ...profile.ratingByClass!.entries.map((e) => _RatingRow(
+                        classId: e.key,
+                        data: e.value as Map<String, dynamic>,
+                      )),
                 ],
-              ),
-              if (profile.ratingByClass != null && profile.ratingByClass!.isNotEmpty) ...[
-                const Divider(height: 24, color: Colors.white12),
-                const Text('Рейтинг по классам', style: TextStyle(color: Colors.grey, fontSize: 12)),
-                const SizedBox(height: 8),
-                ...profile.ratingByClass!.entries.map((e) => _RatingRow(
-                      classId: e.key,
-                      data: e.value as Map<String, dynamic>,
-                    )),
               ],
-            ],
+            ),
           ),
         );
       },

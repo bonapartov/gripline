@@ -23,7 +23,7 @@ final appTheme = ThemeData(
   ),
   navigationBarTheme: NavigationBarThemeData(
     backgroundColor: _surface,
-    indicatorColor: _accent.withOpacity(0.2),
+    indicatorColor: _accent.withValues(alpha: 0.2),
     iconTheme: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
         return const IconThemeData(color: _accent);
@@ -37,7 +37,7 @@ final appTheme = ThemeData(
       return const TextStyle(color: Colors.grey, fontSize: 12);
     }),
   ),
-  cardTheme: CardTheme(
+  cardTheme: CardThemeData(
     color: _surface,
     elevation: 0,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),

@@ -76,12 +76,12 @@ class _GreetingCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [color.withOpacity(0.3), color.withOpacity(0.05)],
+          colors: [color.withValues(alpha: 0.3), color.withValues(alpha: 0.05)],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -123,7 +123,7 @@ class _ResultCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: const Color(0xFFE94560).withOpacity(0.2),
+          backgroundColor: const Color(0xFFE94560).withValues(alpha: 0.2),
           child: Text('${index + 1}', style: const TextStyle(color: Color(0xFFE94560), fontWeight: FontWeight.bold)),
         ),
         title: Text('Этап ${index + 1} — Класс Junior', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w500)),

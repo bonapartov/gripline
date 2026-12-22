@@ -28,31 +28,31 @@ class OnboardingScreen extends ConsumerWidget {
               const SizedBox(height: 48),
 
               if (user?.isPilot == true) ...[
-                _RoleCard(
+                const _RoleCard(
                   icon: Icons.sports_motorsports,
                   title: 'Вы — пилот',
                   subtitle: 'Смотрите свой рейтинг, результаты и личные рекорды',
-                  color: const Color(0xFFE94560),
+                  color: Color(0xFFE94560),
                 ),
                 const SizedBox(height: 16),
               ],
 
               if (user?.isManager == true) ...[
-                _RoleCard(
+                const _RoleCard(
                   icon: Icons.groups,
                   title: 'Вы — менеджер команды',
                   subtitle: 'Управляйте составом и следите за результатами команды',
-                  color: const Color(0xFF0F3460),
+                  color: Color(0xFF0F3460),
                 ),
                 const SizedBox(height: 16),
               ],
 
               if (user?.isPilot == false && user?.isManager == false) ...[
-                _RoleCard(
+                const _RoleCard(
                   icon: Icons.favorite_outline,
                   title: 'Вы — болельщик',
                   subtitle: 'Следите за пилотами, результатами и новостями',
-                  color: const Color(0xFF533483),
+                  color: Color(0xFF533483),
                 ),
                 const SizedBox(height: 16),
               ],
@@ -89,9 +89,9 @@ class _RoleCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.4)),
+        border: Border.all(color: color.withValues(alpha: 0.4)),
       ),
       child: Row(
         children: [

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../config.dart';
 
-final _baseUrl = AppConfig.baseUrl;
+const _baseUrl = AppConfig.baseUrl;
 const _tokenKey = 'auth_token';
 
 final secureStorageProvider = Provider((_) => const FlutterSecureStorage());

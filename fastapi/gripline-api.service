@@ -3,8 +3,9 @@ Description=Gripline FastAPI — мобильный API
 After=network.target postgresql.service gripline.service
 
 [Service]
-User=www
-Group=www
+# На сервере пользователя www нет; остальные сервисы Gripline также работают от root.
+User=root
+Group=root
 WorkingDirectory=/www/wwwroot/gripline.ru/fastapi
 Environment="PYTHONPATH=/www/wwwroot/gripline.ru/fastapi"
 EnvironmentFile=/www/wwwroot/gripline.ru/.env
