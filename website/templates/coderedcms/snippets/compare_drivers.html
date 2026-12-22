@@ -216,6 +216,7 @@
     <!-- Форма выбора пилотов -->
     <div class="search-form">
         <form method="get" class="row g-3 align-items-end" id="compareForm">
+            {% if selected_class %}<input type="hidden" name="class" id="compareClass" value="{{ selected_class }}">{% endif %}
             <div class="col-md-5">
                 <label class="form-label text-info mb-2">Пилот 1</label>
                 <div class="driver-search-wrapper">
@@ -250,12 +251,25 @@
             </div>
         </form>
 
-        {% if classes %}
-            {% include "includes/class_nav.html" with classes=classes selected_class=selected_class base_url="?" %}
+        {% if notice %}
+        <div class="alert alert-warning mt-3 mb-0" role="alert">{{ notice }}</div>
+        {% endif %}
+
+        <div id="compareClassNav">
+            {% if driver1 and driver2 %}
+                {% if shared_classes %}
+                    {% include "includes/class_nav.html" with classes=shared_classes selected_class=selected_class base_url=class_base_url hide_all=True %}
+                {% else %}
+                    <p class="text-muted text-center mt-3 mb-0">У выбранных пилотов нет общих классов для сравнения.</p>
+                {% endif %}
+            {% endif %}
+        </div>
+        {% if driver1 and driver2 and not selected_class and shared_classes %}
+            <p class="text-muted text-center mt-3 mb-0">Выберите класс для сравнения.</p>
         {% endif %}
     </div>
 
-    {% if driver1 and driver2 %}
+    {% if driver1 and driver2 and selected_class %}
 
     <!-- BT вероятность победы -->
     {% if bt_prob %}
@@ -412,146 +426,98 @@
 
     <!-- Общая статистика -->
     <div class="compare-card">
-        <h3 class="text-warning mb-4 text-center">Общая статистика</h3>
+        <h3 class="text-warning mb-4 text-center">Общая статистика{% if selected_class_obj %} · {{ selected_class_obj.name }}{% endif %}</h3>
 
-
-
-        <div class="row g-3">
-            <div class="col-md-6">
+        <div class="row text-center g-3">
+            <div class="col-md-3">
+                <h5 class="text-info mb-2">{{ driver1.full_name }}</h5>
                 <div class="stat-box">
-                    <div class="stat-value">{{ stats1.total_starts|default:"0" }}</div>
+                    <div class="stat-value">{{ stats1.total_starts|default:"—" }}</div>
                     <div class="stat-label">Гонок</div>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-box">
-                    <div class="stat-value">{{ stats2.total_starts|default:"0" }}</div>
-                    <div class="stat-label">Гонок</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-box">
+                <div class="stat-box mt-2">
                     <div class="stat-value">{{ stats1.wins|default:"0" }} <small class="text-muted">({{ stats1.win_rate|default:"0" }}%)</small></div>
                     <div class="stat-label">Побед</div>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-box">
-                    <div class="stat-value">{{ stats2.wins|default:"0" }} <small class="text-muted">({{ stats2.win_rate|default:"0" }}%)</small></div>
-                    <div class="stat-label">Побед</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-box">
+                <div class="stat-box mt-2">
                     <div class="stat-value">{{ stats1.podiums|default:"0" }} <small class="text-muted">({{ stats1.podium_rate|default:"0" }}%)</small></div>
                     <div class="stat-label">Подиумов</div>
                 </div>
+                <div class="stat-box mt-2">
+                    <div class="stat-value">{{ stats1.avg_position|default:"—" }}</div>
+                    <div class="stat-label">Среднее место финиша</div>
+                </div>
             </div>
-            <div class="col-md-6">
+            <div class="col-md-6 d-flex flex-column justify-content-center">
+                <div class="mb-3">
+                    <div class="text-muted small text-uppercase mb-1">Рейтинг</div>
+                    {% if stats1.normalized_rating is not None and stats2.normalized_rating is not None %}
+                        <div class="d-flex justify-content-between small">
+                            <span class="text-warning fw-bold">{{ stats1.normalized_rating }}</span>
+                            <span class="text-muted">по классу</span>
+                            <span class="text-info fw-bold">{{ stats2.normalized_rating }}</span>
+                        </div>
+                    {% else %}
+                        <div class="text-muted small text-center">Нет рейтинга в этом классе</div>
+                    {% endif %}
+                </div>
+                <table class="table table-dark table-sm mb-0 comparison-table">
+                    <thead>
+                        <tr>
+                            <th class="text-end" style="width:35%;">{{ driver1.last_name }}</th>
+                            <th class="text-center" style="width:30%;">Показатель</th>
+                            <th class="text-start" style="width:35%;">{{ driver2.last_name }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="text-end fw-bold {% if stats1.total_starts > stats2.total_starts %}text-warning{% endif %}">{{ stats1.total_starts }}</td>
+                            <td class="text-center text-muted">Гонок</td>
+                            <td class="fw-bold {% if stats2.total_starts > stats1.total_starts %}text-info{% endif %}">{{ stats2.total_starts }}</td>
+                        </tr>
+                        <tr>
+                            <td class="text-end fw-bold {% if stats1.win_rate > stats2.win_rate %}text-warning{% endif %}">{{ stats1.win_rate }}%</td>
+                            <td class="text-center text-muted">Процент побед</td>
+                            <td class="fw-bold {% if stats2.win_rate > stats1.win_rate %}text-info{% endif %}">{{ stats2.win_rate }}%</td>
+                        </tr>
+                        <tr>
+                            <td class="text-end fw-bold {% if stats1.podium_rate > stats2.podium_rate %}text-warning{% endif %}">{{ stats1.podium_rate }}%</td>
+                            <td class="text-center text-muted">Процент подиумов</td>
+                            <td class="fw-bold {% if stats2.podium_rate > stats1.podium_rate %}text-info{% endif %}">{{ stats2.podium_rate }}%</td>
+                        </tr>
+                        <tr>
+                            <td class="text-end fw-bold {% if stats1.avg_position and stats2.avg_position and stats1.avg_position < stats2.avg_position %}text-warning{% endif %}">{{ stats1.avg_position }}</td>
+                            <td class="text-center text-muted">Среднее место финиша</td>
+                            <td class="fw-bold {% if stats1.avg_position and stats2.avg_position and stats2.avg_position < stats1.avg_position %}text-info{% endif %}">{{ stats2.avg_position }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-3">
+                <h5 class="text-info mb-2">{{ driver2.full_name }}</h5>
                 <div class="stat-box">
+                    <div class="stat-value">{{ stats2.total_starts|default:"—" }}</div>
+                    <div class="stat-label">Гонок</div>
+                </div>
+                <div class="stat-box mt-2">
+                    <div class="stat-value">{{ stats2.wins|default:"0" }} <small class="text-muted">({{ stats2.win_rate|default:"0" }}%)</small></div>
+                    <div class="stat-label">Побед</div>
+                </div>
+                <div class="stat-box mt-2">
                     <div class="stat-value">{{ stats2.podiums|default:"0" }} <small class="text-muted">({{ stats2.podium_rate|default:"0" }}%)</small></div>
                     <div class="stat-label">Подиумов</div>
                 </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-box">
-                    <div class="stat-value">{{ stats1.avg_position|default:"0" }}</div>
-                    <div class="stat-label">Среднее место</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="stat-box">
-                    <div class="stat-value">{{ stats2.avg_position|default:"0" }}</div>
-                    <div class="stat-label">Среднее место</div>
+                <div class="stat-box mt-2">
+                    <div class="stat-value">{{ stats2.avg_position|default:"—" }}</div>
+                    <div class="stat-label">Среднее место финиша</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Преимущества -->
     <div class="compare-card">
-        <h3 class="text-warning mb-4">Преимущества</h3>
-
-        <div class="row text-center">
-            <div class="col-md-4">
-                <h5 class="text-info mb-3">Пилот 1</h5>
-                <div>
-                    {% if stats1.win_rate > stats2.win_rate %}
-                    <span class="advantage-badge winner mb-2">✅ Процент побед</span><br>
-                    {% endif %}
-
-                    {% if stats1.dry_wins and stats1.dry_total %}
-                        {% if stats1.dry_wins > stats2.dry_wins %}
-                        <span class="advantage-badge winner mb-2">✅ Сухой асфальт</span><br>
-                        {% endif %}
-                    {% endif %}
-
-                    {% if stats1.wet_wins and stats1.wet_total %}
-                        {% if stats1.wet_wins > stats2.wet_wins %}
-                        <span class="advantage-badge winner mb-2">✅ Дождь</span><br>
-                        {% endif %}
-                    {% endif %}
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <h5 class="text-info mb-3">Равны</h5>
-                <div>
-                    {% if stats1.total_starts == stats2.total_starts %}
-                    <span class="advantage-badge mb-2">🤝 Старты</span><br>
-                    {% endif %}
-
-                    {% if stats1.podiums == stats2.podiums %}
-                    <span class="advantage-badge mb-2">🤝 Подиумы</span><br>
-                    {% endif %}
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <h5 class="text-info mb-3">Пилот 2</h5>
-                <div>
-                    {% if stats2.win_rate > stats1.win_rate %}
-                    <span class="advantage-badge winner mb-2">✅ Процент побед</span><br>
-                    {% endif %}
-
-                    {% if stats2.dry_wins and stats2.dry_total %}
-                        {% if stats2.dry_wins > stats1.dry_wins %}
-                        <span class="advantage-badge winner mb-2">✅ Сухой асфальт</span><br>
-                        {% endif %}
-                    {% endif %}
-
-                    {% if stats2.wet_wins and stats2.wet_total %}
-                        {% if stats2.wet_wins > stats1.wet_wins %}
-                        <span class="advantage-badge winner mb-2">✅ Дождь</span><br>
-                        {% endif %}
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="alert alert-info mb-4" style="background-color: #1a1a25; border: 1px solid #2a2a35; color: #adb5bd; border-left: 4px solid #0dcaf0;">
-        <div class="d-flex align-items-center">
-            <i class="fas fa-info-circle text-info fs-4 me-3"></i>
-            <div>
-                <strong class="text-warning">О трассах:</strong><br>
-                Показаны <strong class="text-info">только общие трассы</strong>, на которых выступали оба пилота.
-                Для каждой трассы указано количество гонок, побед и лучший результат.
-                <br>
-                <span class="small">
-                    • Учитываются <strong class="text-info">все гонки за всё время</strong> (не только последние)<br>
-                    • Трассы отсортированы по <strong class="text-info">популярности</strong> (сумме стартов обоих пилотов)<br>
-                    • Показаны <strong class="text-info">топ-5</strong> самых популярных трасс (Трассы, где пилоты чаще всего встречались и соревновались друг с другом.)<br>
-                    • Найдено <strong class="text-warning">{{ stats1.track_stats|length }}</strong> общих трасс
-                </span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Лучшие трассы -->
-    <div class="compare-card">
-        <h3 class="text-warning mb-4 text-center">🏁 Общие трассы</h3>
-
+        <h3 class="text-warning mb-4 text-center">🏁 Общие трассы{% if selected_class_obj %} · {{ selected_class_obj.name }}{% endif %}</h3>
+        <p class="text-muted small text-center mb-4">Только общие трассы в выбранном классе, топ-5 по числу стартов пары.</p>
         {% if stats1.track_stats %}
             {% for track in stats1.track_stats %}
             <div class="row mb-4 pb-3 border-bottom border-secondary">
@@ -562,84 +528,46 @@
                         </a>
                     </h4>
                 </div>
-
-                <!-- Пилот 1 -->
                 <div class="col-md-6">
                     <div class="bg-black bg-opacity-25 rounded-3 p-3 mx-2">
                         <div class="row g-2 align-items-center">
-                            <!-- Левая колонка: гонки -->
                             <div class="col-4 text-center">
                                 <div class="display-5 fw-bold text-warning">{{ track.starts }}</div>
-                                <div class="text-info small text-uppercase">
-                                    {% if track.starts == 1 %}ГОНКА
-                                    {% elif track.starts >= 2 and track.starts <= 4 %}ГОНКИ
-                                    {% else %}ГОНОК
-                                    {% endif %}
-                                </div>
+                                <div class="text-info small text-uppercase">ГОНОК</div>
                             </div>
-                            <!-- Средняя колонка: лучший результат -->
                             <div class="col-4 text-center">
                                 <div class="text-muted small text-uppercase mb-1">ЛУЧШИЙ РЕЗУЛЬТАТ</div>
                                 <div class="display-6 fw-bold">
-                                    {% if track.best == 1 %}🥇
-                                    {% elif track.best == 2 %}🥈
-                                    {% elif track.best == 3 %}🥉
-                                    {% else %}🏁{% endif %}
-                                    <span class="text-info">{{ track.best }}</span>
+                                    <span class="text-info">{{ track.best|default:"—" }}</span>
                                 </div>
                                 <div class="text-muted small">МЕСТО</div>
                             </div>
-                            <!-- Правая колонка: победы -->
                             <div class="col-4 text-center">
                                 <div class="display-5 fw-bold text-warning">{{ track.wins }}</div>
-                                <div class="text-info small text-uppercase">
-                                    {% if track.wins == 1 %}ПОБЕДА
-                                    {% elif track.wins >= 2 and track.wins <= 4 %}ПОБЕДЫ
-                                    {% else %}ПОБЕД
-                                    {% endif %}
-                                </div>
+                                <div class="text-info small text-uppercase">ПОБЕД</div>
                             </div>
                         </div>
                     </div>
                 </div>
-
-                <!-- Пилот 2 (зеркально) -->
                 <div class="col-md-6">
                     {% for track2 in stats2.track_stats %}
-                        {% if track2.name == track.name %}
+                        {% if track2.slug == track.slug %}
                         <div class="bg-black bg-opacity-25 rounded-3 p-3 mx-2">
                             <div class="row g-2 align-items-center">
-                                <!-- Левая колонка: победы (зеркально) -->
                                 <div class="col-4 text-center">
                                     <div class="display-5 fw-bold text-warning">{{ track2.wins }}</div>
-                                    <div class="text-info small text-uppercase">
-                                        {% if track2.wins == 1 %}ПОБЕДА
-                                        {% elif track2.wins >= 2 and track2.wins <= 4 %}ПОБЕДЫ
-                                        {% else %}ПОБЕД
-                                        {% endif %}
-                                    </div>
+                                    <div class="text-info small text-uppercase">ПОБЕД</div>
                                 </div>
-                                <!-- Средняя колонка: лучший результат -->
                                 <div class="col-4 text-center">
                                     <div class="text-muted small text-uppercase mb-1">ЛУЧШИЙ РЕЗУЛЬТАТ</div>
                                     <div class="display-6 fw-bold">
-                                        {% if track2.best == 1 %}🥇
-                                        {% elif track2.best == 2 %}🥈
-                                        {% elif track2.best == 3 %}🥉
-                                        {% else %}🏁{% endif %}
                                         <span class="text-info">{{ track2.best|default:"—" }}</span>
                                     </div>
                                     <div class="text-muted small">МЕСТО</div>
                                 </div>
-                                <!-- Правая колонка: гонки (зеркально) -->
                                 <div class="col-4 text-center">
                                     <div class="display-5 fw-bold text-warning">{{ track2.starts }}</div>
-                                    <div class="text-info small text-uppercase">
-                                        {% if track2.starts == 1 %}ГОНКА
-                                        {% elif track2.starts >= 2 and track2.starts <= 4 %}ГОНКИ
-                                        {% else %}ГОНОК
-                                        {% endif %}
-                                    </div>
+                                    <div class="text-info small text-uppercase">ГОНОК</div>
                                 </div>
                             </div>
                         </div>
@@ -653,24 +581,9 @@
         {% endif %}
     </div>
 
-    <!-- Информационное сообщение -->
-        <div class="alert alert-info mb-4" style="background-color: #1a1a25; border: 1px solid #2a2a35; color: #adb5bd; border-left: 4px solid #0dcaf0;">
-            <div class="d-flex align-items-center">
-                <i class="fas fa-info-circle text-info fs-4 me-3"></i>
-                <div>
-                    <strong class="text-warning">О графике:</strong><br>
-                    Показаны <strong class="text-info">только общие заезды</strong>, в которых участвовали оба пилота.
-                    Отображается не более <strong class="text-info">10 последних гонок</strong>.
-                    {% if stats1.chart_data|length < 10 %}
-                        <br><span class="small">Найдено {{ stats1.chart_data|length }} общих заездов.</span>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-
-    <!-- График рейтинга -->
     <div class="compare-card">
         <h3 class="text-warning mb-4 text-center">Динамика результатов</h3>
+        <p class="text-muted small text-center mb-3">Последние 10 общих заездов в выбранном классе (процент = выше места, чем у остальных участников).</p>
         <div class="chart-container">
             {% if stats1.chart_data %}
                 <canvas id="compareChart"></canvas>
@@ -685,18 +598,31 @@
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+{{ drivers_data|json_script:"compareDriversData" }}
+{{ class_names_by_id|json_script:"compareClassNames" }}
+{% if driver1 and driver2 and selected_class and stats1.chart_data %}
+{{ stats1.chart_data|json_script:"compareChartData" }}
+{% endif %}
 <script>
-// Данные всех пилотов
-const driversData = [
-    {% for driver in all_drivers %}
-    {
-        id: {{ driver.id }},
-        name: "{{ driver.full_name }}",
-        city: "{{ driver.city|default:'город?' }}",
-        search: "{{ driver.full_name }} {{ driver.city|default:'' }}".toLowerCase()
-    }{% if not forloop.last %},{% endif %}
-    {% endfor %}
-];
+// Данные пилотов (только с прошедшими классами): безопасная передача через json_script.
+const driversData = JSON.parse(document.getElementById('compareDriversData').textContent);
+const CLASS_NAMES = JSON.parse(document.getElementById('compareClassNames').textContent);
+
+function sharedClasses(driverA, driverB) {
+    if (!driverA || !driverB || String(driverA) === String(driverB)) return [];
+    const a = driversData.find(d => String(d.id) === String(driverA));
+    const b = driversData.find(d => String(d.id) === String(driverB));
+    if (!a || !b) return [];
+    return a.classes.filter(id => b.classes.includes(id));
+}
+
+function updateClassButtons(driverA, driverB) {
+    const box = document.getElementById('compareClassNav');
+    if (!box) return;
+    const ids = sharedClasses(driverA, driverB);
+    const html = ids.map(id => `<a class="nav-link" href="?driver1=${encodeURIComponent(driverA)}&driver2=${encodeURIComponent(driverB)}&class=${id}">${CLASS_NAMES[id] || id}</a>`).join('');
+    box.innerHTML = html ? '<div class="class-nav">' + html + '</div>' : '';
+}
 
 // Функция для создания выпадающего списка
 function setupDriverSearch(inputId, hiddenId, resultsId) {
@@ -706,45 +632,53 @@ function setupDriverSearch(inputId, hiddenId, resultsId) {
 
     if (!input || !hidden || !results) return;
 
-    // Показываем ВСЕХ пилотов при фокусе на поле
-    input.addEventListener('focus', function() {
-        showAllDrivers();
-    });
-
-    // Функция показа ВСЕХ пилотов
-    function showAllDrivers() {
-        results.innerHTML = driversData.map(d =>
-            `<div class="driver-result-item" onclick="selectDriver('${inputId}', '${hiddenId}', ${d.id}, '${d.name}')">
-                ${d.name} (${d.city})
-            </div>`
-        ).join('');
-
+    function renderList(items) {
+        results.innerHTML = '';
+        if (!items.length) {
+            const empty = document.createElement('div');
+            empty.className = 'driver-result-item';
+            empty.textContent = 'Ничего не найдено';
+            results.appendChild(empty);
+        } else {
+            items.forEach(d => {
+                const item = document.createElement('div');
+                item.className = 'driver-result-item';
+                item.textContent = d.name + ' (' + d.city + ')';
+                item.dataset.id = d.id;
+                item.addEventListener('click', () => selectDriver(inputId, hiddenId, d.id, d.name));
+                results.appendChild(item);
+            });
+        }
         results.style.display = 'block';
     }
 
+    function candidates() {
+        const otherId = inputId === 'driver1_search'
+            ? document.getElementById('driver2')?.value
+            : document.getElementById('driver1')?.value;
+        return driversData.filter(d => {
+            if (otherId && String(d.id) === String(otherId)) return false;
+            if (otherId && sharedClasses(d.id, otherId).length === 0) return false;
+            return true;
+        });
+    }
+
+    // Показываем ВСЕХ подходящих пилотов при фокусе на поле
+    input.addEventListener('focus', function() {
+        renderList(candidates());
+    });
+
     input.addEventListener('input', function() {
+        if (hidden.value) hidden.value = '';
+        const cls = document.getElementById('compareClass');
+        if (cls) cls.value = '';
+        updateClassButtons(document.getElementById('driver1')?.value, document.getElementById('driver2')?.value);
         const search = this.value.toLowerCase().trim();
-
         if (search.length === 0) {
-            showAllDrivers();
+            renderList(candidates());
             return;
         }
-
-        const filtered = driversData.filter(d => d.search.includes(search));
-
-        if (filtered.length === 0) {
-            results.innerHTML = '<div class="driver-result-item">Ничего не найдено</div>';
-            results.style.display = 'block';
-            return;
-        }
-
-        results.innerHTML = filtered.map(d =>
-            `<div class="driver-result-item" onclick="selectDriver('${inputId}', '${hiddenId}', ${d.id}, '${d.name}')">
-                ${d.name} (${d.city})
-            </div>`
-        ).join('');
-
-        results.style.display = 'block';
+        renderList(candidates().filter(d => (d.name + ' ' + d.city).toLowerCase().includes(search)));
     });
 
     // Закрываем список при клике вне
@@ -757,16 +691,48 @@ function setupDriverSearch(inputId, hiddenId, resultsId) {
 
 // Функция выбора пилота
 function selectDriver(inputId, hiddenId, driverId, displayName) {
+    const first = document.getElementById('driver1');
+    const second = document.getElementById('driver2');
+    const other = inputId === 'driver1_search' ? second : first;
+    if (other && String(other.value) === String(driverId)) {
+        enterNotice('Нельзя выбрать одного и того же пилота.');
+        return;
+    }
+    if (inputId === 'driver2_search' && other?.value && sharedClasses(driverId, other.value).length === 0) {
+        enterNotice('У выбранных пилотов нет общих классов.');
+        return;
+    }
+    if (inputId === 'driver1_search' && other?.value && sharedClasses(driverId, other.value).length === 0) {
+        const otherInput = document.getElementById('driver2_search');
+        if (other) other.value = '';
+        if (otherInput) otherInput.value = '';
+    }
     const input = document.getElementById(inputId);
     const hidden = document.getElementById(hiddenId);
     const results = document.getElementById(inputId + '_results');
-
     if (input) input.value = displayName;
     if (hidden) hidden.value = driverId;
     if (results) {
         results.style.display = 'none';
         results.innerHTML = '';
     }
+    // Сбросить класс при смене пилоты: пользователь выберет новый из общих.
+    const cls = document.getElementById('compareClass');
+    if (cls) cls.value = '';
+    updateClassButtons(first?.value, second?.value);
+}
+
+function enterNotice(text) {
+    const form = document.getElementById('compareForm');
+    if (!form) return;
+    let box = form.querySelector('.alert-warning');
+    if (!box) {
+        box = document.createElement('div');
+        box.className = 'alert alert-warning mt-3 mb-0';
+        box.setAttribute('role', 'alert');
+        form.appendChild(box);
+    }
+    box.textContent = text;
 }
 
 // Инициализация
@@ -775,12 +741,12 @@ document.addEventListener('DOMContentLoaded', function() {
     setupDriverSearch('driver2_search', 'driver2', 'driver2_results');
 });
 
-{% if driver1 and driver2 and stats1.chart_data %}
+{% if driver1 and driver2 and selected_class and stats1.chart_data %}
 document.addEventListener('DOMContentLoaded', function() {
     const ctx = document.getElementById('compareChart').getContext('2d');
     if (window.driverChart) window.driverChart.destroy();
 
-    const data = {{ stats1.chart_data|safe }};
+    const data = JSON.parse(document.getElementById('compareChartData').textContent);
 
     function normPos(pos, total) {
         return total > 1 ? (total - pos) / (total - 1) * 100 : 50;

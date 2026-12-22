@@ -33,9 +33,11 @@
 </style>
 
 <div class="class-nav">
+    {% if not hide_all %}
     <a href="{{ base_url }}&class=" class="nav-link {% if not selected_class %}active{% endif %}">
         Все
     </a>
+    {% endif %}
     {% for class in classes %}
     <a href="{{ base_url }}&class={{ class.id }}" class="nav-link {% if selected_class == class.id %}active{% endif %}">
         {{ class.name }}

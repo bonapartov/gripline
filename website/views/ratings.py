@@ -294,6 +294,7 @@ def _nearby_class_rivals(driver, class_id, count=5):
 
     return [{
         'driver': e['driver'],
+        'class_id': class_id,
         'rank': e['rank'],
         'total': e['total'],
         'normalized_score': e['normalized'],

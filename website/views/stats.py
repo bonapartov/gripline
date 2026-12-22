@@ -6,7 +6,6 @@ from django.db.models import OuterRef
 from django.db.models import Q
 from django.db.models import Subquery
 from django.http import JsonResponse
-from django.shortcuts import get_object_or_404
 from django.shortcuts import render
 from django.utils import timezone
 
@@ -30,104 +29,114 @@ from .ratings import class_min_starts
 from .ratings import rating_out_reason
 
 
+def _rating_map(raw):
+    import json
+    if isinstance(raw, str):
+        try:
+            return json.loads(raw)
+        except ValueError:
+            return {}
+    return raw or {}
+
+
+def _driver_class_ids(classes):
+    from collections import defaultdict
+    mapping = defaultdict(set)
+    rows = (
+        RaceResult.objects.filter(group__race_class__in=classes)
+        .values_list('driver_id', 'group__race_class_id').distinct()
+    )
+    for driver_id, class_id in rows:
+        mapping[driver_id].add(class_id)
+    return mapping
+
+
 def compare_drivers_view(request):
     """
-    Страница сравнения двух пилотов
+    Страница сравнения двух пилотов. Сравнение — только по общему классу:
+    пилоты выбираются первыми, затем из общих классов выбирается один.
     """
     current_site = Site.find_for_request(request)
 
-    # Получаем ID пилотов из GET-параметров
     driver1_id = request.GET.get('driver1')
     driver2_id = request.GET.get('driver2')
-
-    # Получаем выбранный класс для фильтрации
     class_id = request.GET.get('class')
     if class_id and class_id.isdigit():
         class_id = int(class_id)
     else:
         class_id = None
 
-    # Получаем все классы для кнопок
     from website.models import RaceClass
-    classes = RaceClass.objects.for_site()
-
-    # Получаем всех пилотов
     from website.services.demo import without_demo
-    all_drivers = without_demo(Driver.objects.all()).order_by('last_name', 'first_name')
+    classes = list(RaceClass.objects.for_site())
+    class_by_id = {c.id: c for c in classes}
+    driver_classes = _driver_class_ids(classes)
 
-    # Фильтруем пилотов по классу, если выбран класс
-    filtered_drivers = all_drivers
-    if class_id:
-        # Оставляем только пилотов, у которых есть гонки в этом классе
-        driver_ids = RaceResult.objects.filter(
-            group__race_class_id=class_id
-        ).values('driver_id').annotate(
-            count=Count('id')
-        ).filter(count__gt=0).values_list('driver_id', flat=True)
+    all_drivers = list(without_demo(Driver.objects.all()).order_by('last_name', 'first_name'))
+    selectable_drivers = [d for d in all_drivers if driver_classes.get(d.id)]
 
-        filtered_drivers = all_drivers.filter(id__in=driver_ids)
-
-    # Загружаем пилотов
+    notice = ''
     driver1 = None
     driver2 = None
+    if driver1_id and driver1_id.isdigit():
+        driver1 = Driver.objects.filter(pk=int(driver1_id)).first()
+        if driver1 is None:
+            notice = 'Пилот 1 не найден.'
+    if driver2_id and driver2_id.isdigit():
+        driver2 = Driver.objects.filter(pk=int(driver2_id)).first()
+        if driver2 is None:
+            notice = 'Пилот 2 не найден.'
+    if driver1 and driver2 and driver1.pk == driver2.pk:
+        driver2 = None
+        notice = 'Нельзя сравнивать пилота с самим собой — выберите другого пилота.'
+
+    shared_class_ids = []
+    if driver1 and driver2:
+        shared = driver_classes.get(driver1.id, set()) & driver_classes.get(driver2.id, set())
+        shared_class_ids = [c.id for c in classes if c.id in shared]
+
+    selected_class_id = None
+    if class_id is not None and driver1 and driver2:
+        if class_id in shared_class_ids:
+            selected_class_id = class_id
+        elif class_id in driver_classes.get(driver1.id, set()):
+            # Класс есть у первого пилота, но не у второго — сбрасываем второго.
+            driver2 = None
+            shared_class_ids = []
+            notice = 'У второго пилота нет результатов в выбранном классе — выберите другого пилота.'
+
+    shared_classes = [class_by_id[cid] for cid in shared_class_ids if cid in class_by_id]
+    selected_class = class_by_id.get(selected_class_id) if selected_class_id else None
+
     stats1 = None
     stats2 = None
-
-    if driver1_id and driver1_id.isdigit():
-        driver1 = get_object_or_404(Driver, id=int(driver1_id))
-
-    if driver2_id and driver2_id.isdigit():
-        driver2 = get_object_or_404(Driver, id=int(driver2_id))
-
-    # Считаем статистику
-    if driver1:
-        stats1 = get_driver_stats(driver1, class_id, all_drivers, driver2)
-
-    if driver2:
-        stats2 = get_driver_stats(driver2, class_id, all_drivers, driver1)
-
-    # --- BT вероятность победы ---
     bt_prob = None
-    if driver1 and driver2:
-        import json
-        import math
-        rbc1 = driver1.rating_by_class or {}
-        rbc2 = driver2.rating_by_class or {}
-        if isinstance(rbc1, str):
-            try:
-                rbc1 = json.loads(rbc1)
-            except ValueError:
-                rbc1 = {}
-        if isinstance(rbc2, str):
-            try:
-                rbc2 = json.loads(rbc2)
-            except ValueError:
-                rbc2 = {}
-        common_class_ids = set(rbc1.keys()) & set(rbc2.keys())
-        if common_class_ids:
-            use_class_str = (
-                str(class_id) if class_id and str(class_id) in common_class_ids
-                else max(common_class_ids, key=lambda k: rbc1.get(k, {}).get('starts', 0))
-            )
-            bt1 = float(rbc1[use_class_str].get('score', 0))
-            bt2 = float(rbc2[use_class_str].get('score', 0))
+    h2h = None
+    if driver1 and driver2 and selected_class:
+        stats1 = get_driver_stats(driver1, selected_class.id, all_drivers, driver2)
+        stats2 = get_driver_stats(driver2, selected_class.id, all_drivers, driver1)
+
+        rbc1 = _rating_map(driver1.rating_by_class)
+        rbc2 = _rating_map(driver2.rating_by_class)
+        entry1 = rbc1.get(str(selected_class.id))
+        entry2 = rbc2.get(str(selected_class.id))
+        if entry1 and entry2:
+            import math
+            bt1 = float(entry1.get('score', 0))
+            bt2 = float(entry2.get('score', 0))
             s1, s2 = math.exp(bt1), math.exp(bt2)
             prob1 = round(s1 / (s1 + s2) * 100, 1)
-            try:
-                prob_class_name = RaceClass.objects.get(id=int(use_class_str)).name
-            except RaceClass.DoesNotExist:
-                prob_class_name = ''
             bt_prob = {
                 'prob1': prob1,
                 'prob2': round(100 - prob1, 1),
-                'class_name': prob_class_name,
+                'class_name': selected_class.name,
             }
 
-    # --- H2H встречи ---
-    h2h = None
-    if driver1 and driver2:
         common_group_ids = list(
-            RaceResult.objects.filter(driver__in=[driver1, driver2])
+            RaceResult.objects.filter(
+                driver__in=[driver1, driver2],
+                group__race_class_id=selected_class.id,
+            )
             .values('group_id')
             .annotate(cnt=Count('driver', distinct=True))
             .filter(cnt=2)
@@ -174,20 +183,38 @@ def compare_drivers_view(request):
                 'list': meetings,
             }
 
+    drivers_data = [
+        {
+            'id': d.id,
+            'name': d.full_name,
+            'city': d.city or 'город?',
+            'classes': sorted(driver_classes.get(d.id, set())),
+        }
+        for d in selectable_drivers
+    ]
+    class_base_url = f'?driver1={driver1.pk}&driver2={driver2.pk}' if driver1 and driver2 else '?'
+
     context = {
         'driver1': driver1,
         'driver2': driver2,
         'stats1': stats1,
         'stats2': stats2,
-        'classes': classes,
-        'selected_class': class_id,
-        'all_drivers': filtered_drivers,
+        'classes': shared_classes,
+        'shared_classes': shared_classes,
+        'selected_class': selected_class_id,
+        'selected_class_obj': selected_class,
+        'class_base_url': class_base_url,
+        'notice': notice,
+        'all_drivers': selectable_drivers,
+        'drivers_data': drivers_data,
+        'class_names_by_id': {str(c.id): c.name for c in classes},
         'bt_prob': bt_prob,
         'h2h': h2h,
         'site': current_site,
         'page': None,
     }
     return render(request, "coderedcms/snippets/compare_drivers.html", context)
+
 
 def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None):
     """
@@ -227,35 +254,57 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
             'win_rate': round(stat['wins'] / stat['starts'] * 100, 1) if stat['starts'] > 0 else 0,
         })
 
-    # Статистика по трассам (только общие)
+    # Статистика по трассам (только общие, топ-5 по суммарным стартам пары)
     track_stats = []
     if other_driver:
-        # Находим трассы, где есть результаты обоих пилотов
-        common_tracks = RaceResult.objects.filter(
-            driver__in=[driver, other_driver]
-        ).values('group__page__track_id').annotate(
+        common_tracks_qs = RaceResult.objects.filter(
+            driver__in=[driver, other_driver],
+            group__page__track_id__isnull=False,
+        )
+        if class_id:
+            common_tracks_qs = common_tracks_qs.filter(group__race_class_id=class_id)
+        common_tracks = common_tracks_qs.values('group__page__track_id').annotate(
             driver_count=Count('driver', distinct=True)
         ).filter(driver_count=2).values_list('group__page__track_id', flat=True)
 
-        # Получаем результаты первого пилота на этих трассах
-        track_results = results.filter(
-            group__page__track_id__in=common_tracks
-        ).values(
+        track_rows_qs = RaceResult.objects.filter(
+            driver__in=[driver, other_driver],
+            group__page__track_id__in=common_tracks,
+        )
+        if class_id:
+            track_rows_qs = track_rows_qs.filter(group__race_class_id=class_id)
+        track_rows = track_rows_qs.values(
+            'group__page__track_id',
             'group__page__track__name',
-            'group__page__track__slug'
+            'group__page__track__slug',
+            'driver_id',
         ).annotate(
             starts=Count('id'),
             wins=Count('id', filter=Q(position=1)),
-            best_position=Min('position')
-        ).order_by('-starts')[:5]
-
-        for stat in track_results:
+            best_position=Min('position'),
+        )
+        by_track = {}
+        for row in track_rows:
+            rec = by_track.setdefault(row['group__page__track_id'], {
+                'name': row['group__page__track__name'],
+                'slug': row['group__page__track__slug'],
+                'total_starts': 0,
+                'drivers': {},
+            })
+            rec['total_starts'] += row['starts']
+            rec['drivers'][row['driver_id']] = {
+                'starts': row['starts'],
+                'wins': row['wins'],
+                'best': row['best_position'],
+            }
+        for rec in sorted(by_track.values(), key=lambda x: (-x['total_starts'], x['name'] or ''))[:5]:
+            stat = rec['drivers'].get(driver.id, {})
             track_stats.append({
-                'name': stat['group__page__track__name'],
-                'slug': stat['group__page__track__slug'],
-                'starts': stat['starts'],
-                'wins': stat['wins'],
-                'best': stat['best_position'],
+                'name': rec['name'],
+                'slug': rec['slug'],
+                'starts': stat.get('starts', 0),
+                'wins': stat.get('wins', 0),
+                'best': stat.get('best'),
             })
     else:
         # Если второго пилота нет - показываем все трассы
@@ -284,10 +333,11 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     chart_data = []
 
     if other_driver:
-        # Находим все группы, где есть оба пилота
-        common_groups = RaceResult.objects.filter(
-            driver__in=[driver, other_driver]
-        ).values('group_id').annotate(
+        # Находим все группы, где есть оба пилота (в выбранном классе, если задан)
+        common_groups_qs = RaceResult.objects.filter(driver__in=[driver, other_driver])
+        if class_id:
+            common_groups_qs = common_groups_qs.filter(group__race_class_id=class_id)
+        common_groups = common_groups_qs.values('group_id').annotate(
             driver_count=Count('driver', distinct=True)
         ).filter(driver_count=2).values_list('group_id', flat=True)
 
@@ -346,20 +396,17 @@ def get_driver_stats(driver, class_id=None, all_drivers=None, other_driver=None)
     # ====================================================
 
 
-    # === НОРМИРОВАННЫЙ РЕЙТИНГ (байесовский BT, класс с наибольшим числом стартов) ===
-    normalized_rating = 0
-    import json as _json
-    rbc = driver.rating_by_class or {}
-    if isinstance(rbc, str):
-        try:
-            rbc = _json.loads(rbc)
-        except ValueError:
-            rbc = {}
-    if rbc:
-        # тот же расчёт и та же выборка, что в таблице рейтинга и на странице пилота
-        best_class_str = max(rbc.keys(), key=lambda k: rbc[k].get('starts', 0))
+    # === НОРМИРОВАННЫЙ РЕЙТИНГ (байесовский BT) ===
+    # В сравнении — строго по выбранному классу; без класса — прежний fallback
+    # по классу с наибольшим числом стартов (для одиночных вызовов).
+    normalized_rating = None
+    rbc = _rating_map(driver.rating_by_class)
+    rating_class = str(class_id) if class_id else (
+        max(rbc.keys(), key=lambda k: rbc[k].get('starts', 0)) if rbc else None
+    )
+    if rating_class and rating_class in rbc:
         entries = _class_ranking_entries(
-            int(best_class_str), Driver.objects.exclude(rating_by_class={}), keep_driver_id=driver.id)
+            int(rating_class), Driver.objects.exclude(rating_by_class={}), keep_driver_id=driver.id)
         mine = next((e for e in entries if e['driver_id'] == driver.id), None)
         if mine:
             normalized_rating = mine['normalized']

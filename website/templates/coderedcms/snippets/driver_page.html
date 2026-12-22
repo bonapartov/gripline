@@ -534,7 +534,7 @@
                     <span class="text-muted">Поулы</span>
                     <span class="glv2-mono fw-bold">{{ rival.poles }}</span>
                 </div>
-                <a href="/compare-drivers/?driver1={{ driver.id }}&driver2={{ rival.driver.id }}" class="glv2-btn mt-3 justify-content-center">Сравнить с {{ driver.last_name }}</a>
+                <a href="/compare-drivers/?driver1={{ driver.id }}&driver2={{ rival.driver.id }}&class={{ rival.class_id }}" class="glv2-btn mt-3 justify-content-center">Сравнить с {{ driver.last_name }}</a>
             </div>
             {% endfor %}
         </div>
