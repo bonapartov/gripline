@@ -740,7 +740,7 @@
                         {% image driver1.photo fill-360x410 as driver1_photo %}
                         <img src="{{ driver1_photo.url }}" alt="{{ driver1.full_name }}">
                     {% else %}
-                        <span aria-hidden="true">{{ driver1.first_name|first }}{{ driver1.last_name|first }}</span>
+                        <img src="{% static 'website/img/driver-placeholder.webp' %}" alt="{{ driver1.full_name }}">
                     {% endif %}
                 </div>
                 <div class="cd-driver__body">
@@ -792,7 +792,7 @@
                         {% image driver2.photo fill-360x410 as driver2_photo %}
                         <img src="{{ driver2_photo.url }}" alt="{{ driver2.full_name }}">
                     {% else %}
-                        <span aria-hidden="true">{{ driver2.first_name|first }}{{ driver2.last_name|first }}</span>
+                        <img src="{% static 'website/img/driver-placeholder.webp' %}" alt="{{ driver2.full_name }}">
                     {% endif %}
                 </div>
                 <div class="cd-driver__body">
