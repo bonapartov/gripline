@@ -1,7 +1,7 @@
 {% load website_tags %}
-{# Переключатель классов для страниц «Аналитики».
-   base_url — уже готовый префикс запроса с завершающим «?» или «&»,
-   например "?" или "?chassis1=birel-art&chassis2=tony-kart&". #}
+{% comment %}Переключатель классов для страниц «Аналитики».
+base_url — уже готовый префикс запроса с завершающим «?» или «&»,
+например "?" или "?chassis1=birel-art&chassis2=tony-kart&".{% endcomment %}
 <div class="an-class-nav">
     <div class="an-class-switch" role="group" aria-label="Класс">
         {% if not hide_all %}

@@ -157,6 +157,15 @@ def test_analytics_pages_have_seo(analytics_world):
         assert 'rel="canonical"' in html, url
 
 
+def test_analytics_pages_do_not_leak_template_comments(analytics_world):
+    """Многострочные {# ... #} в Django не являются комментарием и попадают
+    в HTML — в шаблонах должен использоваться {% comment %}...{% endcomment %}."""
+    for url in ('/matrix/', '/compare/', '/weather-impact/'):
+        html = Client().get(url).content.decode()
+        assert '{#' not in html, url
+        assert '#}' not in html, url
+
+
 def test_analytics_header_include_and_titles(analytics_world):
     import re
 
