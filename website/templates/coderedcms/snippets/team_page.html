@@ -379,7 +379,7 @@
 										<span class="fs-5 fw-bold text-white">{{ item.driver.full_name }}</span>
 									</td>
 									<td class="align-middle text-warning small period-cell">{{ item.period }}</td>
-									<td class="align-middle text-info">{{ item.driver.city|default:"—" }}</td>
+									<td class="align-middle text-info">{% if item.driver.city %}{{ item.driver.city }}{% endif %}</td>
 									<td class="align-middle text-end">
 										<a href="{{ item.driver.get_absolute_url }}" class="btn btn-sm btn-outline-primary text-uppercase fw-bold">
 											Профиль

@@ -235,7 +235,7 @@
                             {{ driver.full_name }}
                         </a>
                     </td>
-                    <td>{{ driver.city|default:"—" }}</td>
+                    <td>{% if driver.city %}{{ driver.city }}{% endif %}</td>
                     <td class="text-center">
                         {{ driver.race_count|default:"0" }}
                     </td>

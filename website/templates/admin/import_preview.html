@@ -250,7 +250,7 @@ function initSearch(type, fuse) {
                     const div = document.createElement('div');
                     div.className = 'search-result-item';
                     div.innerHTML = type === 'driver'
-                        ? `<strong>${item.full_name}</strong><br><small>${item.city || 'город?'}</small>`
+                        ? `<strong>${item.full_name}</strong><br><small>${item.city || ''}</small>`
                         : `<strong>${item.name}</strong>`;
 
                     div.onclick = (e) => {

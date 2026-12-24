@@ -37,7 +37,7 @@
                 {% endif %}
             </div>
             <h1 class="glv2-name-sm">{{ driver.full_name }}</h1>
-            <span class="glv2-pill">{{ driver.city|default:"Город не указан" }}</span>
+            {% if driver.city %}<span class="glv2-pill">{{ driver.city }}</span>{% endif %}
         </div>
 
         <div class="glv2-tabs" id="glv2Tabs">
@@ -85,10 +85,13 @@
                     </div>
                     <div>
                         <div class="glv2-colA-name">{{ driver.full_name }}</div>
+                        {% if driver.city or driver_profile and driver_profile.birth_date %}
                         <div class="glv2-colA-city">
-                            {{ driver.city|default:"Город не указан" }}
-                            {% if driver_profile and driver_profile.birth_date %} · {{ driver_profile.birth_date|date:"d.m.Y" }}{% endif %}
+                            {% if driver.city %}{{ driver.city }}{% endif %}
+                            {% if driver.city and driver_profile and driver_profile.birth_date %} · {% endif %}
+                            {% if driver_profile and driver_profile.birth_date %}{{ driver_profile.birth_date|date:"d.m.Y" }}{% endif %}
                         </div>
+                        {% endif %}
                         {% if driver.social_links.all %}
                         <div class="glv2-social-row">
                             {% for social in driver.social_links.all %}
@@ -509,7 +512,7 @@
                     {% endif %}
                 </div>
                 <a href="/drivers/{{ rival.driver.slug }}/" class="glv2-rival-name">{{ rival.driver.full_name }}</a>
-                <div class="text-muted small mb-2">{{ rival.driver.city|default:"—" }}</div>
+                {% if rival.driver.city %}<div class="text-muted small mb-2">{{ rival.driver.city }}</div>{% endif %}
                 <div class="d-flex justify-content-between" style="font-size:0.82rem;">
                     <span class="text-muted">Место</span>
                     <span class="glv2-mono fw-bold">#{{ rival.rank }} <span class="text-muted fw-normal">из {{ rival.total }}</span></span>

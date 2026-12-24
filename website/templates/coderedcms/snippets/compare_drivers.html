@@ -749,7 +749,7 @@
                 </div>
                 <div class="cd-driver__body">
                     <h2 class="cd-driver__name">{{ driver1.full_name }}</h2>
-                    <p class="cd-driver__city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ driver1.city|default:"Город не указан" }}</p>
+                    {% if driver1.city %}<p class="cd-driver__city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ driver1.city }}</p>{% endif %}
                     <div class="cd-driver__rating">
                         <span class="cd-rating-num mono">{% if stats1.normalized_rating is not None %}{{ stats1.normalized_rating|floatformat:1 }}{% else %}—{% endif %}</span>
                         <span class="cd-rating-cap">Рейтинг</span>
@@ -801,7 +801,7 @@
                 </div>
                 <div class="cd-driver__body">
                     <h2 class="cd-driver__name">{{ driver2.full_name }}</h2>
-                    <p class="cd-driver__city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ driver2.city|default:"Город не указан" }}</p>
+                    {% if driver2.city %}<p class="cd-driver__city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ driver2.city }}</p>{% endif %}
                     <div class="cd-driver__rating">
                         <span class="cd-rating-num mono">{% if stats2.normalized_rating is not None %}{{ stats2.normalized_rating|floatformat:1 }}{% else %}—{% endif %}</span>
                         <span class="cd-rating-cap">Рейтинг</span>
@@ -1097,7 +1097,7 @@
                 items.forEach(function (d) {
                     const item = document.createElement('div');
                     item.className = 'cd-result-item';
-                    item.textContent = d.name + ' (' + d.city + ')';
+                    item.textContent = d.city ? d.name + ' (' + d.city + ')' : d.name;
                     item.dataset.id = d.id;
                     item.addEventListener('click', function () {
                         selectDriver(inputId, hiddenId, d.id, d.name);

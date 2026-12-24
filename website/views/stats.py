@@ -189,7 +189,7 @@ def compare_drivers_view(request):
         {
             'id': d.id,
             'name': d.full_name,
-            'city': d.city or 'город?',
+            'city': d.city or '',
             'classes': sorted(driver_classes.get(d.id, set())),
         }
         for d in selectable_drivers

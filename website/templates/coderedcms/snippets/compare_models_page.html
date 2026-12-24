@@ -196,8 +196,10 @@
                         <a href="{{ driver.get_absolute_url }}" class="text-white text-decoration-none fw-bold">
                             {{ driver.full_name }}
                         </a>
+                        {% if driver.city %}
                         <br>
-                        <span class="small text-muted">{{ driver.city|default:"—" }}</span>
+                        <span class="small text-muted">{{ driver.city }}</span>
+                        {% endif %}
                     </td>
                     <td class="text-center">
                         {{ driver.race_count|default:"0" }}

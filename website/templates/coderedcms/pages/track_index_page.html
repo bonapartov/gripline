@@ -62,16 +62,14 @@
                         {% endif %}
                         <div class="card-body">
                             <h5 class="card-title text-uppercase">{{ track.name }}</h5>
+                            {% if track.city or track.address %}
                             <p class="card-text">
-                                {% if track.city or track.address %}
-                                    <i class="fas fa-map-marker-alt city-icon"></i>
-                                    {% if track.city %}{{ track.city }}{% endif %}
-                                    {% if track.city and track.address %}, {% endif %}
-                                    {% if track.address %}{{ track.address }}{% endif %}
-                                {% else %}
-                                    <span class="text-muted">Город не указан</span>
-                                {% endif %}
+                                <i class="fas fa-map-marker-alt city-icon"></i>
+                                {% if track.city %}{{ track.city }}{% endif %}
+                                {% if track.city and track.address %}, {% endif %}
+                                {% if track.address %}{{ track.address }}{% endif %}
                             </p>
+                            {% endif %}
                         </div>
                     </div>
                 </a>

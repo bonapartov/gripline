@@ -150,3 +150,14 @@ def test_common_class_without_common_races_shows_warning(world):
     assert resp.context['stats1']['total_starts'] == 1
     assert 'Общих заездов нет.' in html
     assert 'не встречались в одном заезде' in html
+
+
+def test_missing_city_shows_nothing(world):
+    a, b = world['a'], world['b']
+    resp = Client().get('/compare-drivers/', {'driver1': a.pk, 'driver2': b.pk})
+    html = resp.content.decode()
+    assert resp.status_code == 200
+    assert 'город?' not in html
+    assert 'Город не указан' not in html
+    cities = {d['id']: d['city'] for d in resp.context['drivers_data']}
+    assert cities[a.pk] == '' and cities[b.pk] == ''

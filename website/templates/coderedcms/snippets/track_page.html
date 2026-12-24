@@ -23,10 +23,12 @@
         </div>
         <div class="gl-tr-hero-body">
             <h1 class="gl-tr-h1">{{ track.name }}</h1>
+            {% if track.city or track.address %}
             <p class="gl-tr-addr">
                 <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                {% if track.city or track.address %}{{ track.city|default:"" }}{% if track.city and track.address %}, {% endif %}{{ track.address|default:"" }}{% else %}Город не указан{% endif %}
+                {% if track.city %}{{ track.city }}{% endif %}{% if track.city and track.address %}, {% endif %}{% if track.address %}{{ track.address }}{% endif %}
             </p>
+            {% endif %}
             {% if track.social_links.all or map or map_html %}
             <div class="gl-tr-links">
                 {% for social in track.social_links.all %}
