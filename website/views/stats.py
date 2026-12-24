@@ -615,6 +615,17 @@ def chassis_track_matrix_view(request):
                 'podium_rate': podium_rate
             }
 
+    from website.seo_meta import analytics_seo
+    seo = analytics_seo(
+        current_site,
+        path='/matrix/',
+        title='Матрица «Шасси × Трасса» — аналитика картинга | Gripline',
+        description=(
+            'Процент побед шасси на разных трассах по классам: тепловая карта, '
+            'число стартов и подробная статистика по каждому сочетанию.'
+        ),
+    )
+
     context = {
         'chassis_list': chassis_list,
         'tracks_list': tracks_list,
@@ -622,6 +633,7 @@ def chassis_track_matrix_view(request):
         'max_win_rate': max_win_rate,
         'classes': classes,
         'selected_class': class_id,
+        'seo': seo,
         'site': current_site,
         'page': None,
     }
@@ -643,11 +655,15 @@ def weather_impact_view(request):
     # Получаем все классы для фильтра
     classes = list(RaceClass.objects.for_site())
 
-    selected_class_id = request.GET.get('class')
-    if selected_class_id and selected_class_id.isdigit():
-        selected_class_id = int(selected_class_id)
+    # Пустой параметр class= означает «все классы»; без параметра — первый класс
+    if 'class' in request.GET:
+        raw_class = request.GET.get('class')
+        selected_class_id = int(raw_class) if raw_class and raw_class.isdigit() else None
     else:
         selected_class_id = classes[0].id if classes else None
+    selected_class_name = next(
+        (c.name for c in classes if c.id == selected_class_id), None
+    )
 
     # Базовый queryset
     base_qs = RaceResult.objects.all()
@@ -829,9 +845,21 @@ def weather_impact_view(request):
     weights_driver = Driver.objects.exclude(context_weights={}).first()
     context_weights = weights_driver.context_weights if weights_driver else None
 
+    from website.seo_meta import analytics_seo
+    seo = analytics_seo(
+        current_site,
+        path='/weather-impact/',
+        title='Погодный анализ картинга — дождь и температура | Gripline',
+        description=(
+            'Как погода влияет на результаты картинга: процент побед в сухую и '
+            'дождливую погоду, температурный профиль, сезонность и статистика трасс.'
+        ),
+    )
+
     return render(request, "coderedcms/snippets/weather_impact.html", {
         "classes": classes,
         "selected_class_id": selected_class_id,
+        "selected_class_name": selected_class_name,
         "selected_chassis_id": selected_chassis_id,
         "all_chassis": all_chassis,
         "chassis_name": chassis_name,
@@ -843,6 +871,7 @@ def weather_impact_view(request):
         "monthly_stats": monthly_stats,
         "chassis_dry_wet": chassis_dry_wet,
         "context_weights": context_weights,
+        "seo": seo,
         "site": current_site,
         "page": None,
     })

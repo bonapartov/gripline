@@ -1,0 +1,34 @@
+{# Общая шапка раздела «Аналитика».
+   Параметры:
+   - current: matrix | compare | weather — активный пункт переключателя разделов
+   - crumb: подпись в хлебных крошках
+   - title: заголовок h1 (если не заданы title_left/title_right)
+   - title_left, title_right: для сравнения шасси — «A VS B»
+   - meta: подзаголовок #}
+<header class="an-head">
+    <div class="an-head__main">
+        <nav class="an-crumbs" aria-label="Хлебные крошки">
+            <a href="/">Главная</a>
+            <span class="an-crumbs__sep" aria-hidden="true">/</span>
+            <span>Аналитика</span>
+            <span class="an-crumbs__sep" aria-hidden="true">/</span>
+            <span aria-current="page">{{ crumb }}</span>
+        </nav>
+        <div class="an-eyebrow">Аналитика</div>
+        <h1 class="an-title">{% if title_left and title_right %}{{ title_left }} <span class="an-title__accent">VS</span> {{ title_right }}{% else %}{{ title }}{% endif %}</h1>
+        {% if meta %}
+            <p class="an-meta">{{ meta }}</p>
+        {% endif %}
+    </div>
+    <nav class="an-switch" aria-label="Разделы аналитики">
+        <a href="/matrix/"
+           class="an-switch__tab {% if current == 'matrix' %}is-active{% endif %}"
+           {% if current == 'matrix' %}aria-current="page"{% endif %}>Матрица</a>
+        <a href="/compare/"
+           class="an-switch__tab {% if current == 'compare' %}is-active{% endif %}"
+           {% if current == 'compare' %}aria-current="page"{% endif %}>Сравнение шасси</a>
+        <a href="/weather-impact/"
+           class="an-switch__tab {% if current == 'weather' %}is-active{% endif %}"
+           {% if current == 'weather' %}aria-current="page"{% endif %}>Погода</a>
+    </nav>
+</header>

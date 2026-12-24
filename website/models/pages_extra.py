@@ -9,7 +9,6 @@ from django.utils import timezone
 from wagtail.admin.panels import FieldPanel
 from wagtail.models import Page
 
-from .equipment import Engine
 from .pages import ArticlePage
 from .pages import ChampionshipPage
 from .pages import ColorSwatchWidget
@@ -21,26 +20,6 @@ from .people import Driver
 from .racing import CompetitionType
 from .racing import RaceClass
 from .racing import RaceResult
-
-
-class EngineIndexPage(TransliteratedSlugMixin, CoderedWebPage):
-    """
-    Страница со списком всех двигателей
-    """
-    class Meta:
-        verbose_name = "Список двигателей"
-        verbose_name_plural = "Списки двигателей"
-
-    parent_page_types = ["website.WebPage", "website.SeasonArchivePage"]
-    subpage_types = []  # Нельзя создавать дочерние страницы
-    template = "coderedcms/pages/engine_index_page.html"
-
-    def get_context(self, request):
-        context = super().get_context(request)
-        # Получаем все двигатели из сниппета Engine
-        engines = Engine.objects.all().order_by('name')
-        context['engines'] = engines
-        return context
 
 
 # ---------- ЛОГ ОБНОВЛЕНИЙ ----------
@@ -521,7 +500,6 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
         'website.EventIndexPage',
         'website.LocationIndexPage',
         'website.TrackIndexPage',
-        'website.EngineIndexPage',
         'website.PulseIndexPage',
         'website.RatingInfoPage',
         'website.EventCalendarPage',

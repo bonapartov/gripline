@@ -1,281 +1,185 @@
 {% extends "coderedcms/pages/web_page.html" %}
-{% load wagtailimages_tags %}
+{% load wagtailimages_tags website_tags %}
 
 {% block content %}
-<style>
-    .force-width-1500 {
-        max-width: 1500px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
-    .compare-card {
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-        padding: 1.5rem;
-        height: 100%;
-    }
-    .stat-value {
-        font-size: 2rem;
-        font-weight: bold;
-        color: #ffc107;
-    }
-    .stat-label {
-        color: #adb5bd;
-        font-size: 0.9rem;
-        text-transform: uppercase;
-    }
-    .vs-divider {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 2rem;
-        font-weight: bold;
-        color: #ffc107;
-        height: 100%;
-    }
-    .chassis-select {
-        background-color: #15151c;
-        border: 1px solid #2a2a35;
-        color: white;
-        border-radius: 4px;
-        padding: 0.75rem;
-        width: 100%;
-    }
-    .chassis-select:focus {
-        outline: none;
-        border-color: #ffc107;
-    }
-    .chassis-logo-small {
-        max-height: 60px;
-        object-fit: contain;
-        margin-bottom: 1rem;
-    }
-    .class-filter {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        justify-content: center;
-        margin: 2rem 0;
-    }
-    .class-filter .btn {
-        padding: 0.5rem 1rem;
-        font-size: 0.9rem;
-        border-radius: 20px;
-    }
-    .btn-outline-class {
-        background-color: transparent;
-        color: #adb5bd;
-        border: 1px solid #2a2a35;
-    }
-    .btn-outline-class:hover {
-        border-color: #ffc107;
-        color: #ffc107;
-    }
-    .btn-class.active {
-        background-color: #ffc107;
-        color: #000;
-        border-color: #ffc107;
-    }
-    .btn-compare-between {
-        background-color: #ffc107;
-        color: #000;
-        border: none;
-        padding: 0.75rem 1.5rem;
-        border-radius: 8px;
-        font-weight: bold;
-        font-size: 1rem;
-        transition: all 0.2s;
-        cursor: pointer;
-        width: 100%;
-        white-space: nowrap;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    }
-    .btn-compare-between:hover {
-        background-color: #e0a800;
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-        color: #000;
-    }
-    .form-label {
-        color: #0dcaf0;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
-</style>
+<div class="an-page">
+    <nav class="an-switch" aria-label="Объект сравнения">
+        <a href="/compare-drivers/" class="an-switch__tab">Пилоты</a>
+        <a href="/compare/" class="an-switch__tab is-active" aria-current="page">Шасси</a>
+    </nav>
 
-<div class="force-width-1500 my-5 text-white">
-    <h1 class="display-4 fw-bold mb-1 text-uppercase text-center">Сравнение шасси</h1>
-
-    <!-- ЕДИНСТВЕННАЯ ФОРМА -->
-    <form method="get" class="row align-items-end mb-5" id="compareForm">
-        <!-- Первое шасси -->
-        <div class="col-md-5">
-            <label class="form-label">Шасси 1</label>
-            <select name="chassis1" class="chassis-select" id="chassis1">
-                <option value="">-- Выберите первое шасси --</option>
-                {% for chassis in all_chassis %}
-                    <option value="{{ chassis.slug }}" {% if chassis1 and chassis.id == chassis1.id %}selected{% endif %}>
-                        {{ chassis.name }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <!-- Кнопка Сравнить между списками -->
-        <div class="col-md-2">
-            <button type="submit" form="compareForm" class="btn-compare-between">
-                <i class="fas fa-balance-scale me-2"></i>Сравнить
-            </button>
-        </div>
-
-        <!-- Второе шасси -->
-        <div class="col-md-5">
-            <label class="form-label">Шасси 2</label>
-            <select name="chassis2" class="chassis-select" id="chassis2">
-                <option value="">-- Выберите второе шасси --</option>
-                {% for chassis in all_chassis %}
-                    <option value="{{ chassis.slug }}" {% if chassis2 and chassis.id == chassis2.id %}selected{% endif %}>
-                        {{ chassis.name }}
-                    </option>
-                {% endfor %}
-            </select>
-        </div>
-
-        <!-- Сохраняем выбранный класс -->
-        {% if selected_class %}
-        <input type="hidden" name="class" value="{{ selected_class }}">
-        {% endif %}
-    </form>
+    {% include "includes/analytics_header.html" with current="compare" crumb="Сравнение шасси" title="Сравнение шасси" title_left=chassis1.name title_right=chassis2.name meta="Сравните два шасси по победам, подиумам, проценту побед, среднему месту и результатам в сухую и дождливую погоду." %}
 
     {% if chassis1 and chassis2 %}
-    <!-- Вкладки классов -->
-    {% include "includes/class_nav.html" with classes=classes selected_class=selected_class base_url="?chassis1="|add:chassis1.slug|add:"&chassis2="|add:chassis2.slug %}
+        {% include "includes/class_nav.html" with classes=classes selected_class=selected_class base_url=class_base_url %}
+    {% endif %}
 
-    <!-- Результаты сравнения -->
-    <div class="row">
-        <!-- Первое шасси -->
-        <div class="col-md-5">
-            <div class="compare-card">
-                <div class="text-center">
+    <section class="an-picker" aria-label="Выбор шасси">
+        <form method="get" class="an-picker__grid" id="compareForm">
+            {% if selected_class %}<input type="hidden" name="class" value="{{ selected_class }}">{% endif %}
+
+            <div class="an-field">
+                <label class="an-label" for="chassis1">Шасси 1</label>
+                <select name="chassis1" class="an-select" id="chassis1">
+                    <option value="">— Выберите первое шасси —</option>
+                    {% for chassis in all_chassis %}
+                        <option value="{{ chassis.slug }}" {% if chassis1 and chassis.id == chassis1.id %}selected{% endif %}>{{ chassis.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="an-btn-primary">
+                <i class="fas fa-scale-balanced me-2" aria-hidden="true"></i>Сравнить
+            </button>
+
+            <div class="an-field">
+                <label class="an-label" for="chassis2">Шасси 2</label>
+                <select name="chassis2" class="an-select" id="chassis2">
+                    <option value="">— Выберите второе шасси —</option>
+                    {% for chassis in all_chassis %}
+                        <option value="{{ chassis.slug }}" {% if chassis2 and chassis.id == chassis2.id %}selected{% endif %}>{{ chassis.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        {% if notice %}
+            <div class="an-alert" role="alert">{{ notice }}</div>
+        {% endif %}
+    </section>
+
+    {% if not chassis1 or not chassis2 %}
+        <section class="an-empty">
+            <i class="fas fa-scale-balanced" aria-hidden="true"></i>
+            <h2>Выберите два шасси</h2>
+            <p>Укажите оба шасси в полях выше и нажмите «Сравнить». Можно дополнительно выбрать класс — тогда статистика будет считаться только по его гонкам.</p>
+        </section>
+    {% else %}
+
+        <section class="an-duel" aria-label="Карточки шасси">
+            <article class="an-chassis an-chassis--a">
+                <div class="an-chassis__logo">
                     {% if chassis1.logo %}
-                        {% image chassis1.logo original as logo1 %}
-                        <img src="{{ logo1.url }}" class="chassis-logo-small" alt="{{ chassis1.name }}">
+                        {% image chassis1.logo max-240x240 as logo1 %}
+                        <img src="{{ logo1.url }}" alt="{{ chassis1.name }}">
+                    {% else %}
+                        <i class="fas fa-car-side" aria-hidden="true"></i>
                     {% endif %}
-                    <h2 class="h1 fw-bold text-uppercase mb-4">{{ chassis1.name }}</h2>
                 </div>
+                <div class="an-chassis__body">
+                    <h2 class="an-chassis__name">{{ chassis1.name }}</h2>
+                    <p class="an-chassis__note">{{ stats1.total|pluralize_ru:"старт,старта,стартов" }}</p>
+                </div>
+            </article>
 
-                <div class="row g-3">
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats1.total }}</div>
-                        <div class="stat-label">Старты</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats1.wins }}</div>
-                        <div class="stat-label">Победы</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats1.podiums }}</div>
-                        <div class="stat-label">Подиумы</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats1.win_rate }}%</div>
-                        <div class="stat-label">% Побед</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats1.podium_rate }}%</div>
-                        <div class="stat-label">% Подиумов</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats1.avg_position }}</div>
-                        <div class="stat-label">Ср. место</div>
-                    </div>
-                </div>
-
-                <div class="mt-4">
-                    <h5 class="text-info border-bottom border-secondary pb-2">По погоде</h5>
-                    <div class="row mt-3">
-                        <div class="col-6">
-                            <div class="stat-label">Сухо</div>
-                            <div class="fw-bold text-white">{{ stats1.dry_wins }}/{{ stats1.dry_total }}</div>
-                            <small class="text-muted">{{ stats1.dry_wins }} побед</small>
-                        </div>
-                        <div class="col-6">
-                            <div class="stat-label">Дождь</div>
-                            <div class="fw-bold text-white">{{ stats1.wet_wins }}/{{ stats1.wet_total }}</div>
-                            <small class="text-muted">{{ stats1.wet_wins }} побед</small>
-                        </div>
-                    </div>
-                </div>
+            <div class="an-duel__vs" aria-hidden="true">
+                <span class="an-vs">VS</span>
             </div>
-        </div>
 
-        <!-- VS разделитель -->
-        <div class="col-md-2">
-            <div class="vs-divider">VS</div>
-        </div>
-
-        <!-- Второе шасси -->
-        <div class="col-md-5">
-            <div class="compare-card">
-                <div class="text-center">
+            <article class="an-chassis an-chassis--b">
+                <div class="an-chassis__logo">
                     {% if chassis2.logo %}
-                        {% image chassis2.logo original as logo2 %}
-                        <img src="{{ logo2.url }}" class="chassis-logo-small" alt="{{ chassis2.name }}">
+                        {% image chassis2.logo max-240x240 as logo2 %}
+                        <img src="{{ logo2.url }}" alt="{{ chassis2.name }}">
+                    {% else %}
+                        <i class="fas fa-car-side" aria-hidden="true"></i>
                     {% endif %}
-                    <h2 class="h1 fw-bold text-uppercase mb-4">{{ chassis2.name }}</h2>
                 </div>
+                <div class="an-chassis__body">
+                    <h2 class="an-chassis__name">{{ chassis2.name }}</h2>
+                    <p class="an-chassis__note">{{ stats2.total|pluralize_ru:"старт,старта,стартов" }}</p>
+                </div>
+            </article>
+        </section>
 
-                <div class="row g-3">
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats2.total }}</div>
-                        <div class="stat-label">Старты</div>
+        <section class="an-section">
+            <div class="an-section__head">
+                <h2 class="an-section__title"><i class="fas fa-chart-column" aria-hidden="true"></i>Сравнение показателей</h2>
+                <span class="an-section__note">Δ = {{ chassis1.name }} − {{ chassis2.name }}</span>
+            </div>
+
+            <div class="an-cmp">
+                <div class="an-cmp__row">
+                    <div class="an-cmp__side an-cmp__side--a {% if stats1.total > stats2.total %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats1.total }}{% if stats1.total > stats2.total %} <span class="an-winmark">больше</span>{% endif %}</span>
+                        <span class="an-cmp__sub">{{ stats1.total|pluralize_ru:"старт,старта,стартов" }}</span>
                     </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats2.wins }}</div>
-                        <div class="stat-label">Победы</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats2.podiums }}</div>
-                        <div class="stat-label">Подиумы</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats2.win_rate }}%</div>
-                        <div class="stat-label">% Побед</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats2.podium_rate }}%</div>
-                        <div class="stat-label">% Подиумов</div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-value">{{ stats2.avg_position }}</div>
-                        <div class="stat-label">Ср. место</div>
+                    <div class="an-cmp__label">Старты<span class="an-cmp__delta">Δ {% if deltas.total > 0 %}+{% endif %}{{ deltas.total }}</span></div>
+                    <div class="an-cmp__side an-cmp__side--b {% if stats2.total > stats1.total %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats2.total }}{% if stats2.total > stats1.total %} <span class="an-winmark">больше</span>{% endif %}</span>
+                        <span class="an-cmp__sub">{{ stats2.total|pluralize_ru:"старт,старта,стартов" }}</span>
                     </div>
                 </div>
 
-                <div class="mt-4">
-                    <h5 class="text-info border-bottom border-secondary pb-2">По погоде</h5>
-                    <div class="row mt-3">
-                        <div class="col-6">
-                            <div class="stat-label">Сухо</div>
-                            <div class="fw-bold text-white">{{ stats2.dry_wins }}/{{ stats2.dry_total }}</div>
-                            <small class="text-muted">{{ stats2.dry_wins }} побед</small>
-                        </div>
-                        <div class="col-6">
-                            <div class="stat-label">Дождь</div>
-                            <div class="fw-bold text-white">{{ stats2.wet_wins }}/{{ stats2.wet_total }}</div>
-                            <small class="text-muted">{{ stats2.wet_wins }} побед</small>
-                        </div>
+                <div class="an-cmp__row">
+                    <div class="an-cmp__side an-cmp__side--a {% if stats1.win_rate > stats2.win_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats1.wins }}{% if stats1.win_rate > stats2.win_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">{{ stats1.win_rate|floatformat:1 }}% побед</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats1.win_rate|default:0 }}%"></i></span>
+                    </div>
+                    <div class="an-cmp__label">Победы<span class="an-cmp__delta">Δ {% if deltas.win_rate > 0 %}+{% endif %}{{ deltas.win_rate|floatformat:1 }} п.п.</span></div>
+                    <div class="an-cmp__side an-cmp__side--b {% if stats2.win_rate > stats1.win_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats2.wins }}{% if stats2.win_rate > stats1.win_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">{{ stats2.win_rate|floatformat:1 }}% побед</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats2.win_rate|default:0 }}%"></i></span>
+                    </div>
+                </div>
+
+                <div class="an-cmp__row">
+                    <div class="an-cmp__side an-cmp__side--a {% if stats1.podium_rate > stats2.podium_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats1.podiums }}{% if stats1.podium_rate > stats2.podium_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">{{ stats1.podium_rate|floatformat:1 }}% подиумов</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats1.podium_rate|default:0 }}%"></i></span>
+                    </div>
+                    <div class="an-cmp__label">Подиумы<span class="an-cmp__delta">Δ {% if deltas.podium_rate > 0 %}+{% endif %}{{ deltas.podium_rate|floatformat:1 }} п.п.</span></div>
+                    <div class="an-cmp__side an-cmp__side--b {% if stats2.podium_rate > stats1.podium_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats2.podiums }}{% if stats2.podium_rate > stats1.podium_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">{{ stats2.podium_rate|floatformat:1 }}% подиумов</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats2.podium_rate|default:0 }}%"></i></span>
+                    </div>
+                </div>
+
+                <div class="an-cmp__row">
+                    <div class="an-cmp__side an-cmp__side--a {% if stats1.total and stats2.total and stats1.avg_position < stats2.avg_position %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{% if stats1.total %}{{ stats1.avg_position|floatformat:2 }}{% else %}—{% endif %}{% if stats1.total and stats2.total and stats1.avg_position < stats2.avg_position %} <span class="an-winmark">лучше</span>{% endif %}</span>
+                        <span class="an-cmp__sub">среднее место</span>
+                    </div>
+                    <div class="an-cmp__label">Среднее место<span class="an-cmp__delta">Δ {% if deltas.avg_position > 0 %}+{% endif %}{{ deltas.avg_position|floatformat:2 }} мест.</span></div>
+                    <div class="an-cmp__side an-cmp__side--b {% if stats1.total and stats2.total and stats2.avg_position < stats1.avg_position %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{% if stats2.total %}{{ stats2.avg_position|floatformat:2 }}{% else %}—{% endif %}{% if stats1.total and stats2.total and stats2.avg_position < stats1.avg_position %} <span class="an-winmark">лучше</span>{% endif %}</span>
+                        <span class="an-cmp__sub">среднее место</span>
+                    </div>
+                </div>
+
+                <div class="an-cmp__row">
+                    <div class="an-cmp__side an-cmp__side--a {% if stats1.dry_win_rate > stats2.dry_win_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats1.dry_wins }} / {{ stats1.dry_total }}{% if stats1.dry_win_rate > stats2.dry_win_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">победы из стартов · {{ stats1.dry_win_rate|floatformat:1 }}%</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats1.dry_win_rate|default:0 }}%"></i></span>
+                    </div>
+                    <div class="an-cmp__label">Сухая погода<span class="an-cmp__delta">Δ {% if deltas.dry_win_rate > 0 %}+{% endif %}{{ deltas.dry_win_rate|floatformat:1 }} п.п.</span></div>
+                    <div class="an-cmp__side an-cmp__side--b {% if stats2.dry_win_rate > stats1.dry_win_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats2.dry_wins }} / {{ stats2.dry_total }}{% if stats2.dry_win_rate > stats1.dry_win_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">победы из стартов · {{ stats2.dry_win_rate|floatformat:1 }}%</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats2.dry_win_rate|default:0 }}%"></i></span>
+                    </div>
+                </div>
+
+                <div class="an-cmp__row">
+                    <div class="an-cmp__side an-cmp__side--a {% if stats1.wet_win_rate > stats2.wet_win_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats1.wet_wins }} / {{ stats1.wet_total }}{% if stats1.wet_win_rate > stats2.wet_win_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">победы из стартов · {{ stats1.wet_win_rate|floatformat:1 }}%</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats1.wet_win_rate|default:0 }}%"></i></span>
+                    </div>
+                    <div class="an-cmp__label">Дождь<span class="an-cmp__delta">Δ {% if deltas.wet_win_rate > 0 %}+{% endif %}{{ deltas.wet_win_rate|floatformat:1 }} п.п.</span></div>
+                    <div class="an-cmp__side an-cmp__side--b {% if stats2.wet_win_rate > stats1.wet_win_rate %}is-win{% endif %}">
+                        <span class="an-cmp__num an-mono">{{ stats2.wet_wins }} / {{ stats2.wet_total }}{% if stats2.wet_win_rate > stats1.wet_win_rate %} <span class="an-winmark">лидер</span>{% endif %}</span>
+                        <span class="an-cmp__sub">победы из стартов · {{ stats2.wet_win_rate|floatformat:1 }}%</span>
+                        <span class="an-cmp__bar" aria-hidden="true"><i style="width: {{ stats2.wet_win_rate|default:0 }}%"></i></span>
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
     {% endif %}
 </div>
 {% endblock %}

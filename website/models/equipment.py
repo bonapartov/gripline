@@ -590,9 +590,6 @@ class Engine(DraftStateMixin, RevisionMixin, PreviewableMixin, ClusterableModel,
             self.slug = slugify(unidecode(self.name))
         super().save(*args, **kwargs)
 
-    def get_absolute_url(self):
-        return f"/engines-list/{self.slug}/"
-
     class Meta:
         verbose_name = "Двигатель"
         verbose_name_plural = "Двигатели"

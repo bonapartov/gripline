@@ -14,7 +14,6 @@ from .legal_views import data_request_view
 from .track_scheme_views import track_scheme_pdf_view
 from .views import ChassisViewSet
 from .views import DriverViewSet
-from .views import EngineViewSet
 from .views import TeamViewSet
 from .views import TrackViewSet
 from .views import TyreBrandViewSet
@@ -37,7 +36,6 @@ chassis_viewset = ChassisViewSet()
 tyrebrand_viewset = TyreBrandViewSet()
 tyretype_viewset = TyreTypeViewSet()
 tyre_viewset = TyreViewSet()
-engine_viewset = EngineViewSet()
 
 # Создаем API router только для стандартных эндпоинтов
 api_router = WagtailAPIRouter('wagtailapi')
@@ -66,8 +64,6 @@ urlpatterns = [
     path("tyretypes/<slug:slug>/", views.tyretype_detail_view, name='tyretype_detail'),
     path("tyres/", include((tyre_viewset.get_urlpatterns(), 'website'), namespace='tyres')),
     path("tyres/<slug:slug>/", views.tyre_detail_view, name='tyre_detail'),
-    path("engines-list/", include((engine_viewset.get_urlpatterns(), 'website'), namespace='engines_list')),
-    path("engines-list/<slug:slug>/", views.engine_detail_view, name='engine_detail'),
     path("import/preview/", import_preview, name="event_import_preview"),
     path("import/confirm/", import_confirm, name="event_import_confirm"),
     path("compare/", compare_view, name="compare"),
@@ -94,6 +90,5 @@ urlpatterns = [
         path('api/matrix-cell/', views.matrix_cell_detail_api, name='matrix_cell_api'),
         path('lap-chart/<int:group_id>/', views.lap_chart_api, name='lap_chart_api'),
     ])),
-    path("tyre-analysis/", views.tyre_analysis_view, name="tyre_analysis"),
     path("team-ratings/", views.team_ratings_view, name="team_ratings"),
 ]

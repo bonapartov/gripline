@@ -5,7 +5,6 @@ from wagtail.snippets.views.snippets import SnippetViewSet
 
 from website.models import Chassis
 from website.models import Driver
-from website.models import Engine
 from website.models import Team
 from website.models import Track
 from website.models import Tyre
@@ -15,7 +14,6 @@ from website.models import TyreType
 # Определение текущего сайта нужно для Header/Footer.
 from .public import chassis_detail_view
 from .public import driver_detail_view
-from .public import engine_detail_view
 from .public import team_detail_view
 from .public import track_detail_view
 from .public import tyre_detail_view
@@ -116,16 +114,4 @@ class TyreViewSet(SnippetViewSet):
     def get_urlpatterns(self):
         return super().get_urlpatterns() + [
             path("<slug:slug>/", tyre_detail_view, name="details"),
-        ]
-
-class EngineViewSet(SnippetViewSet):
-    model = Engine
-    icon = "fa-engine"
-    menu_label = "Двигатели"
-    menu_name = "engine_snippet"
-    add_to_admin_menu = False
-
-    def get_urlpatterns(self):
-        return super().get_urlpatterns() + [
-            path("<slug:slug>/", engine_detail_view, name="details"),
         ]

@@ -15,7 +15,6 @@ from wagtail.models import Site
 from website.models import AnalyticsMetadata
 from website.models import Chassis
 from website.models import Driver
-from website.models import Engine
 from website.models import EventOccurrence
 from website.models import RaceClass
 from website.models import RaceResult
@@ -864,67 +863,6 @@ def tyre_detail_view(request, slug):
         "site": current_site,
     })
 
-def engine_detail_view(request, slug):
-    engine = get_object_or_404(Engine, slug=slug)
-    current_site = Site.find_for_request(request)
-
-    # Получаем все классы для вкладок
-    from website.models import RaceClass
-    all_classes = RaceClass.objects.for_site()
-    classes = list(all_classes)
-
-    # Получаем выбранный класс из GET-параметров
-    class_id = request.GET.get('class')
-    if class_id and class_id.isdigit():
-        class_id = int(class_id)
-    else:
-        class_id = None
-
-    # Базовый queryset для всех результатов
-    base_results = RaceResult.objects.filter(
-        group__engine=engine
-    ).select_related(
-        'driver', 'team', 'group__page', 'group__race_class',
-        'group__tyre', 'chassis_new'
-    )
-
-    # Фильтр по классу, если выбран
-    if class_id:
-        base_results = base_results.filter(group__race_class_id=class_id)
-
-    # Общая статистика (без фильтра по классу - для верхней части)
-    all_results = RaceResult.objects.filter(group__engine=engine)
-    total_starts = all_results.count()
-    wins = all_results.filter(position=1).count()
-    podiums = all_results.filter(position__in=[1,2,3]).count()
-    win_percentage = round((wins / total_starts * 100), 1) if total_starts > 0 else 0
-    podium_percentage = round((podiums / total_starts * 100), 1) if total_starts > 0 else 0
-
-    # Топ-10 лучших результатов (сортировка по очкам + место)
-    top_results = base_results.order_by('-points', 'position')[:10]
-
-    # Добавляем дату для каждого результата
-    from website.models import EventOccurrence
-    for result in top_results:
-        occurrence = EventOccurrence.objects.filter(event=result.group.page).first()
-        result.event_date = occurrence.end if occurrence else result.group.page.first_published_at
-
-    context = {
-        'engine': engine,
-        'object': engine,
-        'page': engine,
-        'results': top_results,
-        'total_starts': total_starts,
-        'wins': wins,
-        'podiums': podiums,
-        'win_percentage': win_percentage,
-        'podium_percentage': podium_percentage,
-        'classes': classes,
-        'selected_class': class_id,
-        'site': current_site,
-    }
-    return render(request, "coderedcms/snippets/engine_page.html", context)
-
 def compare_view(request):
     """
     Страница сравнения двух шасси с фильтрацией по классам
@@ -953,27 +891,73 @@ def compare_view(request):
     if not chassis1_slug and request.GET.get('chassis'):
         chassis1_slug = request.GET.get('chassis')
 
+    notice = ''
     chassis1 = None
     chassis2 = None
     stats1 = None
     stats2 = None
 
     if chassis1_slug:
-        chassis1 = get_object_or_404(Chassis, slug=chassis1_slug)
-        stats1 = get_chassis_stats(chassis1, class_id)
+        chassis1 = Chassis.objects.filter(slug=chassis1_slug).first()
+        if chassis1 is None:
+            notice = 'Шасси 1 не найдено — выберите шасси из списка.'
+        else:
+            stats1 = get_chassis_stats(chassis1, class_id)
 
     if chassis2_slug:
-        chassis2 = get_object_or_404(Chassis, slug=chassis2_slug)
-        stats2 = get_chassis_stats(chassis2, class_id)
+        chassis2 = Chassis.objects.filter(slug=chassis2_slug).first()
+        if chassis2 is None:
+            notice = 'Шасси 2 не найдено — выберите шасси из списка.'
+        else:
+            stats2 = get_chassis_stats(chassis2, class_id)
 
-    # Пары (шасси, стат, цвет) для виджета детального рейтинга
-    chassis_stats_pairs = []
-    if chassis1 and stats1:
-        chassis_stats_pairs.append((chassis1, stats1, '#ffc107'))
-    if chassis2 and stats2:
-        chassis_stats_pairs.append((chassis2, stats2, '#0dcaf0'))
-    if chassis_stats_pairs:
-        chassis_stats_pairs.sort(key=lambda x: x[1]['win_rate'], reverse=True)
+    if chassis1 and chassis2 and chassis1.pk == chassis2.pk:
+        chassis2 = None
+        stats2 = None
+        notice = 'Нельзя сравнивать шасси само с собой — выберите другое шасси.'
+
+    # Процент побед по погоде — для подсветки лидера в сравнении
+    for stats in (stats1, stats2):
+        if not stats:
+            continue
+        stats['dry_win_rate'] = (
+            round(stats['dry_wins'] / stats['dry_total'] * 100, 1)
+            if stats['dry_total'] else 0
+        )
+        stats['wet_win_rate'] = (
+            round(stats['wet_wins'] / stats['wet_total'] * 100, 1)
+            if stats['wet_total'] else 0
+        )
+
+    class_base_url = (
+        f'?chassis1={chassis1.slug}&chassis2={chassis2.slug}&'
+        if chassis1 and chassis2 else '?'
+    )
+
+    # Дельта показателей: первое шасси минус второе
+    deltas = None
+    if stats1 and stats2:
+        deltas = {
+            'total': stats1['total'] - stats2['total'],
+            'wins': stats1['wins'] - stats2['wins'],
+            'podiums': stats1['podiums'] - stats2['podiums'],
+            'win_rate': round(stats1['win_rate'] - stats2['win_rate'], 1),
+            'podium_rate': round(stats1['podium_rate'] - stats2['podium_rate'], 1),
+            'avg_position': round(stats1['avg_position'] - stats2['avg_position'], 2),
+            'dry_win_rate': round(stats1['dry_win_rate'] - stats2['dry_win_rate'], 1),
+            'wet_win_rate': round(stats1['wet_win_rate'] - stats2['wet_win_rate'], 1),
+        }
+
+    from website.seo_meta import analytics_seo
+    seo = analytics_seo(
+        current_site,
+        path='/compare/',
+        title='Сравнение шасси — статистика в картинге | Gripline',
+        description=(
+            'Сравните два шасси по победам, подиумам, проценту побед, '
+            'среднему месту и результатам в сухую и дождливую погоду.'
+        ),
+    )
 
     context = {
         'all_chassis': all_chassis,
@@ -983,7 +967,10 @@ def compare_view(request):
         'stats2': stats2,
         'classes': classes,
         'selected_class': class_id,
-        'chassis_stats_pairs': chassis_stats_pairs,
+        'class_base_url': class_base_url,
+        'deltas': deltas,
+        'notice': notice,
+        'seo': seo,
         'site': current_site,
         'page': None,
     }

@@ -44,6 +44,11 @@ def _meta(site, title, description, path, image, og_type="profile"):
     }
 
 
+def analytics_seo(site, *, path, title, description, og_type="website"):
+    """SEO для страниц раздела «Аналитика» (рендерятся вьюхой, а не Wagtail Page)."""
+    return _meta(site, title, description, path, None, og_type=og_type)
+
+
 def driver_seo(driver, site, *, current_class=None, current_team=None,
                total_starts=0, wins=0, podiums=0, titles_count=0, class_rating=None):
     """current_class — класс самого свежего по дате старта; class_rating — карточка
