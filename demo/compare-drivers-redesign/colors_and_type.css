@@ -1,0 +1,269 @@
+/*
+ * Gripline Design System — colors & type tokens
+ * --------------------------------------------------------------------
+ * Source of truth:
+ *   - website/static/website/css/custom.css
+ *   - inline <style> blocks in website/templates/coderedcms/pages/*.html
+ *
+ * Naming: --gl-<role>-<variant>. Bootstrap utility names (text-warning,
+ * border-secondary, bg-dark) map directly to these — see comments.
+ */
+
+/* === Webfonts =====================================================
+ * The live site uses Bootstrap's default system stack. We add Inter
+ * Tight (display + UI) and JetBrains Mono (tabular numbers) as a
+ * recommended substitute. Swap to the real face once one is provided.
+ */
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+
+  /* ── Brand ────────────────────────────────────────────────────── */
+  --gl-brand-yellow:        #ffc107;  /* primary brand, text-warning */
+  --gl-brand-yellow-bright: #ffd400;  /* navbar logo, link color */
+  --gl-brand-yellow-hover:  #ffca2c;  /* calendar-day hover */
+  --gl-brand-cyan:          #0dcaf0;  /* info / links / table tint */
+  --gl-brand-green:         #28a745;  /* rating chip, login CTA */
+  --gl-brand-bronze:        #cd7f32;  /* 3rd place */
+  --gl-brand-red:           #ff0000;  /* news-card date stamp only */
+
+  /* Tints / overlays */
+  --gl-cyan-tint-10:        rgba(13, 202, 240, 0.10);  /* table row hover */
+  --gl-black-25:            rgba(0, 0, 0, 0.25);       /* inset stat tile */
+  --gl-shadow-card:         0 10px 30px rgba(0,0,0,0.30);
+  --gl-shadow-hover:        0 8px 20px rgba(0,0,0,0.30);
+  --gl-shadow-image:        0 5px 15px rgba(0,0,0,0.20);
+
+  /* ── Surfaces (darkest → lightest) ────────────────────────────── */
+  --gl-surface-deepest:     #000000;  /* footer */
+  --gl-surface-inset:       #0d0d15;  /* countdown unit, cal-date-block */
+  --gl-surface-navbar:      #0e131a;  /* nav, dropdown menu */
+  --gl-surface-body:        #15151c;  /* page background */
+  --gl-surface-card-warm:   #171f26;  /* legacy card (custom.css) */
+  --gl-surface-card:        #1a1a25;  /* current standard card */
+  --gl-surface-card-hover:  #2a2a35;  /* card inner, hover, badge bg */
+  --gl-surface-divider:     #3a3a45;  /* secondary borders */
+
+  /* ── Borders ──────────────────────────────────────────────────── */
+  --gl-border-soft:         #222222;
+  --gl-border-card:         #2a2a35;
+  --gl-border-divider:      #3a3a45;
+  --gl-border-mid:          #333333;
+  --gl-border-yellow:       var(--gl-brand-yellow);
+  --gl-border-cyan-strip:   3px solid var(--gl-brand-yellow); /* dropdown top */
+
+  /* ── Foreground / text ────────────────────────────────────────── */
+  --gl-fg-1:                #ffffff;  /* card title, stat number */
+  --gl-fg-2:                #eceff1;  /* main body — softer than pure white */
+  --gl-fg-3:                #b0bec5;  /* card-text, figure caption */
+  --gl-fg-4:                #adb5bd;  /* class-nav unselected, secondary */
+  --gl-fg-muted:            #6c757d;  /* small caption, .text-muted */
+  --gl-fg-on-yellow:        #1a1a25;  /* text on yellow CTA / chip */
+  --gl-fg-on-yellow-dark:   #212529;  /* btn-warning text-dark */
+
+  /* ── Typography — base ────────────────────────────────────────── */
+  --gl-font-display:        'Inter Tight', -apple-system, BlinkMacSystemFont,
+                            "Segoe UI", Roboto, "Helvetica Neue", Arial,
+                            sans-serif;
+  --gl-font-body:           var(--gl-font-display);
+  --gl-font-mono:           'JetBrains Mono', SFMono-Regular, Menlo,
+                            Monaco, Consolas, "Liberation Mono",
+                            "Courier New", monospace;
+
+  --gl-weight-regular:      400;
+  --gl-weight-medium:       500;
+  --gl-weight-semibold:     600;
+  --gl-weight-bold:         700;
+  --gl-weight-extrabold:    800;
+  --gl-weight-black:        900;
+
+  --gl-tracking-tight:      -0.05em; /* article-index page title */
+  --gl-tracking-normal:     0;
+  --gl-tracking-wide:       0.5px;   /* section-link */
+  --gl-tracking-wider:      1px;     /* class label, stat tile label */
+  --gl-tracking-widest:     2px;     /* "До старта" label */
+  --gl-tracking-billboard:  3px;     /* hero-label */
+
+  /* ── Type roles — sizes mirror Bootstrap utilities in the repo ── */
+
+  /* Billboard (article_index_page) — fluid display */
+  --gl-text-billboard-size: clamp(2rem, 15cqi, 10rem);
+  --gl-text-billboard-lh:   0.8;
+
+  /* Hero title (.hero-title) */
+  --gl-text-hero-size:      clamp(1.5rem, 3vw, 2.5rem);
+  --gl-text-hero-lh:        1.1;
+
+  /* Page title (.display-4 in driver_page / track_page / event_page) */
+  --gl-text-display-size:   3.5rem;
+  --gl-text-display-lh:     1.1;
+
+  /* Section H2 / .section-title */
+  --gl-text-section-size:   1.1rem;     /* 17.6px — yes, small. */
+  --gl-text-section-lh:     1.3;
+
+  /* H3 (driver-history) */
+  --gl-text-h3-size:        1.5rem;     /* Bootstrap default */
+  --gl-text-h3-lh:          1.3;
+
+  /* Card title (news-card) */
+  --gl-text-card-title:     0.95rem;
+  --gl-text-card-title-lh:  1.3;
+
+  /* Body / paragraph */
+  --gl-text-body-size:      1rem;
+  --gl-text-body-lh:        1.5;
+
+  /* Small / meta */
+  --gl-text-small-size:     0.875rem;
+  --gl-text-meta-size:      0.8rem;    /* class-badge, cal-track */
+  --gl-text-micro-size:     0.75rem;   /* card-date, section-link */
+  --gl-text-tiny-size:      0.65rem;   /* countdown-label, cal-date-month */
+
+  /* Stat display number (.display-6) */
+  --gl-text-stat-size:      2.5rem;
+  --gl-text-stat-lh:        1;
+
+  /* Countdown digit */
+  --gl-text-count-size:     2.5rem;
+  --gl-text-count-lh:       1;
+
+  /* ── Spacing scale (tracks Bootstrap m-* / p-*) ───────────────── */
+  --gl-space-0:             0;
+  --gl-space-1:             0.25rem;   /* 4px */
+  --gl-space-2:             0.5rem;    /* 8px */
+  --gl-space-3:             1rem;      /* 16px */
+  --gl-space-4:             1.5rem;    /* 24px */
+  --gl-space-5:             3rem;      /* 48px */
+  --gl-space-6:             4rem;      /* 64px */
+
+  /* ── Radii ────────────────────────────────────────────────────── */
+  --gl-radius-none:         0;          /* dropdown menu, navbar badge */
+  --gl-radius-xs:           3px;        /* cal-class-badge */
+  --gl-radius-sm:           4px;        /* class-badge, calendar-day */
+  --gl-radius-md:           6px;        /* cal-date-block, calendar-day toggle */
+  --gl-radius-lg:           8px;        /* card, event-item, filter-bar */
+  --gl-radius-xl:           10px;       /* track-photo */
+  --gl-radius-2xl:          12px;       /* hero-section, event-card */
+  --gl-radius-pill:         20px;       /* .filter-btn pill, rating chip */
+  --gl-radius-full:         9999px;     /* avatars */
+
+  /* ── Layout caps ──────────────────────────────────────────────── */
+  --gl-container-1500:      1500px;     /* .force-width-1500 */
+  --gl-container-1700:      1700px;     /* .force-width-1700 (news index) */
+  --gl-container-article:   800px;      /* article body column */
+
+  /* ── Motion ───────────────────────────────────────────────────── */
+  --gl-motion-fast:         0.2s ease;
+  --gl-motion-medium:       0.3s ease;
+  --gl-motion-slow-zoom:    0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+/* === Semantic shortcuts ============================================
+ * These let downstream HTML drop in raw tags and get the right look
+ * without needing to memorize the Bootstrap utility classes.
+ */
+
+html, body {
+  background-color: var(--gl-surface-body);
+  color: var(--gl-fg-2);
+  font-family: var(--gl-font-body);
+  font-size: 16px;
+  line-height: var(--gl-text-body-lh);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, .gl-h1 {
+  font-family: var(--gl-font-display);
+  font-size: var(--gl-text-display-size);
+  line-height: var(--gl-text-display-lh);
+  font-weight: var(--gl-weight-black);
+  text-transform: uppercase;
+  color: var(--gl-fg-1);
+  margin: 0 0 var(--gl-space-2);
+}
+
+h2, .gl-h2 {
+  font-family: var(--gl-font-display);
+  font-size: var(--gl-text-section-size);
+  line-height: var(--gl-text-section-lh);
+  font-weight: var(--gl-weight-extrabold);
+  text-transform: uppercase;
+  letter-spacing: var(--gl-tracking-wider);
+  color: var(--gl-fg-1);
+  margin: 0;
+}
+
+h3, .gl-h3 {
+  font-family: var(--gl-font-display);
+  font-size: var(--gl-text-h3-size);
+  line-height: var(--gl-text-h3-lh);
+  font-weight: var(--gl-weight-extrabold);
+  text-transform: uppercase;
+  color: var(--gl-fg-1);
+}
+
+p, .gl-p {
+  font-size: var(--gl-text-body-size);
+  line-height: var(--gl-text-body-lh);
+  color: var(--gl-fg-2);
+}
+
+a, .gl-link {
+  color: var(--gl-brand-yellow-bright);
+  text-decoration: none;
+  transition: color var(--gl-motion-fast);
+}
+a:hover, .gl-link:hover { color: var(--gl-fg-1); }
+
+.gl-label {
+  font-size: var(--gl-text-tiny-size);
+  text-transform: uppercase;
+  letter-spacing: var(--gl-tracking-wider);
+  color: var(--gl-brand-cyan);
+  font-weight: var(--gl-weight-semibold);
+}
+
+.gl-hero-label {
+  font-size: var(--gl-text-micro-size);
+  font-weight: var(--gl-weight-extrabold);
+  text-transform: uppercase;
+  letter-spacing: var(--gl-tracking-billboard);
+  color: var(--gl-brand-yellow);
+}
+
+.gl-billboard {
+  font-family: var(--gl-font-display);
+  font-size: var(--gl-text-billboard-size);
+  line-height: var(--gl-text-billboard-lh);
+  letter-spacing: var(--gl-tracking-tight);
+  font-weight: var(--gl-weight-black);
+  text-transform: uppercase;
+  color: var(--gl-fg-1);
+}
+
+.gl-mono { font-family: var(--gl-font-mono); font-variant-numeric: tabular-nums; }
+
+.gl-card {
+  background-color: var(--gl-surface-card);
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-lg);
+  padding: var(--gl-space-3);
+  color: var(--gl-fg-1);
+}
+
+.gl-card-hero {
+  background: linear-gradient(135deg, var(--gl-surface-inset) 0%, var(--gl-surface-card) 50%, var(--gl-surface-inset) 100%);
+  border: 1px solid var(--gl-surface-card-hover);
+  border-radius: var(--gl-radius-2xl);
+  padding: var(--gl-space-5) var(--gl-space-4);
+  position: relative;
+  overflow: hidden;
+}
+.gl-card-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gl-brand-yellow), var(--gl-brand-cyan), var(--gl-brand-yellow));
+}

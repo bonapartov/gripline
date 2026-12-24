@@ -1,0 +1,19 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 96" width="520" height="96" role="img" aria-label="Gripline">
+  <defs>
+    <linearGradient id="gl-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffc107"></stop>
+      <stop offset="50%" stop-color="#0dcaf0"></stop>
+      <stop offset="100%" stop-color="#ffc107"></stop>
+    </linearGradient>
+  </defs>
+
+  
+  <rect x="0" y="6" width="80" height="6" fill="url(#gl-accent)" rx="1"></rect>
+
+  
+  <text x="0" y="68" font-family="&#39;Inter Tight&#39;,&#39;Helvetica Neue&#39;,Arial,sans-serif" font-weight="900" font-size="64" letter-spacing="-2" fill="#ffffff">GRIP<tspan fill="#ffc107">LINE</tspan></text>
+
+  
+  <text x="2" y="92" font-family="&#39;Inter Tight&#39;,Arial,sans-serif" font-weight="700" font-size="11" letter-spacing="3" fill="#0dcaf0">KART · RATING · CALENDAR</text>
+</svg>

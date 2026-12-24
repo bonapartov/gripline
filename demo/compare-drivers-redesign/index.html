@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение пилотов — новый макет | Gripline</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="colors_and_type.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="#">Gripline</a>
+    <nav class="crumbs" aria-label="Хлебные крошки">
+      Главная / <span>Сравнение пилотов</span>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="page-head">
+    <div>
+      <div class="eyebrow">Сравнение пилотов</div>
+      <h1>Лев Хованский <span class="vs">VS</span> Никита Галкин</h1>
+      <p class="page-head__meta">Класс RM Mini · 5 личных встреч · 3 общие трассы</p>
+    </div>
+    <div class="class-switch" role="group" aria-label="Выбор класса">
+      <button type="button" class="class-pill">RM Micro</button>
+      <button type="button" class="class-pill is-active" aria-pressed="true">RM Mini</button>
+      <button type="button" class="class-pill">RM Junior</button>
+      <button type="button" class="class-pill">RM Senior</button>
+      <button type="button" class="class-pill">RM DD2</button>
+    </div>
+  </section>
+
+  <section class="picker" aria-label="Выбор пилотов">
+    <form class="picker__grid" onsubmit="return false">
+      <div class="field">
+        <label for="driver1">Пилот 1</label>
+        <div class="field__box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="driver1" type="text" value="Лев Хованский" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="driver2">Пилот 2</label>
+        <div class="field__box">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="driver2" type="text" value="Никита Галкин" autocomplete="off">
+        </div>
+      </div>
+      <button type="submit" class="btn-primary">Сравнить</button>
+    </form>
+  </section>
+
+  <section class="duel" aria-label="Ключевое сравнение">
+    <article class="driver-card driver-card--a">
+      <div class="avatar" aria-hidden="true">ЛХ</div>
+      <div class="driver-card__body">
+        <h2 class="driver-card__name">Лев Хованский</h2>
+        <p class="driver-card__city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Владивосток</p>
+        <div class="driver-card__rating">
+          <span class="rating-num mono">100,0</span>
+          <span class="rating-cap">Рейтинг</span>
+        </div>
+        <div class="rating-bar" aria-hidden="true"><i style="width:100%"></i></div>
+      </div>
+    </article>
+
+    <div class="duel__center">
+      <div class="vs-badge">VS</div>
+      <div class="prob-labels">
+        <span class="a mono">65,0%</span>
+        <span class="b mono">35,0%</span>
+      </div>
+      <div class="prob-bar" aria-hidden="true">
+        <span class="a" style="width:65%"></span>
+        <span class="b" style="width:35%"></span>
+      </div>
+      <div class="prob-cap">Вероятность победы<br>по модели Bradley-Terry</div>
+      <div class="h2h-mini">
+        <div class="h2h-mini__score mono"><span class="a">5</span><span class="dash">—</span><span class="b">0</span></div>
+        <div class="h2h-mini__cap">Личные встречи</div>
+      </div>
+    </div>
+
+    <article class="driver-card driver-card--b">
+      <div class="avatar" aria-hidden="true">НГ</div>
+      <div class="driver-card__body">
+        <h2 class="driver-card__name">Никита Галкин</h2>
+        <p class="driver-card__city"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Заволжье</p>
+        <div class="driver-card__rating">
+          <span class="rating-num mono">70,6</span>
+          <span class="rating-cap">Рейтинг</span>
+        </div>
+        <div class="rating-bar" aria-hidden="true"><i style="width:70.6%"></i></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>Сравнение показателей <span class="accent">· RM Mini</span></h2>
+      <div class="legend">
+        <span><i class="dot-a"></i> преимущество Хованского</span>
+        <span><i class="dot-b"></i> преимущество Галкина</span>
+      </div>
+    </div>
+
+    <div class="cmp-table">
+      <div class="cmp-row">
+        <div class="cmp-side cmp-side--a">
+          <span class="cmp-num mono">8</span>
+          <span class="cmp-sub">гонок</span>
+        </div>
+        <div class="cmp-label">Гонок<b class="adv-b">+4 у Галкина</b></div>
+        <div class="cmp-side cmp-side--b is-win">
+          <span class="cmp-num mono">12 <span class="win-mark">больше</span></span>
+          <span class="cmp-sub">гонок</span>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <div class="cmp-side cmp-side--a is-win">
+          <span class="cmp-num mono">6 <span class="win-mark">лидер</span></span>
+          <span class="cmp-sub">75,0% побед</span>
+          <span class="cmp-bar" aria-hidden="true"><i style="width:75%"></i></span>
+        </div>
+        <div class="cmp-label">Побед<b class="adv-a">+4 победы</b></div>
+        <div class="cmp-side cmp-side--b">
+          <span class="cmp-num mono">2</span>
+          <span class="cmp-sub">16,7% побед</span>
+          <span class="cmp-bar" aria-hidden="true"><i style="width:16.7%"></i></span>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <div class="cmp-side cmp-side--a is-win">
+          <span class="cmp-num mono">8 <span class="win-mark">лидер</span></span>
+          <span class="cmp-sub">100,0% подиумов</span>
+          <span class="cmp-bar" aria-hidden="true"><i style="width:100%"></i></span>
+        </div>
+        <div class="cmp-label">Подиумов<b class="adv-a">+5 подиумов</b></div>
+        <div class="cmp-side cmp-side--b">
+          <span class="cmp-num mono">3</span>
+          <span class="cmp-sub">25,0% подиумов</span>
+          <span class="cmp-bar" aria-hidden="true"><i style="width:25%"></i></span>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <div class="cmp-side cmp-side--a is-win">
+          <span class="cmp-num mono">1,25 <span class="win-mark">лучше</span></span>
+          <span class="cmp-sub">среднее место</span>
+        </div>
+        <div class="cmp-label">Среднее место финиша<b class="adv-a">разница 7,33</b></div>
+        <div class="cmp-side cmp-side--b">
+          <span class="cmp-num mono">8,58</span>
+          <span class="cmp-sub">среднее место</span>
+        </div>
+      </div>
+
+      <div class="cmp-row">
+        <div class="cmp-side cmp-side--a is-win">
+          <span class="cmp-num mono">100,0 <span class="win-mark">выше</span></span>
+          <span class="cmp-sub">рейтинг в классе</span>
+          <span class="cmp-bar" aria-hidden="true"><i style="width:100%"></i></span>
+        </div>
+        <div class="cmp-label">Рейтинг по классу<b class="adv-a">+29,4</b></div>
+        <div class="cmp-side cmp-side--b">
+          <span class="cmp-num mono">70,6</span>
+          <span class="cmp-sub">рейтинг в классе</span>
+          <span class="cmp-bar" aria-hidden="true"><i style="width:70.6%"></i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>Личные встречи</h2>
+      <span class="score-pill mono">5 побед — 0 · Хованский</span>
+    </div>
+    <div class="table-wrap">
+      <table class="h2h">
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Событие</th>
+            <th style="text-align:center">Хованский</th>
+            <th style="text-align:center">Галкин</th>
+            <th style="text-align:right">Итог</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="date mono">02.08.2026</td>
+            <td class="stage">5 этап</td>
+            <td class="pos mono win-a">2</td>
+            <td class="pos mono lose">15</td>
+            <td class="outcome"><span class="win-a">Хованский</span></td>
+          </tr>
+          <tr>
+            <td class="date mono">05.07.2026</td>
+            <td class="stage">4 этап</td>
+            <td class="pos mono win-a">1</td>
+            <td class="pos mono lose">15</td>
+            <td class="outcome"><span class="win-a">Хованский</span></td>
+          </tr>
+          <tr>
+            <td class="date mono">07.06.2026</td>
+            <td class="stage">3 этап</td>
+            <td class="pos mono win-a">1</td>
+            <td class="pos mono lose">7</td>
+            <td class="outcome"><span class="win-a">Хованский</span></td>
+          </tr>
+          <tr>
+            <td class="date mono">29.03.2026</td>
+            <td class="stage">1 этап</td>
+            <td class="pos mono win-a">1</td>
+            <td class="pos mono lose">11</td>
+            <td class="outcome"><span class="win-a">Хованский</span></td>
+          </tr>
+          <tr>
+            <td class="date mono">22.11.2025</td>
+            <td class="stage">1 этап</td>
+            <td class="pos mono win-a">2</td>
+            <td class="pos mono lose">12</td>
+            <td class="outcome"><span class="win-a">Хованский</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>Общие трассы <span class="accent">· RM Mini</span></h2>
+      <span class="legend">топ-5 по числу стартов пары</span>
+    </div>
+    <div class="tracks">
+      <article class="track">
+        <div class="track__head">
+          <a class="track__name" href="#">Автоспортивный комплекс АТРОН</a>
+          <span class="track__races">3 гонки</span>
+        </div>
+        <div class="track__grid">
+          <div class="track__side track__side--a">
+            <span class="track__who">Хованский</span>
+            <span class="track__stat is-best"><b class="mono">2</b><span>победы</span></span>
+            <span class="track__stat is-best"><b class="mono">1</b><span>лучшее место</span></span>
+          </div>
+          <span class="track__divider" aria-hidden="true"></span>
+          <div class="track__side track__side--b">
+            <span class="track__who">Галкин</span>
+            <span class="track__stat"><b class="mono">0</b><span>побед</span></span>
+            <span class="track__stat"><b class="mono">7</b><span>лучшее место</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track__head">
+          <a class="track__name" href="#">Пластунка</a>
+          <span class="track__races">3 гонки</span>
+        </div>
+        <div class="track__grid">
+          <div class="track__side track__side--a">
+            <span class="track__who">Хованский</span>
+            <span class="track__stat is-best"><b class="mono">2</b><span>победы</span></span>
+            <span class="track__stat is-best"><b class="mono">1</b><span>лучшее место</span></span>
+          </div>
+          <span class="track__divider" aria-hidden="true"></span>
+          <div class="track__side track__side--b">
+            <span class="track__who">Галкин</span>
+            <span class="track__stat"><b class="mono">0</b><span>побед</span></span>
+            <span class="track__stat"><b class="mono">11</b><span>лучшее место</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track__head">
+          <a class="track__name" href="#">Картодром Лемар</a>
+          <span class="track__races">1 гонка</span>
+        </div>
+        <div class="track__grid">
+          <div class="track__side track__side--a">
+            <span class="track__who">Хованский</span>
+            <span class="track__stat is-best"><b class="mono">1</b><span>победа</span></span>
+            <span class="track__stat is-best"><b class="mono">1</b><span>лучшее место</span></span>
+          </div>
+          <span class="track__divider" aria-hidden="true"></span>
+          <div class="track__side track__side--b">
+            <span class="track__who">Галкин</span>
+            <span class="track__stat"><b class="mono">0</b><span>побед</span></span>
+            <span class="track__stat"><b class="mono">16</b><span>лучшее место</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section__head">
+      <h2>Динамика результатов</h2>
+      <div class="legend">
+        <span><i class="dot-a"></i> Хованский</span>
+        <span><i class="dot-b"></i> Галкин</span>
+      </div>
+    </div>
+    <p class="chart-note">Последние 5 общих этапов в классе RM Mini. Процент — насколько выше места остальных участников (100% — победа).</p>
+
+    <div class="chart-box">
+      <svg class="chart-svg" viewBox="0 0 960 340" role="img" aria-label="График динамики результатов: Хованский и Галкин по этапам">
+        <!-- сетка -->
+        <line class="grid-line" x1="70" y1="30" x2="900" y2="30"></line>
+        <line class="grid-line" x1="70" y1="90" x2="900" y2="90"></line>
+        <line class="grid-line" x1="70" y1="150" x2="900" y2="150"></line>
+        <line class="grid-line" x1="70" y1="210" x2="900" y2="210"></line>
+        <line class="grid-line" x1="70" y1="270" x2="900" y2="270"></line>
+
+        <text class="axis-text" x="60" y="34" text-anchor="end">100%</text>
+        <text class="axis-text" x="60" y="94" text-anchor="end">75%</text>
+        <text class="axis-text" x="60" y="154" text-anchor="end">50%</text>
+        <text class="axis-text" x="60" y="214" text-anchor="end">25%</text>
+        <text class="axis-text" x="60" y="274" text-anchor="end">0%</text>
+
+        <!-- подписи этапов -->
+        <text class="stage-text" x="70" y="298" text-anchor="middle">1 этап</text>
+        <text class="stage-text" x="70" y="314" text-anchor="middle">22.11.2025</text>
+        <text class="stage-text" x="277" y="298" text-anchor="middle">1 этап</text>
+        <text class="stage-text" x="277" y="314" text-anchor="middle">29.03.2026</text>
+        <text class="stage-text" x="485" y="298" text-anchor="middle">3 этап</text>
+        <text class="stage-text" x="485" y="314" text-anchor="middle">07.06.2026</text>
+        <text class="stage-text" x="692" y="298" text-anchor="middle">4 этап</text>
+        <text class="stage-text" x="692" y="314" text-anchor="middle">05.07.2026</text>
+        <text class="stage-text" x="900" y="298" text-anchor="middle">5 этап</text>
+        <text class="stage-text" x="900" y="314" text-anchor="middle">02.08.2026</text>
+
+        <!-- линия Хованского: 95.8, 100, 100, 100, 96 -->
+        <polyline class="line-a" points="70,40 277,30 485,30 692,30 900,39.6"></polyline>
+        <!-- линия Галкина: 54.2, 58.3, 75, 44, 44 -->
+        <polyline class="line-b" points="70,140 277,130 485,90 692,164.4 900,164.4"></polyline>
+
+        <!-- точки и подписи мест Хованского -->
+        <circle class="dot-a" cx="70" cy="40" r="5"></circle>
+        <text class="val-a" x="70" y="29" text-anchor="middle">2</text>
+        <circle class="dot-a" cx="277" cy="30" r="5"></circle>
+        <text class="val-a" x="277" y="19" text-anchor="middle">1</text>
+        <circle class="dot-a" cx="485" cy="30" r="5"></circle>
+        <text class="val-a" x="485" y="19" text-anchor="middle">1</text>
+        <circle class="dot-a" cx="692" cy="30" r="5"></circle>
+        <text class="val-a" x="692" y="19" text-anchor="middle">1</text>
+        <circle class="dot-a" cx="900" cy="39.6" r="5"></circle>
+        <text class="val-a" x="900" y="28" text-anchor="middle">2</text>
+
+        <!-- точки и подписи мест Галкина -->
+        <circle class="dot-b" cx="70" cy="140" r="5"></circle>
+        <text class="val-b" x="70" y="160" text-anchor="middle">12</text>
+        <circle class="dot-b" cx="277" cy="130" r="5"></circle>
+        <text class="val-b" x="277" y="150" text-anchor="middle">11</text>
+        <circle class="dot-b" cx="485" cy="90" r="5"></circle>
+        <text class="val-b" x="485" y="110" text-anchor="middle">7</text>
+        <circle class="dot-b" cx="692" cy="164.4" r="5"></circle>
+        <text class="val-b" x="692" y="184" text-anchor="middle">15</text>
+        <circle class="dot-b" cx="900" cy="164.4" r="5"></circle>
+        <text class="val-b" x="900" y="184" text-anchor="middle">15</text>
+      </svg>
+    </div>
+  </section>
+
+  <p class="demo-note">Демо-прототип нового макета · данные: Лев Хованский и Никита Галкин, класс RM Mini · gripline.ru</p>
+</main>
+
+</body>
+</html>

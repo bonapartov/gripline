@@ -445,7 +445,13 @@ mysite/settings/local.py
 
 # Локальные артефакты и отчёты
 .gigatool/
+.multitool/
 APK/
 diagnostics/
 GripLine_code_research.md
 GripLine_data_checks.md
+
+# Python-кэш и снапшоты сбора данных календаря
+__pycache__/
+*.pyc
+karting_calendar/snapshots/

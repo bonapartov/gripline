@@ -1,0 +1,4319 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Gripline//Karting Calendar//RU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Картинг — календарь соревнований
+BEGIN:VEVENT
+UID:644f8ee9c3b9db9f6108d2e5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260109
+DTEND;VALUE=DATE:20260112
+SUMMARY:Чемпионат Хабаровского края\; Перве
+ нство Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Чемпионат Хабаровского кр
+ ая\; Первенство Хабаровского края\nЭтап:
+  1 этап\nОрганизатор: РОО "ФАС ХК"\, Ярыгин
+  Евгений Владимирович\nИсточник: РОО «Ф
+ АС ХК» / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — http
+ s://docs.google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__
+ CyrCYcw/export?format=csv&gid=2007446987\nПримечания: Исто
+ чник: РОО «ФАС ХК»\, вкладка Google Sheets «КАР
+ ТИНГ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3296810f8efdcefcc3d4b33c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260121
+DTEND;VALUE=DATE:20260125
+SUMMARY:Формула 4 — 3 этап Зимняя Кольцевая 
+ Серия
+LOCATION:СИРИУС АВТОДРОМ\, ФТ Сириус
+DESCRIPTION:Серия: Формула 4\nЭтап: 3 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/p3\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:eb46d90d27256a15eb410ed2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260123
+DTEND;VALUE=DATE:20260126
+SUMMARY:Всероссийские соревнования — 3 эта
+ п Зимнего Кубка G-Drive SMP Karting
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: 3 этап Зимнего Кубка G-Drive SMP Karting\n
+ Источник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/
+ calendar/p6\nПримечания: Соревнования законч
+ ились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:84224135444f5e6bc44d0938@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260123
+DTEND;VALUE=DATE:20260126
+SUMMARY:Чемпионат Хабаровского края\; Перве
+ нство Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Чемпионат Хабаровского кр
+ ая\; Первенство Хабаровского края\nЭтап:
+  2 этап\nОрганизатор: РОО "ФАС ХК"\, Ярыгин
+  Евгений Владимирович\nИсточник: РОО «Ф
+ АС ХК» / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — http
+ s://docs.google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__
+ CyrCYcw/export?format=csv&gid=2007446987\nПримечания: Исто
+ чник: РОО «ФАС ХК»\, вкладка Google Sheets «КАР
+ ТИНГ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:62304a996e047b0d0916adaf@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260124
+DTEND;VALUE=DATE:20260126
+SUMMARY:Зимний Кубок Москвы по картингу
+LOCATION:Сочи\, Краснодарский край\, г. Сочи\, 
+ р-н Хостинский\, с. Пластунка\, пер. Брига
+ дный\, 1
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9ec8da29e0b0b31da3d7379e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260129
+DTEND;VALUE=DATE:20260201
+SUMMARY:Всероссийские соревнования — 3 эта
+ п Всероссийских соревнований
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: 3 этап Всероссийских соревнован
+ ий\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarti
+ ng.ru/calendar/p3\nПримечания: Соревнования зак
+ ончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5c83324b43fbe57deeef9932@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260212
+DTEND;VALUE=DATE:20260215
+SUMMARY:Чемпионат Хабаровского края\; Перве
+ нство Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Чемпионат Хабаровского кр
+ ая\; Первенство Хабаровского края\nЭтап:
+  3 этап\nОрганизатор: РОО "ФАС ХК"\, Ярыгин
+  Евгений Владимирович\nИсточник: РОО «Ф
+ АС ХК» / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — http
+ s://docs.google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__
+ CyrCYcw/export?format=csv&gid=2007446987\nПримечания: Исто
+ чник: РОО «ФАС ХК»\, вкладка Google Sheets «КАР
+ ТИНГ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7954e0a814744dc17caf5b06@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260213
+DTEND;VALUE=DATE:20260216
+SUMMARY:Традиционные соревнования по зимне
+ му картингу в классах «Мини-4Т»\, «Свобо
+ дный» Кубок команды «КАМАЗ-мастер»\, по
+ священный ветеранам автомобильного сп
+ орта этап Первенства Республики Татарс
+ тан\, кросс «Д3-Мини»\, «Д3-250»
+LOCATION:Набережные Челны\, г. Набережные Че
+ лны
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2783/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f2893160a26085d528e01908@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260312
+DTEND;VALUE=DATE:20260316
+SUMMARY:Кубок Содружества — Первый этап
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Кубок Содружества\nЭтап: Пе
+ рвый этап\nИсточник: SMP Karting (smpkarting.ru) — htt
+ ps://smpkarting.ru/calendar/p3\nПримечания: Соревнова
+ ния закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:632f3742b044f6206d6f3c2d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260319
+DTEND;VALUE=DATE:20260323
+SUMMARY:Академия РАФ — Первый этап
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Первый 
+ этап\nИсточник: SMP Karting (smpkarting.ru) — https://smpk
+ arting.ru/calendar/p3\nПримечания: Соревнования з
+ акончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4331cc248df6d6b83c748acf@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260319
+DTEND;VALUE=DATE:20260323
+SUMMARY:Чемпионат и Первенство России — Пе
+ рвый этап
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Первый этап\nИсточник: SMP Karting (
+ smpkarting.ru) — https://smpkarting.ru/calendar/p3\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c814b09a43e23eaeba7105a0@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260322
+DTEND;VALUE=DATE:20260325
+SUMMARY:Кубок Содружества — Международное 
+ соревнование "Кубок Дружбы"
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Кубок Содружества\nЭтап: Ме
+ ждународное соревнование "Кубок Дружбы
+ "\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarting.
+ ru/calendar/p7\nПримечания: Соревнования зако
+ нчились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:39285c841731509ae1f56a2f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260329
+DTEND;VALUE=DATE:20260401
+SUMMARY:Академия РАФ — 1 Этап Академии РАФ
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 1 Этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p7\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:93c67fa40828190020da3a68@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260329
+DTEND;VALUE=DATE:20260401
+SUMMARY:Чемпионат и Первенство России — 1 Э
+ тап Чемпионата России / 1 Этап Первенств
+ а России
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 1 Этап Чемпионата России / 1 Эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p7\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1439d41b01159f6a43f27a67@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260403
+DTEND;VALUE=DATE:20260406
+SUMMARY:Чемпионат и Первенство Ростовской 
+ области по картингу\, 1 этап
+LOCATION:п. Овощной\, Лемар\, п. Овощной\, Азов
+ ский район\, картодром "Лемар"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ товской области по картингу\nЭтап: 1 эта
+ п\nИсточник: ФАС Ростовской области (front-
+ wd.ru) — https://www.front-wd.ru/karting_1stage26.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9dc8705a6be3fbc205bd6e1c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260410
+DTEND;VALUE=DATE:20260413
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:КРЕПОСТЬ ГРОЗНАЯ\, Республика Чечн
+ я\, г. Грозный
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/p3\nПримечания:
+  Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a83b0d72f28eea125e04fbca@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260416
+DTEND;VALUE=DATE:20260420
+SUMMARY:Академия РАФ — Второй этап
+LOCATION:Грозный
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Второй 
+ этап\nИсточник: SMP Karting (smpkarting.ru) — https://smpk
+ arting.ru/calendar/p3\nПримечания: Соревнования з
+ акончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5e8447db4fe42901c25f3a1e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260416
+DTEND;VALUE=DATE:20260420
+SUMMARY:Всероссийские соревнования — Всер
+ оссийское соревнование
+LOCATION:Грозный
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Всероссийское соревнование\nИс
+ точник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/cale
+ ndar/p6\nПримечания: Соревнования закончил
+ ись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b7e4ae1f12a339ecf08a5f0b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260416
+DTEND;VALUE=DATE:20260420
+SUMMARY:Чемпионат и Первенство России — Вт
+ орой этап
+LOCATION:Грозный
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Второй этап\nИсточник: SMP Karting (
+ smpkarting.ru) — https://smpkarting.ru/calendar/p3\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1d9c19013ce8be52c61cd044@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260422
+SUMMARY:Академия РАФ — 2 Этап Академии РАФ
+LOCATION:Грозный
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 2 Этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p7\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ce956ce3d11856fed60fa9bf@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260419
+DTEND;VALUE=DATE:20260422
+SUMMARY:Чемпионат и Первенство России — 2 Э
+ тап Чемпионата России / 2 Этап Первенств
+ а России
+LOCATION:Грозный
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 2 Этап Чемпионата России / 2 Эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p7\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:dde294b46b43970a22b66454@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260423
+DTEND;VALUE=DATE:20260427
+SUMMARY:Академия РАФ — 2 этап Академии РАФ
+LOCATION:Грозный
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 2 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p5\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:27c0a91f24ea7da1c9486246@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260423
+DTEND;VALUE=DATE:20260427
+SUMMARY:Чемпионат и Первенство России — 2 э
+ тап Чемпионата России / 2 этап Первенств
+ а России
+LOCATION:Грозный
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 2 этап Чемпионата России / 2 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p5\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:98dfc185e5d2386d7260481e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260426
+DTEND;VALUE=DATE:20260427
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  5 этап / 6 этап
+LOCATION:ЦТВС "Москва"
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 5 этап / 6 этап\nИсточник: SMP 
+ Karting (smpkarting.ru) — https://smpkarting.ru/calendar/p7\nПрим
+ ечания: Соревнования закончились (по да
+ нным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:de228a5f1c79cd9c7a41a357@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260430
+DTEND;VALUE=DATE:20260504
+SUMMARY:Кубок Содружества — Второй этап
+LOCATION:Минск
+DESCRIPTION:Серия: Кубок Содружества\nЭтап: Вт
+ орой этап\nИсточник: SMP Karting (smpkarting.ru) — htt
+ ps://smpkarting.ru/calendar/p3\nПримечания: Соревнова
+ ния закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:195260aa1e1f8d8f278578be@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260503
+SUMMARY:Этап Кубка Республики Татарстан\, к
+ артинг «Восход»\, «125Б» этап Первенства 
+ Республики Татарстан\, картинг «Стриж»\
+ , «Пилот»\, «125А»\, «Honda GX 200»\, «Honda GX 270-юни
+ ор»
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2787/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:70773c9411f5688aa131dc0e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260501
+DTEND;VALUE=DATE:20260504
+SUMMARY:Кубок Хабаровского края\; Первенств
+ о Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Кубок Хабаровского края\; П
+ ервенство Хабаровского края\nЭтап: 1 эта
+ п\nОрганизатор: РОО "ФАС ХК"\, Ярыгин Евге
+ ний Владимирович\nИсточник: РОО «ФАС ХК
+ » / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — https://docs.
+ google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__CyrCYcw/e
+ xport?format=csv&gid=2007446987\nПримечания: Источник:
+  РОО «ФАС ХК»\, вкладка Google Sheets «КАРТИНГ 
+ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2b42d21944d1f2599b304555@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260502
+DTEND;VALUE=DATE:20260504
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 этап Академии СМП 4Т. Республика Татар
+ стан
+LOCATION:Набережные Челны
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 этап Академии СМП 4Т. Рес
+ публика Татарстан\nИсточник: SMP Karting (smpkar
+ ting.ru) — https://smpkarting.ru/calendar/p5\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b5994c47e860f48b4617fc47@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260503
+DTEND;VALUE=DATE:20260506
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 Этап
+LOCATION:Аргамак\, Республика Татарстан\, пг
+ т Богатые Сабы
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ee743edbd8880fc1f8c80835@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260508
+DTEND;VALUE=DATE:20260907
+SUMMARY:Чемпионат Тюменской области по авт
+ омобильному спорту (картинг\, 1-3 этап)
+LOCATION:Упорово\, Тюменская область\, Упоро
+ вский район\, с. Упорово\, ул. Северная\, 11
+DESCRIPTION:Серия: Чемпионат Тюменской облас
+ ти по автомобильному спорту\nЭтап: 1-3 эт
+ ап\nОрганизатор: Департамент физическо
+ й культуры и спорта Тюменской области\n
+ Источник: 72sport.org (Тюменская область) — ht
+ tps://72sport.org/calendar/chempionat-tumenskoi-oblasti-po-avtomobilnomu
+ -sportu-karting-1-3-etap/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e2278fb7ceb4ccde36e3f662@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260510
+DTEND;VALUE=DATE:20260512
+SUMMARY:физкультурное мероприятие Академи
+ и "СМП 4Т"\, 1 этап
+LOCATION:КТВС «АДМ Рэйсвей»\, Московская обл
+ асть\, Люберцы\, аэродром «Мячково»
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/\nПримечания: Физкультурное меропри
+ ятие Академии «СМП 4Т»
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5efed37deb0462324b44bc1c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260514
+DTEND;VALUE=DATE:20260518
+SUMMARY:Формула 4 — 1 этап SMP F4
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 1 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p5\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0a0c04fabea42f17d449efa0@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260517
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 Этап
+LOCATION:СПБ\, Игора Драйв
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:96dc0e9a5e0a3fc78b5af005@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260518
+SUMMARY:Чемпионат Приволжского и Уральског
+ о федеральных округов\, картинг «KZ2»\, «Р
+ отакс Макс» Первенство Приволжского и 
+ Уральского федеральных округов\, карти
+ нг «Мини»\, «Супер-Мини»\, «Ротакс Макс-Ю
+ ниор»
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2795/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6ccac3a2c9a8a10a32f39dfd@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260515
+DTEND;VALUE=DATE:20260518
+SUMMARY:Этап Чемпионата Республики Татарст
+ ан\, картинг «KZ2»\, «Национальный» этап К
+ убка Республики Татарстан\, картинг «Во
+ сход» этап Первенства Республики Татар
+ стан\, картинг «Национальный-Юниор»\, «К
+ адет» Гонка поддержки\, картинг «KZ2 Masters
+ »
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2796/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e0349ba0ee881cc92ee8d123@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260516
+DTEND;VALUE=DATE:20260518
+SUMMARY:Формула 4 — 1 этап SMP F4
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 1 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p3\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:67fc1a8e1c0867466d10b1ef@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260520
+DTEND;VALUE=DATE:20260522
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 этап Академия СМП 4Т. Ленинградская об
+ ласть
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 этап Академия СМП 4Т. Лен
+ инградская область\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p5\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3e8c997bc3f00811206ce757@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260521
+DTEND;VALUE=DATE:20260525
+SUMMARY:Академия РАФ — 3 этап Академии РАФ
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 3 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p5\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4f698c18f4863fb4904d56ab@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260521
+DTEND;VALUE=DATE:20260525
+SUMMARY:Всероссийские соревнования — Всер
+ оссийское соревнование
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Всероссийское соревнование\nИс
+ точник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/cale
+ ndar/p5\nПримечания: Соревнования закончил
+ ись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8d01bfba96f0544efa976222@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260525
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/p3\nПримечания:
+  Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4cc3963f4233809ffa62d77b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260522
+DTEND;VALUE=DATE:20260525
+SUMMARY:Этап Чемпионата Республики Татарст
+ ан\, картинг «KZ2»\, «Ротакс Макс» этап Пе
+ рвенства Республики Татарстан\, картин
+ г «Ротакс Макс-Юниор»\, «Мини»\, «Супер-М
+ ини»\, «Стриж»\, «Пилот»\, «125А» этап Кубк
+ а Республики Татарстан\, картинг «125Б»\, 
+ «Восход» Гонка поддержки\, картинг «KZ2 Ma
+ sters»
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2800/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f28a11d40e03788655c74f34@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260524
+DTEND;VALUE=DATE:20260525
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 Этап
+LOCATION:Москва\, Центр Технических Видов Сп
+ орта (ЦТВС “Москва”)\, Печатники
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0526302e5f3caa233a32b849@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260524
+DTEND;VALUE=DATE:20260527
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 Этап
+LOCATION:Аргамак\, Республика Татарстан\, пг
+ т Богатые Сабы
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:99e5bfd2b1cc4e8686be7bfe@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260601
+SUMMARY:Академия РАФ — Третий этап
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Третий 
+ этап\nИсточник: SMP Karting (smpkarting.ru) — https://smpk
+ arting.ru/calendar/p3\nПримечания: Соревнования з
+ акончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b9e5629ed1dc9058528b195d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260528
+DTEND;VALUE=DATE:20260601
+SUMMARY:Чемпионат и Первенство России — Тр
+ етий этап
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Третий этап\nИсточник: SMP Karting (
+ smpkarting.ru) — https://smpkarting.ru/calendar/p3\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:284b110f58570e3588264c14@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260529
+DTEND;VALUE=DATE:20260531
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 этап Академии СМП 4Т. Центральный реги
+ он
+LOCATION:ЦТВС "Москва"
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 этап Академии СМП 4Т. Цен
+ тральный регион\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p5\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:84d716a3ca1227f181476bd3@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260601
+DTEND;VALUE=DATE:20260602
+SUMMARY:20-ый «Кубок Правительства Республи
+ ки Татарстан»\, посвященный Дню защиты 
+ детей\, картинг «Honda GX 200»\, «Honda GX 270»
+LOCATION:Казань\, г. Казань
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2794/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6a2787a614e0f8f04fa27c36@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260605
+DTEND;VALUE=DATE:20260608
+SUMMARY:Всероссийские соревнования — Всер
+ оссийское соревнование
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Всероссийское соревнование\nИс
+ точник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/cale
+ ndar/p5\nПримечания: Соревнования закончил
+ ись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4bd9f7f0596fe4c8b05e898b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260608
+SUMMARY:Кубок Хабаровского края\; Первенств
+ о Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Кубок Хабаровского края\; П
+ ервенство Хабаровского края\nЭтап: 2 эта
+ п\nОрганизатор: РОО "ФАС ХК"\, Ярыгин Евге
+ ний Владимирович\nИсточник: РОО «ФАС ХК
+ » / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — https://docs.
+ google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__CyrCYcw/e
+ xport?format=csv&gid=2007446987\nПримечания: Источник:
+  РОО «ФАС ХК»\, вкладка Google Sheets «КАРТИНГ 
+ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7a627fa447f558285680ad9d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260608
+DTEND;VALUE=DATE:20260610
+SUMMARY:Академия РАФ — 3 Этап Академии РАФ
+LOCATION:ГБУ "Талисман"\, Зеленоград
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 3 Этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p7\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e8aaa57388b1056cb4f8ef33@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260608
+DTEND;VALUE=DATE:20260610
+SUMMARY:Чемпионат и Первенство России — 3 Э
+ тап Первенства России
+LOCATION:ГБУ "Талисман"\, Зеленоград
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 3 Этап Первенства России\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /p7\nПримечания: Соревнования закончилис
+ ь (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e4a44cba963eb4c40e091b01@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260613
+SUMMARY:физкультурное мероприятие Академи
+ и "СМП 4Т"\, 2 этап
+LOCATION:КТВС «АДМ Рэйсвей»\, Московская обл
+ асть\, Раменский р-н\, аэродром «Мячково
+ »
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/\nПримечания: Физкультурное меропри
+ ятие Академии «СМП 4Т»
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:18ece6fc10d05d8bfce7e320@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260615
+SUMMARY:Формула 4 — 2 этап SMP F4
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Формула 4\nЭтап: 2 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p5\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:44a608a399967659ef19d7f4@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260615
+SUMMARY:«Приз Е.Л. Шафранова»\, межрегиональ
+ ные соревнования\, картинг «KZ2»\, «Ротак
+ с Макс»\, «Ротакс Макс-Юниор»\, «Мини»\, «
+ Супер-Мини»
+LOCATION:Богатые Сабы Картодром «Аргамак» и
+ м. Е. Л. Шафранова\, Аргамак\, пгт. Богатые
+  Сабы Картодром «Аргамак» им. Е. Л. Шафра
+ нова
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2805/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6be4c5833ed82b2396db1809@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260612
+DTEND;VALUE=DATE:20260615
+SUMMARY:Этап Чемпионата Республики Татарст
+ ан\, картинг «KZ2»\, «Национальный» этап П
+ ервенства Республики Татарстан\, карти
+ нг «Кадет»\, «Национальный-Ю» этап Кубк
+ а Республики Татарстан\, картинг «Восхо
+ д» Гонка «Masters»\, картинг «KZ2»
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2806/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:33aed8159f590f65403fbd7c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 этап Академии СМП 4Т. Ростовская облас
+ ть
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 этап Академии СМП 4Т. Рос
+ товская область\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p5\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3d066d03b28eb41cc7d384c8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260615
+SUMMARY:Формула 4 — 2 этап SMP F4
+LOCATION:KAZAN RING\, Республика Татарстан
+DESCRIPTION:Серия: Формула 4\nЭтап: 2 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p3\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:94df9efb6de78bf634614d3a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260614
+DTEND;VALUE=DATE:20260615
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 Этап
+LOCATION:Москва\, Центр Технических Видов Сп
+ орта (ЦТВС “Москва”)\, Печатники
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b79d5934eda15945b5509536@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260615
+DTEND;VALUE=DATE:20260617
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 Этап
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1188792f9aa35dd24c24b12f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260622
+SUMMARY:Академия РАФ — 4 этап Академии РАФ
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 4 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p5\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:555caef2d2d62faeab6b9e80@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260618
+DTEND;VALUE=DATE:20260622
+SUMMARY:Чемпионат и Первенство России — 4 э
+ тап Чемпионата России / 4 этап Первенств
+ а России
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 4 этап Чемпионата России / 4 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p5\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d50a090eb70e393cdb9cf07e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260621
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 Этап
+LOCATION:СПБ\, Игора Драйв
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:dce93e34407035c21f2e8e44@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260619
+DTEND;VALUE=DATE:20260622
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/p3\nПримечания:
+  Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7f9824c043d82ac941c50bb2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260620
+DTEND;VALUE=DATE:20260622
+SUMMARY:Этап Чемпионата Республики Татарст
+ ан\, картинг «Ротакс Макс» этап Первенс
+ тва Республики Татарстан\, картинг «Мин
+ и»\, «Супер Мини»\, «Ротакс Макс Юниор» Г
+ онка поддержки\, картинг «KZ2»\, «KZ2 Masters»\,
+  «Мини-4Т» Академия «СМП-4Т» Кубок ПАО «К
+ АМАЗ» в командном зачете
+LOCATION:Набережные Челны\, г. Набережные Че
+ лны
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2786/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a8949209f0419e88b0972ea8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260621
+DTEND;VALUE=DATE:20260624
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 Этап
+LOCATION:Аргамак\, Республика Татарстан\, пг
+ т Богатые Сабы
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:56e67bbb985ccfa7ed9d5542@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260629
+SUMMARY:Академия РАФ — Четвертый этап
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Четверт
+ ый этап\nИсточник: SMP Karting (smpkarting.ru) — https:/
+ /smpkarting.ru/calendar/p3\nПримечания: Соревновани
+ я закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:cb4fc00eb8075425a4231dbe@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260625
+DTEND;VALUE=DATE:20260629
+SUMMARY:Чемпионат и Первенство России — Че
+ твертый этап
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Четвертый этап\nИсточник: SMP Kar
+ ting (smpkarting.ru) — https://smpkarting.ru/calendar/p3\nПримеч
+ ания: Соревнования закончились (по данн
+ ым источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9d417f4ca4b5459db56b121a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260629
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 этап Академии СМП 4Т. Республика Татар
+ стан
+LOCATION:Набережные Челны
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 этап Академии СМП 4Т. Рес
+ публика Татарстан\nИсточник: SMP Karting (smpkar
+ ting.ru) — https://smpkarting.ru/calendar/p5\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ccabb6815944c793cd039e43@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260629
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 этап Академии СМП 4Т. Центральный реги
+ он
+LOCATION:ГБУ "Талисман"\, Зеленоград
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 этап Академии СМП 4Т. Цен
+ тральный регион\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p5\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:82aa4af1b82d00ec5e0a77bb@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260629
+SUMMARY:Этап Чемпионата Республики Татарст
+ ан\, картинг «Ротакс Макс» этап Первенс
+ тва Республики Татарстан\, картинг «Мин
+ и»\, «Супер Мини»\, «Ротакс Макс Юниор» Г
+ онка поддержки\, картинг «KZ2»\, «KZ2 Masters»\,
+  «Мини-4Т» Академия «СМП-4Т» Кубок Мэра г
+ . Набережные Челны в командном зачете
+LOCATION:Набережные Челны\, г. Набережные Че
+ лны
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2803/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c8ea03fcd3ff2db53601a5fd@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260701
+SUMMARY:Академия РАФ — 4 Этап Академии РАФ
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 4 Этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p7\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:857587e741219779277f191c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260628
+DTEND;VALUE=DATE:20260701
+SUMMARY:Чемпионат и Первенство России — 3 Э
+ тап Чемпионата России / 4 Этап Первенств
+ а России
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 3 Этап Чемпионата России / 4 Эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p7\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:680d0ff607e4ab12ee465066@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260701
+DTEND;VALUE=DATE:20260703
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 этап Академия СМП 4Т. Ленинградская об
+ ласть
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 этап Академия СМП 4Т. Лен
+ инградская область\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p5\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fc97924076162ed5678dc449@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260702
+DTEND;VALUE=DATE:20260706
+SUMMARY:Кубок Содружества — 2 этап Кубка Со
+ дружества
+LOCATION:Минск
+DESCRIPTION:Серия: Кубок Содружества\nЭтап: 2 э
+ тап Кубка Содружества\nИсточник: SMP Karting 
+ (smpkarting.ru) — https://smpkarting.ru/calendar/p5\nПримечан
+ ия: Соревнования закончились (по данным
+  источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:64d7e8ed746ac4f2f5390241@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260702
+DTEND;VALUE=DATE:20260706
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  1 этап Академии СМП 4Т. Республика Белар
+ усь
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 1 этап Академии СМП 4Т. Рес
+ публика Беларусь\nИсточник: SMP Karting (smpkarti
+ ng.ru) — https://smpkarting.ru/calendar/p5\nПримечания: Со
+ ревнования закончились (по данным исто
+ чника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ca2e14e97582b41b3f6c8eb6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260703
+DTEND;VALUE=DATE:20260705
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 Этап
+LOCATION:СПБ\, Игора Драйв
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9f1fd1e2a4a660966fa151c5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260704
+DTEND;VALUE=DATE:20260706
+SUMMARY:физкультурное мероприятие Академи
+ и "СМП 4Т"\, 3 этап
+LOCATION:Назарьево\, Картодром "Талисман"\, М
+ осква\, п. Назарьево\, 74
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/\nПримечания: Физкультурное меропри
+ ятие Академии «СМП 4Т»
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:92e9bb9d90df0ed55236b061@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260705
+DTEND;VALUE=DATE:20260708
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 Этап
+LOCATION:Аргамак\, Республика Татарстан\, пг
+ т Богатые Сабы
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3a1de5a21e028988fcb7634a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260706
+DTEND;VALUE=DATE:20260708
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 Этап
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p7\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ac147c0bc1d79f423473a8c9@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260709
+DTEND;VALUE=DATE:20260713
+SUMMARY:Формула 4 — 3 этап SMP F4
+LOCATION:НИЖЕГОРОДСКОЕ КОЛЬЦО\, Нижегородск
+ ая область
+DESCRIPTION:Серия: Формула 4\nЭтап: 3 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p5\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3130edade35dfb411e88a962@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260712
+SUMMARY:Чемпионат и Первенство Ростовской 
+ области по картингу\, 2 этап
+LOCATION:п. Овощной\, Лемар\, п. Овощной\, Азов
+ ский район\, картодром "Лемар"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ товской области по картингу\nЭтап: 2 эта
+ п\nИсточник: ФАС Ростовской области (front-
+ wd.ru) — https://www.front-wd.ru/karting_2_stage_26.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d7fb987624867c5b66749c71@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260713
+SUMMARY:Кубок Хабаровского края\; Первенств
+ о Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Кубок Хабаровского края\; П
+ ервенство Хабаровского края\nЭтап: 3 эта
+ п\nОрганизатор: РОО "ФАС ХК"\, Ярыгин Евге
+ ний Владимирович\nИсточник: РОО «ФАС ХК
+ » / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — https://docs.
+ google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__CyrCYcw/e
+ xport?format=csv&gid=2007446987\nПримечания: Источник:
+  РОО «ФАС ХК»\, вкладка Google Sheets «КАРТИНГ 
+ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8751d0b0fdc84b17399f8899@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260713
+SUMMARY:Первенство Москвы по картингу
+LOCATION:Москва\, Картодром «Талисман» ОКЦ З
+ елАО (г. Москва\, посёлок Назарьево\, дом 
+ 74)
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:396ed60e6fca69616320482a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260713
+SUMMARY:Чемпионат Москвы по картингу
+LOCATION:Москва\, Картодром «Талисман» ОКЦ З
+ елАО (г. Москва\, посёлок Назарьево\, дом 
+ 74)
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2a0fdb8c7b39f0692194d1de@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260713
+SUMMARY:Этап Кубка Республики Татарстан\, к
+ артинг «125Б» этап Первенства Республик
+ и Татарстан\, картинг «Стриж»\, «Пилот»\,
+  «125А»\, «Honda GX 200»\, «Honda GX 270-юниор»
+LOCATION:Елабуга\, г. Елабуга
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2804/\nПримечания: Отменен
+ о (по данным ФАМС РТ)
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:11b854be442ba48a645f816e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260715
+SUMMARY:Академия РАФ — 5 этап Академии РАФ
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 5 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p6\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bd98fd9e360e04716ea3076a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260712
+DTEND;VALUE=DATE:20260715
+SUMMARY:Чемпионат и Первенство России — 4 Э
+ тап Чемпионата России / 5 Этап Первенств
+ а России
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 4 Этап Чемпионата России / 5 Эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p6\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d3389d9cacc09f04dc5a771a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260717
+DTEND;VALUE=DATE:20260720
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 этап Академии СМП 4Т. Республика Татар
+ стан
+LOCATION:Аргамак\, Республика Татарстан\, пг
+ т Богатые Сабы
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 этап Академии СМП 4Т. Рес
+ публика Татарстан\nИсточник: SMP Karting (smpkar
+ ting.ru) — https://smpkarting.ru/calendar/p5\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f53d9635275717928eb0143b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260719
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2 этап Академия СМП 4Т. Ростовская облас
+ ть
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2 этап Академия СМП 4Т. Рос
+ товская область\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p5\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:efcac574a9f3f20359a4fa12@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260718
+DTEND;VALUE=DATE:20260720
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 этап Академии СМП 4Т. Центральный реги
+ он
+LOCATION:ГБУ "Талисман"\, Зеленоград
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 этап Академии СМП 4Т. Цен
+ тральный регион\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p5\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:34fffcaa6da237fe4d3bc592@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260719
+DTEND;VALUE=DATE:20260720
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 Этап
+LOCATION:Москва\, Центр Технических Видов Сп
+ орта (ЦТВС “Москва”)\, Печатники
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8bee5ce06a072619b6884b82@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260723
+DTEND;VALUE=DATE:20260727
+SUMMARY:Академия РАФ — Пятый этап
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Пятый э
+ тап\nИсточник: SMP Karting (smpkarting.ru) — https://smpkar
+ ting.ru/calendar/p3\nПримечания: Соревнования за
+ кончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:46e93fa6d31c7daa60c9c587@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260723
+DTEND;VALUE=DATE:20260727
+SUMMARY:Чемпионат и Первенство России — Пя
+ тый этап
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Пятый этап\nИсточник: SMP Karting (sm
+ pkarting.ru) — https://smpkarting.ru/calendar/p3\nПримечания
+ : Соревнования закончились (по данным и
+ сточника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8618a407475e8c06dd796b96@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260727
+DTEND;VALUE=DATE:20260729
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 Этап
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fd116e00980273ef40d66532@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260729
+DTEND;VALUE=DATE:20260731
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 этап Академия СМП 4Т. Ленинградская об
+ ласть
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 этап Академия СМП 4Т. Лен
+ инградская область\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p5\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2d3f1fdd9bc909b58cc2ddca@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260803
+SUMMARY:Академия РАФ — 5 этап Академии РАФ
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 5 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p4\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1312c3d6d89d126c4fac1c44@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260730
+DTEND;VALUE=DATE:20260803
+SUMMARY:Чемпионат и Первенство России — 5 э
+ тап Чемпионата России / 5 этап Первенств
+ а России
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 5 этап Чемпионата России / 5 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p4\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1b6bac7601f1656afc5eee72@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260731
+DTEND;VALUE=DATE:20260802
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 Этап
+LOCATION:СПБ\, Игора Драйв
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:24a2fd2327a215053c3a8052@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260802
+DTEND;VALUE=DATE:20260803
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 Этап
+LOCATION:Москва\, Центр Технических Видов Сп
+ орта (ЦТВС “Москва”)\, Печатники
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a467a73d5b630d67e15cdcf6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260804
+DTEND;VALUE=DATE:20260806
+SUMMARY:физкультурное мероприятие Академи
+ и "СМП 4Т"\, 4 этап
+LOCATION:Назарьево\, Картодром "Талисман"\, М
+ осква\, п. Назарьево\, 74
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/\nПримечания: Физкультурное меропри
+ ятие Академии «СМП 4Т»
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d2d3fd0d87c18e8802608b76@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260805
+DTEND;VALUE=DATE:20260807
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 этап Академия СМП 4Т. Ленинградская об
+ ласть
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 этап Академия СМП 4Т. Лен
+ инградская область\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p4\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0fa22c026fe399f6376e5ad2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260807
+DTEND;VALUE=DATE:20260810
+SUMMARY:Кубок Москвы по картингу
+LOCATION:Москва\, Картодром «Талисман» ОКЦ З
+ елАО (г. Москва\, посёлок Назарьево\, дом 
+ 74)
+DESCRIPTION:Серия: Картинг (Москва / ЕКП)\nИсто
+ чник: ФАСМ — Москва (fasm.su) — https://fasm.su/calend
+ ar2026/\nПримечания: Отменено (по данным ФА
+ СМ)
+STATUS:CANCELLED
+END:VEVENT
+BEGIN:VEVENT
+UID:36cee0394b4a3a21d684b7c0@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260807
+DTEND;VALUE=DATE:20260810
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  2-3 этап Академии СМП 4Т. Республика Бела
+ русь
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 2-3 этап Академии СМП 4Т. Ре
+ спублика Беларусь\nИсточник: SMP Karting (smpkar
+ ting.ru) — https://smpkarting.ru/calendar/p4\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d74da225865f5c7b78a0c041@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260810
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 этап Академии СМП 4Т. Центральный реги
+ он
+LOCATION:ГБУ "Талисман"\, Зеленоград
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 этап Академии СМП 4Т. Цен
+ тральный регион\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p4\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d271545c27b1bfb08ae1a86a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260808
+DTEND;VALUE=DATE:20260810
+SUMMARY:Формула 4 — 3 этап SMP F4
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Формула 4\nЭтап: 3 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p3\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3aa411c24c3b38ae1ffad1a6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260809
+DTEND;VALUE=DATE:20260812
+SUMMARY:Академия РАФ — 6 этап Академии РАФ
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 6 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p6\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:960ed7d3e3d7245ed9d90b5a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260809
+DTEND;VALUE=DATE:20260812
+SUMMARY:Чемпионат и Первенство России — 5 э
+ тап Чемпионата России / 6 этап Первенств
+ а России
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 5 этап Чемпионата России / 6 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p6\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fe801a5dfc667337f39896f1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260813
+DTEND;VALUE=DATE:20260817
+SUMMARY:Формула 4 — 4 этап SMP F4
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 4 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p4\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2cc96ccdf338391dbd919c46@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260814
+DTEND;VALUE=DATE:20260817
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/p2\nИсточник: Ф
+ АМС Республики Татарстан (famsrt.ru) — https://f
+ amsrt.ru/event/2810/\nПримечания: Соревнования з
+ акончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:84487f5b7da967094569c34c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260816
+DTEND;VALUE=DATE:20260817
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  5 Этап
+LOCATION:Москва\, Центр Технических Видов Сп
+ орта (ЦТВС “Москва”)\, Печатники
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 5 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2146140ff86a8d785a8f1232@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260817
+DTEND;VALUE=DATE:20260819
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 Этап
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:297f4634546193e000b1ae10@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260824
+SUMMARY:Академия РАФ — Шестой этап
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Шестой 
+ этап\nИсточник: SMP Karting (smpkarting.ru) — https://smpk
+ arting.ru/calendar/p2\nПримечания: Соревнования з
+ акончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:52e438f23f9d68d70e81e76d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260824
+SUMMARY:Чемпионат и Первенство России — Ше
+ стой этап
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Шестой этап\nИсточник: SMP Karting (
+ smpkarting.ru) — https://smpkarting.ru/calendar/p2\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:000154b55caadd40bde1bc74@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260820
+DTEND;VALUE=DATE:20260824
+SUMMARY:Этап Чемпионата России\, картинг «OK
+ »\, «KZ2» этап Первенства России\, картинг
+  «Мини»\, «Супер-Мини»\, «OK-Junior»
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2811/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ca1f3a7e61eb860e5e8c955d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260821
+DTEND;VALUE=DATE:20260824
+SUMMARY:Всероссийские соревнования — Всер
+ оссийское соревнование
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Всероссийское соревнование\nИс
+ точник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/cale
+ ndar/p4\nПримечания: Соревнования закончил
+ ись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:dac83d6a54b20bee26ba109d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260822
+DTEND;VALUE=DATE:20260823
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  3 этап Академия СМП 4Т. Ростовская облас
+ ть
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 3 этап Академия СМП 4Т. Рос
+ товская область\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p4\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c11d42080bc2cb9b50e3494b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260823
+DTEND;VALUE=DATE:20260824
+SUMMARY:Открытый Кубок Республики Коми по к
+ артингу и Республиканские соревновани
+ я по картингу
+LOCATION:Сыктывкар\, Сыктывкар\, Октябрьский
+  просп.\, д.131/3\, ТРЦ «ИЮНЬ»
+DESCRIPTION:Серия: Открытый Кубок Республики 
+ Коми по картингу\nОрганизатор: Министер
+ ство физической культуры и спорта Коми 
+ - Центр спортивной подготовки сборных к
+ оманд - РОО «Федерация автомобильного с
+ порта Республики Коми»\; - СК «СуперШип»
+  | Кубок по ледовым трековым гонкам Попу
+ ляризация массового спорта\, спорта выс
+ ших достижений отвечают задачам госуда
+ рственной программы «Спорт России»\, ра
+ зработанной по поручению Президента ст
+ раны Владимира Путина.\nИсточник: Спорт
+ ивный портал Республики Коми (prosport11.ru) 
+ — https://prosport11.ru/calendar/2739
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0a5b3beaccb2551395777351@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260827
+DTEND;VALUE=DATE:20260831
+SUMMARY:Академия РАФ — 6 этап Академии РАФ
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 6 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p4\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b677b5cde73bfc523a31b206@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260827
+DTEND;VALUE=DATE:20260831
+SUMMARY:Чемпионат и Первенство России — 6 э
+ тап Чемпионата России / 6 этап Первенств
+ а России
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 6 этап Чемпионата России / 6 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p4\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3ff9bd1d6b84fdb9f77710e9@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260830
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  5 Этап
+LOCATION:СПБ\, Игора Драйв
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 5 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3825b59829321f0cda9094f6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260831
+SUMMARY:Кубок Хабаровского края\; Первенств
+ о Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Кубок Хабаровского края\; П
+ ервенство Хабаровского края\nЭтап: 4 эта
+ п\nОрганизатор: РОО "ФАС ХК"\, Ярыгин Евге
+ ний Владимирович\nИсточник: РОО «ФАС ХК
+ » / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — https://docs.
+ google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__CyrCYcw/e
+ xport?format=csv&gid=2007446987\nПримечания: Источник:
+  РОО «ФАС ХК»\, вкладка Google Sheets «КАРТИНГ 
+ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bc77f07872cda7a7aa5ddcab@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260828
+DTEND;VALUE=DATE:20260831
+SUMMARY:Межрегиональные соревнования\, кар
+ тинг «Ротакс Макс»\, «РМ-Юниор» Кубок РА
+ Ф «Серия Ротакс Макс» Первенство РАФ «С
+ ерия Ротакс Макс»
+LOCATION:Богатые Сабы\, пгт. Богатые Сабы
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2812/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4df6834f1d39b5a076102859@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260829
+DTEND;VALUE=DATE:20260831
+SUMMARY:Формула 4 — 4 этап SMP F4
+LOCATION:НИЖЕГОРОДСКОЕ КОЛЬЦО\, Нижегородск
+ ая область
+DESCRIPTION:Серия: Формула 4\nЭтап: 4 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p2\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6082e7599025d8c7c128d09d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260904
+DTEND;VALUE=DATE:20260906
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4-5 этап Академии СМП 4Т. Республика Бела
+ русь
+LOCATION:Минск
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4-5 этап Академии СМП 4Т. Ре
+ спублика Беларусь\nИсточник: SMP Karting (smpkar
+ ting.ru) — https://smpkarting.ru/calendar/p4\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c05b0eaf4af8ec6cbb2484a2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260906
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 этап Академия СМП 4Т. Ростовская облас
+ ть
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 этап Академия СМП 4Т. Рос
+ товская область\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p4\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e583cc008d650cf060acfbb8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260907
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  4 этап Академии СМП 4Т. Республика Татар
+ стан
+LOCATION:Набережные Челны
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 4 этап Академии СМП 4Т. Рес
+ публика Татарстан\nИсточник: SMP Karting (smpkar
+ ting.ru) — https://smpkarting.ru/calendar/p4\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:39b87273fdd5dc75aed96df7@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260905
+DTEND;VALUE=DATE:20260907
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  5 этап Академии СМП 4Т. Центральный реги
+ он
+LOCATION:Уточняется
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 5 этап Академии СМП 4Т. Цен
+ тральный регион\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p4\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a341a7c92816217115c5132b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260906
+DTEND;VALUE=DATE:20260909
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  5 Этап
+LOCATION:Аргамак\, Республика Татарстан\, пг
+ т Богатые Сабы
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 5 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f40b430a8bca9c1215319dd2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260907
+DTEND;VALUE=DATE:20260908
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  6 Этап
+LOCATION:Москва\, Центр Технических Видов Сп
+ орта (ЦТВС “Москва”)\, Печатники
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 6 Этап\nИсточник: SMP Karting (smpk
+ arting.ru) — https://smpkarting.ru/calendar/p6\nПримечания: 
+ Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:63f87a99a3bc7bead8e5ff59@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260914
+SUMMARY:Формула 4 — 5 этап SMP F4
+LOCATION:KAZAN RING\, Республика Татарстан
+DESCRIPTION:Серия: Формула 4\nЭтап: 5 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p4\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7852b1bcb7be416d7687490d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260913
+SUMMARY:Формула 4 — 5 этап SMP F4
+LOCATION:КРЕПОСТЬ ГРОЗНАЯ\, Республика Чечн
+ я\, г. Грозный
+DESCRIPTION:Серия: Формула 4\nЭтап: 5 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p2\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:57635554f4ac23693ccb34b1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260912
+DTEND;VALUE=DATE:20260914
+SUMMARY:Этап Чемпионата Республики Татарст
+ ан\, картинг «Ротакс Макс» этап Первенс
+ тва Республики Татарстан\, картинг «Мин
+ и»\, «Супер Мини»\, «Ротакс Макс Юниор» Г
+ онка поддержки\, картинг «KZ2»\, «KZ2 Masters»\,
+  «Мини-4Т» Академия «СМП-4Т» Кубок коман
+ ды «КАМАЗ-мастер» в командном зачете
+LOCATION:Набережные Челны\, г. Набережные Че
+ лны
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2816/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9995720a5510e5782d8b6256@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260918
+DTEND;VALUE=DATE:20260921
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/p2\nПримечания:
+  Соревнования закончились (по данным ис
+ точника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5e04e62ce92932b2fd20b6fc@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260923
+SUMMARY:Академия РАФ — 7 этап Академии РАФ
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 7 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p6\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5497d7c3d4f81e7d60c1108d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260920
+DTEND;VALUE=DATE:20260923
+SUMMARY:Чемпионат и Первенство России — 6 э
+ тап Чемпионата России / 7 этап Первенств
+ а России
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 6 этап Чемпионата России / 7 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p6\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a048570b336fdf1ae31f109a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260928
+SUMMARY:Академия РАФ — Седьмой этап
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Седьмой
+  этап\nИсточник: SMP Karting (smpkarting.ru) — https://smp
+ karting.ru/calendar/p2\nПримечания: Соревнования 
+ закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:df751e5496d2b2c70b05cc38@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260924
+DTEND;VALUE=DATE:20260928
+SUMMARY:Чемпионат и Первенство России — Се
+ дьмой этап
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Седьмой этап\nИсточник: SMP Karting
+  (smpkarting.ru) — https://smpkarting.ru/calendar/p2\nПримечан
+ ия: Соревнования закончились (по данным
+  источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:77d2cb396ec88c303cab494f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260925
+DTEND;VALUE=DATE:20260928
+SUMMARY:Кубок Хабаровского края\; Первенств
+ о Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Кубок Хабаровского края\; П
+ ервенство Хабаровского края\nЭтап: 5 эта
+ п\nОрганизатор: РОО "ФАС ХК"\, Ярыгин Евге
+ ний Владимирович\nИсточник: РОО «ФАС ХК
+ » / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — https://docs.
+ google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__CyrCYcw/e
+ xport?format=csv&gid=2007446987\nПримечания: Источник:
+  РОО «ФАС ХК»\, вкладка Google Sheets «КАРТИНГ 
+ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:df2dd67d021ddf2dc4a5f1df@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20260926
+DTEND;VALUE=DATE:20260928
+SUMMARY:Этап Кубка Республики Татарстан\, к
+ артинг «125Б» этап Первенства Республик
+ и Татарстан\, картинг «Стриж»\, «Пилот»\,
+  «125А»\, «Honda GX 200»\, «Honda GX 270-юниор»
+LOCATION:Лесхоз\, п. Лесхоз
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2815/\nПримечания: В источн
+ ике: 26–27 сентября перенесённое с 4-6 сен
+ тября
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d42e7f442acc04da7d697e26@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261006
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  Гранд-Финал
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: Гранд-Финал\nИсточник: SMP Ka
+ rting (smpkarting.ru) — https://smpkarting.ru/calendar/p6\nПриме
+ чания: Соревнования закончились (по дан
+ ным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:28217dd592add8da9abc158b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261002
+DTEND;VALUE=DATE:20261004
+SUMMARY:Сотрудничество с Академией СМП 4Т —
+  6 этап Академии СМП 4Т. Центральный реги
+ он
+LOCATION:Уточняется
+DESCRIPTION:Серия: Сотрудничество с Академие
+ й СМП 4Т\nЭтап: 6 этап Академии СМП 4Т. Цен
+ тральный регион\nИсточник: SMP Karting (smpkarting
+ .ru) — https://smpkarting.ru/calendar/p4\nПримечания: Сор
+ евнования закончились (по данным источ
+ ника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1e2e639e241df77e6a5c8582@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261004
+DTEND;VALUE=DATE:20261007
+SUMMARY:Всероссийские соревнования — Кубо
+ к России и "Осенний Трофей"
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Кубок России и "Осенний Трофей"\n
+ Источник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/
+ calendar/p6\nПримечания: Соревнования законч
+ ились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fc25a87b38b2216d4bc01113@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261008
+DTEND;VALUE=DATE:20261012
+SUMMARY:Формула 4 — 6 этап SMP F4
+LOCATION:КРЕПОСТЬ ГРОЗНАЯ\, Республика Чечн
+ я\, г. Грозный
+DESCRIPTION:Серия: Формула 4\nЭтап: 6 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p4\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:682153602b30d2fea937429f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261011
+SUMMARY:Формула 4 — 6 этап SMP F4
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 6 этап SMP F4\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p2\nПримечания: Соревнования закончи
+ лись (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:48210f3a99c9363945c53ea6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261009
+DTEND;VALUE=DATE:20261012
+SUMMARY:Кубок Хабаровского края\; Первенств
+ о Хабаровского края
+LOCATION:Хабаровск\, Арена Ерофей\, г. Хабаро
+ вск\, Арена Ерофей
+DESCRIPTION:Серия: Кубок Хабаровского края\; П
+ ервенство Хабаровского края\nЭтап: 6 эта
+ п\nОрганизатор: РОО "ФАС ХК"\, Ярыгин Евге
+ ний Владимирович\nИсточник: РОО «ФАС ХК
+ » / rafkhv.ru (Google Sheets «КАРТИНГ 2026») — https://docs.
+ google.com/spreadsheets/d/1YMWXslf5YtirPbPSxdk-qLbhQLoBv7VM40__CyrCYcw/e
+ xport?format=csv&gid=2007446987\nПримечания: Источник:
+  РОО «ФАС ХК»\, вкладка Google Sheets «КАРТИНГ 
+ 2026» (gid=2007446987)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:71a8323524bef216061aca6a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261019
+SUMMARY:Академия РАФ — 8 этап Академии РАФ
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 8 этап А
+ кадемии РАФ\nИсточник: SMP Karting (smpkarting.ru) —
+  https://smpkarting.ru/calendar/p4\nПримечания: Соревно
+ вания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a99d541074250171d8d2bffd@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261015
+DTEND;VALUE=DATE:20261019
+SUMMARY:Чемпионат и Первенство России — 8 э
+ тап Чемпионата России / 8 этап Первенств
+ а России
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 8 этап Чемпионата России / 8 эт
+ ап Первенства России\nИсточник: SMP Karting (s
+ mpkarting.ru) — https://smpkarting.ru/calendar/p4\nПримечани
+ я: Соревнования закончились (по данным 
+ источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4713c4df9beca1c4c346d30d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261016
+DTEND;VALUE=DATE:20261018
+SUMMARY:Чемпионат и Первенство Ростовской 
+ области по картингу\, 3 этап
+LOCATION:п. Овощной\, Лемар\, п. Овощной\, Азов
+ ский район\, картодром "Лемар"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ товской области по картингу\nЭтап: 3 эта
+ п\nИсточник: ФАС Ростовской области (front-
+ wd.ru) — https://www.front-wd.ru/karting_3_stage2026.html
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b4307cd1a4eba98234d6e6a8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261017
+DTEND;VALUE=DATE:20261019
+SUMMARY:Чемпионат и Первенство г.Сочи по ка
+ ртингу
+LOCATION:Сочи\, Картодром Пластунка\, Сочи\, с
+ . Пластунка\, Бригадный переулок\, 1
+DESCRIPTION:Серия: Картинг в Сочи (Пластунка)\n
+ Классы: Мини\, Супер Мини\, Ok-J\, Ok\, Kz-2\nИст
+ очник: Картодром «Пластунка» / kartingsochi.ru 
+ — https://kartingsochi.ru/calendarmeropriytiy
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7362868bb266413f23e3b753@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261023
+SUMMARY:13-я официальная церемония награжде
+ ния призеров и победителей по КАРТИНГУ 
+ сезона 2026 года
+LOCATION:Казань\, г. Казань
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2819/\nПримечания: Церемон
+ ия награждения — не соревнование
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7addfc6a87fff99fd1a0f64d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261026
+SUMMARY:Академия РАФ — Восьмой этап
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Академия РАФ\nЭтап: Восьмой
+  этап\nИсточник: SMP Karting (smpkarting.ru) — https://smp
+ karting.ru/calendar/p2\nПримечания: Соревнования 
+ закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8ee216636f03d0b4c4a0aaf9@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261022
+DTEND;VALUE=DATE:20261026
+SUMMARY:Чемпионат и Первенство России — Во
+ сьмой этап
+LOCATION:Сочи\, Картодром Пластунка\, г. Сочи 
+ - п. Пластунка
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: Восьмой этап\nКлассы: Мини\, Су
+ пер Мини\, Ok-J\, Ok\, Kz-2\nИсточник: SMP Karting (smpka
+ rting.ru) — https://smpkarting.ru/calendar/p2\nИсточник: Ка
+ ртодром «Пластунка» / kartingsochi.ru — https://kart
+ ingsochi.ru/calendarmeropriytiy\nПримечания: Соревнов
+ ания закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ad26381e0d1c6083c41cc05b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261023
+DTEND;VALUE=DATE:20261024
+SUMMARY:Кубок Федерации автомобильного спо
+ рта Республики Татарстан Кубок ГБУ «Ка
+ ртинг БДД»\, картинг «Honda GX 200»\, «Honda GX 270»
+LOCATION:Казань\, г. Казань
+DESCRIPTION:Серия: Картинг в Татарстане\nИсто
+ чник: ФАМС Республики Татарстан (famsrt.ru) 
+ — https://famsrt.ru/event/2820/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:05bb0fc768b421b3cfee737d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261102
+SUMMARY:Всероссийские соревнования — Кубо
+ к России
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Кубок России\nИсточник: SMP Karting (sm
+ pkarting.ru) — https://smpkarting.ru/calendar/p4\nПримечания
+ : Соревнования закончились (по данным и
+ сточника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:099f49fdcfb268610d8e5456@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261102
+SUMMARY:Кубок России — Кубок России
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Кубок России\nЭтап: Кубок Р
+ оссии\nИсточник: SMP Karting (smpkarting.ru) — https://sm
+ pkarting.ru/calendar/p4\nПримечания: Соревнования 
+ закончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:92b1b7272c2d517f349af518@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261102
+SUMMARY:Осенний Кубок "Серия Ротакс Макс"
+LOCATION:Сочи\, Картодром Пластунка\, Сочи\, с
+ . Пластунка\, Бригадный переулок\, 1
+DESCRIPTION:Серия: Картинг в Сочи (Пластунка)\n
+ Классы: RM micro\, RM mini\, RM J\, RM\, DD2\nИсточник: К
+ артодром «Пластунка» / kartingsochi.ru — https://ka
+ rtingsochi.ru/calendarmeropriytiy
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2c068783e2a5ec148d8a87ac@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261105
+DTEND;VALUE=DATE:20261109
+SUMMARY:Кубок России — одноэтапное
+LOCATION:Сочи\, Картодром Пластунка\, г. Сочи 
+ - п. Пластунка
+DESCRIPTION:Серия: Кубок России\nЭтап: одноэта
+ пное\nКлассы: Мини\, Супер Мини\, Ok-J\, Ok\, Kz-
+ 2\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarting.
+ ru/calendar/p2\nИсточник: Картодром «Пластунк
+ а» / kartingsochi.ru — https://kartingsochi.ru/calendarmeropriytiy\n
+ Примечания: Соревнования закончились (
+ по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6fdba083de7a0fb33f8f9abc@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261112
+DTEND;VALUE=DATE:20261116
+SUMMARY:Формула 4 — 1 этап Зимняя Кольцевая 
+ Серия
+LOCATION:СИРИУС АВТОДРОМ\, ФТ Сириус
+DESCRIPTION:Серия: Формула 4\nЭтап: 1 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/p3\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:272b607c0761d792d52ebe84@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261120
+DTEND;VALUE=DATE:20261123
+SUMMARY:Всероссийские соревнования — Перв
+ ый этап зимнего сезона 2026-2027
+LOCATION:Сочи\, Картодром Пластунка\, г. Сочи 
+ - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Первый этап зимнего сезона 2026-202
+ 7\nКлассы: Микро\, Мини\, Супер Мини\, Ok-J\, Ok
+ \, Kz-2\nИсточник: SMP Karting (smpkarting.ru) — https://smpka
+ rting.ru/calendar/p2\nИсточник: Картодром «Пласт
+ унка» / kartingsochi.ru — https://kartingsochi.ru/calendarmeropri
+ ytiy\nПримечания: Соревнования закончили
+ сь (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:559966178d7cab9add86aa21@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261123
+SUMMARY:1 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3428af1cd0f009aa931aa7eb@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261121
+DTEND;VALUE=DATE:20261124
+SUMMARY:Всероссийские соревнования — 1 эта
+ п Зимнего Кубка G-Drive SMP Karting
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: 1 этап Зимнего Кубка G-Drive SMP Karting\n
+ Источник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/
+ calendar/p6\nПримечания: Соревнования законч
+ ились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2c6a8de7a62a6e7b68dba078@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261129
+SUMMARY:1 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8aedf255d2d2ea2f9e5f58d2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261126
+DTEND;VALUE=DATE:20261130
+SUMMARY:Формула 4 — 1 этап Зимняя Кольцевая 
+ Серия
+LOCATION:КРЕПОСТЬ ГРОЗНАЯ\, Республика Чечн
+ я\, г. Грозный
+DESCRIPTION:Серия: Формула 4\nЭтап: 1 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/p2\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e0296a6f7799c4eba89c2196@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261130
+SUMMARY:1 этап Зимний Кубок "Серия Ротакс Ма
+ кс"
+LOCATION:Сочи\, Картодром Пластунка\, Сочи\, с
+ . Пластунка\, Бригадный переулок\, 1
+DESCRIPTION:Серия: Картинг в Сочи (Пластунка)\n
+ Классы: RM micro\, RM mini\, RM J\, RM\, DD2\nИсточник: К
+ артодром «Пластунка» / kartingsochi.ru — https://ka
+ rtingsochi.ru/calendarmeropriytiy
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:77a005c2fdfb56a62c47f3c2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261127
+DTEND;VALUE=DATE:20261130
+SUMMARY:Всероссийские соревнования — 1 эта
+ п Всероссийских соревнований
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: 1 этап Всероссийских соревнован
+ ий\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarti
+ ng.ru/calendar/p3\nПримечания: Соревнования зак
+ ончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5140272dd72244b818389d48@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261206
+SUMMARY:Формула 4 — 2 этап Зимняя Кольцевая 
+ Серия
+LOCATION:КРЕПОСТЬ ГРОЗНАЯ\, Республика Чечн
+ я\, г. Грозный
+DESCRIPTION:Серия: Формула 4\nЭтап: 2 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/p2\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:209ed1241e8ca7a50443f08a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261206
+SUMMARY:Формула 4 — 2 этап Зимняя Кольцевая 
+ Серия
+LOCATION:СИРИУС АВТОДРОМ\, ФТ Сириус
+DESCRIPTION:Серия: Формула 4\nЭтап: 2 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/p3\nПримечания: С
+ оревнования закончились (по данным ист
+ очника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5c73a07154bc82e14bb4846d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261203
+DTEND;VALUE=DATE:20261206
+SUMMARY:Кубок Ростовской области по картин
+ гу
+LOCATION:п. Овощной\, Лемар\, п. Овощной\, Азов
+ ский район\, картодром "Лемар"
+DESCRIPTION:Серия: Кубок Ростовской области п
+ о картингу\nИсточник: ФАС Ростовской об
+ ласти (front-wd.ru) — https://www.front-wd.ru/karting_cup_2026.ht
+ ml
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0358e88a75f9c144d693543a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261207
+SUMMARY:Кубок Ростовской области
+LOCATION:г. Ростов\, г. Ростов
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a19f193a8b4e948c576069fc@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261214
+SUMMARY:Всероссийские соревнования — 2 эта
+ п Всероссийских соревнований
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: 2 этап Всероссийских соревнован
+ ий\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarti
+ ng.ru/calendar/p3\nПримечания: Соревнования зак
+ ончились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1a73b770da55b5828647b9f1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261212
+DTEND;VALUE=DATE:20261214
+SUMMARY:Тесты
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar\nПримечания: Тесты/р
+ азгоны — не соревнование
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6bc53e7ad0e9b2ef851b9712@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:Всероссийские соревнования — Втор
+ ой этап зимнего сезона 2026-2027
+LOCATION:Сочи\, Картодром Пластунка\, г. Сочи 
+ - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Второй этап зимнего сезона 2026-202
+ 7\nКлассы: Микро\, Мини\, Супер Мини\, Ok-J\, Ok
+ \, Kz-2\nИсточник: SMP Karting (smpkarting.ru) — https://smpka
+ rting.ru/calendar/p2\nИсточник: Картодром «Пласт
+ унка» / kartingsochi.ru — https://kartingsochi.ru/calendarmeropri
+ ytiy\nПримечания: Соревнования закончили
+ сь (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c9985883dacdf310467e2328@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261221
+SUMMARY:2 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0aeb55bb7ceb0e5eb3218c44@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261222
+SUMMARY:Всероссийские соревнования — 2 эта
+ п Зимнего Кубка G-Drive SMP Karting
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: 2 этап Зимнего Кубка G-Drive SMP Karting\n
+ Источник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/
+ calendar/p6\nПримечания: Соревнования законч
+ ились (по данным источника)
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ebbf7a9d3c4e5fa93b914ca6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261227
+SUMMARY:2 этап Зимний
+LOCATION:г. Сочи\, Картодром Пластунка\, г. Со
+ чи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar\nИсточ
+ ник: Photokarting.ru — https://photokarting.ru/all-events/?event=73
+ 609
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:402ac91d5bb1766554fc68b3@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261225
+DTEND;VALUE=DATE:20261228
+SUMMARY:2 этап Зимний Кубок "Серия Ротакс Ма
+ кс"
+LOCATION:Сочи\, Картодром Пластунка\, Сочи\, с
+ . Пластунка\, Бригадный переулок\, 1
+DESCRIPTION:Серия: Картинг в Сочи (Пластунка)\n
+ Классы: RM micro\, RM mini\, RM J\, RM\, DD2\nИсточник: К
+ артодром «Пластунка» / kartingsochi.ru — https://ka
+ rtingsochi.ru/calendarmeropriytiy
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d47621ba70cf2649cdcebbd5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 1 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 1 этап
+LOCATION:Реж
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 1 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e381c3dc3935c4477bdde21b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 2 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 2 этап
+LOCATION:Реж
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 2 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a2ab88fbab3dcaa1ae69cecc@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:1-й этап Первенства и Чемпионата Куз
+ басса по картингу зимнего сезона 2027
+LOCATION:Топки\, СТК «Кузбасский автодром»\, 
+ СТК «Кузбасский автодром»\, г. Топки
+DESCRIPTION:Серия: Первенство и Чемпионат Куз
+ басса по картингу\nЭтап: 1 этап\nИсточник
+ : Кузбасский автодром (autodrom-kuzbass.ru) — https:
+ //autodrom-kuzbass.ru/events/1974/\nИсточник: Кузбасски
+ й автодром (autodrom-kuzbass.ru) — https://autodrom-kuzbass.r
+ u/events/1975/\nПримечания: Зимний сезон 2027
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d188ef3c8f54fce8b1750830@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:Тесты
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar\nПримечания: Тесты/р
+ азгоны — не соревнование
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b12f53297dfe172e993ded11@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 3 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 3 этап
+LOCATION:Алапаевск
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 3 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3898bf2c1be6c4c98adf7b54@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270118
+SUMMARY:Всероссийские соревнования — Трет
+ ий этап зимнего сезона 2026-2027
+LOCATION:Сочи\, Картодром Пластунка\, г. Сочи 
+ - п. Пластунка
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: Третий этап зимнего сезона 2026-202
+ 7\nКлассы: Микро\, Мини\, Супер Мини\, Ok-J\, Ok
+ \, Kz-2\nИсточник: SMP Karting (smpkarting.ru) — https://smpka
+ rting.ru/calendar/\nИсточник: Картодром «Пласту
+ нка» / kartingsochi.ru — https://kartingsochi.ru/calendarmeropriyt
+ iy\nПримечания: На сайте указан 2026 год\, н
+ о по контексту это январь 2027 — год испр
+ авлен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7c3e118b4b5c864309ffe93e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 4 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 4 этап
+LOCATION:Реж
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 4 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:aee407315c80d96fd6741e26@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:3 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6e85b427801a761ab35238c0@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270124
+SUMMARY:3 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f73e5becb4138bc325e6718f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270125
+SUMMARY:3 этап Зимний Кубок "Серия Ротакс Ма
+ кс"
+LOCATION:Сочи\, Картодром Пластунка\, Сочи\, с
+ . Пластунка\, Бригадный переулок\, 1
+DESCRIPTION:Серия: Картинг в Сочи (Пластунка)\n
+ Классы: RM micro\, RM mini\, RM J\, RM\, DD2\nИсточник: К
+ артодром «Пластунка» / kartingsochi.ru — https://ka
+ rtingsochi.ru/calendarmeropriytiy
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:70243d555cdf9ed3738856af@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 5 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 5 этап
+LOCATION:Алапаевск
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 5 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e33ca9f5e0ca2e810d88dc06@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270208
+SUMMARY:Межрегиональные соревнования
+LOCATION:б/о "Русский остров"\, оз. Калды\, д. С
+ улейманово\, Челябинская область\, б/о "Р
+ усский остров"\, оз. Калды\, д. Сулейманов
+ о\, Челябинская область
+DESCRIPTION:Серия: Другие межрегиональные со
+ ревнования\nКлассы: Супер-мини\, Ротакс 
+ Макс\nИсточник: Ассоциация картинга РАФ
+  (raf.su) — https://raf.su/calendars\nПримечания: Стату
+ с РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b6a6206270f3810cbbfb0e37@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 6 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 6 этап
+LOCATION:Алапаевск
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 6 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5ecec5ff543634f472321c7e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Кубок Свердловской области по авто
+ мобильному спорту зимний картинг (мужч
+ ины\, женщины)\, 7 этап\; Областные соревн
+ ования по автомобильному спорту (мальч
+ ики\, девочки\, юноши/девушки) зимний кар
+ тинг\, 7 этап
+LOCATION:Реж
+DESCRIPTION:Серия: Кубок Свердловской област
+ и\; Областные соревнования\nЭтап: 7 этап\n
+ Классы: РОТАКС МАКС\, СУПЕР-МИНИ\, КАДЕТ\n
+ Источник: ФАС Свердловской области (fas-so
+ .ru) — https://fas-so.ru/discipliny/karting/kalendarnyj-plan-zimnih-of
+ icialnyh-sorevnovanij-2026-2027g-g
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:38d5091679f3217d8f783e06@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270308
+SUMMARY:Формула 4 — 3 этап Зимняя Кольцевая 
+ Серия
+LOCATION:RUSTAVI International Motorpark\, Грузия\, г Рустави
+DESCRIPTION:Серия: Формула 4\nЭтап: 3 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f0675997abc128596b5ddcec@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270314
+SUMMARY:Формула 4 — 4 этап Зимняя Кольцевая 
+ Серия
+LOCATION:RUSTAVI International Motorpark\, Грузия\, г Рустави
+DESCRIPTION:Серия: Формула 4\nЭтап: 4 этап Зимня
+ я Кольцевая Серия\nИсточник: SMP Karting (smpkart
+ ing.ru) — https://smpkarting.ru/calendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2022846918a770efa6f3728b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270314
+SUMMARY:1 этап области
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1c2f58652d93a06569201c12@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:Всероссийские соревнования (1)
+LOCATION:с. Пластунка\, городской округ Сочи\
+ , Краснодарский край\, с. Пластунка\, гор
+ одской округ Сочи\, Краснодарский край
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nЭтап: одноэтапное\nКлассы: KZ2\, OK\, Мини\
+ , Супер-мини\, OK-j\nИсточник: Ассоциация к
+ артинга РАФ (raf.su) — https://raf.su/calendars\nИсточ
+ ник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar/\
+ nПримечания: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b0aa59de3a2f260b72649dc9@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:Всероссийские соревнования
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0776c17360a1a5294d1e38ce@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270328
+SUMMARY:Академия РАФ — 1 этап
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 1 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:49ef0f4716230a7cd48e3012@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270328
+SUMMARY:Чемпионат и Первенство России — 1 э
+ тап SMP KARTING
+LOCATION:Сочи\, г. Сочи - п. Пластунка
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 1 этап SMP KARTING\nИсточник: SMP Karting 
+ (smpkarting.ru) — https://smpkarting.ru/calendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2d3cb08e28e740774d0a278c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270329
+SUMMARY:1-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:с. Пластунка\, городской округ Сочи\
+ , Краснодарский край\, с. Пластунка\, гор
+ одской округ Сочи\, Краснодарский край
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nКлассы: KZ2\, OK\, Мини\, Супер-ми
+ ни\, OK-j\nИсточник: Ассоциация картинга Р
+ АФ (raf.su) — https://raf.su/calendars\nПримечания: Ста
+ тус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:44a2044613cdc3c1895b0e01@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270329
+SUMMARY:1 этап ЧР и ПР
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:010a1e150726bb5bd37de1b5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270404
+SUMMARY:1 этап
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:94cea82f68b171e595c65666@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270412
+SUMMARY:Всероссийские соревнования (2)
+LOCATION:"Крепость Грозная"\, г. Грозный\, Чеч
+ енская Республика\, "Крепость Грозная"\, 
+ г. Грозный\, Чеченская Республика
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nЭтап: одноэтапное\nКлассы: KZ2\, OK\, Мини\
+ , Супер-мини\, OK-j\nИсточник: Ассоциация к
+ артинга РАФ (raf.su) — https://raf.su/calendars\nИсточ
+ ник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar/\
+ nПримечания: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6f945c29db58c3c7c8ecfb8c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270412
+SUMMARY:Всероссийские соревнования
+LOCATION:г. Грозный\, г. Грозный
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9280a178aeeef720f3fec079@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270419
+SUMMARY:2-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:"Крепость Грозная"\, г. Грозный\, Чеч
+ енская Республика\, "Крепость Грозная"\, 
+ г. Грозный\, Чеченская Республика
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nЭтап: 2 этап SMP KARTING\nКлассы: KZ2
+ \, OK\, Мини\, Супер-мини\, OK-j\nИсточник: Асс
+ оциация картинга РАФ (raf.su) — https://raf.su/calen
+ dars\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarti
+ ng.ru/calendar/\nПримечания: Статус РАФ: Активе
+ н
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:23b52675302943f429136c24@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270419
+SUMMARY:Академия РАФ — 2 этап
+LOCATION:Грозный
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 2 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b54d5b4076de32ef40801e66@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270419
+SUMMARY:2 этап ЧР и ПР
+LOCATION:г. Грозный\, г. Грозный
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e411dd3ab150f4727f2f7b65@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+SUMMARY:2 этап области (картинг\, регион)
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5d0bdd017ad5cff4e8df1453@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270426
+SUMMARY:Межрегиональные соревнования
+LOCATION:п. Овощной\, Ростовская обл.\, картод
+ ром "LEMAR"\, п. Овощной\, Ростовская обл.\, к
+ артодром "LEMAR"
+DESCRIPTION:Серия: Другие межрегиональные со
+ ревнования\nКлассы: Национальный\, KZ2\, OK\
+ , Мини\, Супер-мини\, OK-j\, Кадет\, Ротакс Ма
+ кс\, Пионер\nИсточник: Ассоциация картин
+ га РАФ (raf.su) — https://raf.su/calendars\nПримечания:
+  Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b881df71c1ca1b28e3db0b1d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270426
+SUMMARY:1 этап
+LOCATION:г. Краснодар\, г. Краснодар
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4560029e923d0e2bb2fa8b9e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270503
+SUMMARY:Чемпионат и Первенство России (Н) - 1 
+ этап
+LOCATION:г. Курск\, Курская область\, г. Курск\
+ , Курская область
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\, Всероссийское соревновани
+ е\nКлассы: Национальный\, Кадет\, Пионер\n
+ Источник: Ассоциация картинга РАФ (raf.su) 
+ — https://raf.su/calendars\nПримечания: Статус РАФ:
+  Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ec1f403f21bbcef39f4bf172@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270510
+SUMMARY:"СЕРИЯ РОТАКС МАКС"
+LOCATION:п. Овощной\, Ростовская обл.\, картод
+ ром "LEMAR"\, п. Овощной\, Ростовская обл.\, к
+ артодром "LEMAR"
+DESCRIPTION:Серия: Кубок РАФ\nКлассы: Ротакс М
+ акс\nИсточник: Ассоциация картинга РАФ (
+ raf.su) — https://raf.su/calendars\nПримечания: Статус
+  РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1d5a595450b6fa25c2055ed5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270510
+SUMMARY:2 этап
+LOCATION:г. Ростов\, г. Ростов
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:668fbd5aa80b3412c9792a1d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Всероссийские соревнования (3)
+LOCATION:АСК "Атрон"\, д. Секиотово\, Рязанска
+ я область\, АСК "Атрон"\, д. Секиотово\, Ря
+ занская область
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nКлассы: KZ2\, OK\, Мини\, Супер-мини\, OK-j\nИс
+ точник: Ассоциация картинга РАФ (raf.su) — 
+ https://raf.su/calendars\nПримечания: Статус РАФ: А
+ ктивен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b2c38f10864c8e38f9253282@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:269928b826f2897036e59685@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270517
+SUMMARY:Межрегиональные соревнования
+LOCATION:с. Упорово\, Тюменская область\, с. У
+ порово\, Тюменская область
+DESCRIPTION:Серия: Другие межрегиональные со
+ ревнования\nКлассы: Ротакс Макс\nИсточн
+ ик: Ассоциация картинга РАФ (raf.su) — https://
+ raf.su/calendars\nПримечания: Статус РАФ: Актив
+ ен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3e7f139c28b15c58d6b96526@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270517
+SUMMARY:Всероссийские соревнования
+LOCATION:г. Рязань\, г. Рязань
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1957f6c96b97c6f505dcd4a0@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
+SUMMARY:2 этап
+LOCATION:г. Краснодар\, г. Краснодар
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5d4b60e194c68d30354d5f85@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270524
+SUMMARY:Формула 4 — 1 этап
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 1 этап\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bb1ae27217b593ac51b0f497@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+SUMMARY:3-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:АСК "Атрон"\, д. Секиотово\, Рязанска
+ я область\, АСК "Атрон"\, д. Секиотово\, Ря
+ занская область
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nКлассы: KZ2\, OK\, Мини\, Супер-ми
+ ни\, OK-j\nИсточник: Ассоциация картинга Р
+ АФ (raf.su) — https://raf.su/calendars\nПримечания: Ста
+ тус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1656814ab7ce28e49f6ee370@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+SUMMARY:Академия РАФ — 3 этап
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 3 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:195e40942d39edb3b1e4316f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+SUMMARY:Чемпионат и Первенство России — 3 э
+ тап SMP KARTING
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 3 этап SMP KARTING\nИсточник: SMP Karting 
+ (smpkarting.ru) — https://smpkarting.ru/calendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7aecdd9ecfb18a89d5ed9400@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270529
+DTEND;VALUE=DATE:20270531
+SUMMARY:3 этап ЧР и ПР
+LOCATION:г. Рязань\, г. Рязань
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ef176713a5ea9648152ee920@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270607
+SUMMARY:3-й этап "СЕРИЯ РОТАКС МАКС"
+LOCATION:АСК "Атрон"\, д. Секиотово\, Рязанска
+ я область\, АСК "Атрон"\, д. Секиотово\, Ря
+ занская область
+DESCRIPTION:Серия: Другие межрегиональные со
+ ревнования\, Кубок РАФ\nКлассы: Ротакс М
+ акс\nИсточник: Ассоциация картинга РАФ (
+ raf.su) — https://raf.su/calendars\nПримечания: Статус
+  РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:20d23c8a541b9f003fb5c18f@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270605
+DTEND;VALUE=DATE:20270607
+SUMMARY:3 этап
+LOCATION:г. Рязань\, г. Рязань
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1bfb42b0ebae92605388cccd@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270614
+SUMMARY:Межрегиональные соревнования
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Другие межрегиональные со
+ ревнования\nКлассы: KZ2\, Мини\, Супер-мини
+ \, Ротакс Макс\nИсточник: Ассоциация кар
+ тинга РАФ (raf.su) — https://raf.su/calendars\nПримеча
+ ния: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d4162c960f86947ae7e61e73@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:Формула 4 — 2 этап
+LOCATION:KAZAN RING\, Республика Татарстан
+DESCRIPTION:Серия: Формула 4\nЭтап: 2 этап\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bda2427cee6f063f5ae760ee@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270621
+SUMMARY:Чемпионат и Первенство Центральног
+ о федерального округа
+LOCATION:АСК "Атрон"\, д. Секиотово\, Рязанска
+ я область\, АСК "Атрон"\, д. Секиотово\, Ря
+ занская область
+DESCRIPTION:Серия: Чемпионат федерального ок
+ руга\, Первенство федерального округа\n
+ Классы: KZ2\, OK\, Мини\, Супер-мини\, OK-j\nИсто
+ чник: Ассоциация картинга РАФ (raf.su) — http
+ s://raf.su/calendars\nПримечания: Статус РАФ: Акт
+ ивен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:de22ab5514fa455fb9727c62@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270621
+SUMMARY:Соревнования ЦФО
+LOCATION:г. Рязань\, г. Рязань
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7796b20e455be8a9a5945604@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270628
+SUMMARY:4-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:АСК "Атрон"\, д. Секиотово\, Рязанска
+ я область\, АСК "Атрон"\, д. Секиотово\, Ря
+ занская область
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nКлассы: KZ2\, OK\, Мини\, Супер-ми
+ ни\, OK-j\nИсточник: Ассоциация картинга Р
+ АФ (raf.su) — https://raf.su/calendars\nПримечания: Ста
+ тус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6d2ac81dacbaed06b6cc84f1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270628
+SUMMARY:Академия РАФ — 4 этап
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 4 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:67bdce6fbd354c6123adbea1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270624
+DTEND;VALUE=DATE:20270628
+SUMMARY:Чемпионат и Первенство России — 4 э
+ тап SMP KARTING
+LOCATION:Рязань\, г. Рязань - "Атрон"
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 4 этап SMP KARTING\nИсточник: SMP Karting 
+ (smpkarting.ru) — https://smpkarting.ru/calendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1920bc3605471c9cf550676e@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270626
+DTEND;VALUE=DATE:20270628
+SUMMARY:4 этап ЧР и ПР
+LOCATION:г. Рязань\, г. Рязань
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7fa7ccc129e5d582241052d8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270705
+SUMMARY:"СЕРИЯ РОТАКС МАКС"
+LOCATION:АСК "Атрон"\, д. Секиотово\, Рязанска
+ я область\, АСК "Атрон"\, д. Секиотово\, Ря
+ занская область
+DESCRIPTION:Серия: Кубок РАФ\nКлассы: Ротакс М
+ акс\nИсточник: Ассоциация картинга РАФ (
+ raf.su) — https://raf.su/calendars\nИсточник: Ассоциац
+ ия картинга РАФ (raf.su) — https://raf.su/calendars\nПр
+ имечания: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:083a52a97bde5058df45d916@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270705
+SUMMARY:4 этап
+LOCATION:г. Рязань\, г. Рязань
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:590f4c85a32e725d12b4e601@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270705
+SUMMARY:Формула 4 — 3 этап
+LOCATION:ИГОРА ДРАЙВ\, Ленинградская область
+DESCRIPTION:Серия: Формула 4\nЭтап: 3 этап\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2100f59eff400fa74c659915@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270712
+SUMMARY:Всероссийские соревнования (4)
+LOCATION:"ADM Raceway"\, д. Верхнее Мячково\, Москов
+ ская область\, "ADM Raceway"\, д. Верхнее Мячко
+ во\, Московская область
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nЭтап: одноэтапное\nКлассы: KZ2\, OK\, Мини\
+ , Супер-мини\, OK-j\nИсточник: Ассоциация к
+ артинга РАФ (raf.su) — https://raf.su/calendars\nИсточ
+ ник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar/\
+ nПримечания: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c5ef30b21ddf13e8a15f7935@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270712
+SUMMARY:Всероссийские соревнования
+LOCATION:Мячково\, Мячково
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:459eb36dea5f15e26446cb83@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270719
+SUMMARY:5-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:"ADM Raceway"\, д. Верхнее Мячково\, Москов
+ ская область\, "ADM Raceway"\, д. Верхнее Мячко
+ во\, Московская область
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nЭтап: 5 этап SMP KARTING\nКлассы: KZ2
+ \, OK\, Мини\, Супер-мини\, OK-j\nИсточник: Асс
+ оциация картинга РАФ (raf.su) — https://raf.su/calen
+ dars\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarti
+ ng.ru/calendar/\nПримечания: Статус РАФ: Активе
+ н
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6e1d2c66eca877cc267a9715@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270719
+SUMMARY:Академия РАФ — 5 этап
+LOCATION:Московская область\, ADM RACEWAY
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 5 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ed03a17534b74335c05837c4@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270716
+DTEND;VALUE=DATE:20270719
+SUMMARY:Чемпионат и Первенство России (Н) - 2 
+ этап
+LOCATION:г. Курск\, Курская область\, г. Курск\
+ , Курская область
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\, Всероссийское соревновани
+ е\nКлассы: Национальный\, Кадет\, Пионер\n
+ Источник: Ассоциация картинга РАФ (raf.su) 
+ — https://raf.su/calendars\nПримечания: Статус РАФ:
+  Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9ebfdf6351e40dd133458bd5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270719
+SUMMARY:5 этап ЧР и ПР
+LOCATION:Мячково\, Мячково
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e4c8a314a2b7e4f555eb14f0@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270725
+SUMMARY:3 этап области
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d990444e56df5d1fbd6c7292@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270726
+SUMMARY:Чемпионат и Первенство Приволжског
+ о и Уральского федеральных округов
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Чемпионат федерального ок
+ руга\, Первенство федерального округа\n
+ Классы: KZ2\, Ротакс Макс\, Мини\, Супер-мин
+ и\nИсточник: Ассоциация картинга РАФ (raf.
+ su) — https://raf.su/calendars\nПримечания: Статус Р
+ АФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5aa9ce1fa3e09a786b96ff68@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270802
+SUMMARY:Межрегиональные соревнования
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Другие межрегиональные со
+ ревнования\nКлассы: KZ2\, Мини\, Супер-мини
+ \, Ротакс Макс\nИсточник: Ассоциация кар
+ тинга РАФ (raf.su) — https://raf.su/calendars\nПримеча
+ ния: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c9afd6efc598821c2ec955e6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270731
+DTEND;VALUE=DATE:20270802
+SUMMARY:5 этап
+LOCATION:г. Минск\, г. Минск
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2cc119dfa329185b2cc4734b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270807
+DTEND;VALUE=DATE:20270809
+SUMMARY:Формула 4 — 4 этап
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 4 этап\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:eb70be9c6d1344cf7d0cbd00@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270816
+SUMMARY:Всероссийские соревнования (5)
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nЭтап: одноэтапное\nКлассы: KZ2\, OK\, Мини\
+ , Супер-мини\, OK-j\nИсточник: Ассоциация к
+ артинга РАФ (raf.su) — https://raf.su/calendars\nИсточ
+ ник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar/\
+ nПримечания: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:ef32c8e2668d692bd0dd5690@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270816
+SUMMARY:Всероссийские соревнования
+LOCATION:Большие Сабы\, Большие Сабы
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6676e691b76bd001b4dcdfcb@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270823
+SUMMARY:6-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nЭтап: 6 этап SMP KARTING\nКлассы: KZ2
+ \, OK\, Мини\, Супер-мини\, OK-j\nИсточник: Асс
+ оциация картинга РАФ (raf.su) — https://raf.su/calen
+ dars\nИсточник: SMP Karting (smpkarting.ru) — https://smpkarti
+ ng.ru/calendar/\nПримечания: Статус РАФ: Активе
+ н
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6d33caf4f2f8ad6ade23a6d9@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270819
+DTEND;VALUE=DATE:20270823
+SUMMARY:Академия РАФ — 6 этап
+LOCATION:Богатые Сабы\, Республика Татарста
+ н\, п. Богатые Сабы - "Аргамак"
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 6 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:713dca0725451f2654bf8bbb@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270821
+DTEND;VALUE=DATE:20270823
+SUMMARY:6 этап ЧР и ПР
+LOCATION:Большие Сабы\, Большие Сабы
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bdb4041268d84e079bb99524@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+SUMMARY:"СЕРИЯ РОТАКС МАКС"
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Кубок РАФ\nКлассы: Ротакс М
+ акс\nИсточник: Ассоциация картинга РАФ (
+ raf.su) — https://raf.su/calendars\nПримечания: Статус
+  РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a5933f2f7a4f228286c81ead@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270830
+SUMMARY:6 этап
+LOCATION:Большие Сабы\, Большие Сабы
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:11b2fbf9512eaaf2dd006dc1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Чемпионат и Первенство России (Н) - 3 
+ этап заключительный
+LOCATION:г. Курск\, Курская область\, г. Курск\
+ , Курская область
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\, Всероссийское соревновани
+ е\nКлассы: Национальный\, Кадет\, Пионер\n
+ Источник: Ассоциация картинга РАФ (raf.su) 
+ — https://raf.su/calendars\nПримечания: Статус РАФ:
+  Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:32ab59fb190a0e464c35ce7c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270906
+SUMMARY:Чемпионат и Первенство Сибирского 
+ федерального округа
+LOCATION:с. Упорово\, Тюменская область\, с. У
+ порово\, Тюменская область
+DESCRIPTION:Серия: Чемпионат федерального ок
+ руга\, Первенство федерального округа\n
+ Классы: KZ2\, Ротакс Макс\, Мини\, Супер-мин
+ и\nИсточник: Ассоциация картинга РАФ (raf.
+ su) — https://raf.su/calendars\nПримечания: Статус Р
+ АФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b168e51cf215d306e9c0059b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270913
+SUMMARY:Формула 4 — 5 этап
+LOCATION:НИЖЕГОРОДСКОЕ КОЛЬЦО\, Нижегородск
+ ая область
+DESCRIPTION:Серия: Формула 4\nЭтап: 5 этап\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:dc5ecb8fca1f4e14ecbb9ac7@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:Всероссийские соревнования (6)
+LOCATION:пгт. Алексеевское\, Республика Тата
+ рстан\, пгт. Алексеевское\, Республика Т
+ атарстан
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nЭтап: одноэтапное\nКлассы: KZ2\, OK\, Мини\
+ , Супер-мини\, OK-j\nИсточник: Ассоциация к
+ артинга РАФ (raf.su) — https://raf.su/calendars\nИсточ
+ ник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar/p
+ 2\nПримечания: Статус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a23c03c295c4ee900f9f09f4@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270918
+DTEND;VALUE=DATE:20270920
+SUMMARY:Всероссийские соревнования
+LOCATION:Алексеевское\, Алексеевское
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:761274003273e00565d280e1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270927
+SUMMARY:7-й этап Чемпионата и Первенства Рос
+ сии
+LOCATION:пгт. Богатые Сабы\, Республика Тата
+ рстан\, картодром "Аргамак"\, пгт. Богаты
+ е Сабы\, Республика Татарстан\, картодро
+ м "Аргамак"
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nКлассы: KZ2\, OK\, Мини\, Супер-ми
+ ни\, OK-j\nИсточник: Ассоциация картинга Р
+ АФ (raf.su) — https://raf.su/calendars\nПримечания: Ста
+ тус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:148606cec8ef9d26dee23d7b@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270927
+SUMMARY:Академия РАФ — 7 этап
+LOCATION:Алексеевское\, Республика Татарста
+ н\, Алексеевское
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 7 этап\nИ
+ сточник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/ca
+ lendar/p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6b99b7de52241edb793ff7d8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270927
+SUMMARY:Чемпионат и Первенство России — 7 э
+ тап SMP KARTING
+LOCATION:Алексеевское\, Республика Татарста
+ н\, Алексеевское
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 7 этап SMP KARTING\nИсточник: SMP Karting 
+ (smpkarting.ru) — https://smpkarting.ru/calendar/p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0375bc8a26d82a1dfa6d57e5@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20270925
+DTEND;VALUE=DATE:20270927
+SUMMARY:7 этап ЧР и ПР
+LOCATION:Алексеевское\, Алексеевское
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:cbb4a98b87e9cf32366e014c@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271001
+DTEND;VALUE=DATE:20271004
+SUMMARY:"СЕРИЯ РОТАКС МАКС"
+LOCATION:п. Овощной\, Ростовская обл.\, картод
+ ром "LEMAR"\, п. Овощной\, Ростовская обл.\, к
+ артодром "LEMAR"
+DESCRIPTION:Серия: Кубок РАФ\nКлассы: Ротакс М
+ акс\nИсточник: Ассоциация картинга РАФ (
+ raf.su) — https://raf.su/calendars\nПримечания: Статус
+  РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f675ce7a2f520fb681bd8b82@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271004
+SUMMARY:3 этап
+LOCATION:г. Краснодар\, г. Краснодар
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5c758915ad5389e265ae18b4@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271004
+SUMMARY:7 этап
+LOCATION:г. Ростов\, г. Ростов
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:25f9fc9c82c7770dfad317b1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271010
+SUMMARY:4 этап области\, ЮФО
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d4447774050e6c1567702109@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271011
+SUMMARY:Чемпионат и Первенство Южного феде
+ рального округа
+LOCATION:п. Овощной\, Ростовская обл.\, картод
+ ром "LEMAR"\, п. Овощной\, Ростовская обл.\, к
+ артодром "LEMAR"
+DESCRIPTION:Серия: Чемпионат федерального ок
+ руга\, Первенство федерального округа\n
+ Классы: Национальный\, KZ2\, OK\, Ротакс Мак
+ с\, Мини\, Супер-мини\, OK-j\, Кадет\, Пионер\n
+ Источник: Ассоциация картинга РАФ (raf.su) 
+ — https://raf.su/calendars\nПримечания: Статус РАФ:
+  Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:32a294d0d3ad1d478448d5c4@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271011
+SUMMARY:Формула 4 — 6 этап
+LOCATION:MOSCOW RACEWAY\, Московская область\, д. Ше
+ лудьково
+DESCRIPTION:Серия: Формула 4\nЭтап: 6 этап\nИсто
+ чник: SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar
+ /p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:76b6d083dcb01ab9828962b1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271018
+SUMMARY:Всероссийские соревнования (7)
+LOCATION:п. Овощной\, Ростовская обл.\, картод
+ ром "LEMAR"\, п. Овощной\, Ростовская обл.\, к
+ артодром "LEMAR"
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nКлассы: KZ2\, OK\, Мини\, Супер-мини\, OK-j\nИс
+ точник: Ассоциация картинга РАФ (raf.su) — 
+ https://raf.su/calendars\nПримечания: Статус РАФ: А
+ ктивен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:096ecbcc42e0d6fcbf05dbd1@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271018
+SUMMARY:Всероссийские соревнования — одно
+ этапное
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\nЭтап: одноэтапное\nИсточник: SMP Karting (smp
+ karting.ru) — https://smpkarting.ru/calendar/p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fbb7dfb3f9db9c20e888889d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271016
+DTEND;VALUE=DATE:20271018
+SUMMARY:Всероссийские соревнования
+LOCATION:г. Ростов\, г. Ростов
+DESCRIPTION:Серия: Всероссийские соревновани
+ я\, разгоны\, тесты\nИсточник: ФКР / fkrussia.co
+ m — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c51db4684233464ebf222e11@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271025
+SUMMARY:8-й этап заключительный Чемпионата 
+ и Первенства России
+LOCATION:п. Овощной\, Ростовская обл.\, картод
+ ром "LEMAR"\, п. Овощной\, Ростовская обл.\, к
+ артодром "LEMAR"
+DESCRIPTION:Серия: Чемпионат России\, Первенс
+ тво России\nКлассы: KZ2\, OK\, Мини\, Супер-ми
+ ни\, OK-j\nИсточник: Ассоциация картинга Р
+ АФ (raf.su) — https://raf.su/calendars\nПримечания: Ста
+ тус РАФ: Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f2523f2a5273055a137a2134@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271025
+SUMMARY:Академия РАФ — 8 этап ФИНАЛ
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Академия РАФ\nЭтап: 8 этап Ф
+ ИНАЛ\nИсточник: SMP Karting (smpkarting.ru) — https://smpk
+ arting.ru/calendar/p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:63849571d4cd1c1ae20bac9a@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271025
+SUMMARY:Чемпионат и Первенство России — 8 э
+ тап SMP KARTING. ФИНАЛ
+LOCATION:Ростов-на-Дону\, Лемар
+DESCRIPTION:Серия: Чемпионат и Первенство Рос
+ сии\nЭтап: 8 этап SMP KARTING. ФИНАЛ\nИсточник: 
+ SMP Karting (smpkarting.ru) — https://smpkarting.ru/calendar/p2
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bd68aca7e94975ee9c9a7258@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271025
+SUMMARY:8 этап ЧР и ПР
+LOCATION:г. Ростов\, г. Ростов
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b8e831882ebaa2c9047b9053@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271108
+SUMMARY:Всероссийские соревнования "Зимний
+  Кубок - 1"
+LOCATION:с. Пластунка\, городской округ Сочи\
+ , Краснодарский край\, с. Пластунка\, гор
+ одской округ Сочи\, Краснодарский край
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nКлассы: Мини\, Супер-мини\, OK-j\nИсточни
+ к: Ассоциация картинга РАФ (raf.su) — https://ra
+ f.su/calendars\nПримечания: Статус РАФ: Активе
+ н
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f6ee22fbcd879f9ad6c48dbb@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271104
+DTEND;VALUE=DATE:20271108
+SUMMARY:Кубок России
+LOCATION:с. Пластунка\, городской округ Сочи\
+ , Краснодарский край\, с. Пластунка\, гор
+ одской округ Сочи\, Краснодарский край
+DESCRIPTION:Серия: Кубок России\nКлассы: KZ2\, OK\n
+ Источник: Ассоциация картинга РАФ (raf.su) 
+ — https://raf.su/calendars\nПримечания: Статус РАФ:
+  Активен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f1e6e7c28d4ac366ad3588c2@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271108
+SUMMARY:Кубок России
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8538248526901b33d1267888@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271121
+SUMMARY:1 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9ea2ac05a5545b2245d66bab@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271126
+DTEND;VALUE=DATE:20271129
+SUMMARY:Всероссийские соревнования "Зимний
+  Кубок - 2"
+LOCATION:с. Пластунка\, городской округ Сочи\
+ , Краснодарский край\, с. Пластунка\, гор
+ одской округ Сочи\, Краснодарский край
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nКлассы: KZ2\, OK\, Мини\, Супер-мини\, OK-j\nИс
+ точник: Ассоциация картинга РАФ (raf.su) — 
+ https://raf.su/calendars\nПримечания: Статус РАФ: А
+ ктивен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:973c5a6d271ed1970d12b9b8@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271127
+DTEND;VALUE=DATE:20271129
+SUMMARY:1 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:da7987060fd038742c876870@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271205
+SUMMARY:Кубок области
+DESCRIPTION:Серия: Область\, край (картинг)\nИс
+ точник: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:006a5585a2231bb679922556@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271217
+DTEND;VALUE=DATE:20271220
+SUMMARY:Всероссийские соревнования "Зимний
+  Кубок - 3"
+LOCATION:с. Пластунка\, городской округ Сочи\
+ , Краснодарский край\, с. Пластунка\, гор
+ одской округ Сочи\, Краснодарский край
+DESCRIPTION:Серия: Всероссийское соревновани
+ е\nКлассы: KZ2\, OK\, Мини\, Супер-мини\, OK-j\nИс
+ точник: Ассоциация картинга РАФ (raf.su) — 
+ https://raf.su/calendars\nПримечания: Статус РАФ: А
+ ктивен
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:47366a7b4091589701c7b2df@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271218
+DTEND;VALUE=DATE:20271220
+SUMMARY:2 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5765848b4067fc6bc1950af6@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271226
+SUMMARY:2 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e7c24c7a949c1dad1d06e2d9@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280117
+SUMMARY:3 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: ЧР и ПР\, Кубок России (карт
+ инг)\nИсточник: ФКР / fkrussia.com — https://fkrussia.co
+ m/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:095c3d94a7a4ead8b510316d@gripline.ru
+DTSTAMP:20261222T192537Z
+DTSTART;VALUE=DATE:20280120
+DTEND;VALUE=DATE:20280124
+SUMMARY:3 этап Зимний
+LOCATION:г. Сочи\, г. Сочи
+DESCRIPTION:Серия: Серия Rotax (картинг)\nИсточни
+ к: ФКР / fkrussia.com — https://fkrussia.com/kalendar
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
