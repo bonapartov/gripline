@@ -122,3 +122,6 @@ def test_weights_and_team_ratings_are_full_pages(site):
         assert '<html' in html, url
         assert '<title>' in html, url
         assert marker in html, url
+        # Шапка и подвал — общие блоки базового шаблона страницы.
+        assert '<nav class="navbar' in html, url
+        assert '<footer' in html, url
