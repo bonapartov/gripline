@@ -1,0 +1,9 @@
+{% extends "coderedcms/pages/base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5 text-white">
+    <h1 class="display-4 fw-bold mb-4 text-uppercase text-center">Веса контекстной модели</h1>
+    {% include "coderedcms/snippets/weights_table.html" with weights=weights last_update=last_updated %}
+</div>
+{% endblock %}

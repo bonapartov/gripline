@@ -159,6 +159,9 @@ def staff_api(request, staff_id):
 # ========== ОБЪЯВЛЕНИЯ ==========
 def ads_list(request):
     """Список объявлений"""
+    current_site = Site.find_for_request(request)
+    from website.seo_meta import ads_list_seo
+
     ads_list = Ad.objects.filter(is_active=True)
 
     # Фильтры
@@ -177,15 +180,22 @@ def ads_list(request):
         'categories': categories,
         'current_type': ad_type,
         'current_category': category_slug,
+        'seo': ads_list_seo(current_site),
     })
 
 
 def ads_detail(request, ad_id):
     """Детальная страница объявления"""
+    current_site = Site.find_for_request(request)
+    from website.seo_meta import ads_detail_seo
+
     ad = get_object_or_404(Ad, id=ad_id, is_active=True)
     ad.views_count += 1
     ad.save()
-    return render(request, 'website/ads_detail.html', {'ad': ad})
+    return render(request, 'website/ads_detail.html', {
+        'ad': ad,
+        'seo': ads_detail_seo(ad, current_site),
+    })
 
 
 @login_required

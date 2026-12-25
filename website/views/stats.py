@@ -530,13 +530,27 @@ def weights_table_view(request):
     """
     from website.models import Driver
     from website.models import RaceClass
+    from website.seo_meta import analytics_seo
+    from website.seo_meta import brand_name
+
+    current_site = Site.find_for_request(request)
+    seo = analytics_seo(
+        current_site,
+        path="/weights-table/",
+        title=f"Веса контекстной модели — аналитика картинга | {brand_name(current_site)}",
+        description=(
+            "Как контекстная модель рейтинга учитывает трассу, погоду и сезон: "
+            "веса факторов и ограничения интерпретации."
+        ),
+    )
 
     # Берём первый класс (например, Mini) для демонстрации
     # Можно сделать выбор класса через GET-параметр, но пока упростим
     first_class = RaceClass.objects.first()
     if not first_class:
-        return render(request, "coderedcms/snippets/weights_table.html", {
-            "weights": None
+        return render(request, "coderedcms/pages/weights_table_page.html", {
+            "weights": None,
+            "seo": seo,
         })
 
     # Ищем пилота с заполненными весами
@@ -549,9 +563,10 @@ def weights_table_view(request):
         weights = None
         last_updated = None
 
-    return render(request, "coderedcms/snippets/weights_table.html", {
+    return render(request, "coderedcms/pages/weights_table_page.html", {
         "weights": weights,
         "last_updated": last_updated,
+        "seo": seo,
     })
 def chassis_track_matrix_view(request):
     """
@@ -1080,9 +1095,22 @@ def team_ratings_view(request):
     for i, row in enumerate(team_rows):
         row['rank'] = i + 1
 
+    from website.seo_meta import analytics_seo
+    from website.seo_meta import brand_name
+
+    seo = analytics_seo(
+        current_site,
+        path="/team-ratings/",
+        title=f"Командный рейтинг картинга | {brand_name(current_site)}",
+        description=(
+            "Командный рейтинг по результатам соревнований: агрегация рейтингов "
+            "пилотов по командам и классам."
+        ),
+    )
     return render(request, 'coderedcms/snippets/team_ratings.html', {
         'team_rows': team_rows,
         'site': current_site,
+        'seo': seo,
     })
 
 

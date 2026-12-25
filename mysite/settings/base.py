@@ -123,6 +123,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "wagtail.contrib.settings.context_processors.settings",
+                "website.context_processors.seo_site",
                 "social_django.context_processors.backends",
                 "social_django.context_processors.login_redirect",
             ],

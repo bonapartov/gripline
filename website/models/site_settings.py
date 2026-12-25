@@ -475,3 +475,85 @@ class VpnSettings(models.Model):
 # Заполняются и правятся через админку («Развесовка» в боковом меню,
 # см. website/wagtail_hooks.py) — не хардкодить конкретные значения нигде
 # в balance-приложении.
+
+
+class SeoAdvancedSettings(models.Model):
+    """Настройки SEO, которые не должны быть захардкожены в коде/шаблонах.
+
+    Singleton (pk=1), редактируется в Wagtail admin → SEO → Настройки.
+    Используется контекст-процессором website.context_processors.seo_site
+    (переменная seo_site), вьюхами robots.txt/llms.txt и seo_meta._brand().
+    """
+
+    site_name = models.CharField(
+        "Название сайта",
+        max_length=128,
+        default="Gripline",
+        help_text="Подставляется в title/OG и в Schema.org вместо захардкоженного бренда.",
+    )
+    site_description = models.TextField(
+        "Описание сайта",
+        blank=True,
+        help_text="Короткое описание для llms.txt и fallback-описаний.",
+    )
+    verification_google = models.CharField(
+        "Код Google Search Console",
+        max_length=255,
+        blank=True,
+        help_text="Значение meta name=\"google-site-verification\". Пусто — тег не выводится.",
+    )
+    verification_yandex = models.CharField(
+        "Код Яндекс.Вебмастера",
+        max_length=255,
+        blank=True,
+        help_text="Значение meta name=\"yandex-verification\". Пусто — тег не выводится.",
+    )
+    verification_zen = models.CharField(
+        "Код подтверждения Дзена",
+        max_length=255,
+        blank=True,
+        help_text="Значение meta name=\"zen-verification\" для служебного URL подтверждения.",
+    )
+    organization_same_as = models.TextField(
+        "Профили организации (sameAs)",
+        blank=True,
+        help_text="Ссылки на официальные профили, по одной на строку (Telegram, VK и т. п.).",
+    )
+    robots_txt = models.TextField(
+        "robots.txt",
+        blank=True,
+        help_text=(
+            "Полный текст robots.txt. Если пусто — отдаётся безопасный шаблон с Sitemap. "
+            "Строка Sitemap добавляется автоматически, если её нет."
+        ),
+    )
+    llms_enabled = models.BooleanField(
+        "Отдавать llms.txt",
+        default=True,
+        help_text="Если выключено — /llms.txt отвечает 404.",
+    )
+    llms_txt = models.TextField(
+        "llms.txt",
+        blank=True,
+        help_text="Если пусто — /llms.txt формируется автоматически из названия, описания и основных разделов.",
+    )
+    noindex_site = models.BooleanField(
+        "Закрыть весь сайт от индексации (noindex)",
+        default=False,
+        help_text="Для тестового/временного окружения. На проде держать выключенным.",
+    )
+
+    class Meta:
+        verbose_name = "Настройки SEO"
+        verbose_name_plural = "Настройки SEO"
+
+    def __str__(self):
+        return "Настройки SEO"
+
+    @classmethod
+    def get(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    def same_as_list(self):
+        return [line.strip() for line in (self.organization_same_as or "").splitlines() if line.strip()]

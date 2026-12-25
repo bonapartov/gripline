@@ -83,6 +83,19 @@ def _connect_footer_cache_signals():
 _connect_footer_cache_signals()
 
 
+def _connect_seo_cache_signals():
+    """Правка SEO-настроек (robots.txt, llms.txt, верификации) должна сразу
+    сбрасывать wagtailcache — иначе старые ответы живут до истечения TTL."""
+    from django.db.models.signals import post_delete
+
+    from .models import SeoAdvancedSettings
+    post_save.connect(_clear_page_cache, sender=SeoAdvancedSettings, dispatch_uid='seo_cache_save')
+    post_delete.connect(_clear_page_cache, sender=SeoAdvancedSettings, dispatch_uid='seo_cache_del')
+
+
+_connect_seo_cache_signals()
+
+
 def _purge_track_page(sender, instance, **kwargs):
     """Страница трассы и её PDF-схема закэшированы wagtailcache по адресу — после правки трассы
     (поля в админке или схема из редактора) сбросить все варианты (?class=…, scheme.pdf)."""

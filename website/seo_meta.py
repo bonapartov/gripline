@@ -14,7 +14,26 @@ from website.schema import _absolute_image_url
 from website.schema import _absolute_url
 
 
-BRAND = "Gripline"
+DEFAULT_BRAND = "Gripline"
+
+
+def brand_name(site):
+    """Название сайта из админки (SEO → Настройки), с безопасным fallback.
+
+    В тестах и при отсутствии Site/таблицы настроек возвращает DEFAULT_BRAND,
+    поэтому функции можно вызывать вне запроса.
+    """
+    if not site:
+        return DEFAULT_BRAND
+    try:
+        from website.models import SeoAdvancedSettings
+
+        name = (SeoAdvancedSettings.get().site_name or "").strip()
+        if name:
+            return name
+    except Exception:
+        pass
+    return DEFAULT_BRAND
 
 
 def _plural(n, one, few, many):
@@ -41,6 +60,7 @@ def _meta(site, title, description, path, image, og_type="profile"):
         "canonical": _absolute_url(site, path),
         "image": image or _default_image_url(site),
         "og_type": og_type,
+        "site_name": brand_name(site),
     }
 
 
@@ -67,7 +87,7 @@ def driver_seo(driver, site, *, current_class=None, current_team=None,
     if has_namesake and driver.city:
         # Однофамильцы получили бы одинаковые заголовки — различаем городом
         title += f", {driver.city}"
-    title += f" | {BRAND}"
+    title += f" | {brand_name(site)}"
 
     lead = f"{driver.full_name} — пилот картинга"
     if current_class:
@@ -90,7 +110,7 @@ def driver_seo(driver, site, *, current_class=None, current_team=None,
 
     if class_rating and class_rating.get("rank") and not class_rating.get("out_reason"):
         # Класс уже назван в первой фразе — карточка рейтинга того же класса
-        parts.append(f"{class_rating['rank']}-е место из {class_rating['total']} в рейтинге Gripline.")
+        parts.append(f"{class_rating['rank']}-е место из {class_rating['total']} в рейтинге {brand_name(site)}.")
 
     if total_starts:
         parts.append("Результаты по этапам, лучшие круги и история выступлений.")
@@ -106,7 +126,7 @@ def team_seo(team, site, *, classes=(), drivers_count=0, team_stats=None):
     title = f"{team.name} — картинг-команда"
     if team.city:
         title += f", {team.city}"
-    title += f" | {BRAND}"
+    title += f" | {brand_name(site)}"
 
     lead = f"Картинг-команда «{team.name}»"
     if team.city:
@@ -127,7 +147,7 @@ def team_seo(team, site, *, classes=(), drivers_count=0, team_stats=None):
         if team_stats.get("podiums"):
             stats.append(_plural(team_stats["podiums"], "подиум", "подиума", "подиумов"))
         parts.append(", ".join(stats) + ".")
-        parts.append("Состав, результаты и история выступлений команды.")
+    parts.append("Состав, результаты и история выступлений команды.")
 
     return _meta(
         site, title, " ".join(parts), team.get_absolute_url(),
@@ -142,10 +162,10 @@ def rating_seo(site, *, race_class=None, drivers_count=0, leader=None, is_defaul
     if race_class and not is_default:
         path += f"?class={race_class.id}"
     if not race_class:
-        return _meta(site, f"Рейтинг пилотов картинга | {BRAND}",
+        return _meta(site, f"Рейтинг пилотов картинга | {brand_name(site)}",
                      "Рейтинг пилотов картинга по результатам соревнований.", path, None, "website")
 
-    title = f"Рейтинг пилотов картинга — {race_class.name} | {BRAND}"
+    title = f"Рейтинг пилотов картинга — {race_class.name} | {brand_name(site)}"
     parts = [f"Рейтинг пилотов картинга в классе {race_class.name} по результатам соревнований."]
     if drivers_count:
         parts.append(f"В таблице {_plural(drivers_count, 'пилот', 'пилота', 'пилотов')}"
@@ -159,7 +179,7 @@ def track_seo(track, site, *, events_count=0, record_classes=0, next_event=None)
     title = f"{track.name} — картинг-трасса"
     if track.city and track.city.lower() not in track.name.lower():
         title += f", {track.city}"
-    title += f" | {BRAND}"
+    title += f" | {brand_name(site)}"
 
     # «Картодром «Аргамак»», «Картодром "Мотодром Арена"» — в кавычки только название без своих кавычек
     lead = f"Картинг-трасса {track.name}" if any(q in track.name for q in '«»"„“') else f"Картинг-трасса «{track.name}»"
@@ -201,6 +221,63 @@ def _with_championship(title, championship):
     if championship and championship.title.lower() not in title.lower():
         return f"{title}, {championship.title}"
     return title
+
+
+def season_page_description(page):
+    """SeasonArchivePage (/championships/) — хаб чемпионатов и результатов."""
+    return (
+        f"Чемпионаты и результаты соревнований по картингу на {brand_name(page.get_site())}: "
+        "этапы, классы, турнирные таблицы и протоколы."
+    )
+
+
+def rating_info_page_description(page):
+    """RatingInfoPage — как считается рейтинг пилотов."""
+    return (
+        f"Как рассчитывается рейтинг пилотов картинга на {brand_name(page.get_site())}: "
+        "модель Bradley-Terry, учёт стартов, класса и активности."
+    )
+
+
+def event_calendar_page_description(page):
+    """EventCalendarPage — календарь соревнований."""
+    return (
+        f"Календарь соревнований по картингу на {brand_name(page.get_site())}: "
+        "этапы, чемпионаты, даты и трассы. Фильтры по типу и классу."
+    )
+
+
+def track_index_page_description(page):
+    """TrackIndexPage — список трасс."""
+    return (
+        f"Картинг-трассы России на {brand_name(page.get_site())}: адреса, схемы, "
+        "ближайшие соревнования и рекорды круга."
+    )
+
+
+def ads_list_seo(site):
+    brand = brand_name(site)
+    return _meta(
+        site,
+        f"Объявления — картинг-барахолка | {brand}",
+        "Объявления о продаже и покупке картинга, запчастей, экипировки и поиске пилотов.",
+        "/ads/",
+        None,
+        "website",
+    )
+
+
+def ads_detail_seo(ad, site):
+    brand = brand_name(site)
+    description = " ".join((ad.description or "").split())[:160] or f"Объявление о картинге на {brand}."
+    return _meta(
+        site,
+        f"{ad.title} — объявление | {brand}",
+        description,
+        f"/ads/{ad.id}/",
+        None,
+        "website",
+    )
 
 
 def event_page_description(page):

@@ -8,6 +8,7 @@ from django.urls import include
 from django.urls import path
 from django.urls import re_path
 from django.urls import reverse_lazy
+from django.utils.html import format_html
 from django.views.generic import RedirectView
 from wagtail.contrib.sitemaps import Sitemap as WagtailPagesSitemap
 from wagtail.contrib.sitemaps.views import sitemap as wagtail_sitemap_view
@@ -19,7 +20,10 @@ from website.csp_views import csp_report
 from website.models import Chassis
 from website.models import Driver
 from website.models import RaceResult
+from website.models import SeoAdvancedSettings
 from website.models import Track
+from website.seo_views import llms_txt
+from website.seo_views import robots_txt
 from website.sitemaps import DriverSitemap
 from website.sitemaps import TeamSitemap
 from website.views import rating_stats_api
@@ -27,10 +31,17 @@ from website.views import staff_api
 from website.views import staff_detail_view
 
 
-# Файл-верификация владения сайтом для Дзена (Управление → Новости → Экспорт)
+# Файл-верификация владения сайтом для Дзена (Управление → Новости → Экспорт).
+# Значение редактируется в админке (SEO → Настройки), а не захардкожено.
 def zen_verification(request):
+    try:
+        code = SeoAdvancedSettings.get().verification_zen
+    except Exception:
+        code = ''
+    if not code:
+        return HttpResponse(status=404)
     return HttpResponse(
-        '<meta name="zen-verification" content="Ck2NiV5T63yRxmLSNqnNsWPNbojROLVv8LdeR5ocYvyoHGlfNrKthzlo6FVlTRpN" />',
+        format_html('<meta name="zen-verification" content="{}" />', code),
         content_type='text/html',
     )
 
@@ -46,6 +57,11 @@ def stats_api(request):
     
 urlpatterns = [
     path('zen_Ck2NiV5T63yRxmLSNqnNsWPNbojROLVv8LdeR5ocYvyoHGlfNrKthzlo6FVlTRpN.html', zen_verification, name='zen_verification'),
+
+    # robots.txt и llms.txt отдаются из настроек админки (SEO → Настройки).
+    # Перехватываем ДО coderedcms.urls, где есть свой robots.txt из шаблона.
+    path('robots.txt', robots_txt, name='robots_txt'),
+    path('llms.txt', llms_txt, name='llms_txt'),
 
     # Перехват redirectUrl VK ID SDK ДО social_django — обмен code на
     # access_token для «узнанной» VK-сессии довершается в браузере,

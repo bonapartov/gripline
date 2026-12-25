@@ -814,6 +814,19 @@ class SeasonArchivePage(TransliteratedSlugMixin, CoderedWebPage):
         context['active_champ'] = active_champ
 
         if active_champ:
-            context.update(active_champ.get_context(request))
+            # Берём из контекста чемпионата только его данные. Раньше
+            # context.update(active_champ.get_context(request)) затирал
+            # ключи page/self объектом ChampionshipPage — из-за этого
+            # /championships/ отдавал title/canonical чемпионата и терял
+            # собственный SEO-заголовок.
+            active_ctx = active_champ.get_context(request)
+            active_ctx.pop('page', None)
+            active_ctx.pop('self', None)
+            context.update(active_ctx)
             context['events_list'] = active_champ.get_children().live().specific()
         return context
+
+    @property
+    def seo_description(self) -> str:
+        from website.seo_meta import season_page_description
+        return super().seo_description or season_page_description(self)

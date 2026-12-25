@@ -209,6 +209,11 @@ class TrackIndexPage(TransliteratedSlugMixin, CoderedWebPage):
         context['tracks'] = tracks
         return context
 
+    @property
+    def seo_description(self) -> str:
+        from website.seo_meta import track_index_page_description
+        return super().seo_description or track_index_page_description(self)
+
 
 # ---------- ШАССИ (CHASSIS) ----------
 

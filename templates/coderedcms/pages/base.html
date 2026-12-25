@@ -31,7 +31,11 @@ CLS 0,4 (страница рисовалась без сетки и иконок
 
 {% block custom_assets %}
 {% if seo %}{% include "includes/seo_meta.html" %}{% endif %}
-<meta name="google-site-verification" content="YNdq9iQBhN1R10JnDT4tk9ktX0vJDqqhTPrMTeFgbic" />
+{% if seo_site.noindex_site %}<meta name="robots" content="noindex, nofollow">
+{% elif seo_noindex %}<meta name="robots" content="noindex, follow">{% endif %}
+{% if seo_site.verification_google %}<meta name="google-site-verification" content="{{ seo_site.verification_google }}" />{% endif %}
+{% if seo_site.verification_yandex %}<meta name="yandex-verification" content="{{ seo_site.verification_yandex }}" />{% endif %}
+{% if seo_site.verification_zen %}<meta name="zen-verification" content="{{ seo_site.verification_zen }}" />{% endif %}
 {# Токены дизайн-системы Gripline — всегда первым, до custom.css #}
 <link rel="stylesheet" href="{% static 'website/css/tokens.css' %}">
 {# Пользовательские стили поверх токенов #}

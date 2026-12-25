@@ -3,6 +3,9 @@
 
 {% block content %}
 <div class="container-fluid bg-dark text-white py-4">
+    <div class="container">
+        <h1 class="text-center mb-4 display-4 font-weight-bold">{{ self.title }}</h1>
+    </div>
     <div class="d-flex justify-content-center mb-4 overflow-auto">
         {% for champ in championships %}
             <a href="?champ={{ champ.slug }}"

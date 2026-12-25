@@ -46,6 +46,7 @@ from .models import Engine
 from .models import EventIndexPage
 from .models import MailSettings
 from .models import MaxSettings
+from .models import SeoAdvancedSettings
 from .models import SocialTag
 from .models import StagePage
 from .models import Team
@@ -336,6 +337,19 @@ class WeatherGroup(ModelAdminGroup):
     items = (WeatherSettingsAdmin,)
     add_to_admin_menu = False
 
+class SeoAdvancedSettingsAdmin(ModelAdmin):
+    model = SeoAdvancedSettings
+    menu_label = 'Настройки'
+    menu_icon = 'fa-search'
+    list_display = ('site_name', 'noindex_site', 'llms_enabled')
+
+class SeoGroup(ModelAdminGroup):
+    # Бренд, коды верификации, sameAs, robots.txt, llms.txt и аварийный
+    # noindex сайта — правятся в админке, без деплоя и без хардкода.
+    menu_label = 'SEO'
+    menu_icon = 'fa-search'
+    items = (SeoAdvancedSettingsAdmin,)
+
 class MailSettingsAdmin(ModelAdmin):
     model = MailSettings
     menu_label = 'Настройки'
@@ -489,6 +503,7 @@ class SetupKartGroup(ModelAdminGroup):
 
 
 modeladmin_register(SetupKartGroup)
+modeladmin_register(SeoGroup)
 
 telegram_group = TelegramGroup()
 telegram_group.register_with_wagtail()
