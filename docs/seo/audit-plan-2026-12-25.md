@@ -18,10 +18,11 @@
 - 25.12.2026 в админке заполнены `search_description` для `/event_calendar/` и `/rating-info/` (календарь и страница рейтинга), на production проверены meta description.
 - Тесты: `website/tests/test_seo_advanced.py`, существующие `test_seo_meta.py` / `test_schema.py`; прогнаны тесты `website/tests` (790 passed, 1 skipped) и тесты остальных приложений (158 passed); `organizers/tests.py` упирается в переполненный `/tmp` (зависший `mysqld` из `/tmp/gigatool/mysql-test` держит ~3,9 ГБ удалённых файлов) — 6 ошибок `No space left on device`, не связано с кодом.
 
-- 25.12.2026 дополнительно: `WebSite` JSON-LD на главной, бренд из настроек в `NewsArticle` (author/publisher), `alt`/размеры/lazy для изображений статей и команд, `IndexNow` (поля в админке, ключ `/<key>.txt`, сигнал `page_published`; по умолчанию выключен — включить и задать ключ в SEO → Настройки). Выкачено (миграция 0119).
+- 25.12.2026 дополнительно: `WebSite` JSON-LD на главной, бренд из настроек в `NewsArticle` (author/publisher), `alt`/размеры/lazy для изображений статей и команд, `IndexNow` (поля в админке, ключ `/<key>.txt`, сигнал `page_published`; ключ сгенерирован и отправка включена в production), расширенный `SportsEvent` (чемпионат в имени, организатор, адрес/geo, описание), PNG/ICO favicon. Выкачено (`c9a3967`).
 - Проверено: `/news/` не использует серверную пагинацию (`?page=2` отдаёт тот же список), поэтому `canonical` на `/news/` корректен; self-canonical пагинации не требуется.
+- Тесты после освобождения `/tmp`: все 982 собранных теста — 981 passed, 1 skipped (включая `organizers/tests.py` — 33 passed). PSI API вернул quota exceeded, поэтому замер Core Web Vitals не выполнен.
 
-**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле есть), расширение `SportsEvent` (организатор/адрес/geo/описание), favicon PNG/ICO, полный аудит Core Web Vitals; `organizers/tests.py` блокируется переполненным `/tmp`.
+**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле создано — нужно вписать код из Яндекс.Вебмастера), полный аудит Core Web Vitals (PSI недоступен по квоте).
 
 ---
 
