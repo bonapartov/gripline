@@ -1,7 +1,6 @@
 from django.utils.html import format_html
 from wagtail_modeladmin.options import ModelAdmin
 from wagtail_modeladmin.options import ModelAdminGroup
-from wagtail_modeladmin.options import modeladmin_register
 
 from website.models import TeamMembership
 
@@ -66,6 +65,3 @@ class TeamsClaimsGroup(ModelAdminGroup):
     menu_label = 'Заявки команд'
     menu_icon = 'group'
     items = (TeamClaimAdmin, TeamManagerAdmin, TeamJoinRequestAdmin, TeamMembershipAdmin)
-
-
-modeladmin_register(TeamsClaimsGroup)

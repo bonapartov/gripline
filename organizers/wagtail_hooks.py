@@ -6,7 +6,6 @@ from wagtail.admin.panels import ObjectList
 from wagtail_modeladmin.helpers import PermissionHelper
 from wagtail_modeladmin.options import ModelAdmin
 from wagtail_modeladmin.options import ModelAdminGroup
-from wagtail_modeladmin.options import modeladmin_register
 from wagtail_modeladmin.views import EditView
 
 from applications.wagtail_hooks import ApplicationAdmin
@@ -195,6 +194,3 @@ class OrganizersGroup(ModelAdminGroup):
         OrganizerSettingsAdmin,
         DocumentReminderSettingsAdmin,
     )
-
-
-modeladmin_register(OrganizersGroup)

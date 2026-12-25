@@ -1,6 +1,5 @@
 from django.utils.html import format_html
 from wagtail_modeladmin.options import ModelAdmin
-from wagtail_modeladmin.options import modeladmin_register
 
 from .models import DriverClaim
 
@@ -55,6 +54,3 @@ class DriverClaimAdmin(ModelAdmin):
             )
         return format_html('<span style="color:#6c757d">не верифицирован</span>')
     profile_state.short_description = 'Профиль'
-
-
-modeladmin_register(DriverClaimAdmin)

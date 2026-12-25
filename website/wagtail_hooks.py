@@ -23,10 +23,32 @@ from wagtail_modeladmin.options import ModelAdmin
 from wagtail_modeladmin.options import ModelAdminGroup
 from wagtail_modeladmin.options import modeladmin_register
 
+from accounts.wagtail_hooks import DriverClaimAdmin
+from applications.wagtail_hooks import ApplicationAdmin
+from organizers.wagtail_hooks import ChampionshipAdmin
+from organizers.wagtail_hooks import ChampionshipDocumentAdmin
+from organizers.wagtail_hooks import ChampionshipOptionAdmin
+from organizers.wagtail_hooks import DocumentReminderSettingsAdmin
+from organizers.wagtail_hooks import OrganizerProfileAdmin
+from organizers.wagtail_hooks import OrganizerSettingsAdmin
+from organizers.wagtail_hooks import StageAdmin
+from organizers.wagtail_hooks import StageDocumentAdmin
+from organizers.wagtail_hooks import StageOptionAdmin
+from teams.wagtail_hooks import TeamClaimAdmin
+from teams.wagtail_hooks import TeamJoinRequestAdmin
+from teams.wagtail_hooks import TeamManagerAdmin
+from teams.wagtail_hooks import TeamMembershipAdmin
+
 from .admin_views import analytics_dashboard
 from .admin_views import analytics_status
 from .feedback import admin_views as feedback_admin_views
-from .feedback.admin import FeedbackGroup
+from .feedback.admin import FeedbackAdmin
+from .feedback.admin import FeedbackBotSettingsAdmin
+from .feedback.admin import FeedbackCategoryAdmin
+from .feedback.admin import FeedbackModeratorAdmin
+from .feedback.admin import FeedbackStatsMenuItem
+from .feedback.admin import FeedbackTextAdmin
+from .feedback.admin import FeedbackUserAdmin
 from .import_utils import import_add_driver
 from .import_utils import import_confirm
 from .import_utils import import_preview
@@ -382,16 +404,7 @@ class VpnGroup(ModelAdminGroup):
     items = (VpnSettingsAdmin,)
     add_to_admin_menu = False
 
-# Регистрируем группы
-modeladmin_register(FeedbackGroup)
-modeladmin_register(PilotsGroup)
-modeladmin_register(TeamsGroup)
-modeladmin_register(EquipmentGroup)
-modeladmin_register(TyresGroup)
-modeladmin_register(TracksGroup)
-modeladmin_register(AnalyticsGroup)
-modeladmin_register(BalanceGroup)
-modeladmin_register(DataRequestAdmin)
+# Группы меню регистрируются ниже (после определения всех ModelAdmin).
 
 
 # ---------- Приложение GripLine SetupKart (ТЗ приложения §13.3) ----------
@@ -489,21 +502,317 @@ class SetupKartMenuItem(MenuItem):
 class SetupKartGroup(ModelAdminGroup):
     menu_label = 'Приложение'
     menu_icon = 'mobile-alt'
-    menu_order = 360
-    items = (AppParameterAdmin, AppHelpImageAdmin, AppChassisAdviceAdmin, AppTyreAnalysisSettingsAdmin, AppSyncSettingsAdmin, AppProSettingsAdmin, AppTrialDeviceAdmin)
+    menu_order = 640
+    items = (
+        AppParameterAdmin,
+        AppHelpImageAdmin,
+        AppChassisAdviceAdmin,
+        AppTyreAnalysisSettingsAdmin,
+        AppSyncSettingsAdmin,
+        AppProSettingsAdmin,
+        AppTrialDeviceAdmin,
+    )
 
     def get_submenu_items(self):
-        items = super().get_submenu_items()
-        items.insert(0, SetupKartMenuItem('Обзор', reverse('setupkart_overview'), icon_name='view', order=100))
-        items.append(SetupKartMenuItem('Картинки шасси', reverse('setupkart_chassis_images'), icon_name='image', order=250))
-        items.append(SetupKartMenuItem('Предложения пользователей', reverse('setupkart_suggestions'), icon_name='comment', order=300))
-        items.append(SetupKartMenuItem('Публикация', reverse('setupkart_publication'), icon_name='upload', order=400))
-        items.append(SetupKartMenuItem('Журналы приложения', reverse('setupkart_diagnostics'), icon_name='doc-full', order=450))
-        return items
+        def item(admin_cls, order):
+            return _model_admin_item(self, admin_cls, order)
+
+        return [
+            SetupKartMenuItem('Обзор', reverse('setupkart_overview'), icon_name='view', order=1),
+            SubmenuMenuItem(
+                'Настройки',
+                Menu(items=[
+                    item(AppParameterAdmin, 1),
+                    item(AppSyncSettingsAdmin, 2),
+                    item(AppProSettingsAdmin, 3),
+                    item(AppTyreAnalysisSettingsAdmin, 4),
+                ]),
+                order=2,
+                icon_name='cog',
+            ),
+            SubmenuMenuItem(
+                'Контент',
+                Menu(items=[
+                    item(AppHelpImageAdmin, 1),
+                    item(AppChassisAdviceAdmin, 2),
+                    SetupKartMenuItem(
+                        'Картинки шасси', reverse('setupkart_chassis_images'),
+                        icon_name='image', order=3,
+                    ),
+                ]),
+                order=3,
+                icon_name='doc-full',
+            ),
+            SubmenuMenuItem(
+                'Пользователи',
+                Menu(items=[
+                    item(AppTrialDeviceAdmin, 1),
+                    SetupKartMenuItem(
+                        'Предложения пользователей', reverse('setupkart_suggestions'),
+                        icon_name='comment', order=2,
+                    ),
+                ]),
+                order=4,
+                icon_name='user',
+            ),
+            SubmenuMenuItem(
+                'Публикация и журналы',
+                Menu(items=[
+                    SetupKartMenuItem(
+                        'Публикация', reverse('setupkart_publication'),
+                        icon_name='upload', order=1,
+                    ),
+                    SetupKartMenuItem(
+                        'Журналы приложения', reverse('setupkart_diagnostics'),
+                        icon_name='doc-full', order=2,
+                    ),
+                ]),
+                order=5,
+                icon_name='upload',
+            ),
+        ]
+
+
+def _model_admin_item(group, admin_cls, order):
+    for instance in group.modeladmin_instances:
+        if isinstance(instance, admin_cls):
+            return instance.get_menu_item(order=order)
+    raise LookupError(admin_cls.__name__)
+
+
+class ParticipantsAdminGroup(ModelAdminGroup):
+    menu_label = 'Участники'
+    menu_icon = 'group'
+    menu_order = 600
+    items = (
+        DriverAdmin,
+        DriverClaimAdmin,
+        TeamAdmin,
+        TeamStaffAdmin,
+        TeamStaffMembershipAdmin,
+        TeamManagerAdmin,
+        TeamMembershipAdmin,
+        TeamClaimAdmin,
+        TeamJoinRequestAdmin,
+    )
+
+    def get_submenu_items(self):
+        def item(admin_cls, order):
+            return _model_admin_item(self, admin_cls, order)
+
+        return [
+            item(DriverAdmin, 1),
+            item(DriverClaimAdmin, 2),
+            SubmenuMenuItem(
+                'Команды',
+                Menu(items=[
+                    item(TeamAdmin, 1),
+                    SubmenuMenuItem(
+                        'Сотрудники и участия',
+                        Menu(items=[
+                            item(TeamStaffAdmin, 1),
+                            item(TeamStaffMembershipAdmin, 2),
+                        ]),
+                        order=2,
+                        icon_name='user',
+                    ),
+                    SubmenuMenuItem(
+                        'Состав и менеджеры',
+                        Menu(items=[
+                            item(TeamManagerAdmin, 1),
+                            item(TeamMembershipAdmin, 2),
+                        ]),
+                        order=3,
+                        icon_name='group',
+                    ),
+                    SubmenuMenuItem(
+                        'Заявки',
+                        Menu(items=[
+                            item(TeamClaimAdmin, 1),
+                            item(TeamJoinRequestAdmin, 2),
+                        ]),
+                        order=4,
+                        icon_name='form',
+                    ),
+                ]),
+                order=3,
+                icon_name='group',
+            ),
+        ]
+
+
+class CompetitionsAdminGroup(ModelAdminGroup):
+    menu_label = 'Соревнования'
+    menu_icon = 'trophy'
+    menu_order = 610
+    items = (
+        ApplicationAdmin,
+        OrganizerProfileAdmin,
+        ChampionshipAdmin,
+        StageAdmin,
+        ChampionshipDocumentAdmin,
+        ChampionshipOptionAdmin,
+        StageDocumentAdmin,
+        StageOptionAdmin,
+        OrganizerSettingsAdmin,
+        DocumentReminderSettingsAdmin,
+    )
+
+    def get_submenu_items(self):
+        def item(admin_cls, order):
+            return _model_admin_item(self, admin_cls, order)
+
+        return [
+            item(ApplicationAdmin, 1),
+            item(OrganizerProfileAdmin, 2),
+            item(ChampionshipAdmin, 3),
+            item(StageAdmin, 4),
+            SubmenuMenuItem(
+                'Документы и опции',
+                Menu(items=[
+                    item(ChampionshipDocumentAdmin, 1),
+                    item(ChampionshipOptionAdmin, 2),
+                    item(StageDocumentAdmin, 3),
+                    item(StageOptionAdmin, 4),
+                ]),
+                order=5,
+                icon_name='doc-full',
+            ),
+            SubmenuMenuItem(
+                'Настройки',
+                Menu(items=[
+                    item(OrganizerSettingsAdmin, 1),
+                    item(DocumentReminderSettingsAdmin, 2),
+                ]),
+                order=6,
+                icon_name='cog',
+            ),
+        ]
+
+
+class EquipmentTracksAdminGroup(ModelAdminGroup):
+    menu_label = 'Техника и трассы'
+    menu_icon = 'cog'
+    menu_order = 620
+    items = (
+        ChassisAdmin,
+        EngineAdmin,
+        TyreAdmin,
+        TyreBrandAdmin,
+        TyreTypeAdmin,
+        TrackAdmin,
+        TrackPageSettingsAdmin,
+        ChassisTypePresetAdmin,
+        BalanceThresholdAdmin,
+        BalanceDiagnosticRuleAdmin,
+    )
+
+    def get_submenu_items(self):
+        def item(admin_cls, order):
+            return _model_admin_item(self, admin_cls, order)
+
+        return [
+            item(ChassisAdmin, 1),
+            item(EngineAdmin, 2),
+            SubmenuMenuItem(
+                'Шины',
+                Menu(items=[
+                    item(TyreAdmin, 1),
+                    item(TyreBrandAdmin, 2),
+                    item(TyreTypeAdmin, 3),
+                ]),
+                order=3,
+                icon_name='fa-tyre',
+            ),
+            SubmenuMenuItem(
+                'Трассы',
+                Menu(items=[
+                    item(TrackAdmin, 1),
+                    item(TrackPageSettingsAdmin, 2),
+                ]),
+                order=4,
+                icon_name='site',
+            ),
+            SubmenuMenuItem(
+                'Развесовка',
+                Menu(items=[
+                    item(ChassisTypePresetAdmin, 1),
+                    item(BalanceThresholdAdmin, 2),
+                    item(BalanceDiagnosticRuleAdmin, 3),
+                ]),
+                order=5,
+                icon_name='table',
+            ),
+        ]
+
+
+class RequestsAdminGroup(ModelAdminGroup):
+    menu_label = 'Обращения'
+    menu_icon = 'mail'
+    menu_order = 630
+    items = (
+        FeedbackAdmin,
+        FeedbackBotSettingsAdmin,
+        FeedbackCategoryAdmin,
+        FeedbackTextAdmin,
+        FeedbackModeratorAdmin,
+        FeedbackUserAdmin,
+        DataRequestAdmin,
+    )
+
+    def get_submenu_items(self):
+        def item(admin_cls, order):
+            return _model_admin_item(self, admin_cls, order)
+
+        feedback_items = [
+            item(FeedbackAdmin, 1),
+            FeedbackStatsMenuItem('Статистика', reverse('feedback_stats'), icon_name='doc-full', order=2),
+            item(FeedbackBotSettingsAdmin, 3),
+            item(FeedbackCategoryAdmin, 4),
+            item(FeedbackTextAdmin, 5),
+            item(FeedbackModeratorAdmin, 6),
+            item(FeedbackUserAdmin, 7),
+        ]
+        return [
+            SubmenuMenuItem(
+                'Обратная связь',
+                Menu(items=feedback_items),
+                order=1,
+                icon_name='mail',
+            ),
+            item(DataRequestAdmin, 2),
+        ]
+
+
+class AnalyticsSeoGroup(ModelAdminGroup):
+    menu_label = 'Аналитика и SEO'
+    menu_icon = 'fa-bar-chart'
+    menu_order = 650
+    items = (AnalyticsSettingsAdmin, SeoAdvancedSettingsAdmin)
+
+    def get_submenu_items(self):
+        def item(admin_cls, order):
+            return _model_admin_item(self, admin_cls, order)
+
+        return [
+            MenuItem('Обзор аналитики', reverse('analytics_dashboard'), icon_name='fa-bar-chart', order=1),
+            item(AnalyticsSettingsAdmin, 2),
+            SubmenuMenuItem(
+                'SEO',
+                Menu(items=[item(SeoAdvancedSettingsAdmin, 1)]),
+                order=3,
+                icon_name='fa-search',
+            ),
+        ]
 
 
 modeladmin_register(SetupKartGroup)
-modeladmin_register(SeoGroup)
+modeladmin_register(ParticipantsAdminGroup)
+modeladmin_register(CompetitionsAdminGroup)
+modeladmin_register(EquipmentTracksAdminGroup)
+modeladmin_register(RequestsAdminGroup)
+modeladmin_register(AnalyticsSeoGroup)
+
 
 telegram_group = TelegramGroup()
 telegram_group.register_with_wagtail()
@@ -768,15 +1077,6 @@ def register_import_urls():
         path('article/<int:page_id>/vk-status/', vk_status, name='article_vk_status'),
         path('article/<int:page_id>/vk-send/', vk_send, name='article_vk_send'),
     ]
-
-@hooks.register('register_admin_menu_item')
-def register_analytics_menu():
-    return MenuItem(
-        '📊 Аналитика',
-        reverse('analytics_dashboard'),
-        icon_name='fa-bar-chart',
-        order=10000
-    )
 
 @hooks.register('insert_global_admin_css')
 def global_admin_css():
