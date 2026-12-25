@@ -22,6 +22,7 @@ from website.models import Driver
 from website.models import RaceResult
 from website.models import SeoAdvancedSettings
 from website.models import Track
+from website.seo_views import indexnow_key_file
 from website.seo_views import llms_txt
 from website.seo_views import robots_txt
 from website.sitemaps import DriverSitemap
@@ -62,6 +63,8 @@ urlpatterns = [
     # Перехватываем ДО coderedcms.urls, где есть свой robots.txt из шаблона.
     path('robots.txt', robots_txt, name='robots_txt'),
     path('llms.txt', llms_txt, name='llms_txt'),
+    # Файл ключа IndexNow: /<key>.txt (отдаётся только при совпадении с настройкой)
+    path('<str:key>.txt', indexnow_key_file, name='indexnow_key_file'),
 
     # Перехват redirectUrl VK ID SDK ДО social_django — обмен code на
     # access_token для «узнанной» VK-сессии довершается в браузере,

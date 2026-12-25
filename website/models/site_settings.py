@@ -542,6 +542,17 @@ class SeoAdvancedSettings(models.Model):
         default=False,
         help_text="Для тестового/временного окружения. На проде держать выключенным.",
     )
+    indexnow_enabled = models.BooleanField(
+        "Отправлять изменения в IndexNow",
+        default=False,
+        help_text="Яндекс поддерживает IndexNow: при публикации страницы отправляется её URL. Google IndexNow не использует.",
+    )
+    indexnow_key = models.CharField(
+        "Ключ IndexNow",
+        max_length=128,
+        blank=True,
+        help_text="Уникальная строка (например, 32+ hex). Файл ключа отдаётся по адресу /<ключ>.txt.",
+    )
 
     class Meta:
         verbose_name = "Настройки SEO"

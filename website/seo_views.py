@@ -73,3 +73,11 @@ def llms_txt(request):
         content = "\n".join(lines)
 
     return HttpResponse(content, content_type="text/plain; charset=utf-8")
+
+
+def indexnow_key_file(request, key):
+    """IndexNow требует файл ключа в корне сайта: /<ключ>.txt."""
+    obj = _settings_safe()
+    if not obj or not obj.indexnow_key or key != obj.indexnow_key:
+        raise Http404
+    return HttpResponse(obj.indexnow_key, content_type="text/plain; charset=utf-8")

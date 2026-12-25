@@ -1,5 +1,9 @@
 {% extends "coderedcms/pages/web_page.html" %}
-{% load wagtailimages_tags wagtailcore_tags %}
+{% load wagtailimages_tags wagtailcore_tags website_tags %}
+{% block struct_seo_extra %}
+{{ block.super }}
+{% website_schema %}
+{% endblock %}
 
 {% block content %}
 <style>

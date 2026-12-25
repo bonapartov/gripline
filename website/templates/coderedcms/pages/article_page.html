@@ -106,7 +106,7 @@
     {% endif %}
     <p>
       {% if self.author %}
-      <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}">
+      <img class="article-author-img rounded-circle me-2" src="{% avatar_url self.author %}" alt="{{ self.author_display|default:'Автор' }}" width="32" height="32" loading="lazy">
       {% endif %}
       {% if self.seo_author %}
       <span class="article-author">{{self.seo_author}}</span>
@@ -122,7 +122,7 @@
   {% if self.cover_image %}
   <div style="margin-bottom: 3rem; max-width: 1500px !important; width: 100% !important;">
     {% image self.cover_image fill-1600x900 format-webp preserve-svg as cover_image %}
-    <img src="{{cover_image.url}}" style="width: 100%; height: auto;">
+    <img src="{{cover_image.url}}" width="{{ cover_image.width }}" height="{{ cover_image.height }}" style="width: 100%; height: auto;" alt="{{ self.title }}" fetchpriority="high">
   </div>
   {% endif %}
   {% endblock %}
@@ -174,7 +174,7 @@
             <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s; height: 100%;">
               {% if prev_page.specific.cover_image %}
                 {% image prev_page.specific.cover_image fill-600x400 as img %}
-                <img src="{{ img.url }}" style="width: 100%; height: 400px; object-fit: cover;" alt="{{ prev_page.title }}">
+                <img src="{{ img.url }}" width="{{ img.width }}" height="{{ img.height }}" style="width: 100%; height: 400px; object-fit: cover;" alt="{{ prev_page.title }}" loading="lazy">
               {% endif %}
               <div style="padding: 1.5rem;">
                 <p style="color: #666; font-size: 0.875rem; margin-bottom: 0.5rem;">← Предыдущая статья</p>
@@ -191,7 +191,7 @@
             <div style="background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s; height: 100%;">
               {% if next_page.specific.cover_image %}
                 {% image next_page.specific.cover_image fill-600x400 as img %}
-                <img src="{{ img.url }}" style="width: 100%; height: 400px; object-fit: cover;" alt="{{ next_page.title }}">
+                <img src="{{ img.url }}" width="{{ img.width }}" height="{{ img.height }}" style="width: 100%; height: 400px; object-fit: cover;" alt="{{ next_page.title }}" loading="lazy">
               {% endif %}
               <div style="padding: 1.5rem;">
                 <p style="color: #666; font-size: 0.875rem; margin-bottom: 0.5rem;">Следующая статья →</p>

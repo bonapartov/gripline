@@ -38,6 +38,19 @@ def breadcrumb_schema(context):
 
     return render_json_ld(breadcrumb_list_dict(items))
 
+@register.simple_tag(takes_context=True)
+def website_schema(context):
+    """JSON-LD WebSite для главной страницы."""
+    from wagtail.models import Site
+
+    from website.schema import render_json_ld
+    from website.seo_meta import website_schema_dict
+
+    request = context.get('request')
+    site = Site.find_for_request(request) if request else None
+    return render_json_ld(website_schema_dict(site))
+
+
 @register.filter
 def get_item(dictionary, key):
     """Возвращает значение по ключу или None"""

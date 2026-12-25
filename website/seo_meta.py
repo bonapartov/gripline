@@ -255,6 +255,20 @@ def track_index_page_description(page):
     )
 
 
+def website_schema_dict(site):
+    """WebSite schema для главной (без SearchAction: /search/ закрыт noindex)."""
+    brand = brand_name(site)
+    root = (site.root_url.rstrip("/") if site and site.root_url else "")
+    data = {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": brand,
+        "url": f"{root}/" if root else "",
+        "inLanguage": "ru-RU",
+    }
+    return data
+
+
 def ads_list_seo(site):
     brand = brand_name(site)
     return _meta(

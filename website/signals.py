@@ -150,3 +150,20 @@ def _connect_pulse_cache_signal():
 
 
 _connect_pulse_cache_signal()
+
+
+# ── IndexNow ──────────────────────────────────────────────────────────────────
+from wagtail.signals import page_published
+
+
+@receiver(page_published)
+def notify_indexnow_page_published(sender, instance, **kwargs):
+    """Публикация/обновление Wagtail-страницы — сообщить Яндексу через IndexNow."""
+    try:
+        url = instance.get_full_url()
+        if not url:
+            return
+        from .indexnow import send_indexnow_urls
+        send_indexnow_urls([url])
+    except Exception:
+        logger.warning('IndexNow: ошибка сигнала page_published', exc_info=True)

@@ -125,3 +125,14 @@ def test_weights_and_team_ratings_are_full_pages(site):
         # Шапка и подвал — общие блоки базового шаблона страницы.
         assert '<nav class="navbar' in html, url
         assert '<footer' in html, url
+
+
+@pytest.mark.django_db
+def test_indexnow_key_file_served_only_for_matching_key(site):
+    SeoAdvancedSettings.objects.update_or_create(
+        pk=1, defaults={'indexnow_key': 'abc123def456', 'indexnow_enabled': True}
+    )
+    resp = Client().get('/abc123def456.txt')
+    assert resp.status_code == 200
+    assert resp.content.decode() == 'abc123def456'
+    assert Client().get('/wrong-key.txt').status_code == 404

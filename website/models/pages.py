@@ -149,9 +149,21 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         """
         sd_dict = super().seo_struct_article_dict
 
+        from website.seo_meta import brand_name
+
+        site = self.get_site()
+        brand = brand_name(site)
+        site_root = site.root_url if site else ""
+
         parent = self.get_parent().specific
         is_tech = isinstance(parent, TechArticleIndexPage)
         sd_dict["@type"] = "TechArticle" if is_tech else "NewsArticle"
+
+        publisher = sd_dict.get("publisher")
+        if isinstance(publisher, dict):
+            publisher["name"] = brand
+            if site_root:
+                publisher["url"] = site_root
 
         # seo_author (из CoderedArticlePage) в отсутствие явного автора падает
         # обратно на author/owner страницы — оба технические поля Wagtail
@@ -160,11 +172,10 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         # аккаунт админа, не на настоящего автора. Единственный надёжный
         # сигнал "у статьи есть именной автор" — явно заполненный author_display.
         if not self.author_display:
-            site = self.get_site()
             sd_dict["author"] = {
                 "@type": "Organization",
-                "name": "Gripline",
-                "url": site.root_url if site else "",
+                "name": brand,
+                "url": site_root,
             }
 
         if is_tech:

@@ -156,7 +156,7 @@
                     <div class="text-center mb-3">
                         {% if team.manager_photo %}
                             {% image team.manager_photo fill-300x300 as manager_photo %}
-                            <img src="{{ manager_photo.url }}" class="rounded-circle border border-secondary mb-3" style="width: 240px; height: 240px; object-fit: cover;">
+                            <img src="{{ manager_photo.url }}" class="rounded-circle border border-secondary mb-3" style="width: 240px; height: 240px; object-fit: cover;" alt="{{ team.manager_name }}" width="240" height="240" loading="lazy">
                         {% else %}
                             <div class="bg-secondary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 240px; height: 240px;">
                                 <i class="fas fa-user-tie fa-3x text-dark"></i>
@@ -368,7 +368,7 @@
 									<td class="align-middle text-center">
 										{% if item.driver.photo %}
 											{% image item.driver.photo fill-90x90 as thumb %}
-											<img src="{{ thumb.url }}" class="border border-secondary" style="width: 90px; height: 90px; object-fit: cover; border-radius: 6px;">
+											<img src="{{ thumb.url }}" class="border border-secondary" style="width: 90px; height: 90px; object-fit: cover; border-radius: 6px;" alt="{{ item.driver.full_name }}" width="90" height="90" loading="lazy">
 										{% else %}
 											<div class="bg-secondary d-inline-flex align-items-center justify-content-center" style="width: 90px; height: 90px; border-radius: 6px;">
 												<i class="fas fa-user text-dark"></i>
@@ -473,7 +473,7 @@
                         {% if user_driver.photo %}
                             {% load wagtailimages_tags %}
                             {% image user_driver.photo fill-48x48 as dp %}
-                            <img src="{{ dp.url }}" style="width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #0dcaf0;">
+                            <img src="{{ dp.url }}" style="width:48px;height:48px;object-fit:cover;border-radius:50%;border:2px solid #0dcaf0;" alt="{{ user_driver.full_name }}" width="48" height="48" loading="lazy">
                         {% else %}
                             <div style="width:48px;height:48px;background:#1a1a25;border-radius:50%;border:2px solid #0dcaf0;display:flex;align-items:center;justify-content:center;">
                                 <i class="fas fa-user text-info"></i>
