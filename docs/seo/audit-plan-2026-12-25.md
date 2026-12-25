@@ -3,7 +3,21 @@
 **Дата аудита:** 25.12.2026  
 **Объект:** живой сайт https://gripline.ru + локальный репозиторий `/home/v/gripline`  
 **Версия кода:** `1acba36` (+ незакоммиченные изменения рабочей копии, в аудите не учитывались как постоянные)  
-**Статус:** аудит и план. Код сайта в рамках этой задачи не изменялся.
+**Статус:** аудит и план. 25.12.2026 внедрена часть P0 и базовые SEO-настройки в админке (коммит `09257e9`, деплой на production).
+
+## 0. Что уже внедрено (25.12.2026)
+
+- Исправлен контекст `/championships/` (`SeasonArchivePage.get_context`): страница больше не отдаёт title/canonical чемпионата; добавлены собственный H1 и fallback-описание.
+- На главной появился H1 (hero-заголовок).
+- `www.gripline.ru` → 301 на `https://gripline.ru/` (nginx).
+- `noindex, follow` для `/accounts/*`, `/search/*`, `/ads/*`; у `/ads/` появились title/description/canonical/H1; `/weights-table/` и `/team-ratings/` отдают полноценные HTML-страницы с мета-тегами.
+- Добавлена модель `SeoAdvancedSettings` (Wagtail admin → SEO → Настройки): название сайта, коды верификации Google/Яндекс/Дзен, `sameAs`, `robots.txt`, `llms.txt`, аварийный `noindex` сайта.
+- `/robots.txt` и `/llms.txt` отдаются из админки; старый захардкоженный `robots.txt` CRX перехвачен. Коды Google/Дзена перенесены из шаблонов/urls в настройки миграцией; поле для кода Яндекса готово — код нужно вписать в админке.
+- Бренд в `seo_meta` и `og:site_name` берётся из настроек (с fallback), а не из константы.
+- `TrackIndexPage` получил fallback-описание; у команд без статистики описание больше не пустое.
+- Тесты: `website/tests/test_seo_advanced.py`, существующие `test_seo_meta.py` / `test_schema.py`; прогнано 78 релевантных тестов — успешно.
+
+**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле есть), описания `/event_calendar/` и `/rating-info/`, self-canonical пагинации, расширение Schema.org (`WebSite`, `SportsEvent`, автор статей), `alt`/размеры изображений, favicon PNG/ICO, автоотправка IndexNow, полный аудит Core Web Vitals.
 
 ---
 
