@@ -4,6 +4,7 @@ from django.db.models.signals import post_delete
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 from django.utils import timezone
+from wagtail.signals import page_published
 
 from .models import RaceResult
 from .models import TeamMembership
@@ -153,7 +154,6 @@ _connect_pulse_cache_signal()
 
 
 # ── IndexNow ──────────────────────────────────────────────────────────────────
-from wagtail.signals import page_published
 
 
 @receiver(page_published)

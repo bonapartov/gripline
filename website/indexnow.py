@@ -8,6 +8,7 @@ import requests
 from django.conf import settings
 from wagtail.models import Site
 
+
 logger = logging.getLogger(__name__)
 
 
