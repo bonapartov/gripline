@@ -57,3 +57,11 @@ CLS 0,4 (страница рисовалась без сетки и иконок
 {% include "includes/cookie_consent.html" %}
 {% load feedback_tags %}{% feedback_widget %}
 {% endblock %}
+
+{% block favicon %}
+<link rel="icon" href="{% static 'website/img/favicon.ico' %}" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{% static 'website/img/favicon-32x32.png' %}">
+<link rel="icon" type="image/png" sizes="16x16" href="{% static 'website/img/favicon-16x16.png' %}">
+<link rel="apple-touch-icon" sizes="180x180" href="{% static 'website/img/apple-touch-icon.png' %}">
+<link rel="icon" type="image/png" sizes="192x192" href="{% static 'website/img/icon-192.png' %}">
+{% endblock %}

@@ -269,6 +269,53 @@ def website_schema_dict(site):
     return data
 
 
+def stage_event_schema_dict(page):
+    """Расширенный SportsEvent для StagePage: чемпионат в имени, организатор,
+    адрес/geo трассы, описание и обложка (данные только реальные)."""
+    from website.schema import _absolute_image_url
+
+    data = dict(page.seo_struct_event_dict)
+    site = page.get_site()
+    brand = brand_name(site)
+    root = site.root_url.rstrip('/') if site and site.root_url else ''
+    parent = page.get_parent().specific if page.get_parent() else None
+    parent_title = getattr(parent, 'title', '') or ''
+    if parent_title and parent_title.lower() not in page.title.lower():
+        data['name'] = f"{page.title}, {parent_title}"
+    data['sport'] = 'Karting'
+    data['description'] = page.seo_description
+    if getattr(page, 'cover_image', None):
+        image = _absolute_image_url(site, page.cover_image)
+        if image:
+            data['image'] = image
+    data['organizer'] = {
+        '@type': 'SportsOrganization',
+        'name': brand,
+        'url': f"{root}/" if root else '',
+    }
+    if getattr(page, 'track', None):
+        track = page.track
+        loc = dict(data.get('location') or {})
+        loc['@type'] = 'SportsActivityLocation'
+        loc['name'] = track.name
+        if track.address or track.city or track.region:
+            loc['address'] = {
+                '@type': 'PostalAddress',
+                'streetAddress': track.address or '',
+                'addressLocality': track.city or '',
+                'addressRegion': track.region or '',
+                'addressCountry': 'RU',
+            }
+        if track.latitude is not None and track.longitude is not None:
+            loc['geo'] = {
+                '@type': 'GeoCoordinates',
+                'latitude': track.latitude,
+                'longitude': track.longitude,
+            }
+        data['location'] = loc
+    return data
+
+
 def ads_list_seo(site):
     brand = brand_name(site)
     return _meta(

@@ -38,6 +38,14 @@ def breadcrumb_schema(context):
 
     return render_json_ld(breadcrumb_list_dict(items))
 
+@register.simple_tag
+def stage_event_schema(page):
+    """JSON-LD SportsEvent для StagePage."""
+    from website.schema import render_json_ld
+    from website.seo_meta import stage_event_schema_dict
+    return render_json_ld(stage_event_schema_dict(page))
+
+
 @register.simple_tag(takes_context=True)
 def website_schema(context):
     """JSON-LD WebSite для главной страницы."""

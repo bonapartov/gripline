@@ -2,7 +2,7 @@
 {% load wagtailcore_tags wagtailimages_tags website_tags %}
 
 {% block struct_seo_extra %}
-{{ page.seo_struct_event_json }}
+{% stage_event_schema page %}
 {% breadcrumb_schema %}
 {% endblock %}
 
