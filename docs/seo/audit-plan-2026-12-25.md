@@ -18,7 +18,10 @@
 - 25.12.2026 в админке заполнены `search_description` для `/event_calendar/` и `/rating-info/` (календарь и страница рейтинга), на production проверены meta description.
 - Тесты: `website/tests/test_seo_advanced.py`, существующие `test_seo_meta.py` / `test_schema.py`; прогнаны тесты `website/tests` (790 passed, 1 skipped) и тесты остальных приложений (158 passed); `organizers/tests.py` упирается в переполненный `/tmp` (зависший `mysqld` из `/tmp/gigatool/mysql-test` держит ~3,9 ГБ удалённых файлов) — 6 ошибок `No space left on device`, не связано с кодом.
 
-**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле есть), self-canonical пагинации, расширение Schema.org (`WebSite`, `SportsEvent`, автор статей), `alt`/размеры изображений, favicon PNG/ICO, автоотправка IndexNow, полный аудит Core Web Vitals.
+- 25.12.2026 дополнительно: `WebSite` JSON-LD на главной, бренд из настроек в `NewsArticle` (author/publisher), `alt`/размеры/lazy для изображений статей и команд, `IndexNow` (поля в админке, ключ `/<key>.txt`, сигнал `page_published`; по умолчанию выключен — включить и задать ключ в SEO → Настройки). Выкачено (миграция 0119).
+- Проверено: `/news/` не использует серверную пагинацию (`?page=2` отдаёт тот же список), поэтому `canonical` на `/news/` корректен; self-canonical пагинации не требуется.
+
+**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле есть), расширение `SportsEvent` (организатор/адрес/geo/описание), favicon PNG/ICO, полный аудит Core Web Vitals; `organizers/tests.py` блокируется переполненным `/tmp`.
 
 ---
 
