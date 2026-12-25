@@ -15,9 +15,10 @@
 - `/robots.txt` и `/llms.txt` отдаются из админки; старый захардкоженный `robots.txt` CRX перехвачен. Коды Google/Дзена перенесены из шаблонов/urls в настройки миграцией; поле для кода Яндекса готово — код нужно вписать в админке.
 - Бренд в `seo_meta` и `og:site_name` берётся из настроек (с fallback), а не из константы.
 - `TrackIndexPage` получил fallback-описание; у команд без статистики описание больше не пустое.
-- Тесты: `website/tests/test_seo_advanced.py`, существующие `test_seo_meta.py` / `test_schema.py`; прогнано 78 релевантных тестов — успешно.
+- 25.12.2026 в админке заполнены `search_description` для `/event_calendar/` и `/rating-info/` (календарь и страница рейтинга), на production проверены meta description.
+- Тесты: `website/tests/test_seo_advanced.py`, существующие `test_seo_meta.py` / `test_schema.py`; прогнаны тесты `website/tests` (790 passed, 1 skipped) и тесты остальных приложений (158 passed); `organizers/tests.py` упирается в переполненный `/tmp` (зависший `mysqld` из `/tmp/gigatool/mysql-test` держит ~3,9 ГБ удалённых файлов) — 6 ошибок `No space left on device`, не связано с кодом.
 
-**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле есть), описания `/event_calendar/` и `/rating-info/`, self-canonical пагинации, расширение Schema.org (`WebSite`, `SportsEvent`, автор статей), `alt`/размеры изображений, favicon PNG/ICO, автоотправка IndexNow, полный аудит Core Web Vitals.
+**Ещё не внедрено из плана:** код подтверждения Яндекса в админке (поле есть), self-canonical пагинации, расширение Schema.org (`WebSite`, `SportsEvent`, автор статей), `alt`/размеры изображений, favicon PNG/ICO, автоотправка IndexNow, полный аудит Core Web Vitals.
 
 ---
 
