@@ -194,9 +194,10 @@
         background-color: transparent;
         cursor: default;
     }
+    .calendar-loading { opacity: .5; pointer-events: none; transition: opacity .15s ease; }
 </style>
 
-<div class="force-width-1500 my-5 text-white">
+<div class="force-width-1500 my-5 text-white" id="event-calendar-app">
     <!-- Заголовок -->
     <h1 class="display-4 fw-bold mb-3 text-center text-uppercase">{{ page.hero_title }}</h1>
     <p class="lead text-muted mb-4 text-center">{{ page.hero_subtitle }}</p>
@@ -378,8 +379,8 @@
                 <!-- Небольшой отступ перед списком событий -->
                 <div class="mt-3"></div>
 
-                <!-- Список событий (прижат к низу) -->
-                <div class="mt-auto">
+                <!-- Список событий (сразу под сеткой, выровнен по верху) -->
+                <div>
                     {% for event_data in month_data.events %}
                     <div class="mb-3 pb-2 border-bottom border-secondary">
 						<!-- Название чемпионата (как в карточках) -->
@@ -467,5 +468,50 @@ function openDayModal(el, day) {
     `).join('');
     new bootstrap.Modal(document.getElementById('dayEventsModal')).show();
 }
+
+// AJAX-переключение фильтров и вида без перезагрузки страницы
+(function () {
+    const appId = 'event-calendar-app';
+
+    async function loadCalendar(url, pushHistory) {
+        const app = document.getElementById(appId);
+        if (!app) {
+            window.location.href = url;
+            return;
+        }
+        app.classList.add('calendar-loading');
+        try {
+            const response = await fetch(url, {
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                cache: 'no-store'
+            });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const html = await response.text();
+            const doc = new DOMParser().parseFromString(html, 'text/html');
+            const fresh = doc.getElementById(appId);
+            if (!fresh) throw new Error('calendar app not found');
+            app.innerHTML = fresh.innerHTML;
+            if (pushHistory) {
+                history.pushState({ url: url }, '', url);
+            }
+        } catch (err) {
+            window.location.href = url;
+        } finally {
+            app.classList.remove('calendar-loading');
+        }
+    }
+
+    document.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target.closest('#event-calendar-app a[href^="?"]');
+        if (!link) return;
+        event.preventDefault();
+        loadCalendar(link.href, true);
+    });
+
+    window.addEventListener('popstate', function () {
+        loadCalendar(window.location.href, false);
+    });
+})();
 </script>
 {% endblock %}

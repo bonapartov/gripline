@@ -5,11 +5,13 @@ from datetime import timedelta
 from coderedcms.models import CoderedWebPage
 from django.db import models
 from django.db.models import Count
+from django.db.models import Q
 from django.utils import timezone
 from wagtail.admin.panels import FieldPanel
 from wagtail.models import Page
 
 from .pages import ArticlePage
+from .pages import ChampionshipCompetitionType
 from .pages import ChampionshipPage
 from .pages import ColorSwatchWidget
 from .pages import EventPage
@@ -249,20 +251,37 @@ class EventCalendarPage(TransliteratedSlugMixin, CoderedWebPage):
         # Получаем ТЕКУЩУЮ дату по московскому времени
         today = timezone.localtime().date()
 
-        # Получаем ВСЕ БУДУЩИЕ события (start > сегодня по Москве)
-        # Уже закончившиеся и идущие сейчас не показываем
+        # Показываем события, которые ещё не закончились: идущие сейчас и будущие.
+        # Сравниваем по дате окончания, иначе этап, стартовавший сегодня, пропадает.
         all_events = EventPage.objects.live().filter(
-            occurrences__start__date__gt=today
+            Q(occurrences__end__date__gte=today)
+            | Q(occurrences__end__isnull=True, occurrences__start__date__gte=today)
         ).distinct().select_related('track')
 
-        # Фильтр по типу соревнований
+        # В фильтрах показываем только типы, которые реально есть у будущих событий.
+        championship_ids = {
+            ch.id for event in all_events
+            if (ch := event.get_championship()) is not None
+        }
+        used_type_ids = set(
+            ChampionshipCompetitionType.objects.filter(page_id__in=championship_ids)
+            .values_list('competition_type_id', flat=True)
+        )
+        context['competition_types'] = CompetitionType.objects.filter(
+            id__in=used_type_ids
+        ).order_by('id')
+
+        # Фильтр по типу соревнований.
+        # EventPage лежит внутри StagePage, а типы привязаны к ChampionshipPage,
+        # поэтому берём ближайший чемпионат через get_championship().
         if selected_type:
             filtered_events = []
             for event in all_events:
-                parent = event.get_parent().specific
-                if hasattr(parent, 'championship_competition_types'):
-                    if parent.championship_competition_types.filter(competition_type__code=selected_type).exists():
-                        filtered_events.append(event)
+                championship = event.get_championship()
+                if championship and championship.championship_competition_types.filter(
+                    competition_type__code=selected_type
+                ).exists():
+                    filtered_events.append(event)
             all_events = filtered_events
         else:
             all_events = list(all_events)
@@ -594,7 +613,6 @@ class HomePage(TransliteratedSlugMixin, CoderedWebPage):
 
         top_drivers = []
         if selected_class_id:
-            from django.db.models import Count
             from django.db.models import Q
 
             from website.views import _class_ranking_entries
