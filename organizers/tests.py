@@ -403,15 +403,13 @@ class DashboardTests(OrganizerFixture):
         self.assertIn('Условия оплаты и поддержка', html)
         self.assertNotIn('Комиссия платформы', html)   # оплата выключена
 
-    def test_dashboard_keeps_all_stage_actions(self):
+    def test_dashboard_is_overview_and_links_to_championship_page(self):
         self.client.force_login(self.org_user)
         html = self.client.get('/organizers/dashboard/').content.decode()
         self.assertIn('class="org-event-card"', html)
-        self.assertIn('org-stage-row', html)
-        self.assertIn('Добавить этап', html)
-        self.assertIn(f'/organizers/stage/{self.stage.id}/registrations/', html)
-        self.assertIn(f'/organizers/stage/{self.stage.id}/numbers/', html)
-        self.assertIn(f'/organizers/stage/edit/{self.stage.id}/', html)
+        self.assertNotIn('org-stage-row', html)  # этапы теперь на странице мероприятия
+        self.assertIn(f'/organizers/championship/{self.championship.id}/', html)
+        self.assertIn('Открыть', html)
 
     def test_new_applications_and_attention_block(self):
         self.application(status='submitted')
@@ -457,11 +455,12 @@ class CabinetNavigationTests(OrganizerFixture):
             self.assertIn('org-tabs', html, url)
             self.assertIn('aria-label="Разделы этапа"', html, url)
             self.assertIn(marker, html, url)
-            self.assertIn(f'#champ-{self.championship.id}', html, url)
+            self.assertIn(f'/organizers/championship/{self.championship.id}/', html, url)
 
     def test_championship_pages_have_breadcrumbs_and_shell(self):
         self.client.force_login(self.org_user)
         pages = [
+            (f'/organizers/championship/{self.championship.id}/', 'Настройки мероприятия'),
             (f'/organizers/championship/edit/{self.championship.id}/', 'Редактирование'),
             ('/organizers/championship/create/', 'Новый чемпионат'),
             (f'/organizers/championship/{self.championship.id}/reg-settings/', 'Настройки регистрации'),
@@ -473,6 +472,28 @@ class CabinetNavigationTests(OrganizerFixture):
             self.assertIn('org-sidebar', html, url)
             self.assertIn('org-breadcrumb', html, url)
             self.assertIn(marker, html, url)
+
+    def test_championship_detail_lists_stages_and_actions(self):
+        self.client.force_login(self.org_user)
+        resp = self.client.get(f'/organizers/championship/{self.championship.id}/')
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('org-stage-row', html)
+        self.assertIn(self.stage.title, html)
+        self.assertIn('Добавить этап', html)
+        self.assertIn('Настройки мероприятия', html)
+        self.assertIn('aria-label="Разделы мероприятия"', html)
+        self.assertIn(f'/organizers/stage/{self.stage.id}/registrations/', html)
+        self.assertIn(f'/organizers/stage/{self.stage.id}/numbers/', html)
+        self.assertIn(f'/organizers/stage/edit/{self.stage.id}/', html)
+
+    def test_championship_detail_denied_for_other_organizer(self):
+        other_user = User.objects.create_user(username='org2', email='org2@example.com', password='x')
+        other_profile = OrganizerProfile.objects.create(user=other_user, status='active')
+        other_champ = Championship.objects.create(organizer=other_profile, title='Чужой', slug='chuzhoi')
+        self.client.force_login(self.org_user)
+        resp = self.client.get(f'/organizers/championship/{other_champ.id}/')
+        self.assertEqual(resp.status_code, 404)
 
     def test_finance_tab_and_page_available_when_payments_enabled(self):
         from organizers.models import OrganizerSettings

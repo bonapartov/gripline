@@ -13,7 +13,7 @@
 {% block breadcrumbs %}
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
-<a href="{% url 'organizers:dashboard' %}#champ-{{ championship.id }}">{{ championship.title }}</a>
+<a href="{% url 'organizers:championship_detail' championship.id %}">{{ championship.title }}</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 <strong>Настройки регистрации</strong>
 {% endblock %}
@@ -35,7 +35,10 @@
         <p class="org-page-sub">{{ championship.title }} · применяется ко всем этапам</p>
     </div>
 </div>
-<nav class="org-tabs" aria-label="Разделы чемпионата">
+<nav class="org-tabs" aria-label="Разделы мероприятия">
+    <a class="org-tab" href="{% url 'organizers:championship_detail' championship.id %}">
+        <i class="fas fa-list" aria-hidden="true"></i>Этапы
+    </a>
     <a class="org-tab" href="{% url 'organizers:championship_edit' championship.id %}">
         <i class="fas fa-edit" aria-hidden="true"></i>Основное
     </a>

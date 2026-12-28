@@ -17,7 +17,7 @@
 {% block breadcrumbs %}
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
-<a href="{% url 'organizers:dashboard' %}#champ-{{ stage.championship.id }}">{{ stage.championship.title }}</a>
+<a href="{% url 'organizers:championship_detail' stage.championship.id %}">{{ stage.championship.title }}</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 <a href="{% url 'organizers:stage_registrations' stage.id %}">{{ stage.title }}</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>

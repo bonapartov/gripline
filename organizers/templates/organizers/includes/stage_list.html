@@ -1,0 +1,83 @@
+{% load organizer_tags %}
+{% organizer_settings as org_settings %}
+<ol class="org-stage-list">
+    {% for stage in champ_stages %}
+    <li class="org-stage-row{% if stage.is_past %} is-past{% endif %}">
+        <div class="org-stage-date">
+            <span class="day">{{ stage.date_day }}</span>
+            <span class="mon">{{ stage.date_month }}</span>
+        </div>
+        <div class="org-stage-main">
+            <div class="org-stage-title">
+                {{ stage.title }}
+                {% if stage.is_current %}
+                <span class="org-pill org-pill--info"><i class="fas fa-circle" aria-hidden="true"></i>Идёт сейчас</span>
+                {% elif stage.is_past %}
+                <span class="org-pill org-pill--draft">Завершён</span>
+                {% endif %}
+                {% if not stage.is_past %}
+                    {% if stage.registration_open %}
+                    <span class="org-pill org-pill--success"><i class="fas fa-circle" aria-hidden="true"></i>Регистрация открыта</span>
+                    {% else %}
+                    <span class="org-pill org-pill--draft">Регистрация закрыта</span>
+                    {% endif %}
+                {% endif %}
+                <form method="post" action="{% url 'organizers:stage_toggle_publish' stage.id %}" class="org-pill-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="org-pill org-pill--btn org-pill--draft"
+                            title="Нажмите, чтобы {% if stage.is_published %}снять этап с публикации{% else %}опубликовать этап{% endif %}">
+                        <i class="fas {% if stage.is_published %}fa-eye{% else %}fa-eye-slash{% endif %}" aria-hidden="true"></i>
+                        {% if stage.is_published %}Опубликован{% else %}Черновик{% endif %}
+                    </button>
+                </form>
+            </div>
+            <div class="org-stage-meta">
+                <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ stage.track }}</span>
+                <span>{{ stage.entry_fee|floatformat:"0" }} ₽</span>
+                {% if stage.registration_deadline %}<span>до {{ stage.registration_deadline|date:"d.m.Y H:i" }}</span>{% endif %}
+                {% if stage.max_participants %}<span>макс. {{ stage.max_participants }} чел.</span>{% endif %}
+                {% if champ.tyre_mode == 'per_stage' and not stage.stage_tyres %}
+                <span class="org-pill org-pill--danger" style="margin:0;">Шины не указаны</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="org-stage-apps">
+            <span class="org-apps-count"><strong>{{ stage.reg_count }}</strong> заявок</span>
+            {% if stage.reg_pending %}<span class="org-pill org-pill--warning">{{ stage.reg_pending }} новых</span>{% endif %}
+        </div>
+        <div class="org-stage-actions">
+            <a class="org-btn {% if stage.reg_pending %}org-btn--warning{% else %}org-btn--secondary{% endif %} org-btn--sm" href="{% url 'organizers:stage_registrations' stage.id %}">Заявки</a>
+            {% if stage.wagtail_page %}
+            <a class="org-icon-btn" href="{{ stage.wagtail_page.url }}" target="_blank" rel="noopener" aria-label="Открыть этап на сайте" title="Открыть на сайте">
+                <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+            <a class="org-icon-btn" href="{% url 'organizers:stage_edit' stage.id %}" aria-label="Редактировать этап" title="Редактировать">
+                <i class="fas fa-edit" aria-hidden="true"></i>
+            </a>
+            {% if champ.registration_mode != 'all' %}
+            <a class="org-icon-btn" href="{% url 'organizers:stage_settings' stage.id %}" aria-label="Настройки регистрации этапа" title="Настройки регистрации">
+                <i class="fas fa-cog" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+            <a class="org-icon-btn" href="{% url 'organizers:stage_numbers' stage.id %}" aria-label="Стартовые номера" title="Стартовые номера">
+                <i class="fas fa-hashtag" aria-hidden="true"></i>
+            </a>
+            {% if org_settings.payments_enabled %}
+            <a class="org-icon-btn" href="{% url 'organizers:stage_finance' stage.id %}" aria-label="Финансы этапа" title="Финансы этапа">
+                <i class="fas fa-wallet" aria-hidden="true"></i>
+            </a>
+            {% endif %}
+            <form method="post" action="{% url 'organizers:stage_delete' stage.id %}"
+                  onsubmit="return confirm('Удалить этап «{{ stage.title|escapejs }}»? Все данные будут потеряны.');">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit" class="org-icon-btn org-icon-btn--danger" aria-label="Удалить этап" title="Удалить">
+                    <i class="fas fa-trash" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </li>
+    {% endfor %}
+</ol>

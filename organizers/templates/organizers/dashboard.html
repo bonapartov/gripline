@@ -19,406 +19,207 @@
 {% endblock %}
 
 {% block cabinet_content %}
-            <div class="org-hero">
-                <div>
-                    <p class="org-eyebrow">Личный кабинет организатора</p>
-                    <h1 class="org-page-title">Обзор</h1>
-                    <p class="org-page-sub">Этапы, заявки и публикация мероприятий в одном месте. Начните с того, что требует внимания сейчас.</p>
-                </div>
+<div class="org-hero">
+    <div>
+        <p class="org-eyebrow">Личный кабинет организатора</p>
+        <h1 class="org-page-title">Обзор</h1>
+        <p class="org-page-sub">Этапы, заявки и публикация мероприятий в одном месте. Начните с того, что требует внимания сейчас.</p>
+    </div>
+</div>
+
+<!-- ===== KPI ===== -->
+<section class="org-kpi-grid" aria-label="Ключевые показатели">
+    <article class="org-kpi org-kpi--primary">
+        <div class="org-kpi-label">Новые заявки</div>
+        <p class="org-kpi-value">{{ new_applications_total }}</p>
+        <p class="org-kpi-text">
+            {% if new_applications_total %}Ждут рассмотрения организатором{% else %}Новых заявок нет — всё рассмотрено{% endif %}
+        </p>
+        {% if new_applications_total %}
+        <a href="#attention" class="org-btn org-btn--warning">
+            Открыть заявки
+            <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        {% endif %}
+    </article>
+
+    <article class="org-kpi">
+        <div class="org-kpi-label">Ближайший этап</div>
+        {% if nearest_stage %}
+        <h2 class="org-kpi-title">{{ nearest_stage.title }} · {{ nearest_stage.championship_title }}</h2>
+        <p class="org-kpi-meta">
+            <span><i class="fas fa-calendar-alt" aria-hidden="true"></i>{{ nearest_stage.date_range }}</span>
+            <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ nearest_stage.track }}</span>
+        </p>
+        <div class="org-pills" style="margin-top:12px; margin-bottom:0;">
+            {% if nearest_stage.registration_open %}
+            <span class="org-pill org-pill--success"><i class="fas fa-circle" aria-hidden="true"></i>Регистрация открыта</span>
+            {% else %}
+            <span class="org-pill org-pill--draft">Регистрация закрыта</span>
+            {% endif %}
+            {% if nearest_stage.registration_deadline %}
+            <span class="org-pill">до {{ nearest_stage.registration_deadline|date:"d.m.Y H:i" }}</span>
+            {% endif %}
+        </div>
+        {% else %}
+        <h2 class="org-kpi-title">Предстоящих этапов нет</h2>
+        <p class="org-kpi-meta"><span>Добавьте этап в один из чемпионатов</span></p>
+        {% endif %}
+    </article>
+
+    <article class="org-kpi">
+        <div class="org-kpi-label">Мои мероприятия</div>
+        <div class="org-kpi-split">
+            <div>
+                <strong>{{ championships|length }}</strong>
+                <span>чемпионатов</span>
             </div>
-
-            <!-- ===== KPI ===== -->
-            <section class="org-kpi-grid" aria-label="Ключевые показатели">
-                <article class="org-kpi org-kpi--primary">
-                    <div class="org-kpi-label">Новые заявки</div>
-                    <p class="org-kpi-value">{{ new_applications_total }}</p>
-                    <p class="org-kpi-text">
-                        {% if new_applications_total %}Ждут рассмотрения организатором{% else %}Новых заявок нет — всё рассмотрено{% endif %}
-                    </p>
-                    {% if new_applications_total %}
-                    <a href="#attention" class="org-btn org-btn--warning">
-                        Открыть заявки
-                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                    {% endif %}
-                </article>
-
-                <article class="org-kpi">
-                    <div class="org-kpi-label">Ближайший этап</div>
-                    {% if nearest_stage %}
-                    <h2 class="org-kpi-title">{{ nearest_stage.title }} · {{ nearest_stage.championship_title }}</h2>
-                    <p class="org-kpi-meta">
-                        <span><i class="fas fa-calendar-alt" aria-hidden="true"></i>{{ nearest_stage.date_range }}</span>
-                        <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ nearest_stage.track }}</span>
-                    </p>
-                    <div class="org-pills" style="margin-top:12px; margin-bottom:0;">
-                        {% if nearest_stage.registration_open %}
-                        <span class="org-pill org-pill--success"><i class="fas fa-circle" aria-hidden="true"></i>Регистрация открыта</span>
-                        {% else %}
-                        <span class="org-pill org-pill--draft">Регистрация закрыта</span>
-                        {% endif %}
-                        {% if nearest_stage.registration_deadline %}
-                        <span class="org-pill">до {{ nearest_stage.registration_deadline|date:"d.m.Y H:i" }}</span>
-                        {% endif %}
-                    </div>
-                    {% else %}
-                    <h2 class="org-kpi-title">Предстоящих этапов нет</h2>
-                    <p class="org-kpi-meta"><span>Добавьте этап в один из чемпионатов</span></p>
-                    {% endif %}
-                </article>
-
-                <article class="org-kpi">
-                    <div class="org-kpi-label">Мои мероприятия</div>
-                    <div class="org-kpi-split">
-                        <div>
-                            <strong>{{ championships|length }}</strong>
-                            <span>чемпионатов</span>
-                        </div>
-                        <div>
-                            <strong>{{ stages|length }}</strong>
-                            <span>этапов</span>
-                        </div>
-                    </div>
-                    <div class="org-kpi-foot">Опубликовано: {{ published_championships_count }} · Черновиков: {{ draft_championships_count }}</div>
-                </article>
-            </section>
-
-            <!-- ===== Требует внимания ===== -->
-            {% if attention %}
-            <section class="org-section" id="attention" aria-labelledby="attention-title">
-                <div class="org-section-head">
-                    <h2 id="attention-title">Требует внимания</h2>
-                    <span class="org-section-count">{{ attention|length }}</span>
-                </div>
-
-                <div class="org-attention">
-                    {% for item in attention %}
-                    <div class="org-attention-row">
-                        {% if item.kind == 'applications' %}
-                        <span class="org-attention-icon" aria-hidden="true"><i class="fas fa-clipboard-list"></i></span>
-                        <div class="org-attention-body">
-                            <p class="org-attention-title">{{ item.title }}</p>
-                            <p class="org-attention-meta">{{ item.meta }}</p>
-                        </div>
-                        <a href="{% url 'organizers:stage_registrations' item.stage_id %}" class="org-btn org-btn--secondary org-btn--sm">Разобрать</a>
-                        {% else %}
-                        <span class="org-attention-icon org-attention-icon--info" aria-hidden="true"><i class="fas fa-eye-slash"></i></span>
-                        <div class="org-attention-body">
-                            <p class="org-attention-title">{{ item.title }}</p>
-                            <p class="org-attention-meta">{{ item.meta }}</p>
-                        </div>
-                        <a href="{% url 'organizers:championship_edit' item.champ_id %}" class="org-btn org-btn--ghost org-btn--sm">Открыть</a>
-                        {% endif %}
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-            {% endif %}
-
-            <!-- ===== Мои мероприятия ===== -->
-            <section class="org-section" id="events" aria-labelledby="events-title">
-                <div class="org-section-head">
-                    <h2 id="events-title">Мои мероприятия</h2>
-                    <span class="org-section-count">{{ championships|length }}</span>
-                </div>
-
-                {% for champ in championships %}
-                {% with champ_stages=stages_by_champ|dict_get:champ.id %}
-                {% with stats=champ_stats|dict_get:champ.id %}
-                <article class="org-event-card" id="champ-{{ champ.id }}">
-                    <div class="org-event-head">
-                        <div class="org-event-cover" style="--event-color: {{ champ.color|default:'#ffc107' }};" aria-hidden="true">
-                            <i class="fas fa-flag-checkered"></i>
-                        </div>
-                        <div class="org-event-info">
-                            <div class="org-event-title-row">
-                                <h3 class="org-event-title">{{ champ.title }}</h3>
-                                <form method="post" action="{% url 'organizers:championship_toggle_publish' champ.id %}" class="org-pill-form">
-                                    {% csrf_token %}
-                                    <button type="submit" class="org-pill org-pill--btn {% if champ.is_published %}org-pill--success{% else %}org-pill--draft{% endif %}"
-                                            title="Нажмите, чтобы {% if champ.is_published %}снять с публикации{% else %}опубликовать{% endif %}">
-                                        <i class="fas {% if champ.is_published %}fa-circle{% else %}fa-eye-slash{% endif %}" aria-hidden="true"></i>
-                                        {% if champ.is_published %}Опубликован{% else %}Черновик{% endif %}
-                                    </button>
-                                </form>
-                            </div>
-                            <div class="org-pills">
-                                {% for ct in champ.competition_types.all %}
-                                <span class="org-pill">{{ ct.name }}</span>
-                                {% endfor %}
-                                {% if champ.race_classes.all %}
-                                <span class="org-pill" title="{% for rc in champ.race_classes.all %}{{ rc.name }}{% if not forloop.last %}, {% endif %}{% endfor %}">{{ champ.race_classes.all|length }} классов</span>
-                                {% else %}
-                                <span class="org-pill org-pill--danger">Классы не указаны</span>
-                                {% endif %}
-                                {% if champ.tyre_mode == 'per_stage' %}
-                                <span class="org-pill">Шины по этапам</span>
-                                {% elif champ.default_tyres.all %}
-                                <span class="org-pill" title="{% for t in champ.default_tyres.all %}{{ t }}{% if not forloop.last %}, {% endif %}{% endfor %}">Шины: {{ champ.default_tyres.all|length }}</span>
-                                {% else %}
-                                <span class="org-pill org-pill--danger">Шины не указаны</span>
-                                {% endif %}
-                            </div>
-                            <div class="org-event-meta">
-                                <span><i class="fas fa-th-large" aria-hidden="true"></i>{{ stats.stages_count }} этапов</span>
-                                <span><i class="fas fa-users" aria-hidden="true"></i>{{ stats.reg_total }} заявок</span>
-                                {% if stats.reg_pending %}
-                                <span class="is-alert"><i class="fas fa-bell" aria-hidden="true"></i>{{ stats.reg_pending }} новых</span>
-                                {% endif %}
-                            </div>
-                        </div>
-                        <div class="org-event-actions">
-                            {% if champ.wagtail_page %}
-                            <a class="org-btn org-btn--secondary org-btn--sm" href="{{ champ.wagtail_page.url }}" target="_blank" rel="noopener" title="Открыть на сайте">Открыть</a>
-                            {% endif %}
-                            <a class="org-icon-btn" href="{% url 'organizers:championship_edit' champ.id %}" aria-label="Редактировать чемпионат" title="Редактировать">
-                                <i class="fas fa-edit" aria-hidden="true"></i>
-                            </a>
-                            <button type="button" class="org-icon-btn" aria-label="Цвет в календаре" title="Цвет в календаре"
-                                    onclick="openColorPicker({{ champ.id }}, '{{ champ.color|default:'#e63946' }}')">
-                                <span class="org-color-dot" style="background: {{ champ.color|default:'#e63946' }};"></span>
-                            </button>
-                            <div class="dropdown">
-                                <button type="button" class="org-icon-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ещё действия" title="Ещё">
-                                    <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end org-more-menu">
-                                    <li><a class="dropdown-item" href="{% url 'organizers:stage_create' champ.id %}"><i class="fas fa-plus" aria-hidden="true"></i>Добавить этап</a></li>
-                                    {% if champ.registration_mode == 'all' %}
-                                    <li><a class="dropdown-item" href="{% url 'organizers:championship_reg_settings' champ.id %}"><i class="fas fa-cog" aria-hidden="true"></i>Настройки регистрации</a></li>
-                                    {% endif %}
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li><button type="button" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal{{ champ.id }}"><i class="fas fa-trash" aria-hidden="true"></i>Удалить</button></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-
-                    <details class="org-stages" {% if champ.id in open_champ_ids %}open{% endif %}>
-                        <summary>
-                            Этапы
-                            <span class="org-stages-count">{{ champ_stages|length }}</span>
-                            <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                        </summary>
-                        {% if champ_stages %}
-                        <ol class="org-stage-list">
-                            {% for stage in champ_stages %}
-                            <li class="org-stage-row{% if stage.is_past %} is-past{% endif %}">
-                                <div class="org-stage-date">
-                                    <span class="day">{{ stage.date_day }}</span>
-                                    <span class="mon">{{ stage.date_month }}</span>
-                                </div>
-                                <div class="org-stage-main">
-                                    <div class="org-stage-title">
-                                        {{ stage.title }}
-                                        {% if stage.is_current %}
-                                        <span class="org-pill org-pill--info"><i class="fas fa-circle" aria-hidden="true"></i>Идёт сейчас</span>
-                                        {% elif stage.is_past %}
-                                        <span class="org-pill org-pill--draft">Завершён</span>
-                                        {% endif %}
-                                        {% if not stage.is_past %}
-                                            {% if stage.registration_open %}
-                                            <span class="org-pill org-pill--success"><i class="fas fa-circle" aria-hidden="true"></i>Регистрация открыта</span>
-                                            {% else %}
-                                            <span class="org-pill org-pill--draft">Регистрация закрыта</span>
-                                            {% endif %}
-                                        {% endif %}
-                                        <form method="post" action="{% url 'organizers:stage_toggle_publish' stage.id %}" class="org-pill-form">
-                                            {% csrf_token %}
-                                            <button type="submit" class="org-pill org-pill--btn org-pill--draft"
-                                                    title="Нажмите, чтобы {% if stage.is_published %}снять этап с публикации{% else %}опубликовать этап{% endif %}">
-                                                <i class="fas {% if stage.is_published %}fa-eye{% else %}fa-eye-slash{% endif %}" aria-hidden="true"></i>
-                                                {% if stage.is_published %}Опубликован{% else %}Черновик{% endif %}
-                                            </button>
-                                        </form>
-                                    </div>
-                                    <div class="org-stage-meta">
-                                        <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i>{{ stage.track }}</span>
-                                        <span>{{ stage.entry_fee|floatformat:"0" }} ₽</span>
-                                        {% if stage.registration_deadline %}<span>до {{ stage.registration_deadline|date:"d.m.Y H:i" }}</span>{% endif %}
-                                        {% if stage.max_participants %}<span>макс. {{ stage.max_participants }} чел.</span>{% endif %}
-                                        {% if champ.tyre_mode == 'per_stage' and not stage.stage_tyres %}
-                                        <span class="org-pill org-pill--danger" style="margin:0;">Шины не указаны</span>
-                                        {% endif %}
-                                    </div>
-                                </div>
-                                <div class="org-stage-apps">
-                                    <span class="org-apps-count"><strong>{{ stage.reg_count }}</strong> заявок</span>
-                                    {% if stage.reg_pending %}<span class="org-pill org-pill--warning">{{ stage.reg_pending }} новых</span>{% endif %}
-                                </div>
-                                <div class="org-stage-actions">
-                                    <a class="org-btn {% if stage.reg_pending %}org-btn--warning{% else %}org-btn--secondary{% endif %} org-btn--sm" href="{% url 'organizers:stage_registrations' stage.id %}">Заявки</a>
-                                    {% if stage.wagtail_page %}
-                                    <a class="org-icon-btn" href="{{ stage.wagtail_page.url }}" target="_blank" rel="noopener" aria-label="Открыть этап на сайте" title="Открыть на сайте">
-                                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                                    </a>
-                                    {% endif %}
-                                    <a class="org-icon-btn" href="{% url 'organizers:stage_edit' stage.id %}" aria-label="Редактировать этап" title="Редактировать">
-                                        <i class="fas fa-edit" aria-hidden="true"></i>
-                                    </a>
-                                    {% if champ.registration_mode != 'all' %}
-                                    <a class="org-icon-btn" href="{% url 'organizers:stage_settings' stage.id %}" aria-label="Настройки регистрации этапа" title="Настройки регистрации">
-                                        <i class="fas fa-cog" aria-hidden="true"></i>
-                                    </a>
-                                    {% endif %}
-                                    <a class="org-icon-btn" href="{% url 'organizers:stage_numbers' stage.id %}" aria-label="Стартовые номера" title="Стартовые номера">
-                                        <i class="fas fa-hashtag" aria-hidden="true"></i>
-                                    </a>
-                                    {% if payments_enabled %}
-                                    <a class="org-icon-btn" href="{% url 'organizers:stage_finance' stage.id %}" aria-label="Финансы этапа" title="Финансы этапа">
-                                        <i class="fas fa-wallet" aria-hidden="true"></i>
-                                    </a>
-                                    {% endif %}
-                                    <form method="post" action="{% url 'organizers:stage_delete' stage.id %}"
-                                          onsubmit="return confirm('Удалить этап «{{ stage.title|escapejs }}»? Все данные будут потеряны.');">
-                                        {% csrf_token %}
-                                        <button type="submit" class="org-icon-btn org-icon-btn--danger" aria-label="Удалить этап" title="Удалить">
-                                            <i class="fas fa-trash" aria-hidden="true"></i>
-                                        </button>
-                                    </form>
-                                </div>
-                            </li>
-                            {% endfor %}
-                        </ol>
-                        {% else %}
-                        <div class="org-empty">Этапы ещё не добавлены.</div>
-                        {% endif %}
-                    </details>
-                </article>
-
-                <!-- Модальное окно подтверждения удаления -->
-                <div class="modal fade org-modal" id="deleteModal{{ champ.id }}" tabindex="-1" aria-hidden="true">
-                    <div class="modal-dialog">
-                        <div class="modal-content">
-                            <div class="modal-header">
-                                <h5 class="modal-title">Удалить чемпионат?</h5>
-                                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
-                            </div>
-                            <div class="modal-body">
-                                Вы уверены, что хотите удалить «{{ champ.title }}»?
-                                <br><small class="text-muted">Все этапы и регистрации будут удалены.</small>
-                            </div>
-                            <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
-                                <form method="post" action="{% url 'organizers:championship_delete' champ.id %}" class="d-inline">
-                                    {% csrf_token %}
-                                    <button type="submit" class="btn btn-danger">Удалить</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                {% endwith %}
-                {% endwith %}
-                {% empty %}
-                <div class="org-empty org-empty--section">
-                    <p class="mb-3">У вас пока нет мероприятий.</p>
-                    <a href="{% url 'organizers:championship_create' %}" class="org-btn org-btn--warning">
-                        <i class="fas fa-plus" aria-hidden="true"></i>Создать чемпионат
-                    </a>
-                </div>
-                {% endfor %}
-            </section>
-
-            <!-- ===== Условия и поддержка ===== -->
-            {% if payments_enabled or terms_text or support_phone or support_email %}
-            <details class="org-terms" id="terms">
-                <summary>
-                    <i class="fas fa-file-alt" aria-hidden="true"></i>
-                    Условия оплаты и поддержка
-                    <i class="fas fa-chevron-down" aria-hidden="true"></i>
-                </summary>
-                <div class="org-terms-body">
-                    {% if payments_enabled %}
-                    <div class="org-terms-grid">
-                        <div class="org-term-row">
-                            <span class="org-term-label">Комиссия платформы</span>
-                            <span class="org-term-value">
-                                {% if championship_commission %}{{ championship_commission }}% (спецусловие)
-                                {% elif organizer_commission %}{{ organizer_commission }}% (индивидуально)
-                                {% else %}{{ default_commission }}% (стандартная){% endif %}
-                            </span>
-                        </div>
-                        <div class="org-term-row">
-                            <span class="org-term-label">Плательщик комиссии</span>
-                            <span class="org-term-value">
-                                {% if championship_payer %}{% if championship_payer == 'organizer' %}Организатор{% else %}Участник{% endif %} (спецусловие)
-                                {% elif organizer_payer %}{% if organizer_payer == 'organizer' %}Организатор{% else %}Участник{% endif %} (индивидуально)
-                                {% else %}{% if default_payer == 'organizer' %}Организатор{% else %}Участник{% endif %} (стандартная){% endif %}
-                            </span>
-                        </div>
-                    </div>
-                    <p class="org-terms-note">Базовые условия применяются ко всем чемпионатам; индивидуальные условия согласуются с администратором.</p>
-                    {% endif %}
-                    {% if terms_text %}<div>{{ terms_text|linebreaks }}</div>{% endif %}
-                    {% if support_phone or support_email %}
-                    <div class="org-support-list">
-                        {% if support_phone %}<a href="tel:{{ support_phone }}"><i class="fas fa-phone" aria-hidden="true"></i>{{ support_phone }}</a>{% endif %}
-                        {% if support_email %}<a href="mailto:{{ support_email }}"><i class="fas fa-envelope" aria-hidden="true"></i>{{ support_email }}</a>{% endif %}
-                    </div>
-                    {% endif %}
-                </div>
-            </details>
-            {% endif %}
-
-    <!-- Модал выбора цвета чемпионата -->
-    <div class="modal fade org-modal" id="colorPickerModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content">
-                <div class="modal-header py-2">
-                    <h6 class="modal-title mb-0">Цвет в календаре</h6>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="d-flex flex-wrap gap-2 justify-content-center" id="colorSwatches"></div>
-                </div>
-                <div class="modal-footer py-2">
-                    <form method="post" id="colorPickerForm" action="">
-                        {% csrf_token %}
-                        <input type="hidden" name="color" id="colorPickerValue">
-                        <button type="submit" class="btn btn-sm btn-warning">Применить</button>
-                    </form>
-                </div>
+            <div>
+                <strong>{{ stages|length }}</strong>
+                <span>этапов</span>
             </div>
         </div>
+        <div class="org-kpi-foot">Опубликовано: {{ published_championships_count }} · Черновиков: {{ draft_championships_count }}</div>
+    </article>
+</section>
+
+<!-- ===== Требует внимания ===== -->
+{% if attention %}
+<section class="org-section" id="attention" aria-labelledby="attention-title">
+    <div class="org-section-head">
+        <h2 id="attention-title">Требует внимания</h2>
+        <span class="org-section-count">{{ attention|length }}</span>
     </div>
 
+    <div class="org-attention">
+        {% for item in attention %}
+        <div class="org-attention-row">
+            {% if item.kind == 'applications' %}
+            <span class="org-attention-icon" aria-hidden="true"><i class="fas fa-clipboard-list"></i></span>
+            <div class="org-attention-body">
+                <p class="org-attention-title">{{ item.title }}</p>
+                <p class="org-attention-meta">{{ item.meta }}</p>
+            </div>
+            <a href="{% url 'organizers:stage_registrations' item.stage_id %}" class="org-btn org-btn--secondary org-btn--sm">Разобрать</a>
+            {% else %}
+            <span class="org-attention-icon org-attention-icon--info" aria-hidden="true"><i class="fas fa-eye-slash"></i></span>
+            <div class="org-attention-body">
+                <p class="org-attention-title">{{ item.title }}</p>
+                <p class="org-attention-meta">{{ item.meta }}</p>
+            </div>
+            <a href="{% url 'organizers:championship_detail' item.champ_id %}" class="org-btn org-btn--ghost org-btn--sm">Открыть</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ===== Мои мероприятия ===== -->
+<section class="org-section" id="events" aria-labelledby="events-title">
+    <div class="org-section-head">
+        <h2 id="events-title">Мои мероприятия</h2>
+        <span class="org-section-count">{{ championships|length }}</span>
+    </div>
+
+    {% for champ in championships %}
+    {% with stats=champ_stats|dict_get:champ.id %}
+    <article class="org-event-card" id="champ-{{ champ.id }}">
+        <div class="org-event-head">
+            <div class="org-event-cover" style="--event-color: {{ champ.color|default:'#ffc107' }};" aria-hidden="true">
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <div class="org-event-info">
+                <div class="org-event-title-row">
+                    <h3 class="org-event-title"><a href="{% url 'organizers:championship_detail' champ.id %}">{{ champ.title }}</a></h3>
+                    <span class="org-pill {% if champ.is_published %}org-pill--success{% else %}org-pill--draft{% endif %}">
+                        <i class="fas {% if champ.is_published %}fa-circle{% else %}fa-eye-slash{% endif %}" aria-hidden="true"></i>
+                        {% if champ.is_published %}Опубликован{% else %}Черновик{% endif %}
+                    </span>
+                </div>
+                <div class="org-pills">
+                    {% for ct in champ.competition_types.all %}
+                    <span class="org-pill">{{ ct.name }}</span>
+                    {% endfor %}
+                    {% if champ.race_classes.all %}
+                    <span class="org-pill" title="{% for rc in champ.race_classes.all %}{{ rc.name }}{% if not forloop.last %}, {% endif %}{% endfor %}">{{ champ.race_classes.all|length }} классов</span>
+                    {% else %}
+                    <span class="org-pill org-pill--danger">Классы не указаны</span>
+                    {% endif %}
+                    {% if champ.tyre_mode == 'per_stage' %}
+                    <span class="org-pill">Шины по этапам</span>
+                    {% elif champ.default_tyres.all %}
+                    <span class="org-pill" title="{% for t in champ.default_tyres.all %}{{ t }}{% if not forloop.last %}, {% endif %}{% endfor %}">Шины: {{ champ.default_tyres.all|length }}</span>
+                    {% else %}
+                    <span class="org-pill org-pill--danger">Шины не указаны</span>
+                    {% endif %}
+                </div>
+                <div class="org-event-meta">
+                    <span><i class="fas fa-th-large" aria-hidden="true"></i>{{ stats.stages_count }} этапов</span>
+                    <span><i class="fas fa-users" aria-hidden="true"></i>{{ stats.reg_total }} заявок</span>
+                    {% if stats.reg_pending %}
+                    <span class="is-alert"><i class="fas fa-bell" aria-hidden="true"></i>{{ stats.reg_pending }} новых</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="org-event-actions">
+                <a class="org-btn org-btn--secondary org-btn--sm" href="{% url 'organizers:championship_detail' champ.id %}">Открыть</a>
+            </div>
+        </div>
+    </article>
+    {% endwith %}
+    {% empty %}
+    <div class="org-empty org-empty--section">
+        <p class="mb-3">У вас пока нет мероприятий.</p>
+        <a href="{% url 'organizers:championship_create' %}" class="org-btn org-btn--warning">
+            <i class="fas fa-plus" aria-hidden="true"></i>Создать чемпионат
+        </a>
+    </div>
+    {% endfor %}
+</section>
+
+<!-- ===== Условия и поддержка ===== -->
+{% if payments_enabled or terms_text or support_phone or support_email %}
+<details class="org-terms" id="terms">
+    <summary>
+        <i class="fas fa-file-alt" aria-hidden="true"></i>
+        Условия оплаты и поддержка
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+    </summary>
+    <div class="org-terms-body">
+        {% if payments_enabled %}
+        <div class="org-terms-grid">
+            <div class="org-term-row">
+                <span class="org-term-label">Комиссия платформы</span>
+                <span class="org-term-value">
+                    {% if championship_commission %}{{ championship_commission }}% (спецусловие)
+                    {% elif organizer_commission %}{{ organizer_commission }}% (индивидуально)
+                    {% else %}{{ default_commission }}% (стандартная){% endif %}
+                </span>
+            </div>
+            <div class="org-term-row">
+                <span class="org-term-label">Плательщик комиссии</span>
+                <span class="org-term-value">
+                    {% if championship_payer %}{% if championship_payer == 'organizer' %}Организатор{% else %}Участник{% endif %} (спецусловие)
+                    {% elif organizer_payer %}{% if organizer_payer == 'organizer' %}Организатор{% else %}Участник{% endif %} (индивидуально)
+                    {% else %}{% if default_payer == 'organizer' %}Организатор{% else %}Участник{% endif %} (стандартная){% endif %}
+                </span>
+            </div>
+        </div>
+        <p class="org-terms-note">Базовые условия применяются ко всем чемпионатам; индивидуальные условия согласуются с администратором.</p>
+        {% endif %}
+        {% if terms_text %}<div>{{ terms_text|linebreaks }}</div>{% endif %}
+        {% if support_phone or support_email %}
+        <div class="org-support-list">
+            {% if support_phone %}<a href="tel:{{ support_phone }}"><i class="fas fa-phone" aria-hidden="true"></i>{{ support_phone }}</a>{% endif %}
+            {% if support_email %}<a href="mailto:{{ support_email }}"><i class="fas fa-envelope" aria-hidden="true"></i>{{ support_email }}</a>{% endif %}
+        </div>
+        {% endif %}
+    </div>
+</details>
+{% endif %}
+
 <script>
-const PALETTE = [
-    '#e63946', '#ea580c', '#d97706',
-    '#16a34a', '#0891b2', '#2563eb',
-    '#4f46e5', '#7c3aed', '#db2777',
-    '#65a30d', '#0e7490', '#b91c1c',
-];
-
-function openColorPicker(champId, currentColor) {
-    const swatches = document.getElementById('colorSwatches');
-    swatches.innerHTML = PALETTE.map(c => `
-        <div class="org-color-swatch ${c === currentColor ? 'selected' : ''}"
-             style="background:${c};"
-             onclick="selectColor('${c}', this)"
-             title="${c}"
-             role="button"
-             tabindex="0"></div>
-    `).join('');
-    document.getElementById('colorPickerValue').value = currentColor;
-    document.getElementById('colorPickerForm').action = `/organizers/championship/${champId}/set-color/`;
-    new bootstrap.Modal(document.getElementById('colorPickerModal')).show();
-}
-
-function selectColor(color, el) {
-    document.querySelectorAll('.org-color-swatch').forEach(s => s.classList.remove('selected'));
-    el.classList.add('selected');
-    document.getElementById('colorPickerValue').value = color;
-}
-
-document.addEventListener('keydown', function (event) {
-    if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('org-color-swatch')) {
-        event.preventDefault();
-        event.target.click();
-    }
-});
-
 document.querySelectorAll('details.org-terms').forEach(function (details) {
     if (window.location.hash === '#' + details.id) {
         details.open = true;

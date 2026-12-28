@@ -60,7 +60,7 @@
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 {% if form.instance.pk %}
-<a href="{% url 'organizers:dashboard' %}#champ-{{ form.instance.id }}">{{ form.instance.title }}</a>
+<a href="{% url 'organizers:championship_detail' form.instance.id %}">{{ form.instance.title }}</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 <strong>Редактирование</strong>
 {% else %}
@@ -69,7 +69,7 @@
 {% endblock %}
 
 {% block topbar_actions %}
-<a class="org-btn org-btn--ghost org-btn--sm" href="{% url 'organizers:dashboard' %}{% if form.instance.pk %}#champ-{{ form.instance.id }}{% endif %}">
+<a class="org-btn org-btn--ghost org-btn--sm" href="{% if form.instance.pk %}{% url 'organizers:championship_detail' form.instance.id %}{% else %}{% url 'organizers:dashboard' %}{% endif %}">
     <i class="fas fa-arrow-left" aria-hidden="true"></i>
     В кабинет
 </a>
@@ -83,14 +83,19 @@
         <p class="org-page-sub">{% if form.instance.pk %}{{ form.instance.title }}{% else %}Название, классы, шины и режим регистрации{% endif %}</p>
     </div>
 </div>
-{% if form.instance.pk and form.instance.registration_mode == 'all' %}
-<nav class="org-tabs" aria-label="Разделы чемпионата">
+{% if form.instance.pk %}
+<nav class="org-tabs" aria-label="Разделы мероприятия">
+    <a class="org-tab" href="{% url 'organizers:championship_detail' form.instance.id %}">
+        <i class="fas fa-list" aria-hidden="true"></i>Этапы
+    </a>
     <a class="org-tab is-active" href="{% url 'organizers:championship_edit' form.instance.id %}">
         <i class="fas fa-edit" aria-hidden="true"></i>Основное
     </a>
+    {% if form.instance.registration_mode == 'all' %}
     <a class="org-tab" href="{% url 'organizers:championship_reg_settings' form.instance.id %}">
         <i class="fas fa-cog" aria-hidden="true"></i>Настройки регистрации
     </a>
+    {% endif %}
 </nav>
 {% endif %}
 <div class="org-narrow">

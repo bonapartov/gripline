@@ -131,16 +131,10 @@ def _plural_ru(n, one, few, many):
     return many
 
 
-@active_organizer_required
-def dashboard(request):
-    profile = request.user.organizer_profile
-    championships = list(
-        Championship.objects.filter(organizer=profile).order_by('-created_at')
-    )
-    now = timezone.now()
-
-    # Собираем все этапы для чемпионатов организатора
+def _collect_stages(championships, now):
+    """Этапы чемпионатов с рассчитанными статусами, датами и счётчиками заявок."""
     from applications.models import Application
+
     stages = []
     for champ in championships:
         for stage in champ.stages.all().order_by('start_date'):
@@ -173,9 +167,20 @@ def dashboard(request):
                 'is_past': bool(end_local and end_local < now),
                 'is_current': bool(start_local and end_local and start_local <= now <= end_local),
             })
-
-    # Сортируем этапы по дате начала
     stages.sort(key=lambda x: x['start_date'] or datetime.min)
+    return stages
+
+
+@active_organizer_required
+def dashboard(request):
+    profile = request.user.organizer_profile
+    championships = list(
+        Championship.objects.filter(organizer=profile).order_by('-created_at')
+    )
+    now = timezone.now()
+
+    # Собираем все этапы для чемпионатов организатора
+    stages = _collect_stages(championships, now)
 
     # Группируем этапы по чемпионату для шаблона
     stages_by_champ = {}
@@ -281,6 +286,25 @@ def dashboard(request):
     })
 
 @active_organizer_required
+def championship_detail(request, pk):
+    """Страница мероприятия: этапы, быстрые действия и настройки."""
+    championship = get_object_or_404(Championship, pk=pk, organizer__user=request.user)
+    now = timezone.now()
+    stages = _collect_stages([championship], now)
+    stats = {
+        'stages_count': len(stages),
+        'reg_total': sum(s['reg_count'] for s in stages),
+        'reg_pending': sum(s['reg_pending'] for s in stages),
+        'published_count': sum(1 for s in stages if s['is_published']),
+    }
+    return render(request, 'organizers/championship_detail.html', {
+        'championship': championship,
+        'stages': stages,
+        'stats': stats,
+    })
+
+
+@active_organizer_required
 def championship_create(request):
     profile = request.user.organizer_profile
 
@@ -381,7 +405,7 @@ def stage_create(request, championship_id):
             stage.stage_tyres.set(form.cleaned_data.get('stage_tyres') or [])
 
             messages.success(request, f'Этап "{stage.title}" создан!')
-            return redirect('organizers:dashboard')
+            return redirect('organizers:championship_detail', pk=championship.pk)
         else:
             for field, errors in form.errors.items():
                 for error in errors:
@@ -823,6 +847,9 @@ def stage_delete(request, pk):
     title = stage.title
     stage.delete()
     messages.success(request, f'Этап "{title}" удалён!')
+    next_url = request.POST.get('next', '')
+    if next_url.startswith('/organizers/'):
+        return redirect(next_url)
     return redirect('organizers:dashboard')
 
 
@@ -1135,6 +1162,9 @@ def championship_toggle_publish(request, pk):
     championship = get_object_or_404(Championship, pk=pk, organizer__user=request.user)
     championship.is_published = not championship.is_published
     championship.save()
+    next_url = request.POST.get('next', '')
+    if next_url.startswith('/organizers/'):
+        return redirect(next_url)
     return redirect('organizers:dashboard')
 
 
@@ -1164,16 +1194,19 @@ def stage_toggle_publish(request, pk):
         championship.is_published = True
         championship.save()
 
+    next_url = request.POST.get('next', '')
+    if next_url.startswith('/organizers/'):
+        return redirect(next_url)
     return redirect('organizers:dashboard')
 
 
 @active_organizer_required
 def championship_set_color(request, pk):
+    import re
+    championship = get_object_or_404(Championship, pk=pk, organizer__user=request.user)
     if request.method == 'POST':
-        import re
-        championship = get_object_or_404(Championship, pk=pk, organizer__user=request.user)
         color = request.POST.get('color', '#ffc107')
         if re.match(r'^#[0-9a-fA-F]{6}$', color):
             championship.color = color
             championship.save()
-    return redirect('organizers:dashboard')
+    return redirect('organizers:championship_detail', pk=championship.pk)

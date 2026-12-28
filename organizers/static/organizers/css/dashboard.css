@@ -1031,6 +1031,42 @@
   line-height: 1.15;
 }
 
+.org-page-head-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.org-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px 24px;
+  padding: 16px 18px;
+  background: var(--gl-surface-card);
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-xl);
+}
+
+.org-info-label {
+  color: var(--gl-brand-cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.org-info-value {
+  margin-top: 4px;
+  color: var(--gl-fg-2);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.org-stage-list-wrap { padding: 0 18px; }
+.org-stage-list-wrap .org-stage-list { padding: 0; }
+.org-stage-list-wrap .org-stage-row:first-child { border-top: 0; }
+
 .org-tabs {
   display: flex;
   flex-wrap: wrap;

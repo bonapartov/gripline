@@ -43,7 +43,7 @@
 {% block breadcrumbs %}
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
-<a href="{% url 'organizers:dashboard' %}#champ-{{ championship.id }}">{{ championship.title }}</a>
+<a href="{% url 'organizers:championship_detail' championship.id %}">{{ championship.title }}</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
 {% if stage %}
 <a href="{% url 'organizers:stage_registrations' stage.id %}">{{ stage.title }}</a>
@@ -55,7 +55,7 @@
 {% endblock %}
 
 {% block topbar_actions %}
-<a class="org-btn org-btn--ghost org-btn--sm" href="{% url 'organizers:dashboard' %}#champ-{{ championship.id }}">
+<a class="org-btn org-btn--ghost org-btn--sm" href="{% url 'organizers:championship_detail' championship.id %}">
     <i class="fas fa-arrow-left" aria-hidden="true"></i>
     К мероприятию
 </a>

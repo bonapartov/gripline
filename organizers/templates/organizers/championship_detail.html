@@ -1,0 +1,225 @@
+{% extends "organizers/cabinet_base.html" %}
+
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>{{ championship.title }}</strong>
+{% endblock %}
+
+{% block topbar_actions %}
+{% if championship.wagtail_page %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{{ championship.wagtail_page.url }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    На сайте
+</a>
+{% endif %}
+<a class="org-btn org-btn--warning org-btn--sm" href="{% url 'organizers:stage_create' championship.id %}">
+    <i class="fas fa-plus" aria-hidden="true"></i>
+    Добавить этап
+</a>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="org-page-head">
+    <div class="org-page-head-main">
+        <div class="org-event-cover" style="--event-color: {{ championship.color|default:'#ffc107' }};" aria-hidden="true">
+            <i class="fas fa-flag-checkered"></i>
+        </div>
+        <div>
+            <p class="org-eyebrow">Мероприятие</p>
+            <div class="org-event-title-row">
+                <h1 class="org-page-title org-page-title--sm">{{ championship.title }}</h1>
+                <form method="post" action="{% url 'organizers:championship_toggle_publish' championship.id %}" class="org-pill-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button type="submit" class="org-pill org-pill--btn {% if championship.is_published %}org-pill--success{% else %}org-pill--draft{% endif %}"
+                            title="Нажмите, чтобы {% if championship.is_published %}снять с публикации{% else %}опубликовать{% endif %}">
+                        <i class="fas {% if championship.is_published %}fa-circle{% else %}fa-eye-slash{% endif %}" aria-hidden="true"></i>
+                        {% if championship.is_published %}Опубликован{% else %}Черновик{% endif %}
+                    </button>
+                </form>
+            </div>
+            <p class="org-page-sub">
+                {{ stats.stages_count }} этапов · {{ stats.reg_total }} заявок{% if stats.reg_pending %} · <span class="text-warning">{{ stats.reg_pending }} новых</span>{% endif %}
+            </p>
+        </div>
+    </div>
+    <div class="org-event-actions">
+        <a class="org-btn org-btn--secondary org-btn--sm" href="{% url 'organizers:championship_edit' championship.id %}">
+            <i class="fas fa-edit" aria-hidden="true"></i>
+            Редактировать
+        </a>
+        <button type="button" class="org-icon-btn" aria-label="Цвет в календаре" title="Цвет в календаре"
+                onclick="openColorPicker({{ championship.id }}, '{{ championship.color|default:'#e63946' }}')">
+            <span class="org-color-dot" style="background: {{ championship.color|default:'#e63946' }};"></span>
+        </button>
+        <button type="button" class="org-icon-btn org-icon-btn--danger" aria-label="Удалить чемпионат" title="Удалить чемпионат"
+                data-bs-toggle="modal" data-bs-target="#deleteModal{{ championship.id }}">
+            <i class="fas fa-trash" aria-hidden="true"></i>
+        </button>
+    </div>
+</div>
+
+<nav class="org-tabs" aria-label="Разделы мероприятия">
+    <a class="org-tab is-active" href="{% url 'organizers:championship_detail' championship.id %}">
+        <i class="fas fa-list" aria-hidden="true"></i>Этапы
+    </a>
+    <a class="org-tab" href="{% url 'organizers:championship_edit' championship.id %}">
+        <i class="fas fa-edit" aria-hidden="true"></i>Основное
+    </a>
+    {% if championship.registration_mode == 'all' %}
+    <a class="org-tab" href="{% url 'organizers:championship_reg_settings' championship.id %}">
+        <i class="fas fa-cog" aria-hidden="true"></i>Настройки регистрации
+    </a>
+    {% endif %}
+</nav>
+
+<section class="org-section" aria-labelledby="settings-title">
+    <div class="org-section-head">
+        <h2 id="settings-title">Настройки мероприятия</h2>
+        <a class="org-section-link" href="{% url 'organizers:championship_edit' championship.id %}">Изменить →</a>
+    </div>
+    <div class="org-info-grid">
+        <div class="org-info-item">
+            <div class="org-info-label">Типы соревнований</div>
+            <div class="org-info-value">
+                {% for ct in championship.competition_types.all %}{{ ct.name }}{% if not forloop.last %}, {% endif %}{% empty %}Не указаны{% endfor %}
+            </div>
+        </div>
+        <div class="org-info-item">
+            <div class="org-info-label">Классы</div>
+            <div class="org-info-value">
+                {% if championship.race_classes.all %}
+                    {{ championship.race_classes.all|length }}: {% for rc in championship.race_classes.all %}{{ rc.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                {% else %}
+                    <span class="text-danger">Не указаны</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="org-info-item">
+            <div class="org-info-label">Шины</div>
+            <div class="org-info-value">
+                {% if championship.tyre_mode == 'per_stage' %}
+                    На каждый этап отдельно
+                {% elif championship.default_tyres.all %}
+                    {% for t in championship.default_tyres.all %}{{ t }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                {% else %}
+                    <span class="text-danger">Не указаны</span>
+                {% endif %}
+            </div>
+        </div>
+        <div class="org-info-item">
+            <div class="org-info-label">Регистрация</div>
+            <div class="org-info-value">
+                {% if championship.registration_mode == 'all' %}Общие настройки для всех этапов{% else %}Настройки для каждого этапа отдельно{% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="org-section" aria-labelledby="stages-title">
+    <div class="org-section-head">
+        <h2 id="stages-title">Этапы</h2>
+        <span class="org-section-count">{{ stats.stages_count }}</span>
+        <a class="org-section-link" href="{% url 'organizers:stage_create' championship.id %}">+ Добавить этап</a>
+    </div>
+
+    {% if stages %}
+    <div class="org-event-card">
+        <div class="org-stage-list-wrap">
+            {% include "organizers/includes/stage_list.html" with champ=championship champ_stages=stages %}
+        </div>
+    </div>
+    {% else %}
+    <div class="org-empty org-empty--section">
+        <p class="mb-3">У этого мероприятия ещё нет этапов.</p>
+        <a href="{% url 'organizers:stage_create' championship.id %}" class="org-btn org-btn--warning">
+            <i class="fas fa-plus" aria-hidden="true"></i>
+            Добавить этап
+        </a>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Модальное окно подтверждения удаления -->
+<div class="modal fade org-modal" id="deleteModal{{ championship.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Удалить чемпионат?</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                Вы уверены, что хотите удалить «{{ championship.title }}»?
+                <br><small class="text-muted">Все этапы и регистрации будут удалены.</small>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <form method="post" action="{% url 'organizers:championship_delete' championship.id %}" class="d-inline">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модал выбора цвета чемпионата -->
+<div class="modal fade org-modal" id="colorPickerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h6 class="modal-title mb-0">Цвет в календаре</h6>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <div class="d-flex flex-wrap gap-2 justify-content-center" id="colorSwatches"></div>
+            </div>
+            <div class="modal-footer py-2">
+                <form method="post" id="colorPickerForm" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="color" id="colorPickerValue">
+                    <button type="submit" class="btn btn-sm btn-warning">Применить</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const PALETTE = [
+    '#e63946', '#ea580c', '#d97706',
+    '#16a34a', '#0891b2', '#2563eb',
+    '#4f46e5', '#7c3aed', '#db2777',
+    '#65a30d', '#0e7490', '#b91c1c',
+];
+
+function openColorPicker(champId, currentColor) {
+    const swatches = document.getElementById('colorSwatches');
+    swatches.innerHTML = PALETTE.map(c => `
+        <div class="org-color-swatch ${c === currentColor ? 'selected' : ''}"
+             style="background:${c};"
+             onclick="selectColor('${c}', this)"
+             title="${c}"
+             role="button"
+             tabindex="0"></div>
+    `).join('');
+    document.getElementById('colorPickerValue').value = currentColor;
+    document.getElementById('colorPickerForm').action = `/organizers/championship/${champId}/set-color/`;
+    new bootstrap.Modal(document.getElementById('colorPickerModal')).show();
+}
+
+function selectColor(color, el) {
+    document.querySelectorAll('.org-color-swatch').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+    document.getElementById('colorPickerValue').value = color;
+}
+
+document.addEventListener('keydown', function (event) {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.classList.contains('org-color-swatch')) {
+        event.preventDefault();
+        event.target.click();
+    }
+});
+</script>
+{% endblock %}
