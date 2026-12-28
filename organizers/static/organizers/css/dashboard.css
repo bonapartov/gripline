@@ -50,30 +50,10 @@
   overflow-y: auto;
 }
 
-.org-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 8px 22px;
-  border-bottom: 1px solid var(--gl-border-card);
-  margin-bottom: 18px;
-}
-
-.org-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 20px;
-  font-weight: 900;
-  letter-spacing: 1.2px;
-  color: var(--gl-fg-1);
-}
-
-.org-logo i { color: var(--gl-brand-yellow); font-size: 19px; }
-.org-logo span { color: var(--gl-brand-yellow); }
-
 .org-role {
-  padding: 0 8px 14px;
+  padding: 2px 8px 16px;
+  border-bottom: 1px solid var(--gl-border-card);
+  margin-bottom: 16px;
   color: var(--gl-brand-cyan);
   font-size: 10px;
   font-weight: 700;
@@ -1053,7 +1033,6 @@
     border-bottom: 1px solid var(--gl-border-card);
     overflow: visible;
   }
-  .org-brand { padding: 0 0 12px; margin-bottom: 12px; }
   .org-role { display: none; }
   .org-nav { flex-direction: row; flex-wrap: wrap; overflow: visible; padding-bottom: 3px; gap: 4px; }
   .org-nav-item { flex: 0 0 auto; min-height: 38px; padding: 6px 9px; font-size: 13px; }
