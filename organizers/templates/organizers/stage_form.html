@@ -1,6 +1,6 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "organizers/cabinet_base.html" %}
 
-{% block content %}
+{% block cabinet_extra_head %}
 <style>
     .form-control-dark {
         background-color: #15151c !important;
@@ -38,12 +38,42 @@
         border-bottom: 1px solid #2a2a35;
     }
 </style>
+{% endblock %}
 
-<div class="container pt-5 pb-5">
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:dashboard' %}#champ-{{ championship.id }}">{{ championship.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+{% if stage %}
+<a href="{% url 'organizers:stage_registrations' stage.id %}">{{ stage.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Редактирование</strong>
+{% else %}
+<strong>Новый этап</strong>
+{% endif %}
+{% endblock %}
+
+{% block topbar_actions %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{% url 'organizers:dashboard' %}#champ-{{ championship.id }}">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    К мероприятию
+</a>
+{% endblock %}
+
+{% block cabinet_content %}
+{% if stage %}
+{% include "organizers/includes/stage_header.html" with active_tab="edit" %}
+{% else %}
+<div class="org-page-head">
+    <div>
+        <p class="org-eyebrow">{{ championship.title }}</p>
+        <h1 class="org-page-title org-page-title--sm">Новый этап</h1>
+    </div>
+</div>
+{% endif %}
+<div class="org-narrow">
     <div class="card">
-        <div class="card-header">
-            <h1 class="text-warning mb-0">{% if stage %}Редактирование этапа{% else %}Создание этапа{% endif %} для "{{ championship.title }}"</h1>
-        </div>
         <div class="card-body">
             {% if stage_started %}
             <div class="alert alert-warning mb-4">

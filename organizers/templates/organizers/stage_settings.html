@@ -1,30 +1,38 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "organizers/cabinet_base.html" %}
 
-{% block content %}
+{% block cabinet_extra_head %}
 <style>
-    .ss-wrap { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    .ss-card { background:#1a1a25; border:1px solid #2a2a35; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
+    .ss-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
     .ss-title { color:#0dcaf0; text-transform:uppercase; font-weight:bold; font-size:0.9rem; margin-bottom:1rem; }
     .form-control, .form-select { background:#15151c !important; border:1px solid #2a2a35 !important; color:#fff !important; }
     .item-row { display:flex; align-items:center; justify-content:space-between; padding:0.6rem 0; border-bottom:1px solid #2a2a35; }
     .item-row:last-child { border-bottom:none; }
     .chk-label { color:#adb5bd; font-size:0.85rem; }
 </style>
+{% endblock %}
 
-<div class="ss-wrap text-white">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h1 class="text-warning mb-1">Настройки регистрации</h1>
-            <p class="text-muted mb-0">{{ stage.championship.title }} · {{ stage.title }}</p>
-        </div>
-        <a href="{% url 'organizers:dashboard' %}" class="btn btn-outline-secondary btn-sm">← Кабинет</a>
-    </div>
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:dashboard' %}#champ-{{ stage.championship.id }}">{{ stage.championship.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:stage_registrations' stage.id %}">{{ stage.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Настройки регистрации</strong>
+{% endblock %}
 
-    {% if messages %}
-        {% for message in messages %}
-        <div class="alert {% if 'error' in message.tags %}alert-danger{% else %}alert-success{% endif %}">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
+{% block topbar_actions %}
+{% if stage.wagtail_page %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{{ stage.wagtail_page.url }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    На сайте
+</a>
+{% endif %}
+{% endblock %}
+
+{% block cabinet_content %}
+{% include "organizers/includes/stage_header.html" with active_tab="settings" %}
+<div class="org-narrow">
 
     <!-- Зарезервированные номера -->
     <div class="ss-card">

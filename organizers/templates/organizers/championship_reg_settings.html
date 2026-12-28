@@ -1,30 +1,50 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "organizers/cabinet_base.html" %}
 
-{% block content %}
+{% block cabinet_extra_head %}
 <style>
-    .ss-wrap { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
-    .ss-card { background:#1a1a25; border:1px solid #2a2a35; border-radius:8px; padding:1.5rem; margin-bottom:1.5rem; }
+    .ss-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); padding: 1.5rem; margin-bottom: 1.5rem; }
     .ss-title { color:#0dcaf0; text-transform:uppercase; font-weight:bold; font-size:0.9rem; margin-bottom:1rem; }
     .form-control, .form-select { background:#15151c !important; border:1px solid #2a2a35 !important; color:#fff !important; }
     .item-row { display:flex; align-items:center; justify-content:space-between; padding:0.6rem 0; border-bottom:1px solid #2a2a35; }
     .item-row:last-child { border-bottom:none; }
 </style>
+{% endblock %}
 
-<div class="ss-wrap text-white">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-            <h1 class="text-warning mb-1">Настройки регистрации</h1>
-            <p class="text-muted mb-0">{{ championship.title }} · применяется ко всем этапам</p>
-        </div>
-        <a href="{% url 'organizers:dashboard' %}" class="btn btn-outline-secondary btn-sm">← Кабинет</a>
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:dashboard' %}#champ-{{ championship.id }}">{{ championship.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Настройки регистрации</strong>
+{% endblock %}
+
+{% block topbar_actions %}
+{% if championship.wagtail_page %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{{ championship.wagtail_page.url }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    На сайте
+</a>
+{% endif %}
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="org-page-head">
+    <div>
+        <p class="org-eyebrow">{{ championship.title }}</p>
+        <h1 class="org-page-title org-page-title--sm">Настройки регистрации</h1>
+        <p class="org-page-sub">{{ championship.title }} · применяется ко всем этапам</p>
     </div>
+</div>
+<nav class="org-tabs" aria-label="Разделы чемпионата">
+    <a class="org-tab" href="{% url 'organizers:championship_edit' championship.id %}">
+        <i class="fas fa-edit" aria-hidden="true"></i>Основное
+    </a>
+    <a class="org-tab is-active" href="{% url 'organizers:championship_reg_settings' championship.id %}">
+        <i class="fas fa-cog" aria-hidden="true"></i>Настройки регистрации
+    </a>
+</nav>
 
-    {% if messages %}
-        {% for message in messages %}
-        <div class="alert {% if 'error' in message.tags %}alert-danger{% else %}alert-success{% endif %}">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
-
+<div class="org-narrow">
     <div class="alert alert-info small">
         <i class="fas fa-info-circle me-1"></i>
         Документы и опции отсюда автоматически копируются во все <strong>будущие</strong> этапы чемпионата.

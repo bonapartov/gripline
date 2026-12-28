@@ -1,96 +1,24 @@
-{% extends "coderedcms/pages/web_page.html" %}
-{% load static organizer_tags %}
+{% extends "organizers/cabinet_base.html" %}
+{% load organizer_tags %}
 
-{% block extra_head %}
-<link rel="stylesheet" href="{% static 'organizers/css/dashboard.css' %}">
+{% block breadcrumbs %}
+<span>Кабинет организатора</span>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Обзор</strong>
 {% endblock %}
 
-{% block content %}
-<div class="org-shell">
+{% block topbar_actions %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="/">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    На сайт
+</a>
+<a class="org-btn org-btn--warning org-btn--sm" href="{% url 'organizers:championship_create' %}">
+    <i class="fas fa-plus" aria-hidden="true"></i>
+    Создать чемпионат
+</a>
+{% endblock %}
 
-    <!-- ===== Боковая навигация ===== -->
-    <aside class="org-sidebar">
-        <div class="org-role">Кабинет организатора</div>
-
-        <nav class="org-nav" aria-label="Разделы кабинета">
-            <a class="org-nav-item is-active" href="{% url 'organizers:dashboard' %}" aria-current="page">
-                <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
-                <span>Обзор</span>
-            </a>
-            <a class="org-nav-item" href="#events">
-                <i class="fas fa-trophy" aria-hidden="true"></i>
-                <span>Мероприятия</span>
-                <span class="org-nav-count">{{ championships|length }}</span>
-            </a>
-            <a class="org-nav-item" href="#attention">
-                <i class="fas fa-clipboard-list" aria-hidden="true"></i>
-                <span>Заявки</span>
-                {% if new_applications_total %}
-                <span class="org-nav-count org-nav-count--alert">{{ new_applications_total }}</span>
-                {% endif %}
-            </a>
-        </nav>
-
-        {% if support_phone or support_email or payments_enabled %}
-        <div class="org-nav-label">Помощь</div>
-        <nav class="org-nav org-nav--help" id="nav-help" aria-label="Помощь">
-            {% if payments_enabled %}
-            <a class="org-nav-item" href="#terms">
-                <i class="fas fa-file-alt" aria-hidden="true"></i>
-                <span>Условия и оплата</span>
-            </a>
-            {% endif %}
-            {% if support_email %}
-            <a class="org-nav-item" href="mailto:{{ support_email }}" title="{{ support_email }}">
-                <i class="fas fa-headset" aria-hidden="true"></i>
-                <span>Поддержка</span>
-            </a>
-            {% elif support_phone %}
-            <a class="org-nav-item" href="tel:{{ support_phone }}" title="{{ support_phone }}">
-                <i class="fas fa-headset" aria-hidden="true"></i>
-                <span>Поддержка</span>
-            </a>
-            {% endif %}
-        </nav>
-        {% endif %}
-
-        <div class="org-sidebar-foot">
-            <div class="org-user">
-                <span class="org-avatar" aria-hidden="true">{% if request.user.first_name or request.user.last_name %}{{ request.user.first_name|slice:":1" }}{{ request.user.last_name|slice:":1" }}{% else %}{{ request.user.email|slice:":2"|upper }}{% endif %}</span>
-                <div style="min-width:0;">
-                    <div class="org-user-name">{{ request.user.get_full_name|default:request.user.email }}</div>
-                    <div class="org-user-mail">{{ request.user.email }}</div>
-                </div>
-            </div>
-            <a class="org-logout" href="{% url 'accounts:logout' %}" aria-label="Выйти из кабинета" title="Выйти">
-                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
-            </a>
-        </div>
-    </aside>
-
-    <!-- ===== Основная область ===== -->
-    <main class="org-main">
-
-        <header class="org-topbar">
-            <div class="org-breadcrumb" aria-label="Навигация">
-                <span>Кабинет организатора</span>
-                <i class="fas fa-chevron-right" aria-hidden="true"></i>
-                <strong>Обзор</strong>
-            </div>
-            <div class="org-topbar-actions">
-                <a class="org-btn org-btn--ghost org-btn--sm" href="/">
-                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
-                    На сайт
-                </a>
-                <a class="org-btn org-btn--warning org-btn--sm" href="{% url 'organizers:championship_create' %}">
-                    <i class="fas fa-plus" aria-hidden="true"></i>
-                    Создать чемпионат
-                </a>
-            </div>
-        </header>
-
-        <div class="org-content">
-
+{% block cabinet_content %}
             <div class="org-hero">
                 <div>
                     <p class="org-eyebrow">Личный кабинет организатора</p>
@@ -197,7 +125,7 @@
                 {% for champ in championships %}
                 {% with champ_stages=stages_by_champ|dict_get:champ.id %}
                 {% with stats=champ_stats|dict_get:champ.id %}
-                <article class="org-event-card">
+                <article class="org-event-card" id="champ-{{ champ.id }}">
                     <div class="org-event-head">
                         <div class="org-event-cover" style="--event-color: {{ champ.color|default:'#ffc107' }};" aria-hidden="true">
                             <i class="fas fa-flag-checkered"></i>
@@ -432,8 +360,6 @@
                 </div>
             </details>
             {% endif %}
-        </div>
-    </main>
 
     <!-- Модал выбора цвета чемпионата -->
     <div class="modal fade org-modal" id="colorPickerModal" tabindex="-1" aria-hidden="true">
@@ -456,8 +382,6 @@
             </div>
         </div>
     </div>
-
-</div>
 
 <script>
 const PALETTE = [

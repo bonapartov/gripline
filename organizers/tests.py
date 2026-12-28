@@ -436,3 +436,51 @@ class DashboardTests(OrganizerFixture):
         self.assertIn('Ближайший этап', html)
         self.assertIn('Черновик — «Кубок»', html)
         self.assertEqual(resp.context['draft_championships_count'], 1)
+
+
+class CabinetNavigationTests(OrganizerFixture):
+    def test_stage_pages_share_sidebar_breadcrumbs_and_tabs(self):
+        self.championship.registration_mode = Championship.REG_MODE_PER_STAGE
+        self.championship.save(update_fields=['registration_mode'])
+        self.client.force_login(self.org_user)
+        pages = [
+            (f'/organizers/stage/{self.stage.id}/registrations/', 'Заявки'),
+            (f'/organizers/stage/{self.stage.id}/numbers/', 'Номера'),
+            (f'/organizers/stage/settings/{self.stage.id}/', 'Настройки'),
+            (f'/organizers/stage/edit/{self.stage.id}/', 'Редактировать'),
+        ]
+        for url, marker in pages:
+            resp = self.client.get(url)
+            self.assertEqual(resp.status_code, 200, url)
+            html = resp.content.decode()
+            self.assertIn('org-sidebar', html, url)
+            self.assertIn('org-tabs', html, url)
+            self.assertIn('aria-label="Разделы этапа"', html, url)
+            self.assertIn(marker, html, url)
+            self.assertIn(f'#champ-{self.championship.id}', html, url)
+
+    def test_championship_pages_have_breadcrumbs_and_shell(self):
+        self.client.force_login(self.org_user)
+        pages = [
+            (f'/organizers/championship/edit/{self.championship.id}/', 'Редактирование'),
+            ('/organizers/championship/create/', 'Новый чемпионат'),
+            (f'/organizers/championship/{self.championship.id}/reg-settings/', 'Настройки регистрации'),
+        ]
+        for url, marker in pages:
+            resp = self.client.get(url)
+            self.assertEqual(resp.status_code, 200, url)
+            html = resp.content.decode()
+            self.assertIn('org-sidebar', html, url)
+            self.assertIn('org-breadcrumb', html, url)
+            self.assertIn(marker, html, url)
+
+    def test_finance_tab_and_page_available_when_payments_enabled(self):
+        from organizers.models import OrganizerSettings
+        OrganizerSettings.objects.create(payments_enabled=True)
+        self.client.force_login(self.org_user)
+        resp = self.client.get(f'/organizers/stage/{self.stage.id}/finance/')
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('aria-label="Разделы этапа"', html)
+        self.assertIn('Финансы', html)
+        self.assertIn(f'/organizers/stage/{self.stage.id}/finance/', html)

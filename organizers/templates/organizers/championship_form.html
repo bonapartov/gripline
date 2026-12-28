@@ -1,6 +1,6 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "organizers/cabinet_base.html" %}
 
-{% block content %}
+{% block cabinet_extra_head %}
 <style>
     .form-control-dark {
         background-color: #15151c !important;
@@ -54,12 +54,47 @@
         border-radius: 4px;
     }
 </style>
+{% endblock %}
 
-<div class="container pt-5 pb-5">
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+{% if form.instance.pk %}
+<a href="{% url 'organizers:dashboard' %}#champ-{{ form.instance.id }}">{{ form.instance.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Редактирование</strong>
+{% else %}
+<strong>Новый чемпионат</strong>
+{% endif %}
+{% endblock %}
+
+{% block topbar_actions %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{% url 'organizers:dashboard' %}{% if form.instance.pk %}#champ-{{ form.instance.id }}{% endif %}">
+    <i class="fas fa-arrow-left" aria-hidden="true"></i>
+    В кабинет
+</a>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="org-page-head">
+    <div>
+        <p class="org-eyebrow">{% if form.instance.pk %}Чемпионат{% else %}Личный кабинет организатора{% endif %}</p>
+        <h1 class="org-page-title org-page-title--sm">{% if form.instance.pk %}Редактирование чемпионата{% else %}Новый чемпионат{% endif %}</h1>
+        <p class="org-page-sub">{% if form.instance.pk %}{{ form.instance.title }}{% else %}Название, классы, шины и режим регистрации{% endif %}</p>
+    </div>
+</div>
+{% if form.instance.pk and form.instance.registration_mode == 'all' %}
+<nav class="org-tabs" aria-label="Разделы чемпионата">
+    <a class="org-tab is-active" href="{% url 'organizers:championship_edit' form.instance.id %}">
+        <i class="fas fa-edit" aria-hidden="true"></i>Основное
+    </a>
+    <a class="org-tab" href="{% url 'organizers:championship_reg_settings' form.instance.id %}">
+        <i class="fas fa-cog" aria-hidden="true"></i>Настройки регистрации
+    </a>
+</nav>
+{% endif %}
+<div class="org-narrow">
     <div class="card bg-dark border-secondary">
-        <div class="card-header bg-dark border-secondary">
-            <h1 class="text-warning mb-0">{% if is_edit %}Редактирование чемпионата{% else %}Создание чемпионата{% endif %}</h1>
-        </div>
         <div class="card-body">
             <form method="post" enctype="multipart/form-data" data-validate novalidate>
                 {% csrf_token %}

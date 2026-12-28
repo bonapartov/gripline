@@ -1,8 +1,7 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "organizers/cabinet_base.html" %}
 
-{% block content %}
+{% block cabinet_extra_head %}
 <style>
-.force-width-1500 { max-width:1500px !important; margin:0 auto; padding:0 1rem; }
 .num-cell {
     display: flex; align-items: center; justify-content: center;
     height: 28px; border-radius: 4px; font-weight: bold;
@@ -23,17 +22,29 @@
 }
 .legend-box { width:20px; height:20px; border-radius:4px; display:inline-block; vertical-align:middle; }
 </style>
+{% endblock %}
 
-<div class="force-width-1500 my-4">
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:dashboard' %}#champ-{{ stage.championship.id }}">{{ stage.championship.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:stage_registrations' stage.id %}">{{ stage.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Номера</strong>
+{% endblock %}
 
-    <!-- Навигация -->
-    <div class="d-flex flex-wrap gap-2 mb-3">
-        <a href="{% url 'organizers:stage_registrations' stage.id %}" class="btn btn-outline-secondary btn-sm">← Список заявок</a>
-        <a href="{% url 'organizers:dashboard' %}" class="btn btn-outline-secondary btn-sm">Дашборд</a>
-    </div>
+{% block topbar_actions %}
+{% if stage.wagtail_page %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{{ stage.wagtail_page.url }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    На сайте
+</a>
+{% endif %}
+{% endblock %}
 
-    <h3 class="text-warning mb-1">🔢 Сетка стартовых номеров</h3>
-    <p class="text-muted mb-3">{{ stage.title }}</p>
+{% block cabinet_content %}
+{% include "organizers/includes/stage_header.html" with active_tab="numbers" %}
 
     <!-- Статистика -->
     <div class="d-flex flex-wrap gap-3 mb-3">
@@ -82,7 +93,6 @@
         {% endfor %}
     </div>
     {% endfor %}
-</div>
 
 <!-- Модал: информация о номере -->
 <div class="modal fade" id="numberModal" tabindex="-1">

@@ -1,9 +1,8 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "organizers/cabinet_base.html" %}
 
-{% block content %}
+{% block cabinet_extra_head %}
 <style>
-    .force-width-1500 { max-width: 1500px !important; margin: 0 auto; padding: 0 1rem; }
-    .finance-card { background: #15151c; border: 1px solid #2a2a35; border-radius: 8px; padding: 1.25rem; }
+    .finance-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); padding: 1.25rem; }
     .summary-table th, .summary-table td { vertical-align: middle; }
     .detail-table { font-size: 0.85rem; }
     .detail-table thead th { background: #15151c; color: #adb5bd; font-weight: 600; border-color: #2a2a35; }
@@ -13,35 +12,29 @@
     .pay-badge { font-size: 0.72rem; padding: 0.25rem 0.6rem; border-radius: 20px; font-weight: 600; }
     .section-title { color: #adb5bd; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.08em; font-weight: 700; margin-bottom: 0.75rem; }
 </style>
+{% endblock %}
 
-<div class="force-width-1500 pt-5 pb-5 text-white">
+{% block breadcrumbs %}
+<a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:dashboard' %}#champ-{{ stage.championship.id }}">{{ stage.championship.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'organizers:stage_registrations' stage.id %}">{{ stage.title }}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Финансы</strong>
+{% endblock %}
 
-    <!-- Breadcrumb -->
-    <div class="mb-4 d-flex gap-3 align-items-center" style="font-size:0.85rem;">
-        <a href="{% url 'organizers:stage_registrations' stage.id %}" class="text-info text-decoration-none">
-            ← Список заявок
-        </a>
-        <span class="text-muted">|</span>
-        <a href="{% url 'organizers:stage_numbers' stage.id %}" class="text-warning text-decoration-none">
-            🔢 Номера
-        </a>
-        <span class="text-muted">|</span>
-        <a href="{% url 'organizers:dashboard' %}" class="text-secondary text-decoration-none">
-            Дашборд
-        </a>
-    </div>
+{% block topbar_actions %}
+{% if stage.wagtail_page %}
+<a class="org-btn org-btn--ghost org-btn--sm" href="{{ stage.wagtail_page.url }}" target="_blank" rel="noopener">
+    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+    На сайте
+</a>
+{% endif %}
+{% endblock %}
 
-    <!-- Title -->
-    <div class="border-bottom border-secondary pb-3 mb-4">
-        <h1 class="display-6 fw-bold mb-1">💰 Финансовая сводка — {{ stage.title }}</h1>
-        <p class="text-muted mb-0 small">{{ stage.championship.title }} · {{ total_apps }} заявок</p>
-    </div>
-
-    {% if messages %}
-        {% for message in messages %}
-        <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'warning' in message.tags %}alert-warning{% else %}alert-success{% endif %}">{{ message }}</div>
-        {% endfor %}
-    {% endif %}
+{% block cabinet_content %}
+{% include "organizers/includes/stage_header.html" with active_tab="finance" %}
 
     <!-- 4 summary cards -->
     <div class="row g-3 mb-5">
@@ -197,6 +190,4 @@
         Заявок для отображения нет
     </div>
     {% endif %}
-
-</div>
 {% endblock %}

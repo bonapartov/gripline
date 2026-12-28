@@ -232,6 +232,8 @@
 }
 
 .org-breadcrumb i { font-size: 9px; opacity: .7; }
+.org-breadcrumb a { color: var(--gl-fg-muted); }
+.org-breadcrumb a:hover { color: var(--gl-brand-yellow); }
 .org-breadcrumb strong { color: var(--gl-fg-3); font-weight: 600; }
 
 .org-topbar-actions {
@@ -1011,6 +1013,65 @@
 
 .org-color-swatch:hover { transform: scale(1.15); }
 .org-color-swatch.selected { border-color: var(--gl-fg-1); transform: scale(1.15); }
+
+/* ---------- Заголовки и вкладки внутренних страниц ---------- */
+
+.org-page-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.org-page-title--sm {
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  letter-spacing: .3px;
+  line-height: 1.15;
+}
+
+.org-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 4px;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--gl-border-card);
+}
+
+.org-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: -1px;
+  padding: 10px 12px;
+  border-bottom: 2px solid transparent;
+  color: var(--gl-fg-4);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+.org-tab i { font-size: 12px; color: var(--gl-fg-muted); }
+
+.org-tab:hover { color: var(--gl-fg-1); }
+.org-tab:hover i { color: var(--gl-brand-cyan); }
+
+.org-tab.is-active {
+  color: var(--gl-brand-yellow);
+  border-bottom-color: var(--gl-brand-yellow);
+  font-weight: 700;
+}
+
+.org-tab.is-active i { color: var(--gl-brand-yellow); }
+
+.org-narrow { max-width: 960px; margin: 0 auto; }
+
+.org-messages .alert {
+  border-radius: var(--gl-radius-lg);
+  font-size: 13px;
+}
 
 /* ---------- Адаптив ---------- */
 

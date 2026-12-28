@@ -1,0 +1,36 @@
+{% load organizer_tags %}
+{% organizer_settings as org_settings %}
+<div class="org-page-head">
+    <div>
+        <p class="org-eyebrow">{{ stage.championship.title }}</p>
+        <h1 class="org-page-title org-page-title--sm">{{ stage.title }}</h1>
+        <p class="org-page-sub">
+            {{ stage.start_date|date:"d.m.Y H:i" }} — {{ stage.end_date|date:"d.m.Y H:i" }}{% if stage.track %} · {{ stage.track.name }}{% endif %}
+        </p>
+    </div>
+</div>
+<nav class="org-tabs" aria-label="Разделы этапа">
+    <a class="org-tab{% if active_tab == 'registrations' %} is-active{% endif %}" href="{% url 'organizers:stage_registrations' stage.id %}">
+        <i class="fas fa-clipboard-list" aria-hidden="true"></i>Заявки
+    </a>
+    <a class="org-tab{% if active_tab == 'numbers' %} is-active{% endif %}" href="{% url 'organizers:stage_numbers' stage.id %}">
+        <i class="fas fa-hashtag" aria-hidden="true"></i>Номера
+    </a>
+    {% if org_settings.payments_enabled %}
+    <a class="org-tab{% if active_tab == 'finance' %} is-active{% endif %}" href="{% url 'organizers:stage_finance' stage.id %}">
+        <i class="fas fa-wallet" aria-hidden="true"></i>Финансы
+    </a>
+    {% endif %}
+    {% if stage.championship.registration_mode != 'all' %}
+    <a class="org-tab{% if active_tab == 'settings' %} is-active{% endif %}" href="{% url 'organizers:stage_settings' stage.id %}">
+        <i class="fas fa-cog" aria-hidden="true"></i>Настройки
+    </a>
+    {% else %}
+    <a class="org-tab" href="{% url 'organizers:championship_reg_settings' stage.championship.id %}">
+        <i class="fas fa-cog" aria-hidden="true"></i>Общие настройки
+    </a>
+    {% endif %}
+    <a class="org-tab{% if active_tab == 'edit' %} is-active{% endif %}" href="{% url 'organizers:stage_edit' stage.id %}">
+        <i class="fas fa-edit" aria-hidden="true"></i>Редактировать
+    </a>
+</nav>

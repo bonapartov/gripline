@@ -1,0 +1,33 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static organizer_tags %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'organizers/css/dashboard.css' %}">
+{% block cabinet_extra_head %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="org-shell">
+    {% organizer_sidebar %}
+    <main class="org-main">
+        <header class="org-topbar">
+            <nav class="org-breadcrumb" aria-label="Навигация">
+                {% block breadcrumbs %}{% endblock %}
+            </nav>
+            <div class="org-topbar-actions">
+                {% block topbar_actions %}{% endblock %}
+            </div>
+        </header>
+        <div class="org-content">
+            {% if messages %}
+            <div class="org-messages" role="status">
+                {% for message in messages %}
+                <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'warning' in message.tags %}alert-warning{% else %}alert-success{% endif %} mb-3" role="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% block cabinet_content %}{% endblock %}
+        </div>
+    </main>
+</div>
+{% endblock %}

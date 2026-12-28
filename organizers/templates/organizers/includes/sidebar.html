@@ -1,0 +1,60 @@
+<aside class="org-sidebar">
+    <div class="org-role">Кабинет организатора</div>
+
+    <nav class="org-nav" aria-label="Разделы кабинета">
+        <a class="org-nav-item{% if active_section == 'overview' %} is-active{% endif %}" href="{% url 'organizers:dashboard' %}"{% if active_section == 'overview' %} aria-current="page"{% endif %}>
+            <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+            <span>Обзор</span>
+        </a>
+        <a class="org-nav-item{% if active_section == 'events' %} is-active{% endif %}" href="{% url 'organizers:dashboard' %}#events"{% if active_section == 'events' %} aria-current="page"{% endif %}>
+            <i class="fas fa-trophy" aria-hidden="true"></i>
+            <span>Мероприятия</span>
+            {% if championships_count %}
+            <span class="org-nav-count">{{ championships_count }}</span>
+            {% endif %}
+        </a>
+        <a class="org-nav-item{% if active_section == 'attention' %} is-active{% endif %}" href="{% url 'organizers:dashboard' %}#attention">
+            <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+            <span>Заявки</span>
+            {% if new_applications_total %}
+            <span class="org-nav-count org-nav-count--alert">{{ new_applications_total }}</span>
+            {% endif %}
+        </a>
+    </nav>
+
+    {% if support_phone or support_email or payments_enabled %}
+    <div class="org-nav-label">Помощь</div>
+    <nav class="org-nav org-nav--help" id="nav-help" aria-label="Помощь">
+        {% if payments_enabled %}
+        <a class="org-nav-item" href="{% url 'organizers:dashboard' %}#terms">
+            <i class="fas fa-file-alt" aria-hidden="true"></i>
+            <span>Условия и оплата</span>
+        </a>
+        {% endif %}
+        {% if support_email %}
+        <a class="org-nav-item" href="mailto:{{ support_email }}" title="{{ support_email }}">
+            <i class="fas fa-headset" aria-hidden="true"></i>
+            <span>Поддержка</span>
+        </a>
+        {% elif support_phone %}
+        <a class="org-nav-item" href="tel:{{ support_phone }}" title="{{ support_phone }}">
+            <i class="fas fa-headset" aria-hidden="true"></i>
+            <span>Поддержка</span>
+        </a>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="org-sidebar-foot">
+        <div class="org-user">
+            <span class="org-avatar" aria-hidden="true">{% if request.user.first_name or request.user.last_name %}{{ request.user.first_name|slice:":1" }}{{ request.user.last_name|slice:":1" }}{% else %}{{ request.user.email|slice:":2"|upper }}{% endif %}</span>
+            <div style="min-width:0;">
+                <div class="org-user-name">{{ request.user.get_full_name|default:request.user.email }}</div>
+                <div class="org-user-mail">{{ request.user.email }}</div>
+            </div>
+        </div>
+        <a class="org-logout" href="{% url 'accounts:logout' %}" aria-label="Выйти из кабинета" title="Выйти">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+        </a>
+    </div>
+</aside>
