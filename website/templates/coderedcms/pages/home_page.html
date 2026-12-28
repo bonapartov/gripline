@@ -488,7 +488,7 @@
                 {% endif %}
                 <div class="news-card-body">
                     <div class="news-card-date">
-                        {{ article.first_published_at|date:"d E Y" }}
+                        {{ article.seo_published_at|date:"d E Y" }}
                     </div>
                     <p class="news-card-title">{{ article.title }}</p>
                 </div>
