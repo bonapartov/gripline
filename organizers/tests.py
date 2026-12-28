@@ -388,23 +388,51 @@ class TrainingApplyFormTests(OrganizerFixture):
             self.assertIn(label, html)
 
 
-class DashboardHeaderTests(OrganizerFixture):
-    def test_support_block_in_header_left_of_organizer(self):
+class DashboardTests(OrganizerFixture):
+    def test_support_and_terms_in_sidebar_and_details(self):
         from organizers.models import OrganizerSettings
         OrganizerSettings.objects.create(support_phone='+7 900 000-00-00', support_email='help@example.com')
         self.org_user.first_name, self.org_user.last_name = 'Иван', 'Петров'
         self.org_user.save()
         self.client.force_login(self.org_user)
         html = self.client.get('/organizers/dashboard/').content.decode()
-        head = html[html.index('cabinet-head'):html.index('two-columns">')]
-        self.assertLess(head.index('help@example.com'), head.index('Иван Петров'))
-        self.assertIn('tel:+7 900 000-00-00', head)
-        self.assertNotIn('Условия оплаты', html)   # оплата выключена — левой колонки нет
+        self.assertIn('org-sidebar', html)
+        self.assertIn('help@example.com', html)
+        self.assertIn('tel:+7 900 000-00-00', html)
+        self.assertIn('Иван Петров', html)
+        self.assertIn('Условия оплаты и поддержка', html)
+        self.assertNotIn('Комиссия платформы', html)   # оплата выключена
 
-    def test_champ_and_stage_actions_share_one_layout(self):
+    def test_dashboard_keeps_all_stage_actions(self):
         self.client.force_login(self.org_user)
         html = self.client.get('/organizers/dashboard/').content.decode()
-        self.assertEqual(html.count('class="item-actions"'), 2)   # чемпионат и его этап
+        self.assertIn('class="org-event-card"', html)
+        self.assertIn('org-stage-row', html)
         self.assertIn('Добавить этап', html)
         self.assertIn(f'/organizers/stage/{self.stage.id}/registrations/', html)
         self.assertIn(f'/organizers/stage/{self.stage.id}/numbers/', html)
+        self.assertIn(f'/organizers/stage/edit/{self.stage.id}/', html)
+
+    def test_new_applications_and_attention_block(self):
+        self.application(status='submitted')
+        self.client.force_login(self.org_user)
+        resp = self.client.get('/organizers/dashboard/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.context['new_applications_total'], 1)
+        html = resp.content.decode()
+        self.assertIn('Требует внимания', html)
+        self.assertIn('1 новая заявка', html)
+        self.assertIn('Открыть заявки', html)
+        self.assertIn(f'/organizers/stage/{self.stage.id}/registrations/', html)
+
+    def test_nearest_stage_and_draft_championship_in_overview(self):
+        self.championship.is_published = False
+        self.championship.save(update_fields=['is_published'])
+        self.client.force_login(self.org_user)
+        resp = self.client.get('/organizers/dashboard/')
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.context['nearest_stage']['id'], self.stage.id)
+        html = resp.content.decode()
+        self.assertIn('Ближайший этап', html)
+        self.assertIn('Черновик — «Кубок»', html)
+        self.assertEqual(resp.context['draft_championships_count'], 1)

@@ -11,6 +11,7 @@ from django.contrib.auth.tokens import default_token_generator
 from django.shortcuts import get_object_or_404
 from django.shortcuts import redirect
 from django.shortcuts import render
+from django.utils import timezone
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from django.utils.text import slugify
@@ -65,17 +66,88 @@ def organizer_pending(request):
     return render(request, 'organizers/pending.html')
 
 
+_MONTHS_GENITIVE = (
+    "января", "февраля", "марта", "апреля", "мая", "июня",
+    "июля", "августа", "сентября", "октября", "ноября", "декабря",
+)
+_MONTHS_SHORT = (
+    "янв", "фев", "мар", "апр", "май", "июн",
+    "июл", "авг", "сен", "окт", "ноя", "дек",
+)
+
+
+def _local_dt(dt):
+    if dt is None:
+        return None
+    return timezone.localtime(dt) if timezone.is_aware(dt) else dt
+
+
+def _format_date_range(start, end):
+    """«21–23 января 2027» / «28 декабря 2026 – 3 января 2027»."""
+    start = _local_dt(start)
+    end = _local_dt(end)
+    if not start:
+        return ""
+    if not end or end.date() == start.date():
+        return f"{start.day} {_MONTHS_GENITIVE[start.month - 1]} {start.year}"
+    if start.year == end.year and start.month == end.month:
+        return f"{start.day}–{end.day} {_MONTHS_GENITIVE[start.month - 1]} {start.year}"
+    if start.year == end.year:
+        return (
+            f"{start.day} {_MONTHS_GENITIVE[start.month - 1]} – "
+            f"{end.day} {_MONTHS_GENITIVE[end.month - 1]} {start.year}"
+        )
+    return (
+        f"{start.day} {_MONTHS_GENITIVE[start.month - 1]} {start.year} – "
+        f"{end.day} {_MONTHS_GENITIVE[end.month - 1]} {end.year}"
+    )
+
+
+def _stage_date_parts(start, end):
+    """Короткая подпись для блока даты этапа: («21–23», «янв»)."""
+    start = _local_dt(start)
+    end = _local_dt(end)
+    if not start:
+        return "—", ""
+    if end and end.date() != start.date():
+        if start.year == end.year and start.month == end.month:
+            day = f"{start.day}–{end.day}"
+        else:
+            day = f"{start.day}.{start.month:02d}–{end.day}.{end.month:02d}"
+    else:
+        day = str(start.day)
+    return day, _MONTHS_SHORT[start.month - 1]
+
+
+def _plural_ru(n, one, few, many):
+    n = abs(n) % 100
+    if 11 <= n <= 19:
+        return many
+    n %= 10
+    if n == 1:
+        return one
+    if 2 <= n <= 4:
+        return few
+    return many
+
+
 @active_organizer_required
 def dashboard(request):
     profile = request.user.organizer_profile
-    championships = Championship.objects.filter(organizer=profile)
-    
+    championships = list(
+        Championship.objects.filter(organizer=profile).order_by('-created_at')
+    )
+    now = timezone.now()
+
     # Собираем все этапы для чемпионатов организатора
     from applications.models import Application
     stages = []
     for champ in championships:
         for stage in champ.stages.all().order_by('start_date'):
             app_qs = Application.objects.filter(stage=stage)
+            start_local = _local_dt(stage.start_date)
+            end_local = _local_dt(stage.end_date)
+            day_label, month_label = _stage_date_parts(stage.start_date, stage.end_date)
             stages.append({
                 'id': stage.id,
                 'title': stage.title,
@@ -91,11 +163,17 @@ def dashboard(request):
                 'reg_count': app_qs.exclude(status__in=['cancelled', 'rejected', 'draft']).count(),
                 'reg_pending': app_qs.filter(status='submitted').count(),
                 'registration_enabled': stage.registration_enabled,
+                'registration_open': stage.registration_closed_reason() is None,
                 'registration_deadline': stage.registration_deadline,
                 'max_participants': stage.max_participants,
                 'stage_tyres': [str(t) for t in stage.stage_tyres.select_related('brand', 'type').all()],
+                'date_range': _format_date_range(stage.start_date, stage.end_date),
+                'date_day': day_label,
+                'date_month': month_label,
+                'is_past': bool(end_local and end_local < now),
+                'is_current': bool(start_local and end_local and start_local <= now <= end_local),
             })
-    
+
     # Сортируем этапы по дате начала
     stages.sort(key=lambda x: x['start_date'] or datetime.min)
 
@@ -103,6 +181,60 @@ def dashboard(request):
     stages_by_champ = {}
     for s in stages:
         stages_by_champ.setdefault(s['championship_id'], []).append(s)
+
+    champ_stats = {}
+    for champ in championships:
+        champ_stages = stages_by_champ.get(champ.id, [])
+        champ_stats[champ.id] = {
+            'stages_count': len(champ_stages),
+            'reg_total': sum(s['reg_count'] for s in champ_stages),
+            'reg_pending': sum(s['reg_pending'] for s in champ_stages),
+        }
+
+    new_applications_total = sum(s['reg_pending'] for s in stages)
+    total_applications = sum(s['reg_count'] for s in stages)
+    stages_with_pending = sum(1 for s in stages if s['reg_pending'])
+
+    upcoming_stages = [s for s in stages if s['end_date'] and s['end_date'] >= now]
+    nearest_stage = upcoming_stages[0] if upcoming_stages else None
+
+    attention = []
+    for s in sorted(
+        (s for s in stages if s['reg_pending']),
+        key=lambda x: (-x['reg_pending'], x['start_date'] or now),
+    ):
+        count = s['reg_pending']
+        attention.append({
+            'kind': 'applications',
+            'count': count,
+            'title': (
+                f"{count} {_plural_ru(count, 'новая заявка', 'новые заявки', 'новых заявок')} — "
+                f"{s['title']} «{s['championship_title']}»"
+            ),
+            'meta': (
+                f"{s['date_range']} · {s['track']} · "
+                f"{'регистрация открыта' if s['registration_open'] else 'регистрация закрыта'}"
+            ),
+            'stage_id': s['id'],
+        })
+    for champ in championships:
+        if not champ.is_published:
+            attention.append({
+                'kind': 'draft',
+                'count': None,
+                'title': f"Черновик — «{champ.title}»",
+                'meta': "Чемпионат не опубликован на сайте, этапы скрыты от участников",
+                'champ_id': champ.id,
+            })
+
+    open_champ_ids = {s['championship_id'] for s in stages if s['reg_pending']}
+    if nearest_stage:
+        open_champ_ids.add(nearest_stage['championship_id'])
+    if not open_champ_ids and championships:
+        open_champ_ids.add(championships[0].id)
+
+    published_championships_count = sum(1 for c in championships if c.is_published)
+    draft_championships_count = len(championships) - published_championships_count
 
     # Получаем глобальные настройки
     settings_obj = OrganizerSettings.objects.first()
@@ -114,7 +246,7 @@ def dashboard(request):
     organizer_payer = profile.commission_payer
     
     # Для отображения в блоке условий (берём первый чемпионат)
-    first_champ = championships.first()
+    first_champ = championships[0] if championships else None
     championship_commission = first_champ.commission_percent if first_champ and first_champ.commission_percent else None
     championship_payer = first_champ.commission_payer if first_champ and first_champ.commission_payer else None
     
@@ -127,6 +259,15 @@ def dashboard(request):
         'championships': championships,
         'stages': stages,
         'stages_by_champ': stages_by_champ,
+        'champ_stats': champ_stats,
+        'new_applications_total': new_applications_total,
+        'total_applications': total_applications,
+        'stages_with_pending': stages_with_pending,
+        'nearest_stage': nearest_stage,
+        'attention': attention,
+        'open_champ_ids': list(open_champ_ids),
+        'published_championships_count': published_championships_count,
+        'draft_championships_count': draft_championships_count,
         'default_commission': default_commission,
         'default_payer': default_payer,
         'organizer_commission': organizer_commission,
