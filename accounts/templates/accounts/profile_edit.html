@@ -1,0 +1,138 @@
+{% extends "accounts/cabinet_base.html" %}
+{% load wagtailimages_tags %}
+
+{% block breadcrumbs %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Профиль</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="pc-page-head">
+    <div class="pc-page-head-main">
+        <div>
+            <div class="pc-eyebrow">Настройки</div>
+            <h1 class="pc-page-title pc-page-title--sm">Профиль пилота</h1>
+            <p class="pc-page-sub">Фото, личные данные, город, биография и социальные сети</p>
+        </div>
+    </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" action="{% url 'accounts:profile_edit' %}">
+    {% csrf_token %}
+
+    <section class="pc-card">
+        <div class="pc-card-head">
+            <h2 class="pc-card-title">Основная информация</h2>
+        </div>
+        <div class="pc-grid-2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;">
+            <div class="pc-field">
+                <label class="pc-label">Фото профиля</label>
+                {% if driver.photo %}
+                <div class="mb-2">
+                    {% image driver.photo fill-120x120 as current_photo %}
+                    <img src="{{ current_photo.url }}" alt="{{ driver.full_name }}" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--gl-border-card);">
+                </div>
+                {% endif %}
+                {{ form.photo_file }}
+                {% if form.photo_file.errors %}<div class="text-danger small mt-1">{{ form.photo_file.errors }}</div>{% endif %}
+                <div class="pc-help">Рекомендуемый размер не менее: 300×300 пикселей. Загружайте реальные фото.</div>
+            </div>
+            <div>
+                <div class="pc-field">
+                    <label class="pc-label" for="{{ form.city.id_for_label }}">Город</label>
+                    {{ form.city }}
+                    {% if form.city.errors %}<div class="text-danger small mt-1">{{ form.city.errors }}</div>{% endif %}
+                </div>
+                <div class="pc-field mb-0">
+                    <label class="pc-label" for="{{ form.biography.id_for_label }}">Биография</label>
+                    {{ form.biography }}
+                    {% if form.biography.errors %}<div class="text-danger small mt-1">{{ form.biography.errors }}</div>{% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pc-card">
+        <div class="pc-card-head">
+            <h2 class="pc-card-title">ФИО и дата рождения</h2>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="pc-field">
+                    <label class="pc-label" for="id_last_name">Фамилия</label>
+                    <input type="text" class="form-control" id="id_last_name" value="{{ driver.last_name }}" readonly>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pc-field">
+                    <label class="pc-label" for="id_first_name">Имя</label>
+                    <input type="text" class="form-control" id="id_first_name" value="{{ driver.first_name }}" readonly>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="pc-field">
+                    <label class="pc-label" for="{{ form.middle_name.id_for_label }}">Отчество</label>
+                    {{ form.middle_name }}
+                    {% if form.middle_name.errors %}<div class="text-danger small mt-1">{{ form.middle_name.errors }}</div>{% endif %}
+                </div>
+            </div>
+        </div>
+        <p class="pc-help">ФИО можно изменить только через администратора сайта</p>
+        <div class="row g-3 align-items-end">
+            <div class="col-md-6">
+                <div class="pc-field mb-0">
+                    <label class="pc-label" for="{{ form.birth_date.id_for_label }}">Дата рождения</label>
+                    {{ form.birth_date }}
+                    {% if form.birth_date.errors %}<div class="text-danger small mt-1">{{ form.birth_date.errors }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-check mb-2">
+                    {{ form.birth_date_public }}
+                    <label class="form-check-label" for="{{ form.birth_date_public.id_for_label }}">
+                        Публиковать на сайте в карточке пилота
+                    </label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pc-card">
+        <div class="pc-card-head">
+            <h2 class="pc-card-title">Социальные сети</h2>
+        </div>
+        <p class="pc-card-sub mb-3">Добавьте ссылки на свои соцсети. Пустые поля будут проигнорированы.</p>
+        {{ formset.management_form }}
+        {% for social_form in formset %}
+        <div class="row g-2 align-items-end mb-2">
+            <div class="col-md-5">
+                <div class="pc-field mb-0">{{ social_form.network_name }}</div>
+            </div>
+            <div class="col-md-5">
+                <div class="pc-field mb-0">{{ social_form.link_url }}</div>
+            </div>
+            <div class="col-md-2">
+                {% if social_form.instance.pk %}
+                <div class="form-check mb-2">
+                    {{ social_form.DELETE }}
+                    <label class="form-check-label" for="{{ social_form.DELETE.id_for_label }}">Удалить</label>
+                </div>
+                {% endif %}
+            </div>
+            {% if social_form.errors %}
+            <div class="col-12"><div class="text-danger small">{{ social_form.errors }}</div></div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="pc-form-actions">
+        <button type="submit" class="pc-btn pc-btn--primary">
+            <i class="fas fa-save" aria-hidden="true"></i>Сохранить изменения
+        </button>
+        <a href="{% url 'accounts:profile' %}" class="pc-btn">Вернуться к обзору</a>
+        <a href="{% url 'accounts:logout' %}" class="pc-btn pc-btn--danger">Выйти</a>
+    </div>
+</form>
+{% endblock %}

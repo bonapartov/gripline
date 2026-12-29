@@ -1,0 +1,73 @@
+{% extends "accounts/cabinet_base.html" %}
+
+{% block breadcrumbs %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Заявки</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="pc-page-head">
+    <div class="pc-page-head-main">
+        <div>
+            <div class="pc-eyebrow">Соревнования</div>
+            <h1 class="pc-page-title pc-page-title--sm">Мои заявки на этапы</h1>
+            <p class="pc-page-sub">Личные заявки и заявки, которые подала ваша команда</p>
+        </div>
+    </div>
+    <a href="{% if has_registrable_stages %}/event_calendar/{% else %}#{% endif %}" class="pc-btn pc-btn--primary"{% if not has_registrable_stages %} onclick="document.getElementById('no-events-modal').style.display='flex'; return false;"{% endif %}>
+        <i class="fas fa-flag-checkered" aria-hidden="true"></i>Регистрация на этап
+    </a>
+</div>
+
+<section class="pc-card">
+    {% if my_applications %}
+    <div class="pc-list">
+        {% for app in my_applications %}
+        <div class="pc-list-row">
+            <div class="pc-list-main">
+                <div class="pc-list-title">{{ app.stage.name }}</div>
+                <div class="pc-list-note">{{ app.stage.championship.name }}</div>
+                {% if app.race_class %}<div class="pc-list-note"><i class="fas fa-flag me-1" aria-hidden="true"></i>{{ app.race_class.name }}</div>{% endif %}
+                {% if app.start_number %}<div class="pc-list-note"># {{ app.start_number }}</div>{% endif %}
+                {% if app.team_entry %}<div class="pc-list-note"><i class="fas fa-users me-1" aria-hidden="true"></i>Заявила команда {{ app.team_entry.team.name }}</div>{% endif %}
+            </div>
+            <div class="pc-list-actions" style="flex-direction:column; align-items:flex-end;">
+                <span class="pc-badge
+                    {% if app.status == 'confirmed' %}pc-badge--ok
+                    {% elif app.status == 'submitted' %}pc-badge--warn
+                    {% elif app.status == 'rejected' or app.status == 'cancelled' %}pc-badge--danger
+                    {% endif %}">{{ app.get_status_display }}</span>
+                <a href="{% url 'applications:detail' app.pk %}" class="pc-btn pc-btn--sm">Подробнее</a>
+                {% if app.status == 'rejected' or app.status == 'cancelled' %}
+                <a href="/applications/apply/{{ app.stage.pk }}/" class="pc-btn pc-btn--sm">Подать снова</a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="pc-empty">
+        <i class="fas fa-flag-checkered" aria-hidden="true"></i>
+        Заявок на этапы пока нет
+    </div>
+    {% endif %}
+</section>
+
+<div id="no-events-modal"
+     style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;"
+     onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:var(--gl-surface-card);border:1px solid var(--gl-border-card);border-radius:8px;padding:2rem;max-width:420px;width:90%;text-align:center;">
+        <div style="font-size:2.2rem;margin-bottom:1rem;color:var(--gl-brand-yellow);"><i class="fas fa-flag-checkered" aria-hidden="true"></i></div>
+        <h5 style="color:var(--gl-brand-yellow);margin-bottom:0.75rem;">Нет доступных мероприятий</h5>
+        <p style="color:var(--gl-fg-4);font-size:0.9rem;margin-bottom:1.5rem;">
+            В данный момент нет этапов, открытых для онлайн-регистрации.<br>
+            Следите за обновлением календаря.
+        </p>
+        <button onclick="document.getElementById('no-events-modal').style.display='none'"
+                style="background:var(--gl-brand-yellow);color:var(--gl-fg-on-yellow);border:none;padding:0.6rem 2rem;border-radius:4px;font-weight:bold;cursor:pointer;">
+            Понятно
+        </button>
+    </div>
+</div>
+{% endblock %}

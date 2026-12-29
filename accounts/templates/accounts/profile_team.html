@@ -1,0 +1,52 @@
+{% extends "accounts/cabinet_base.html" %}
+
+{% block breadcrumbs %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Команда</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="pc-page-head">
+    <div class="pc-page-head-main">
+        <div>
+            <div class="pc-eyebrow">Команда</div>
+            <h1 class="pc-page-title pc-page-title--sm">Приглашения в команду</h1>
+            <p class="pc-page-sub">Примите приглашение или откажитесь, если сейчас не готовы присоединиться</p>
+        </div>
+    </div>
+</div>
+
+<section class="pc-card">
+    {% if pending_invitations %}
+    <div class="pc-list">
+        {% for inv in pending_invitations %}
+        <div class="pc-list-row">
+            <div class="pc-list-main">
+                <div class="pc-list-title">
+                    <a href="{% url 'team_detail' inv.team.slug %}" style="color:var(--gl-brand-yellow);">{{ inv.team.name }}</a>
+                </div>
+                {% if inv.race_class %}<div class="pc-list-note"><i class="fas fa-flag me-1" aria-hidden="true"></i>{{ inv.race_class.name }}</div>{% endif %}
+                <div class="pc-list-note">{{ inv.created_at|date:"d.m.Y" }}</div>
+            </div>
+            <div class="pc-list-actions">
+                <form method="post" action="{% url 'teams:accept_invitation' inv.pk %}" class="m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="pc-btn pc-btn--primary"><i class="fas fa-check" aria-hidden="true"></i>Принять</button>
+                </form>
+                <form method="post" action="{% url 'teams:decline_invitation' inv.pk %}" class="m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="pc-btn"><i class="fas fa-times" aria-hidden="true"></i>Отклонить</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="pc-empty">
+        <i class="fas fa-users" aria-hidden="true"></i>
+        Активных приглашений в команду нет
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

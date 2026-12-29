@@ -1,0 +1,80 @@
+{% load wagtailimages_tags %}
+<aside class="pc-sidebar" aria-label="Кабинет пилота">
+    <div class="pc-role">Кабинет пилота</div>
+
+    <div class="pc-driver-box">
+        <span class="pc-driver-mark">
+            {% if driver.photo %}
+                {% image driver.photo fill-80x80 as side_photo %}
+                <img src="{{ side_photo.url }}" alt="{{ driver.full_name }}">
+            {% else %}
+                <i class="fas fa-user" aria-hidden="true"></i>
+            {% endif %}
+        </span>
+        <div class="pc-driver-meta">
+            <div class="pc-driver-name" title="{% if driver %}{{ driver.full_name }}{% else %}{{ request.user.get_full_name|default:request.user.email }}{% endif %}">
+                {% if driver %}{{ driver.full_name }}{% else %}{{ request.user.get_full_name|default:request.user.email }}{% endif %}
+            </div>
+            <div class="pc-driver-city">{{ driver.city|default:"Пилот Gripline" }}</div>
+        </div>
+    </div>
+
+    <nav class="pc-nav" aria-label="Разделы кабинета">
+        <a class="pc-nav-item{% if active_section == 'overview' %} is-active{% endif %}" href="{% url 'accounts:profile' %}"{% if active_section == 'overview' %} aria-current="page"{% endif %}>
+            <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+            <span>Обзор</span>
+        </a>
+        <a class="pc-nav-item{% if active_section == 'profile' %} is-active{% endif %}" href="{% url 'accounts:profile_edit' %}"{% if active_section == 'profile' %} aria-current="page"{% endif %}>
+            <i class="fas fa-id-card" aria-hidden="true"></i>
+            <span>Профиль</span>
+        </a>
+        <a class="pc-nav-item{% if active_section == 'applications' %} is-active{% endif %}" href="{% url 'accounts:my_applications' %}"{% if active_section == 'applications' %} aria-current="page"{% endif %}>
+            <i class="fas fa-flag-checkered" aria-hidden="true"></i>
+            <span>Заявки</span>
+            {% if my_applications %}<span class="pc-nav-count">{{ my_applications|length }}</span>{% endif %}
+        </a>
+        <a class="pc-nav-item{% if active_section == 'team' %} is-active{% endif %}" href="{% url 'accounts:team' %}"{% if active_section == 'team' %} aria-current="page"{% endif %}>
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span>Команда</span>
+            {% if pending_invitations %}<span class="pc-nav-count pc-nav-count--alert">{{ pending_invitations|length }}</span>{% endif %}
+        </a>
+        <a class="pc-nav-item{% if active_section == 'documents' %} is-active{% endif %}" href="{% url 'accounts:documents' %}"{% if active_section == 'documents' %} aria-current="page"{% endif %}>
+            <i class="fas fa-folder-open" aria-hidden="true"></i>
+            <span>Документы</span>
+            {% if doc_alerts %}<span class="pc-nav-count pc-nav-count--alert">{{ doc_alerts|length }}</span>{% endif %}
+        </a>
+    </nav>
+
+    <div class="pc-nav-label">Приложение</div>
+    <nav class="pc-nav" aria-label="Приложение SetupKart">
+        <a class="pc-nav-item" href="{% url 'accounts:app_sessions' %}">
+            <i class="fas fa-chart-line" aria-hidden="true"></i>
+            <span>Сессии</span>
+        </a>
+    </nav>
+
+    <div class="pc-nav-label">Объявления</div>
+    <nav class="pc-nav" aria-label="Объявления">
+        <a class="pc-nav-item" href="{% url 'accounts:my_responses' %}">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span>Мои отклики</span>
+        </a>
+        <a class="pc-nav-item" href="{% url 'accounts:favorite_ads' %}">
+            <i class="fas fa-star" aria-hidden="true"></i>
+            <span>Избранное</span>
+        </a>
+    </nav>
+
+    <div class="pc-sidebar-foot">
+        <div class="pc-user">
+            <span class="pc-avatar" aria-hidden="true">{% if request.user.first_name or request.user.last_name %}{{ request.user.first_name|slice:":1" }}{{ request.user.last_name|slice:":1" }}{% else %}{{ request.user.email|slice:":2"|upper }}{% endif %}</span>
+            <div style="min-width:0;">
+                <div class="pc-user-name">{{ request.user.get_full_name|default:request.user.email }}</div>
+                <div class="pc-user-mail">{{ request.user.email }}</div>
+            </div>
+        </div>
+        <a class="pc-logout" href="{% url 'accounts:logout' %}" aria-label="Выйти из кабинета" title="Выйти">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+        </a>
+    </div>
+</aside>

@@ -1,0 +1,11 @@
+{% extends "accounts/cabinet_base.html" %}
+
+{% block breadcrumbs %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Документы</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+{% include "accounts/_documents_card.html" %}
+{% endblock %}

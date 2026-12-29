@@ -248,8 +248,8 @@ def _documents_context(request):
 
 
 @login_required
-def profile(request):
-    """Личный кабинет пилота"""
+def profile(request, section='overview'):
+    """Личный кабинет пилота: обзор и разделы по section."""
     # Вход в приложение SetupKart через Яндекс/VK приводит сюда — вернуть в приложение.
     from website.setupkart.auth import pending_redirect
     back = pending_redirect(request)
@@ -297,7 +297,7 @@ def profile(request):
                         profile.birth_date_public = form.cleaned_data.get('birth_date_public', False)
                         profile.save()
 
-                    messages.success(request, 'Профиль обновлён')
+                    messages.success(request, 'Изменения сохранены')
                     return redirect('accounts:profile')
             else:
                 form = DriverProfileForm(instance=driver, profile=profile)
@@ -323,11 +323,28 @@ def profile(request):
                 | Q(pilot__driver=driver, team_entry__isnull=False) & ~Q(status='draft')
             ).select_related('stage', 'stage__championship', 'race_class', 'team_entry__team'
                              ).order_by('-created_at')[:10]
-            return render(request, 'accounts/profile.html', {
+            section_templates = {
+                'edit': 'accounts/profile_edit.html',
+                'applications': 'accounts/profile_applications.html',
+                'team': 'accounts/profile_team.html',
+                'documents': 'accounts/profile_documents.html',
+            }
+            active_sections = {
+                'overview': 'overview',
+                'edit': 'profile',
+                'applications': 'applications',
+                'team': 'team',
+                'documents': 'documents',
+            }
+            template_name = section_templates.get(section, 'accounts/profile.html')
+            if request.method == 'POST':
+                template_name = 'accounts/profile_edit.html'
+            return render(request, template_name, {
                 'driver': driver,
                 'claim': claim,
                 'form': form,
                 'formset': formset,
+                'active_section': active_sections.get(section, 'overview'),
                 **_documents_context(request),
                 'pending_invitations': pending_invitations,
                 'has_registrable_stages': has_registrable_stages,
@@ -335,12 +352,20 @@ def profile(request):
             })
         else:
             messages.warning(request, 'Ваша заявка ещё не подтверждена администратором.')
-            return render(request, 'accounts/profile_pending.html', {'claim': claim, **_documents_context(request)})
+            return render(request, 'accounts/profile_pending.html', {
+                'claim': claim,
+                'active_section': 'overview',
+                **_documents_context(request),
+            })
 
     except DriverClaim.DoesNotExist:
         pending = DriverClaim.objects.filter(user=request.user, status='pending').first()
         if pending:
-            return render(request, 'accounts/profile_pending.html', {'claim': pending, **_documents_context(request)})
+            return render(request, 'accounts/profile_pending.html', {
+                'claim': pending,
+                'active_section': 'overview',
+                **_documents_context(request),
+            })
         # OAuth users (social_django) → onboarding
         has_social = request.user.social_auth.exists() if hasattr(request.user, 'social_auth') else False
         if has_social:

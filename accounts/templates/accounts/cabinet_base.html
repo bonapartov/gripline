@@ -1,0 +1,65 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'accounts/css/cabinet.css' %}">
+{% block cabinet_extra_head %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="pc-shell">
+    {% include "accounts/includes/sidebar.html" %}
+    <main class="pc-main">
+        <header class="pc-topbar">
+            <nav class="pc-breadcrumb" aria-label="Навигация">
+                {% block breadcrumbs %}{% endblock %}
+            </nav>
+            <div class="pc-topbar-actions">
+                {% block topbar_actions %}
+                {% if driver %}
+                <a class="pc-btn pc-btn--ghost" href="{{ driver.get_absolute_url }}" target="_blank" rel="noopener">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                    Страница пилота
+                </a>
+                <a class="pc-btn pc-btn--ghost" href="{{ driver.get_absolute_url }}mediakit/" target="_blank" rel="noopener">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    Медиа-кит
+                </a>
+                {% endif %}
+                {% endblock %}
+            </div>
+        </header>
+        <div class="pc-content">
+            {% if messages %}
+            <div class="pc-toasts" role="status" aria-live="polite">
+                {% for message in messages %}
+                <div class="pc-toast {% if 'error' in message.tags %}pc-toast--error{% elif 'warning' in message.tags %}pc-toast--warning{% else %}pc-toast--success{% endif %}" role="alert">
+                    {% if 'error' in message.tags %}
+                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                    {% elif 'warning' in message.tags %}
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                    {% else %}
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    {% endif %}
+                    <span>{{ message }}</span>
+                    <button type="button" class="pc-toast-close" onclick="this.parentElement.remove()" aria-label="Закрыть">&times;</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% block cabinet_content %}{% endblock %}
+        </div>
+    </main>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+        document.querySelectorAll('.pc-toast').forEach(function (el) {
+            el.style.opacity = '0';
+            el.style.transition = 'opacity .25s ease';
+            setTimeout(function () { el.remove(); }, 260);
+        });
+    }, 5000);
+});
+</script>
+{% endblock %}
