@@ -178,10 +178,12 @@ def test_anonymous_sees_two_card_offer_with_fade(site, client):
     assert 'gl-article-body--cut' in html
     assert 'gl-article-fade' in html
     assert 'gl-offer' in html
-    assert 'Бесплатно' in html and 'Зарегистрироваться' in html
+    assert 'Бесплатно' in html and 'Войти или зарегистрироваться' in html
     assert 'Оформить подписку' in html
     assert 'Что входит' in html
     assert 'gl-offer__card--paid' in html
+    # Кнопки двух блоков лежат в одинаковых строках сетки карточек
+    assert html.count('class="gl-offer__action"') == 2
 
 
 @pytest.mark.django_db
@@ -277,9 +279,12 @@ def test_offer_details_collapsed_by_default_and_equal_height_css(site, client):
     html = client.get(article.url).content.decode()
     assert '<details class="gl-offer__details">' in html
     assert '<details class="gl-offer__details" open' not in html
-    # Карточки одинаковой высоты: grid stretch + flex-колонка
+    # Карточки одинаковой высоты, кнопки — на одном уровне: subgrid-строки
+    # (фолбэк для старых браузеров — flex-колонка и stretch).
     assert 'align-items: stretch' in html
+    assert 'grid-template-rows: subgrid' in html
     assert 'flex-direction: column' in html
+    assert html.count('gl-offer__action') >= 2
 
 
 @pytest.mark.django_db

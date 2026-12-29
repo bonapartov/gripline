@@ -121,7 +121,50 @@ class PaywallOfferSettings(models.Model):
         default="Просто зарегистрируйтесь",
     )
     free_button = models.CharField(
-        "Кнопка регистрации", max_length=100, default="Зарегистрироваться",
+        "Кнопка регистрации", max_length=100, default="Войти или зарегистрироваться",
+    )
+    reader_auth_title = models.CharField(
+        "Заголовок страницы входа/регистрации", max_length=255,
+        default="Доступ к платным статьям",
+    )
+    login_tab_label = models.CharField(
+        "Вкладка «Вход»", max_length=100, default="Вход",
+    )
+    register_tab_label = models.CharField(
+        "Вкладка «Регистрация»", max_length=100, default="Регистрация",
+    )
+    register_submit_label = models.CharField(
+        "Кнопка «Получить код»", max_length=100, default="Получить код",
+    )
+    login_submit_label = models.CharField(
+        "Кнопка входа", max_length=100, default="Войти",
+    )
+    trial_bullets = models.TextField(
+        "Условия пробного доступа на странице регистрации (по строке)",
+        blank=True,
+        default=(
+            "Регистрация бесплатная, банковская карта не нужна\n"
+            "Можно в любой момент начать пробный доступ: {hours} ч / до {articles} платных статей\n"
+            "Пробный доступ закончится через {hours} ч или после открытия до {articles} статей и даётся только один раз"
+        ),
+        help_text=(
+            "Подстановки: {hours}, {articles}. Каждая строка — отдельный пункт списка."
+        ),
+    )
+    trial_activate_text = models.CharField(
+        "Текст активации пробного доступа", max_length=255,
+        default="Хочу активировать бесплатный пробный доступ: {hours} ч / до {articles} платных статей",
+        help_text="Подстановки: {hours}, {articles}.",
+    )
+    trial_now_label = models.CharField(
+        "Кнопка «Сейчас»", max_length=50, default="Сейчас",
+    )
+    trial_later_label = models.CharField(
+        "Кнопка «Позже»", max_length=50, default="Позже",
+    )
+    newsletter_label = models.CharField(
+        "Подпись согласия на рассылку", max_length=255,
+        default="Хочу получать новости и специальные предложения Gripline по email",
     )
     free_offer_bullets = models.TextField(
         "Что входит — бесплатный блок (по строке)",

@@ -45,6 +45,11 @@ class UserProfile(models.Model):
         help_text="False — только у новых регистраций по email до перехода по ссылке из письма. "
                   "Не связано с is_active: is_active=False значит «заблокирован», и ссылка из письма его не снимает.",
     )
+    newsletter_opt_in = models.BooleanField(
+        "Согласие на новостную рассылку",
+        default=False,
+        help_text="Отмечено читателем при регистрации: можно присылать новости и акции по email.",
+    )
     pending_team_name = models.CharField(
         "Название команды из регистрации", max_length=255, blank=True,
         help_text="Хранится до подтверждения email и выбора команды; нужно, чтобы ссылку можно было открыть в другом браузере.",

@@ -99,9 +99,15 @@
     кнопка оплаты (POST на `subscription_checkout` для авторизованных, для
     гостей — ссылка на страницу подписки), список «Что входит» и ссылка
     «Подробнее о подписке».
-  - **Одинаковая высота карточек** в свёрнутом и развёрнутом состоянии:
-    `.gl-offer__grid { align-items: stretch }` + `.gl-offer__card` —
-    flex-колонка, `.gl-offer__details { margin-top: auto }`.
+  - **Одинаковая высота карточек, кнопки на одном уровне**: обе карточки —
+    `.gl-offer__card` с одинаковым порядком из 5 элементов (заголовок →
+    подпись/цена → `.gl-offer__action` с кнопкой → `<details>` → нижняя
+    ссылка/пустой .gl-offer__more--empty). В современных браузерах —
+    `grid-template-rows: subgrid; grid-row: span 5` на карточке (общие строки
+    сетки), фолбэк — flex-колонка и `margin-top: auto` у details. Кнопки
+    `.gl-offer__btn` — flex с `min-height: 46px`, чтобы ссылка и button были
+    одной высоты. Кнопка бесплатного блока по умолчанию — «Войти или
+    зарегистрироваться» (ведёт на страницу входа/регистрации читателя).
 - **Тексты блока предложения** вынесены в отдельную модель
   `PaywallOfferSettings` (админка: Подписка → **Тексты предложения**):
   `offer_heading`, `login_prompt`/`login_label`, `free_title`,
@@ -109,6 +115,11 @@
   `free_trial_active_text` (подстановки `{remaining}`, `{total}`, `{until}`),
   `free_trial_used_text`, `staff_note`, `details_label`, `paid_badge`,
   `paid_title`, `paid_button`, `paid_offer_bullets`, `more_link_label`.
+  Там же тексты страницы входа/регистрации читателя: `reader_auth_title`,
+  `login_tab_label`/`register_tab_label`, `login_submit_label`,
+  `register_submit_label`, `trial_bullets` (подстановки `{hours}`,
+  `{articles}`), `trial_activate_text`, `trial_now_label`/`trial_later_label`,
+  `newsletter_label`.
 - **Акция** — отдельная модель `SubscriptionPromoSettings` (админка:
   Подписка → **Акция**): `old_price` (зачёркнутая старая цена),
   `discount_amount` (скидка в ₽ → «−N ₽»), `discount_percent` (скидка в % →
@@ -146,11 +157,26 @@
 
 - `accounts.models.ReaderEmailCode` — одноразовый 6-значный код на 15 минут
   (максимум 5 попыток), старые коды при повторной отправке гасятся.
-- `/accounts/register/reader/` — шаг 1: email → код на почту
-  (`templates/emails/reader_code.html`).
+- `/accounts/register/reader/` — шаг 1: страница входа/регистрации читателя
+  (`accounts/templates/accounts/reader_register.html`):
+  - вкладки «Вход» и «Регистрация» (`?tab=login` открывает вход; после
+    попытки входа с `source=reader` и ошибки `login_view` снова рендерит эту
+    страницу с активной вкладкой «Вход» и введённым email);
+  - условия пробного доступа списком (`trial_bullets` с `{hours}` /
+    `{articles}` из `SubscriptionSettings`) — бесплатно, без карты, 24 ч /
+    3 статьи, однократно;
+  - обязательное согласие с Пользовательским соглашением и обработкой
+    персональных данных (ссылки `/legal/terms/`, `/legal/privacy/`;
+    без отметки код не отправляется), опциональное согласие на рассылку
+    (`UserProfile.newsletter_opt_in`);
+  - переключатель пробного доступа «Сейчас» / «Позже»: «Сейчас» после
+    подтверждения кода возвращает к `next` (статья, где стартует пробный
+    доступ), «Позже» — в «Мою подписку» (доступ начнётся при первом чтении);
+  - email → код на почту (`templates/emails/reader_code.html`).
 - `/accounts/register/reader/confirm/` — шаг 2: код + пароль → создаётся
   `User` (username=email), `UserProfile.roles = ['reader']`,
-  `email_verified=True`, вход и редирект на «Моя подписка» (или `next`).
+  `email_verified=True`, `newsletter_opt_in` из сессии, вход и редирект на
+  `next` (если выбрано «Сейчас») или на «Моя подписка».
 - В `accounts/urls.py` имена `reader_register`, `reader_register_confirm`.
 
 ## Админка
@@ -178,7 +204,9 @@ Wagtail Admin → «Подписка» (`website/wagtail_hooks.py`, `Subscriptio
 
 - `website/tests/test_paid_content.py` — обрыв, фолбэк без маркера, подписчик
   видит полное, аноним — нет, JSON-LD paywall, кэш, поиск.
-- `website/tests/test_reader_registration.py` — регистрация читателя кодом.
+- `website/tests/test_reader_registration.py` — регистрация читателя кодом,
+  вкладки «Вход»/«Регистрация», условия и согласия, переключатель «Сейчас»/
+  «Позже», согласие на рассылку, вход через вкладку.
 - `website/tests/test_subscription_pages.py` — страница «Подписка», checkout,
   «Моя подписка», команда напоминаний.
 

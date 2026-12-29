@@ -22,13 +22,17 @@
         <p class="gl-offer__sub">{{ offer_settings.staff_note }}</p>
       {% elif not request.user.is_authenticated %}
         <p class="gl-offer__sub">{{ offer_settings.free_offer_subtitle }}</p>
-        <a class="gl-offer__btn gl-offer__btn--outline"
-           href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">{{ offer_settings.free_button }}</a>
       {% elif free_trial and free_trial.active %}
         <p class="gl-offer__sub">{{ trial_active_text }}</p>
       {% else %}
         <p class="gl-offer__sub">{{ offer_settings.free_trial_used_text }}</p>
       {% endif %}
+      <div class="gl-offer__action">
+        {% if not request.user.is_staff and not request.user.is_authenticated %}
+        <a class="gl-offer__btn gl-offer__btn--outline"
+           href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">{{ offer_settings.free_button }}</a>
+        {% endif %}
+      </div>
       <details class="gl-offer__details">
         <summary>{{ offer_settings.details_label }}</summary>
         <ul>
@@ -37,6 +41,7 @@
           {% endfor %}
         </ul>
       </details>
+      <div class="gl-offer__more gl-offer__more--empty" aria-hidden="true">&nbsp;</div>
     </div>
     {% endif %}
 
@@ -50,14 +55,16 @@
         {% if promo_settings.discount_percent %}<span class="gl-offer__discount">−{{ promo_settings.discount_percent }}%</span>{% endif %}
         {% if promo_settings.discount_amount %}<span class="gl-offer__discount">−{{ promo_settings.discount_amount|floatformat:"0" }} ₽</span>{% endif %}
       </div>
-      {% if request.user.is_authenticated %}
-        <form method="post" action="{% url 'subscription_checkout' %}">
-          {% csrf_token %}
-          <button type="submit" class="gl-offer__btn">{{ offer_settings.paid_button }}</button>
-        </form>
-      {% else %}
-        <a class="gl-offer__btn" href="{{ subscription_settings.subscription_page_url }}">{{ offer_settings.paid_button }}</a>
-      {% endif %}
+      <div class="gl-offer__action">
+        {% if request.user.is_authenticated %}
+          <form method="post" action="{% url 'subscription_checkout' %}">
+            {% csrf_token %}
+            <button type="submit" class="gl-offer__btn">{{ offer_settings.paid_button }}</button>
+          </form>
+        {% else %}
+          <a class="gl-offer__btn" href="{{ subscription_settings.subscription_page_url }}">{{ offer_settings.paid_button }}</a>
+        {% endif %}
+      </div>
       <details class="gl-offer__details">
         <summary>{{ offer_settings.details_label }}</summary>
         <ul>

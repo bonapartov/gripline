@@ -150,7 +150,8 @@
   .gl-offer__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1rem;
+    column-gap: 1rem;
+    row-gap: 0;
     align-items: stretch;
   }
   @media (max-width: 720px) {
@@ -166,6 +167,18 @@
     flex-direction: column;
     box-sizing: border-box;
   }
+  /* Кнопки в двух карточках на одной высоте: общие строки сетки (subgrid).
+     Порядок элементов в обеих карточках одинаков: заголовок → текст/цена →
+     кнопка → «Что входит» → нижняя ссылка. */
+  @supports (grid-template-rows: subgrid) {
+    .gl-offer__card {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 5;
+    }
+  }
+  .gl-offer__action { margin: 0; }
+  .gl-offer__action form { margin: 0; }
   .gl-offer__card--paid {
     border-color: var(--gl-brand-yellow, #ffc107);
     position: relative;
@@ -219,14 +232,19 @@
     line-height: 1.35;
   }
   .gl-offer__btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
-    text-align: center;
+    min-height: 46px;
     box-sizing: border-box;
     padding: .7rem 1.2rem;
     background: var(--gl-brand-yellow, #ffc107);
     color: var(--gl-fg-on-yellow, #1a1a25) !important;
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: 700;
+    line-height: 1.35;
     border: none;
     border-radius: 8px;
     text-decoration: none;
@@ -239,7 +257,10 @@
     border: 1px solid var(--gl-border-divider, #3a3a45);
   }
   .gl-offer__btn--outline:hover { border-color: var(--gl-brand-yellow, #ffc107); background: transparent; }
-  .gl-offer__details { margin-top: auto; padding-top: 1rem; }
+  .gl-offer__details { padding-top: 1rem; }
+  @supports not (grid-template-rows: subgrid) {
+    .gl-offer__details { margin-top: auto; }
+  }
   .gl-offer__details summary {
     cursor: pointer;
     color: var(--gl-fg-muted, #6c757d);
@@ -271,6 +292,7 @@
   }
   .gl-offer__more { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
   .gl-offer__more a { color: var(--gl-brand-cyan, #0dcaf0); }
+  .gl-offer__more--empty { visibility: hidden; }
 </style>
 {% endblock %}
 

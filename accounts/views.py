@@ -115,56 +115,127 @@ def _safe_next_url(request, next_url):
     return ''
 
 
+def _trial_text(value, hours, articles):
+    """Подставляет {hours}/{articles} без .format — админский текст может
+    содержать фигурные скобки."""
+    return (value or '').replace('{hours}', str(hours)).replace('{articles}', str(articles))
+
+
+def _reader_auth_context(request, **overrides):
+    """Контекст страницы входа/регистрации читателя: вкладки, условия
+    пробного доступа, согласия. Тексты — «Подписка → Тексты предложения»."""
+    from website.models import PaywallOfferSettings
+    from website.models import SubscriptionSettings
+
+    cfg = SubscriptionSettings.get()
+    offer = PaywallOfferSettings.get()
+    trial_bullets = []
+    if cfg.free_trial_enabled:
+        for line in (offer.trial_bullets or '').splitlines():
+            line = line.strip()
+            if line:
+                trial_bullets.append(
+                    _trial_text(line, cfg.free_trial_hours, cfg.free_trial_articles)
+                )
+    raw_next = overrides.pop(
+        'next', request.GET.get('next') or request.POST.get('next') or ''
+    )
+    context = {
+        'next': _safe_next_url(request, raw_next) if raw_next else '',
+        'active_tab': overrides.pop('active_tab', 'register'),
+        'login_email': overrides.pop('login_email', ''),
+        'email': overrides.pop('email', ''),
+        'terms_checked': overrides.pop('terms_checked', False),
+        'newsletter_checked': overrides.pop('newsletter_checked', False),
+        'trial_activation': overrides.pop('trial_activation', 'now'),
+        'trial_enabled': cfg.free_trial_enabled,
+        'trial_bullets': trial_bullets,
+        'trial_activate_text': _trial_text(
+            offer.trial_activate_text, cfg.free_trial_hours, cfg.free_trial_articles
+        ),
+    }
+    context.update(overrides)
+    return context
+
+
 @ratelimit_post('reader_register', limit=20, window_seconds=3600)
 def reader_register(request):
     """Регистрация читателя (шаг 1): email → код подтверждения на почту.
-    Пользователям без пилотской заявки: нужен только email, после ввода кода
-    на следующем шаге задаётся пароль и создаётся аккаунт с ролью «читатель»."""
-    next_url = request.GET.get('next') or request.POST.get('next') or ''
+    На странице — вкладки «Вход» и «Регистрация», условия пробного доступа
+    и обязательное согласие с условиями и обработкой персональных данных."""
+    next_url = _safe_next_url(
+        request, request.GET.get('next') or request.POST.get('next') or ''
+    )
 
-    if request.method == 'POST':
-        email = (request.POST.get('email') or '').strip().lower()
-        if not email or '@' not in email or '.' not in email.split('@')[-1]:
-            messages.error(request, 'Укажите корректный email.')
-            return render(request, 'accounts/reader_register.html', {
-                'email': email, 'next': next_url,
-            })
-        if User.objects.filter(email__iexact=email, is_active=True).exists():
-            messages.error(request, 'На этот email уже есть аккаунт — войдите.')
-            return render(request, 'accounts/reader_register.html', {
-                'email': email, 'next': next_url,
-            })
-
-        now = timezone.now()
-        code = f'{secrets.randbelow(1000000):06d}'
-        # Старые неиспользованные коды для этого email больше не действуют.
-        ReaderEmailCode.objects.filter(
-            email__iexact=email, used_at__isnull=True
-        ).update(used_at=now)
-        ReaderEmailCode.objects.create(
-            email=email,
-            code=code,
-            expires_at=now + timedelta(minutes=READER_CODE_TTL_MINUTES),
+    if request.method == 'GET':
+        active_tab = 'login' if request.GET.get('tab') == 'login' else 'register'
+        return render(
+            request,
+            'accounts/reader_register.html',
+            _reader_auth_context(request, active_tab=active_tab, next=next_url),
         )
-        try:
-            send_templated_mail(
-                'reader_code',
-                'Код подтверждения регистрации — Gripline',
-                [email],
-                {'code': code, 'expires_minutes': READER_CODE_TTL_MINUTES},
-            )
-        except Exception:
-            logger.exception('reader register: письмо с кодом не отправлено')
-            messages.error(request, 'Не удалось отправить письмо. Попробуйте позже.')
-            return render(request, 'accounts/reader_register.html', {
-                'email': email, 'next': next_url,
-            })
 
-        request.session['reader_reg_email'] = email
-        request.session['reader_reg_next'] = _safe_next_url(request, next_url)
-        return redirect('accounts:reader_register_confirm')
+    email = (request.POST.get('email') or '').strip().lower()
+    terms_checked = bool(request.POST.get('terms'))
+    newsletter_checked = bool(request.POST.get('newsletter'))
+    trial_activation = 'later' if request.POST.get('trial_activation') == 'later' else 'now'
 
-    return render(request, 'accounts/reader_register.html', {'next': next_url})
+    def _render_form(**extra):
+        return render(
+            request,
+            'accounts/reader_register.html',
+            _reader_auth_context(
+                request,
+                email=email,
+                next=next_url,
+                terms_checked=terms_checked,
+                newsletter_checked=newsletter_checked,
+                trial_activation=trial_activation,
+                **extra,
+            ),
+        )
+
+    if not email or '@' not in email or '.' not in email.split('@')[-1]:
+        messages.error(request, 'Укажите корректный email.')
+        return _render_form()
+    if not terms_checked:
+        messages.error(
+            request,
+            'Нужно принять условия соглашения и дать согласие на обработку персональных данных.',
+        )
+        return _render_form()
+    if User.objects.filter(email__iexact=email, is_active=True).exists():
+        messages.error(request, 'На этот email уже есть аккаунт — войдите.')
+        return _render_form(active_tab='login', login_email=email)
+
+    now = timezone.now()
+    code = f'{secrets.randbelow(1000000):06d}'
+    # Старые неиспользованные коды для этого email больше не действуют.
+    ReaderEmailCode.objects.filter(
+        email__iexact=email, used_at__isnull=True
+    ).update(used_at=now)
+    ReaderEmailCode.objects.create(
+        email=email,
+        code=code,
+        expires_at=now + timedelta(minutes=READER_CODE_TTL_MINUTES),
+    )
+    try:
+        send_templated_mail(
+            'reader_code',
+            'Код подтверждения регистрации — Gripline',
+            [email],
+            {'code': code, 'expires_minutes': READER_CODE_TTL_MINUTES},
+        )
+    except Exception:
+        logger.exception('reader register: письмо с кодом не отправлено')
+        messages.error(request, 'Не удалось отправить письмо. Попробуйте позже.')
+        return _render_form()
+
+    request.session['reader_reg_email'] = email
+    request.session['reader_reg_next'] = next_url
+    request.session['reader_reg_newsletter'] = newsletter_checked
+    request.session['reader_reg_trial_now'] = trial_activation == 'now'
+    return redirect('accounts:reader_register_confirm')
 
 
 @ratelimit_post('reader_register_confirm', limit=30, window_seconds=3600)
@@ -203,6 +274,7 @@ def reader_register_confirm(request):
             messages.error(request, 'Пароли не совпадают.')
             return render(request, 'accounts/reader_register_confirm.html', {'email': email})
 
+        newsletter = bool(request.session.get('reader_reg_newsletter'))
         try:
             with transaction.atomic():
                 locked = ReaderEmailCode.objects.select_for_update().get(pk=record.pk)
@@ -220,7 +292,10 @@ def reader_register_confirm(request):
                 profile, _ = UserProfile.objects.get_or_create(user=user)
                 profile.email_verified = True
                 profile.roles = ['reader']
-                profile.save(update_fields=['email_verified', 'roles', 'updated_at'])
+                profile.newsletter_opt_in = newsletter
+                profile.save(update_fields=[
+                    'email_verified', 'roles', 'newsletter_opt_in', 'updated_at',
+                ])
                 user.profile = profile
                 locked.used_at = timezone.now()
                 locked.save(update_fields=['used_at'])
@@ -231,9 +306,15 @@ def reader_register_confirm(request):
 
         login(request, user, backend='django.contrib.auth.backends.ModelBackend')
         next_url = _safe_next_url(request, request.session.pop('reader_reg_next', ''))
+        trial_now = request.session.pop('reader_reg_trial_now', True)
+        request.session.pop('reader_reg_newsletter', None)
         request.session.pop('reader_reg_email', None)
         messages.success(request, 'Регистрация завершена. Добро пожаловать!')
-        return redirect(next_url or reverse('subscription_account'))
+        # «Сейчас» — сразу возвращаем к статье, где стартует пробный доступ;
+        # «Позже» — в личный кабинет, пробный доступ начнётся при первом чтении.
+        if trial_now and next_url:
+            return redirect(next_url)
+        return redirect(reverse('subscription_account'))
 
     return render(request, 'accounts/reader_register_confirm.html', {'email': email})
 
@@ -334,6 +415,7 @@ def select_driver(request):
 
 def login_view(request):
     """Вход пользователя"""
+    source = request.POST.get('source') or request.GET.get('source') or ''
     if request.method == 'POST':
         email = request.POST.get('email')
         password = request.POST.get('password')
@@ -366,6 +448,27 @@ def login_view(request):
                 return redirect('accounts:resend_verification')
         else:
             messages.error(request, 'Неверный email или пароль')
+            if source == 'reader':
+                # Остаёмся на странице входа/регистрации читателя с активной вкладкой «Вход».
+                return render(
+                    request,
+                    'accounts/reader_register.html',
+                    _reader_auth_context(
+                        request,
+                        active_tab='login',
+                        login_email=(email or '').strip().lower(),
+                        next=request.POST.get('next') or request.GET.get('next') or '',
+                    ),
+                )
+
+    if request.method == 'GET' and source == 'reader':
+        return render(
+            request,
+            'accounts/reader_register.html',
+            _reader_auth_context(
+                request, active_tab='login', next=request.GET.get('next') or '',
+            ),
+        )
 
     return render(request, 'accounts/login.html')
 
