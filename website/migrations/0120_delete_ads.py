@@ -10,6 +10,32 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        # Сначала снимаем unique_together: AlterUniqueTogether ищет поля,
+        # которые RemoveField ниже уже удалил бы из состояния модели.
+        migrations.AlterUniqueTogether(
+            name='adfavorite',
+            unique_together=None,
+        ),
+        migrations.AlterUniqueTogether(
+            name='adresponse',
+            unique_together=None,
+        ),
+        migrations.RemoveField(
+            model_name='adfavorite',
+            name='ad',
+        ),
+        migrations.RemoveField(
+            model_name='adfavorite',
+            name='user',
+        ),
+        migrations.RemoveField(
+            model_name='adresponse',
+            name='ad',
+        ),
+        migrations.RemoveField(
+            model_name='adresponse',
+            name='author',
+        ),
         migrations.RemoveField(
             model_name='ad',
             name='author',
@@ -18,40 +44,16 @@ class Migration(migrations.Migration):
             model_name='ad',
             name='category',
         ),
-        migrations.RemoveField(
-            model_name='adfavorite',
-            name='ad',
-        ),
-        migrations.RemoveField(
-            model_name='adresponse',
-            name='ad',
-        ),
-        migrations.AlterUniqueTogether(
-            name='adfavorite',
-            unique_together=None,
-        ),
-        migrations.RemoveField(
-            model_name='adfavorite',
-            name='user',
-        ),
-        migrations.AlterUniqueTogether(
-            name='adresponse',
-            unique_together=None,
-        ),
-        migrations.RemoveField(
-            model_name='adresponse',
-            name='author',
-        ),
-        migrations.DeleteModel(
-            name='AdCategory',
-        ),
-        migrations.DeleteModel(
-            name='Ad',
-        ),
         migrations.DeleteModel(
             name='AdFavorite',
         ),
         migrations.DeleteModel(
             name='AdResponse',
+        ),
+        migrations.DeleteModel(
+            name='Ad',
+        ),
+        migrations.DeleteModel(
+            name='AdCategory',
         ),
     ]
