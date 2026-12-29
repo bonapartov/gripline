@@ -103,7 +103,7 @@ def _submit(request, form):
 
 
 # @nocache_page: форма с CSRF-токеном и сессионным «спасибо» — глобальный wagtailcache
-# иначе отдал бы один и тот же HTML всем (и чужой токен), см. CLAUDE.md про owner-gated view.
+# иначе отдал бы один и тот же HTML всем (и чужой токен), см. AGENTS.md про owner-gated view.
 @nocache_page
 @require_http_methods(['GET', 'POST'])
 def data_request_view(request):

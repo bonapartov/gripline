@@ -1,118 +1,19 @@
 {% extends "coderedcms/pages/web_page.html" %}
 {% load static website_tags %}
 
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
 {% block content %}
-<style>
-    .force-width-1500 {
-        max-width: 1500px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
-
-    .login-container {
-        max-width: 600px;
-        margin: 0 auto 3rem;
-        padding: 2rem;
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-    }
-
-    .login-title {
-        color: #ffc107;
-        text-align: center;
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        font-size: 2rem;
-    }
-
-    .form-group {
-        margin-bottom: 1.5rem;
-    }
-
-    .form-label {
-        color: #0dcaf0;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
-
-    .form-control {
-        background-color: #15151c !important;
-        border: 1px solid #2a2a35 !important;
-        color: white !important;
-        border-radius: 4px;
-        padding: 0.75rem;
-        width: 100%;
-    }
-
-    .form-control:focus {
-        border-color: #ffc107 !important;
-        outline: none;
-        box-shadow: none;
-    }
-
-    .btn-login {
-        background-color: #ffc107;
-        color: #000;
-        border: none;
-        padding: 0.75rem 2rem;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-        width: 100%;
-    }
-
-    .btn-login:hover {
-        background-color: #e0a800;
-        transform: translateY(-2px);
-    }
-
-    .auth-links {
-        text-align: center;
-        margin-top: 1.5rem;
-        color: #adb5bd;
-    }
-
-    .auth-links a {
-        color: #ffc107;
-        text-decoration: none;
-    }
-
-    .auth-links a:hover {
-        text-decoration: underline;
-    }
-
-    .error-message {
-        background-color: #dc3545;
-        color: white;
-        padding: 1rem;
-        border-radius: 4px;
-        margin-bottom: 1.5rem;
-    }
-
-    .success-message {
-        background-color: #28a745;
-        color: white;
-        padding: 1rem;
-        border-radius: 4px;
-        margin-bottom: 1.5rem;
-    }
-</style>
-
 <div class="force-width-1500 pt-5 pb-5">
     <div class="login-container">
         <h1 class="login-title">Вход для пилотов</h1>
 
         {% if messages %}
             {% for message in messages %}
-                <div class="{% if 'error' in message.tags %}error-message{% elif 'success' in message.tags %}success-message{% endif %}">
+                <div class="{% if 'error' in message.tags %}error-message{% elif 'success' in message.tags %}success-message{% else %}auth-message-warning{% endif %}">
                     {{ message }}
                 </div>
             {% endfor %}
@@ -133,7 +34,7 @@
 
             <button type="submit" class="btn-login">Войти</button>
         </form>
-    <div class="text-center mt-2"><a href="{% url "password_reset" %}" class="text-muted small">Забыли пароль?</a></div>
+        <div class="text-center mt-2"><a href="{% url 'password_reset' %}" class="text-muted small">Забыли пароль?</a></div>
 
         {% include 'accounts/_social_auth_buttons.html' with role='pilot' %}
 

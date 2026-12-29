@@ -209,7 +209,7 @@ def balance_webapp_dict(site, canonical_url):
     """
     WebApplication structured data для лендинга /balance/ (ТЗ «Развесовка»,
     Блок 8, раздел 9.4). Без AggregateRating — то же правило, что и на
-    основном сайте (см. CLAUDE.md).
+    основном сайте (см. AGENTS.md).
 
     publisher — тот же облегчённый паттерн Organization (name/url, без
     logo/sameAs), что уже используется как fallback-автор в

@@ -1,7 +1,7 @@
 """View генерации медиа-кита пилота (PDF).
 
 Отдельный модуль, а не website/views.py (тот уже 3000+ строк, единый модуль
-без пакета) — см. CLAUDE.md → «Медиа-кит пилота». Логика — в
+без пакета) — см. AGENTS.md → «Медиа-кит пилота». Логика — в
 website/services/mediakit.py (контекст) и website/services/pdf.py (рендер).
 """
 from django.http import HttpResponse

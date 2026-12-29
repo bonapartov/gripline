@@ -13,16 +13,6 @@
 {% endblock %}
 
 {% block cabinet_content %}
-<style>
-    .gl-sess-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-md); color: var(--gl-fg-1); padding: 1.25rem; margin-bottom: 1rem; }
-    .gl-sess-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    .gl-sess-table th { color: var(--gl-fg-3); font-weight: 500; text-align: left; padding: .5rem; border-bottom: 1px solid var(--gl-border-card); white-space: nowrap; }
-    .gl-sess-table td { padding: .5rem; border-bottom: 1px solid var(--gl-border-card); vertical-align: top; }
-    .gl-sess-table a { color: var(--gl-fg-1); }
-    .gl-sess-muted { color: var(--gl-fg-3); font-size: .85rem; }
-    .gl-sess-filters select, .gl-sess-filters input { background: var(--gl-surface-deepest); color: var(--gl-fg-1); border: 1px solid var(--gl-border-card); border-radius: 6px; padding: .35rem .5rem; }
-    .gl-badge-tr { font-size: 10px; border-radius: 4px; }
-</style>
 <div>
     <h1 class="h3 text-warning mb-1">{% if mode == 'team' %}Сессии пилотов команды{% else %}Мои сессии из приложения{% endif %}</h1>
     <p class="gl-sess-muted mb-3">
@@ -56,21 +46,21 @@
         {% if q %}<a href="?" class="btn btn-sm btn-outline-secondary">Сбросить</a>{% endif %}
     </form>
 
-    <div class="gl-sess-card" style="overflow-x:auto;">
+    <div class="gl-sess-card gl-sess-scroll">
         {% if rows %}
         <table class="gl-sess-table">
             <thead><tr><th>Дата</th><th>Сессия</th><th>Трасса</th><th>Пилот</th><th>Класс</th><th>Карт</th><th>Лучший круг</th>{% if mode == 'own' %}<th>Видна</th>{% endif %}</tr></thead>
             <tbody>
             {% for r in rows %}
             <tr>
-                <td style="white-space:nowrap;">{{ r.date|date:"d.m.Y H:i"|default:"—" }}</td>
+                <td class="gl-sess-nowrap">{{ r.date|date:"d.m.Y H:i"|default:"—" }}</td>
                 <td><span class="badge bg-secondary gl-badge-tr" title="Тренировка — личные данные">Тр</span> <a href="{% url 'accounts:app_session' r.record.uuid %}">{{ r.name|default:"Без названия" }}</a>{% if r.event %}<div class="gl-sess-muted">этап: <a href="{{ r.event.url }}">{{ r.event.event }}</a>{% if r.event.position %} · {{ r.event.position }} место{% elif r.event.status %} · {{ r.event.status }}{% endif %}</div>{% endif %}{% if r.laps %}<div class="gl-sess-muted">{{ r.laps }}</div>{% endif %}</td>
                 <td>{{ r.track|default:"—" }}</td>
                 <td>{{ r.pilot|default:"—" }}</td>
                 <td>{{ r.race_class|default:"—" }}</td>
                 <td>{{ r.kart|default:"—" }}{% if r.engine %}<div class="gl-sess-muted">{{ r.engine }}</div>{% endif %}</td>
                 <td>{{ r.best|default:"—" }}</td>
-                {% if mode == 'own' %}<td class="gl-sess-muted" style="white-space:nowrap;">{% if r.record.visible_to_team and profile.app_sessions_team %}команде{% endif %}{% if r.record.public and profile.app_sessions_public %}{% if r.record.visible_to_team and profile.app_sessions_team %} · {% endif %}на странице{% endif %}{% if not r.record.visible_to_team or not profile.app_sessions_team %}{% if not r.record.public or not profile.app_sessions_public %}только вам{% endif %}{% endif %}</td>{% endif %}
+                {% if mode == 'own' %}<td class="gl-sess-muted gl-sess-nowrap">{% if r.record.visible_to_team and profile.app_sessions_team %}команде{% endif %}{% if r.record.public and profile.app_sessions_public %}{% if r.record.visible_to_team and profile.app_sessions_team %} · {% endif %}на странице{% endif %}{% if not r.record.visible_to_team or not profile.app_sessions_team %}{% if not r.record.public or not profile.app_sessions_public %}только вам{% endif %}{% endif %}</td>{% endif %}
             </tr>
             {% endfor %}
             </tbody>

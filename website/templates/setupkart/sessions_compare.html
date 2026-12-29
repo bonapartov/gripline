@@ -11,15 +11,6 @@
 {% endblock %}
 
 {% block cabinet_content %}
-<style>
-    .gl-sess-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-md); color: var(--gl-fg-1); padding: 1.25rem; margin-bottom: 1rem; }
-    .gl-sess-muted { color: var(--gl-fg-3); font-size: .9rem; }
-    .gl-sess-filters select { background: var(--gl-surface-deepest); color: var(--gl-fg-1); border: 1px solid var(--gl-border-card); border-radius: 6px; padding: .35rem .5rem; max-width: 100%; }
-    .gl-sess-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    .gl-sess-table th { color: var(--gl-fg-3); font-weight: 500; text-align: left; padding: .45rem; border-bottom: 1px solid var(--gl-border-card); }
-    .gl-sess-table td { padding: .45rem; border-bottom: 1px solid var(--gl-border-card); }
-    .gl-sess-diff td { color: var(--gl-brand-yellow); }
-</style>
 <div>
     <a href="{% url 'accounts:app_sessions' %}" class="gl-sess-muted">← Мои сессии</a>
     <h1 class="h3 text-warning mt-2 mb-3">Сравнение сессий</h1>
@@ -33,7 +24,7 @@
         <button class="btn btn-sm btn-warning">Сравнить</button>
     </form>
     {% if rows %}
-    <div class="gl-sess-card" style="overflow-x:auto;">
+    <div class="gl-sess-card gl-sess-scroll">
         <table class="gl-sess-table">
             <thead><tr><th></th>
                 <th><a href="{% url 'accounts:app_session' a.record.uuid %}" class="text-warning">A: {{ a.name|default:"сессия" }}</a><div class="gl-sess-muted">{{ a.date|date:"d.m.Y H:i" }}{% if a.best %} · {{ a.best }}{% endif %}{% if a.event %} · этап: {{ a.event.event }}{% endif %}</div></th>
@@ -41,7 +32,7 @@
             </tr></thead>
             <tbody>
             {% for label, va, vb, differs in rows %}
-            <tr{% if differs %} class="gl-sess-diff"{% endif %}><td style="color:var(--gl-fg-3);">{{ label }}</td><td>{{ va|default:"—" }}</td><td>{{ vb|default:"—" }}</td></tr>
+            <tr{% if differs %} class="gl-sess-diff"{% endif %}><td class="gl-sess-diff-label">{{ label }}</td><td>{{ va|default:"—" }}</td><td>{{ vb|default:"—" }}</td></tr>
             {% endfor %}
             </tbody>
         </table>

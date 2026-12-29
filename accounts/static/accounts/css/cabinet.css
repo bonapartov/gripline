@@ -343,3 +343,100 @@ a.pc-kpi:hover { border-color: var(--gl-brand-yellow); transform: translateY(-2p
 @media (prefers-reduced-motion: reduce) {
   .pc-shell *, .pc-shell *::before, .pc-shell *::after { transition: none !important; }
 }
+
+/* ---------- Документы пилота ---------- */
+
+.docs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  padding: .5rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-md);
+  background: var(--gl-surface-body);
+}
+.docs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .5rem;
+  margin-bottom: .5rem;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-md);
+  background: var(--gl-surface-body);
+}
+.docs-row--expired { border-color: var(--gl-signal-danger); }
+.docs-row--soon { border-color: var(--gl-brand-yellow); }
+.docs-upload {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px dashed var(--gl-border-card);
+  border-radius: var(--gl-radius-md);
+}
+.docs-field-label { color: var(--gl-fg-muted); font-size: .75rem; }
+.docs-consent {
+  display: none;
+  align-items: flex-start;
+  gap: .5rem;
+  margin-top: .5rem;
+  color: var(--gl-fg-3);
+  font-size: .875rem;
+}
+.docs-consent--visible { display: flex !important; }
+.docs-hint { margin-top: .25rem; color: var(--gl-fg-muted); font-size: .7rem; }
+
+/* ---------- Сессии из приложения SetupKart ---------- */
+
+.gl-sess-card {
+  margin-bottom: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-md);
+  background: var(--gl-surface-card);
+  color: var(--gl-fg-1);
+}
+.gl-sess-muted { color: var(--gl-fg-3); font-size: .9rem; }
+.gl-sess-filters select,
+.gl-sess-filters input {
+  padding: .35rem .5rem;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-md);
+  background: var(--gl-surface-deepest);
+  color: var(--gl-fg-1);
+  max-width: 100%;
+}
+.gl-sess-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.gl-sess-table th {
+  padding: .45rem;
+  border-bottom: 1px solid var(--gl-border-card);
+  color: var(--gl-fg-3);
+  font-weight: 500;
+  text-align: left;
+}
+.gl-sess-table td { padding: .45rem; border-bottom: 1px solid var(--gl-border-card); vertical-align: top; }
+.gl-sess-table a { color: var(--gl-fg-1); }
+.gl-badge-tr { border-radius: var(--gl-radius-sm); font-size: 10px; }
+.gl-badge-tr--title { border-radius: var(--gl-radius-sm); font-size: 12px; vertical-align: middle; }
+.gl-sess-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.gl-sess-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .3rem 0;
+  border-bottom: 1px solid var(--gl-border-card);
+  font-size: .92rem;
+}
+.gl-sess-kv span:first-child { color: var(--gl-fg-3); }
+.gl-sess-kv span:last-child { text-align: right; white-space: pre-line; }
+.gl-sess-scroll { overflow-x: auto; }
+.gl-sess-chart { position: relative; height: 340px; }
+.gl-sess-temp { width: 90px; }
+.gl-sess-nowrap { white-space: nowrap; }
+.gl-sess-changes-row { border-bottom: 1px solid var(--gl-border-card); }
+.gl-sess-event-card { border-left: 4px solid var(--gl-brand-cyan); }
+.gl-sess-diff td { color: var(--gl-brand-yellow); }
+.gl-sess-diff-label { color: var(--gl-fg-3); }
+.gl-delta-good { color: var(--gl-signal-success); }
+.gl-delta-bad { color: var(--gl-signal-danger); }

@@ -1,78 +1,15 @@
 {% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
 
 {% block content %}
-<style>
-    .force-width-1500 {
-        max-width: 1500px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
-    .verification-container {
-        max-width: 600px;
-        margin: 3rem auto;
-        padding: 2rem;
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-        text-align: center;
-    }
-    .verification-title {
-        color: #ffc107;
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        font-size: 2rem;
-    }
-    .verification-icon {
-        font-size: 4rem;
-        color: #0dcaf0;
-        margin-bottom: 1.5rem;
-    }
-    .verification-message {
-        color: #ffffff;
-        font-size: 1.2rem;
-        margin-bottom: 1rem;
-    }
-    .verification-info {
-        color: #adb5bd;
-        margin-bottom: 2rem;
-        padding: 1rem;
-        background-color: #15151c;
-        border-radius: 8px;
-    }
-    .btn-resend {
-        background-color: #ffc107;
-        color: #000;
-        padding: 0.75rem 2rem;
-        border-radius: 4px;
-        text-decoration: none;
-        display: inline-block;
-        font-weight: bold;
-    }
-    .btn-resend:hover {
-        background-color: #e0a800;
-    }
-    .btn-home {
-        background-color: transparent;
-        color: #6c757d;
-        border: 1px solid #6c757d;
-        padding: 0.75rem 2rem;
-        border-radius: 4px;
-        text-decoration: none;
-        display: inline-block;
-        margin-top: 1rem;
-    }
-    .btn-home:hover {
-        background-color: #6c757d;
-        color: white;
-    }
-</style>
-
 <div class="force-width-1500 pt-5 pb-5">
     <div class="verification-container">
-        <div class="verification-icon">📧</div>
+        <div class="verification-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
         <h1 class="verification-title">Письмо отправлено</h1>
         <div class="verification-message">
             На ваш email отправлена ссылка для подтверждения регистрации организатора.
@@ -85,7 +22,7 @@
         </div>
         <a href="{% url 'organizers:organizer_resend_verification' %}" class="btn-resend">Отправить письмо ещё раз</a><br>
         <a href="/" class="btn-home">На главную</a>
-        <a href="{% url "organizers:login" %}" class="btn-home mt-2">Войти</a>
+        <a href="{% url 'organizers:login' %}" class="btn-home mt-2">Войти</a>
     </div>
 </div>
 {% endblock %}

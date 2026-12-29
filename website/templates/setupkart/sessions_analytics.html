@@ -11,17 +11,6 @@
 {% endblock %}
 
 {% block cabinet_content %}
-<style>
-    .gl-sess-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-md); color: var(--gl-fg-1); padding: 1.25rem; margin-bottom: 1rem; }
-    .gl-sess-muted { color: var(--gl-fg-3); font-size: .9rem; }
-    .gl-sess-filters select, .gl-sess-filters input { background: var(--gl-surface-deepest); color: var(--gl-fg-1); border: 1px solid var(--gl-border-card); border-radius: 6px; padding: .35rem .5rem; }
-    .gl-sess-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    .gl-sess-table th { color: var(--gl-fg-3); font-weight: 500; text-align: left; padding: .45rem; border-bottom: 1px solid var(--gl-border-card); }
-    .gl-sess-table td { padding: .45rem; border-bottom: 1px solid var(--gl-border-card); vertical-align: top; }
-    .gl-sess-table a { color: var(--gl-fg-1); }
-    .gl-delta-good { color: var(--gl-signal-success); }
-    .gl-delta-bad { color: var(--gl-signal-danger); }
-</style>
 <div>
     <a href="{% url 'accounts:app_sessions' %}" class="gl-sess-muted">← Мои сессии</a>
     <h1 class="h3 text-warning mt-2 mb-1">Аналитика сессий</h1>
@@ -38,7 +27,7 @@
     <div class="gl-sess-card">
         <h2 class="h6 text-warning">Лучший круг в зависимости от параметра{% if x_label %}: {{ x_label }}{% endif %}</h2>
         {% if scatter|length >= 2 %}
-        <div style="position:relative; height:340px;"><canvas id="glSessScatter"></canvas></div>
+        <div class="gl-sess-chart"><canvas id="glSessScatter"></canvas></div>
         {{ scatter|json_script:"glSessScatterData" }}
         <p class="gl-sess-muted mt-2 mb-0">Выберите одну трассу и один карт — так сравнение честнее: на разных трассах время разное. Нажмите на точку, чтобы открыть сессию.</p>
         {% else %}
@@ -51,7 +40,7 @@
         <form method="get" class="gl-sess-filters d-flex flex-wrap gap-2 align-items-center mb-2">
             {% for k, v in q.items %}{% if k != 'temp' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
             <span class="gl-sess-muted">Похожая погода: температура</span>
-            <input type="number" name="temp" step="1" value="{% if temp is not None %}{{ temp|floatformat:0 }}{% endif %}" style="width:90px;"> °C ± 5
+            <input type="number" name="temp" step="1" value="{% if temp is not None %}{{ temp|floatformat:0 }}{% endif %}" class="gl-sess-temp"> °C ± 5
             <button class="btn btn-sm btn-outline-warning">Найти</button>
         </form>
         {% with list=best_temp|default_if_none:best %}
@@ -80,7 +69,7 @@
         <h2 class="h6 text-warning">Что меняли → что дало</h2>
         <p class="gl-sess-muted">Соседние сессии одного дня на одной трассе и одном карте.</p>
         {% for c in changes %}
-        <div class="py-2" style="border-bottom:1px solid var(--gl-border-card);">
+        <div class="py-2 gl-sess-changes-row">
             <div><b>{{ c.when|date:"d.m.Y" }}</b> · {{ c.b.row.track|default:"—" }} · {{ c.b.row.kart }} ·
                 <a href="{% url 'accounts:app_session' c.a.row.record.uuid %}">{{ c.a.row.name|default:"сессия" }}</a> →
                 <a href="{% url 'accounts:app_session' c.b.row.record.uuid %}">{{ c.b.row.name|default:"сессия" }}</a>:
@@ -100,9 +89,9 @@
 (function () {
     var data = JSON.parse(document.getElementById('glSessScatterData').textContent);
     var css = getComputedStyle(document.documentElement);
-    var yellow = css.getPropertyValue('--gl-brand-yellow').trim() || '#ffc107';
-    var cyan = css.getPropertyValue('--gl-brand-cyan').trim() || '#0dcaf0';
-    var muted = css.getPropertyValue('--gl-fg-3').trim() || '#9a9aa2';
+    var yellow = css.getPropertyValue('--gl-brand-yellow').trim();
+    var cyan = css.getPropertyValue('--gl-brand-cyan').trim();
+    var muted = css.getPropertyValue('--gl-fg-3').trim();
     function pts(official) { return data.filter(function (p) { return p.official === official; }); }
     var chart = new Chart(document.getElementById('glSessScatter'), {
         type: 'scatter',

@@ -2,7 +2,7 @@
 
 Движок — WeasyPrint, не headless Chromium/Playwright: VPS без Docker,
 gunicorn с 3 воркерами, документ статичный (A4, без JS/интерактивности).
-См. CLAUDE.md → «Медиа-кит пилота», раздел 7 ТЗ v1.0.
+См. AGENTS.md → «Медиа-кит пилота», раздел 7 ТЗ v1.0.
 
 Шрифты и логотип резолвятся в абсолютные file:// пути через
 staticfiles.finders — он всегда видит website/static/ (AppDirectoriesFinder),

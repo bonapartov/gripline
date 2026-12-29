@@ -1,5 +1,5 @@
 # Бот обратной связи Gripline (website/feedback/, manage.py run_feedback_bot).
-# Установка на сервере — см. CLAUDE.md, раздел «Бот обратной связи».
+# Установка на сервере — см. AGENTS.md, раздел «Бот обратной связи».
 [Unit]
 Description=Gripline feedback bot (Telegram)
 After=network.target postgresql.service

@@ -1,200 +1,12 @@
 {% extends "coderedcms/pages/web_page.html" %}
 {% load static %}
 
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
 {% block content %}
-<style>
-    .force-width-1500 {
-        max-width: 1500px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
-
-    .register-container {
-        max-width: 600px;
-        margin: 3rem auto;
-        padding: 2rem;
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-    }
-
-    .register-title {
-        color: #ffc107;
-        text-align: center;
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        font-size: 2rem;
-    }
-
-    .success-title {
-        color: #28a745;
-        text-align: center;
-        margin-bottom: 2rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        font-size: 2rem;
-    }
-
-    .form-group {
-        margin-bottom: 1.5rem;
-    }
-
-    .form-label {
-        color: #0dcaf0;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
-
-    .form-control {
-        background-color: #15151c !important;
-        border: 1px solid #2a2a35 !important;
-        color: white !important;
-        border-radius: 4px;
-        padding: 0.75rem;
-        width: 100%;
-    }
-
-    .form-control:focus {
-        border-color: #ffc107 !important;
-        outline: none;
-        box-shadow: none;
-    }
-
-    .btn-register {
-        background-color: #ffc107;
-        color: #000;
-        border: none;
-        padding: 0.75rem 2rem;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-        width: 100%;
-    }
-
-    .btn-register:hover {
-        background-color: #e0a800;
-        transform: translateY(-2px);
-    }
-
-    .btn-home {
-        background-color: transparent;
-        color: #6c757d;
-        border: 1px solid #6c757d;
-        padding: 0.75rem 2rem;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-        width: 100%;
-        text-decoration: none;
-        display: inline-block;
-        text-align: center;
-    }
-
-    .btn-home:hover {
-        background-color: #6c757d;
-        color: white;
-        text-decoration: none;
-    }
-
-    .auth-links {
-        text-align: center;
-        margin-top: 1.5rem;
-        color: #adb5bd;
-    }
-
-    .auth-links a {
-        color: #ffc107;
-        text-decoration: none;
-    }
-
-    .auth-links a:hover {
-        text-decoration: underline;
-    }
-
-    .error-message {
-        background-color: #dc3545;
-        color: white;
-        padding: 1rem;
-        border-radius: 4px;
-        margin-bottom: 1.5rem;
-    }
-
-    /* Стили для QR-кода */
-    .qr-section {
-        text-align: center;
-    }
-
-    .qr-title {
-        color: #ffc107;
-        font-size: 1.5rem;
-        margin-bottom: 1.5rem;
-    }
-
-    .qr-container {
-        background-color: white;
-        padding: 1rem;
-        border-radius: 12px;
-        display: inline-block;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-        margin-bottom: 1rem;
-    }
-
-    .qr-container img {
-        width: 200px;
-        height: 200px;
-        display: block;
-    }
-
-    .qr-info {
-        color: #adb5bd;
-        margin-top: 1.5rem;
-        font-size: 1rem;
-    }
-
-    .qr-info strong {
-        color: #0dcaf0;
-    }
-
-    .qr-alert {
-        background-color: #1a1a25;
-        border: 1px solid #0dcaf0;
-        border-radius: 8px;
-        padding: 1rem;
-        margin-top: 1.5rem;
-        color: #fff;
-    }
-
-    .qr-alert i {
-        color: #0dcaf0;
-        margin-right: 0.5rem;
-    }
-
-    .bot-username {
-        background-color: #15151c;
-        padding: 0.5rem 1rem;
-        border-radius: 50px;
-        display: inline-block;
-        border: 1px solid #2a2a35;
-        color: #ffc107;
-        font-weight: bold;
-        margin-top: 0.5rem;
-    }
-
-    .success-icon {
-        font-size: 4rem;
-        color: #28a745;
-        margin-bottom: 1.5rem;
-    }
-</style>
-
 <div class="force-width-1500 pt-5 pb-5">
     {% if show_qr %}
     <!-- Страница успеха с QR-кодом -->
@@ -211,7 +23,7 @@
         </p>
 
         <div class="qr-section">
-            <h2 class="qr-title">📱 Получайте уведомления в Telegram</h2>
+            <h2 class="qr-title"><i class="fas fa-mobile-screen" aria-hidden="true"></i> Получайте уведомления в Telegram</h2>
 
             <div class="qr-container">
                 <img src="data:image/png;base64,{{ qr_code }}" alt="Telegram QR">
@@ -244,7 +56,6 @@
         {% endif %}
 
         <form method="post">
-    {% csrf_token %}
             {% csrf_token %}
 
             <div class="form-group">
@@ -266,10 +77,10 @@
             <div class="form-group">
                 <label for="id_password1" class="form-label">Пароль*</label>
                 <input type="password" name="password1" id="id_password1" required class="form-control" placeholder="••••••••" oninput="checkPassword()">
-                <div id="pwd-hints" style="margin-top:0.5rem; display:none; font-size:0.82rem;">
-                    <div id="hint-len"  class="pwd-hint">✗ Минимум 8 символов</div>
-                    <div id="hint-num"  class="pwd-hint">✗ Содержит цифру</div>
-                    <div id="hint-alfa" class="pwd-hint">✗ Содержит букву</div>
+                <div id="pwd-hints" class="pwd-hints">
+                    <div id="hint-len" class="pwd-hint">Минимум 8 символов</div>
+                    <div id="hint-num" class="pwd-hint">Содержит цифру</div>
+                    <div id="hint-alfa" class="pwd-hint">Содержит букву</div>
                 </div>
                 {% if form.password1.errors %}
                     <div class="text-danger small mt-1">{{ form.password1.errors }}</div>
@@ -279,7 +90,7 @@
             <div class="form-group">
                 <label for="id_password2" class="form-label">Подтверждение пароля*</label>
                 <input type="password" name="password2" id="id_password2" required class="form-control" placeholder="••••••••" oninput="checkMatch()">
-                <div id="match-hint" style="margin-top:0.5rem; font-size:0.82rem; display:none;"></div>
+                <div id="match-hint" class="pwd-match"></div>
                 {% if form.password2.errors %}
                     <div class="text-danger small mt-1">{{ form.password2.errors }}</div>
                 {% endif %}
@@ -288,11 +99,10 @@
             <button type="submit" class="btn-register">Зарегистрировать команду</button>
         </form>
 
-        <style>.pwd-hint{color:#dc3545}.pwd-hint.ok{color:#28a745}</style>
         <script>
         function checkPassword(){const v=document.getElementById('id_password1').value;const h=document.getElementById('pwd-hints');h.style.display=v.length?'block':'none';set('hint-len',v.length>=8);set('hint-num',/\d/.test(v));set('hint-alfa',/[a-zA-Zа-яА-ЯёЁ]/.test(v));checkMatch();}
-        function set(id,ok){const e=document.getElementById(id);const t={'hint-len':['✗ Минимум 8 символов','✓ Минимум 8 символов'],'hint-num':['✗ Содержит цифру','✓ Содержит цифру'],'hint-alfa':['✗ Содержит букву','✓ Содержит букву']};e.textContent=t[id][ok?1:0];e.className='pwd-hint'+(ok?' ok':'');}
-        function checkMatch(){const p1=document.getElementById('id_password1').value;const p2=document.getElementById('id_password2').value;const h=document.getElementById('match-hint');if(!p2.length){h.style.display='none';return;}h.style.display='block';if(p1===p2){h.textContent='✓ Пароли совпадают';h.style.color='#28a745';}else{h.textContent='✗ Пароли не совпадают';h.style.color='#dc3545';}}
+        function set(id,ok){const e=document.getElementById(id);const labels={'hint-len':'Минимум 8 символов','hint-num':'Содержит цифру','hint-alfa':'Содержит букву'};const icon=ok?'<i class="fas fa-check" aria-hidden="true"></i>':'<i class="fas fa-xmark" aria-hidden="true"></i>';e.innerHTML=icon+' '+labels[id];e.className='pwd-hint'+(ok?' ok':'');}
+        function checkMatch(){const p1=document.getElementById('id_password1').value;const p2=document.getElementById('id_password2').value;const h=document.getElementById('match-hint');if(!p2.length){h.style.display='none';return;}h.style.display='block';if(p1===p2){h.innerHTML='<i class="fas fa-check" aria-hidden="true"></i> Пароли совпадают';h.className='pwd-match text-success';}else{h.innerHTML='<i class="fas fa-xmark" aria-hidden="true"></i> Пароли не совпадают';h.className='pwd-match text-danger';}}
         </script>
 
         {% include 'accounts/_social_auth_buttons.html' with role='team' %}
