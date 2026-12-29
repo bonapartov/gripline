@@ -423,66 +423,6 @@ def process_claim_api(request):
     return JsonResponse({'success': False, 'error': 'Method not allowed'})
 
 
-from website.models import Ad
-from website.models import AdFavorite
-from website.models import AdResponse
-
-
-def _pilot_shell_context(request, active_section):
-    claim = (DriverClaim.objects.filter(
-        user=request.user, status='approved', driver__isnull=False,
-    ).select_related('driver').order_by('-created_at').first())
-    return {
-        'driver': claim.driver if claim else None,
-        'active_section': active_section,
-    }
-
-
-@login_required
-def my_responses(request):
-    """Мои отклики (как автор откликов)"""
-    responses = AdResponse.objects.filter(author=request.user).select_related('ad')
-    return render(request, 'accounts/my_responses.html', {
-        'responses': responses,
-        **_pilot_shell_context(request, 'responses'),
-    })
-
-
-@login_required
-def ad_responses(request, ad_id):
-    """Отклики на моё объявление"""
-    ad = get_object_or_404(Ad, id=ad_id, author=request.user)
-    responses = ad.responses.all()
-    return render(request, 'accounts/ad_responses.html', {
-        'ad': ad, 'responses': responses,
-        **_pilot_shell_context(request, 'responses'),
-    })
-
-
-@login_required
-def response_action(request, response_id, action):
-    """Принять/отклонить отклик"""
-    response = get_object_or_404(AdResponse, id=response_id, ad__author=request.user)
-    if action == 'accept':
-        response.status = 'accepted'
-        messages.success(request, 'Отклик принят!')
-    elif action == 'reject':
-        response.status = 'rejected'
-        messages.success(request, 'Отклик отклонён.')
-    response.save()
-    return redirect('ad_responses', ad_id=response.ad.id)
-
-
-@login_required
-def favorite_ads(request):
-    """Избранные объявления пользователя"""
-    favorites = AdFavorite.objects.filter(user=request.user).select_related('ad')
-    return render(request, 'accounts/favorite_ads.html', {
-        'favorites': favorites,
-        **_pilot_shell_context(request, 'favorites'),
-    })
-
-
 @login_required
 def upload_pilot_document(request):
     """AJAX: загрузка документа в личное хранилище пилота"""

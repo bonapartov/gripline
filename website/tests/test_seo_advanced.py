@@ -24,7 +24,7 @@ def site(db):
 @pytest.mark.django_db
 def test_service_paths_get_noindex_context():
     rf = RequestFactory()
-    for path in ('/search/', '/accounts/login/', '/ads/', '/ads/12/'):
+    for path in ('/search/', '/accounts/login/'):
         assert seo_site(rf.get(path)).get('seo_noindex') is True
     assert 'seo_noindex' not in seo_site(rf.get('/news/'))
 
@@ -81,16 +81,6 @@ def test_team_without_data_gets_non_empty_description():
     seo = team_seo(team, None)
     assert len(seo['description']) > 40
     assert 'Состав, результаты' in seo['description']
-
-
-@pytest.mark.django_db
-def test_ads_list_renders_title_h1_and_noindex(site):
-    resp = Client().get('/ads/')
-    assert resp.status_code == 200
-    html = resp.content.decode()
-    assert '<title>Объявления' in html
-    assert '<h1' in html
-    assert 'noindex, follow' in html
 
 
 @pytest.mark.django_db

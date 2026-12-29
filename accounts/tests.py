@@ -187,12 +187,10 @@ class PilotCabinetTests(TestCase):
         html = resp.content.decode()
         self.assertIn('class="pc-shell"', html)
         for name in ('profile_edit', 'my_applications', 'team', 'documents',
-                     'app_sessions', 'my_responses', 'favorite_ads'):
+                     'app_sessions'):
             self.assertIn(reverse(f'accounts:{name}'), html)
         self.assertIn('Анна Иванова', html)
         self.assertIn('Регистрация на этап', html)
-        self.assertIn('Мои отклики', html)
-        self.assertIn('Избранное', html)
 
     def test_sections_render_in_shared_shell(self):
         pages = [
@@ -248,13 +246,11 @@ class PilotCabinetTests(TestCase):
         self.assertIn('Заявка на рассмотрении', html)
         self.assertIn('Иван Петров', html)
 
-    def test_sessions_and_ads_pages_use_shell(self):
+    def test_sessions_pages_use_shell(self):
         pages = [
             ('accounts:app_sessions', 'Мои сессии из приложения'),
             ('accounts:app_sessions_analytics', 'Аналитика сессий'),
             ('accounts:app_sessions_compare', 'Сравнение сессий'),
-            ('accounts:my_responses', 'Мои отклики'),
-            ('accounts:favorite_ads', 'Избранные объявления'),
         ]
         for name, marker in pages:
             resp = self.client.get(reverse(name))

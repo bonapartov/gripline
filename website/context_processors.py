@@ -22,6 +22,6 @@ def seo_site(request):
     # Служебные и UGC-разделы не должны попадать в индекс. Не закрываем их
     # в robots.txt: noindex должен быть виден роботу, иначе URL может
     # остаться в индексе.
-    if path.startswith("/accounts/") or path.startswith("/search/") or path.startswith("/ads/"):
+    if path.startswith("/accounts/") or path.startswith("/search/"):
         context["seo_noindex"] = True
     return context

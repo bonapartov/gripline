@@ -1,21 +1,15 @@
-"""Страницы сотрудников, шинный анализ, объявления и API статистики."""
+"""Страницы сотрудников, шинный анализ и API статистики."""
 
 
-from django.contrib import messages
-from django.contrib.auth.decorators import login_required
 from django.db.models import Count
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
-from django.shortcuts import redirect
 from django.shortcuts import render
 
 # Определение текущего сайта нужно для Header/Footer.
 from wagtail.models import Site
 
-from website.models import Ad
-from website.models import AdCategory
-from website.models import AdResponse
 from website.models import AnalyticsSettings
 from website.models import Chassis
 from website.models import Driver
@@ -155,146 +149,6 @@ def staff_api(request, staff_id):
         return JsonResponse(data)
     except TeamStaff.DoesNotExist:
         return JsonResponse({'error': 'Not found'}, status=404)
-
-# ========== ОБЪЯВЛЕНИЯ ==========
-def ads_list(request):
-    """Список объявлений"""
-    current_site = Site.find_for_request(request)
-    from website.seo_meta import ads_list_seo
-
-    ads_list = Ad.objects.filter(is_active=True)
-
-    # Фильтры
-    ad_type = request.GET.get('type')
-    if ad_type:
-        ads_list = ads_list.filter(ad_type=ad_type)
-
-    category_slug = request.GET.get('category')
-    if category_slug:
-        ads_list = ads_list.filter(category__slug=category_slug)
-
-    categories = AdCategory.objects.all()
-
-    return render(request, 'website/ads_list.html', {
-        'ads': ads_list,
-        'categories': categories,
-        'current_type': ad_type,
-        'current_category': category_slug,
-        'seo': ads_list_seo(current_site),
-    })
-
-
-def ads_detail(request, ad_id):
-    """Детальная страница объявления"""
-    current_site = Site.find_for_request(request)
-    from website.seo_meta import ads_detail_seo
-
-    ad = get_object_or_404(Ad, id=ad_id, is_active=True)
-    ad.views_count += 1
-    ad.save()
-    return render(request, 'website/ads_detail.html', {
-        'ad': ad,
-        'seo': ads_detail_seo(ad, current_site),
-    })
-
-
-@login_required
-def ads_create(request):
-    """Создание объявления"""
-    if request.method == 'POST':
-        title = request.POST.get('title')
-        ad_type = request.POST.get('ad_type')
-        category_id = request.POST.get('category')
-        description = request.POST.get('description')
-        price = request.POST.get('price')
-        location = request.POST.get('location')
-        contact_phone = request.POST.get('contact_phone')
-        contact_email = request.POST.get('contact_email')
-        contact_telegram = request.POST.get('contact_telegram')
-
-        ad = Ad.objects.create(
-            author=request.user,
-            ad_type=ad_type,
-            category_id=category_id,
-            title=title,
-            description=description,
-            price=price if price else None,
-            location=location,
-            contact_phone=contact_phone,
-            contact_email=contact_email,
-            contact_telegram=contact_telegram,
-        )
-        messages.success(request, 'Объявление создано!')
-        return redirect('ads_detail', ad_id=ad.id)
-
-    categories = AdCategory.objects.all()
-    return render(request, 'website/ads_form.html', {'categories': categories})
-
-
-@login_required
-def ads_respond(request, ad_id):
-    """Отклик на объявление"""
-    ad = get_object_or_404(Ad, id=ad_id)
-
-    if request.method == 'POST':
-        message = request.POST.get('message')
-        AdResponse.objects.create(
-            ad=ad,
-            author=request.user,
-            message=message
-        )
-        messages.success(request, 'Отклик отправлен! Автор объявления свяжется с вами.')
-        return redirect('ads_detail', ad_id=ad.id)
-
-    return render(request, 'website/ads_respond.html', {'ad': ad})
-
-@login_required
-def ads_edit(request, ad_id):
-    """Редактирование объявления"""
-    ad = get_object_or_404(Ad, id=ad_id, author=request.user)
-
-    if request.method == 'POST':
-        ad.ad_type = request.POST.get('ad_type')
-        ad.category_id = request.POST.get('category')
-        ad.title = request.POST.get('title')
-        ad.description = request.POST.get('description')
-        ad.price = request.POST.get('price') or None
-        ad.location = request.POST.get('location')
-        ad.contact_phone = request.POST.get('contact_phone')
-        ad.contact_email = request.POST.get('contact_email')
-        ad.contact_telegram = request.POST.get('contact_telegram')
-        ad.save()
-        messages.success(request, 'Объявление обновлено!')
-        return redirect('ads_detail', ad_id=ad.id)
-
-    categories = AdCategory.objects.all()
-    return render(request, 'website/ads_form.html', {'ad': ad, 'categories': categories, 'is_edit': True})
-
-
-@login_required
-def ads_delete(request, ad_id):
-    """Удаление объявления"""
-    ad = get_object_or_404(Ad, id=ad_id, author=request.user)
-    ad.delete()
-    messages.success(request, 'Объявление удалено!')
-    return redirect('ads_list')
-
-@login_required
-def ad_responses(request, ad_id):
-    """Отклики на моё объявление"""
-    ad = get_object_or_404(Ad, id=ad_id, author=request.user)
-    responses = ad.responses.all()
-    return render(request, 'website/ad_responses.html', {'ad': ad, 'responses': responses})
-
-@login_required
-def ads_favorite(request, ad_id):
-    """Добавление/удаление из избранного"""
-    from website.models import AdFavorite
-    ad = get_object_or_404(Ad, id=ad_id)
-    fav, created = AdFavorite.objects.get_or_create(user=request.user, ad=ad)
-    if not created:
-        fav.delete()
-    return redirect('ads_detail', ad_id=ad.id)
 
 def rating_stats_api(request):
     from django.utils import timezone as tz

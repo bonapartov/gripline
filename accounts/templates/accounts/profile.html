@@ -40,12 +40,6 @@
         <a href="{% url 'accounts:profile_edit' %}" class="pc-btn">
             <i class="fas fa-id-card" aria-hidden="true"></i>Редактировать профиль
         </a>
-        <a href="{% url 'accounts:my_responses' %}" class="pc-btn pc-btn--ghost">
-            <i class="fas fa-envelope" aria-hidden="true"></i>Мои отклики
-        </a>
-        <a href="{% url 'accounts:favorite_ads' %}" class="pc-btn pc-btn--ghost">
-            <i class="fas fa-star" aria-hidden="true"></i>Избранное
-        </a>
     </div>
 </div>
 
@@ -187,20 +181,6 @@
                 </a>
                 <a class="pc-btn" href="{% url 'accounts:team' %}">
                     <i class="fas fa-users" aria-hidden="true"></i>Команда
-                </a>
-            </div>
-        </section>
-
-        <section class="pc-card">
-            <div class="pc-card-head">
-                <h2 class="pc-card-title">Объявления</h2>
-            </div>
-            <div class="pc-quick-actions">
-                <a class="pc-btn" href="{% url 'accounts:my_responses' %}">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>Мои отклики
-                </a>
-                <a class="pc-btn" href="{% url 'accounts:favorite_ads' %}">
-                    <i class="fas fa-star" aria-hidden="true"></i>Избранное
                 </a>
             </div>
         </section>

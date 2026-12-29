@@ -8,10 +8,6 @@ from . import views
 app_name = 'accounts'
 
 urlpatterns = [
-    path("favorite-ads/", views.favorite_ads, name="favorite_ads"),
-    path("my-responses/", views.my_responses, name="my_responses"),
-    path("ad-responses/<int:ad_id>/", views.ad_responses, name="ad_responses"),
-    path("response-action/<int:response_id>/<str:action>/", views.response_action, name="response_action"),
     path('register/', views.register, name='register'),
     path('select-driver/', views.select_driver, name='select_driver'),
     path('login/', views.login_view, name='login'),

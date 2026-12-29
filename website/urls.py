@@ -43,14 +43,6 @@ api_router.register_endpoint('pages', PagesAPIViewSet)
 # Не регистрируем pulse здесь, добавим отдельным путем
 
 urlpatterns = [
-    path('ads/', views.ads_list, name='ads_list'),
-    path('ads/<int:ad_id>/', views.ads_detail, name='ads_detail'),
-    path('ads/create/', views.ads_create, name='ads_create'),
-    path('ads/<int:ad_id>/respond/', views.ads_respond, name='ads_respond'),
-    path("ads/<int:ad_id>/edit/", views.ads_edit, name="ads_edit"),
-    path("ads/<int:ad_id>/delete/", views.ads_delete, name="ads_delete"),
-    path("ads/<int:ad_id>/responses/", views.ad_responses, name="ad_responses"),
-    path("ads/<int:ad_id>/favorite/", views.ads_favorite, name="ads_favorite"),
     path("drivers/", include(driver_viewset.get_urlpatterns())),
     path("teams/", include((team_viewset.get_urlpatterns(), 'website'), namespace='team_snippet')),
     path("teams/<slug:slug>/", views.team_detail_view, name='team_detail'),

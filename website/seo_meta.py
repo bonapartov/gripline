@@ -316,31 +316,6 @@ def stage_event_schema_dict(page):
     return data
 
 
-def ads_list_seo(site):
-    brand = brand_name(site)
-    return _meta(
-        site,
-        f"Объявления — картинг-барахолка | {brand}",
-        "Объявления о продаже и покупке картинга, запчастей, экипировки и поиске пилотов.",
-        "/ads/",
-        None,
-        "website",
-    )
-
-
-def ads_detail_seo(ad, site):
-    brand = brand_name(site)
-    description = " ".join((ad.description or "").split())[:160] or f"Объявление о картинге на {brand}."
-    return _meta(
-        site,
-        f"{ad.title} — объявление | {brand}",
-        description,
-        f"/ads/{ad.id}/",
-        None,
-        "website",
-    )
-
-
 def event_page_description(page):
     """EventPage — класс на этапе: таблица результатов и хронометраж."""
     from website.models import RaceResult

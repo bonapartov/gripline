@@ -53,18 +53,6 @@
         </a>
     </nav>
 
-    <div class="pc-nav-label">Объявления</div>
-    <nav class="pc-nav" aria-label="Объявления">
-        <a class="pc-nav-item{% if active_section == 'responses' %} is-active{% endif %}" href="{% url 'accounts:my_responses' %}"{% if active_section == 'responses' %} aria-current="page"{% endif %}>
-            <i class="fas fa-envelope" aria-hidden="true"></i>
-            <span>Мои отклики</span>
-        </a>
-        <a class="pc-nav-item{% if active_section == 'favorites' %} is-active{% endif %}" href="{% url 'accounts:favorite_ads' %}"{% if active_section == 'favorites' %} aria-current="page"{% endif %}>
-            <i class="fas fa-star" aria-hidden="true"></i>
-            <span>Избранное</span>
-        </a>
-    </nav>
-
     <div class="pc-sidebar-foot">
         <div class="pc-user">
             <span class="pc-avatar" aria-hidden="true">{% if request.user.first_name or request.user.last_name %}{{ request.user.first_name|slice:":1" }}{{ request.user.last_name|slice:":1" }}{% else %}{{ request.user.email|slice:":2"|upper }}{% endif %}</span>
