@@ -1,64 +1,50 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "accounts/cabinet_base.html" %}
 
-{% block content %}
-<style>
-    .force-width-1500 {
-        max-width: 1500px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
-    .ad-card {
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-        padding: 1.25rem;
-        margin-bottom: 1rem;
-        transition: all 0.2s;
-    }
-    .ad-card:hover {
-        border-color: #ffc107;
-    }
-</style>
+{% block breadcrumbs %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Избранное</strong>
+{% endblock %}
 
-<div class="force-width-1500 pt-5 pb-5">
-    <h1 class="display-4 fw-bold mb-4 text-uppercase text-center">
-        <i class="fas fa-star me-3 text-warning"></i>Избранные объявления
-    </h1>
-
-    <div class="row">
-        <div class="col-12">
-            {% for fav in favorites %}
-            <div class="ad-card">
-                <div class="d-flex justify-content-between align-items-start flex-wrap">
-                    <div>
-                        <h4 class="text-warning mb-1">{{ fav.ad.title }}</h4>
-                        <div class="text-muted small mb-2">
-                            {{ fav.ad.get_ad_type_display }} • {{ fav.ad.category.name }}
-                        </div>
-                        <p class="text-white-50">{{ fav.ad.description|truncatewords:30 }}</p>
-                        {% if fav.ad.price %}
-                        <div class="text-info fw-bold mb-2">{{ fav.ad.price }} ₽</div>
-                        {% endif %}
-                    </div>
-                    <div class="d-flex gap-2">
-                        <a href="{% url 'ads_detail' fav.ad.id %}" class="btn btn-sm btn-outline-info">
-                            <i class="fas fa-eye me-1"></i>Смотреть
-                        </a>
-                        <a href="{% url 'ads_favorite' fav.ad.id %}" class="btn btn-sm btn-outline-danger">
-                            <i class="fas fa-trash me-1"></i>Убрать
-                        </a>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="text-center py-5">
-                <p class="text-muted">У вас нет избранных объявлений</p>
-                <a href="{% url 'ads_list' %}" class="btn btn-warning mt-3">Перейти к объявлениям</a>
-            </div>
-            {% endfor %}
+{% block cabinet_content %}
+<div class="pc-page-head">
+    <div class="pc-page-head-main">
+        <div>
+            <div class="pc-eyebrow">Объявления</div>
+            <h1 class="pc-page-title pc-page-title--sm">Избранные объявления</h1>
+            <p class="pc-page-sub">Объявления, которые вы сохранили</p>
         </div>
     </div>
 </div>
+
+{% for fav in favorites %}
+<section class="pc-card">
+    <div class="pc-card-head">
+        <div>
+            <h2 class="pc-card-title">{{ fav.ad.title }}</h2>
+            <div class="pc-card-sub">{{ fav.ad.get_ad_type_display }} • {{ fav.ad.category.name }}</div>
+        </div>
+        {% if fav.ad.price %}<span class="pc-badge pc-badge--info">{{ fav.ad.price }} ₽</span>{% endif %}
+    </div>
+    <p class="pc-card-sub mb-3">{{ fav.ad.description|truncatewords:30 }}</p>
+    <div class="pc-quick-actions">
+        <a href="{% url 'ads_detail' fav.ad.id %}" class="pc-btn pc-btn--sm">
+            <i class="fas fa-eye" aria-hidden="true"></i>Смотреть
+        </a>
+        <a href="{% url 'ads_favorite' fav.ad.id %}" class="pc-btn pc-btn--sm pc-btn--danger">
+            <i class="fas fa-trash" aria-hidden="true"></i>Убрать
+        </a>
+    </div>
+</section>
+{% empty %}
+<section class="pc-card">
+    <div class="pc-empty">
+        <i class="fas fa-star" aria-hidden="true"></i>
+        У вас нет избранных объявлений
+    </div>
+    <div class="pc-form-actions" style="justify-content:center;">
+        <a href="{% url 'ads_list' %}" class="pc-btn pc-btn--primary">Перейти к объявлениям</a>
+    </div>
+</section>
+{% endfor %}
 {% endblock %}

@@ -27,6 +27,7 @@ from .models import TeamManager
 from .views import TeamForm
 from .views import TeamSocialLinkFormSet
 from .views import _manager_team
+from .views import has_registrable_stages
 
 
 def _cabinet_context(request, active_section):
@@ -246,5 +247,6 @@ def entries(request):
     ctx.update({
         'stage_entries': stage_entries,
         'stage_entries_count': len(stage_entries),
+        'has_registrable_stages': has_registrable_stages(),
     })
     return render(request, 'teams/entries.html', ctx)

@@ -1,8 +1,18 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends cabinet_base %}
 
 {% block title %}{% if mode == 'team' %}Сессии пилотов команды{% else %}Мои сессии из приложения{% endif %}{% endblock %}
 
-{% block content %}
+{% block breadcrumbs %}
+{% if mode == 'team' %}
+<a href="{% url 'teams:dashboard' %}">Кабинет команды</a>
+{% else %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+{% endif %}
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Сессии</strong>
+{% endblock %}
+
+{% block cabinet_content %}
 <style>
     .gl-sess-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-md); color: var(--gl-fg-1); padding: 1.25rem; margin-bottom: 1rem; }
     .gl-sess-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
@@ -13,7 +23,7 @@
     .gl-sess-filters select, .gl-sess-filters input { background: var(--gl-surface-deepest); color: var(--gl-fg-1); border: 1px solid var(--gl-border-card); border-radius: 6px; padding: .35rem .5rem; }
     .gl-badge-tr { font-size: 10px; border-radius: 4px; }
 </style>
-<div class="container py-4" style="max-width:1100px;">
+<div>
     <h1 class="h3 text-warning mb-1">{% if mode == 'team' %}Сессии пилотов команды{% else %}Мои сессии из приложения{% endif %}</h1>
     <p class="gl-sess-muted mb-3">
         {% if mode == 'team' %}Сессии из приложения GripLine SetupKart пилотов вашей команды — те, что пилоты открыли команде, и сохранённые вами.

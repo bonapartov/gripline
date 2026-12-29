@@ -47,7 +47,7 @@
 
     <div class="pc-nav-label">Приложение</div>
     <nav class="pc-nav" aria-label="Приложение SetupKart">
-        <a class="pc-nav-item" href="{% url 'accounts:app_sessions' %}">
+        <a class="pc-nav-item{% if active_section == 'sessions' %} is-active{% endif %}" href="{% url 'accounts:app_sessions' %}"{% if active_section == 'sessions' %} aria-current="page"{% endif %}>
             <i class="fas fa-chart-line" aria-hidden="true"></i>
             <span>Сессии</span>
         </a>
@@ -55,11 +55,11 @@
 
     <div class="pc-nav-label">Объявления</div>
     <nav class="pc-nav" aria-label="Объявления">
-        <a class="pc-nav-item" href="{% url 'accounts:my_responses' %}">
+        <a class="pc-nav-item{% if active_section == 'responses' %} is-active{% endif %}" href="{% url 'accounts:my_responses' %}"{% if active_section == 'responses' %} aria-current="page"{% endif %}>
             <i class="fas fa-envelope" aria-hidden="true"></i>
             <span>Мои отклики</span>
         </a>
-        <a class="pc-nav-item" href="{% url 'accounts:favorite_ads' %}">
+        <a class="pc-nav-item{% if active_section == 'favorites' %} is-active{% endif %}" href="{% url 'accounts:favorite_ads' %}"{% if active_section == 'favorites' %} aria-current="page"{% endif %}>
             <i class="fas fa-star" aria-hidden="true"></i>
             <span>Избранное</span>
         </a>

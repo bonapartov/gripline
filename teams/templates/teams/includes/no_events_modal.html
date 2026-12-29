@@ -1,0 +1,16 @@
+<div id="no-events-modal"
+     style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.7);align-items:center;justify-content:center;"
+     onclick="if(event.target===this)this.style.display='none'">
+    <div style="background:var(--gl-surface-card);border:1px solid var(--gl-border-card);border-radius:8px;padding:2rem;max-width:420px;width:90%;text-align:center;">
+        <div style="font-size:2.2rem;margin-bottom:1rem;color:var(--gl-brand-yellow);"><i class="fas fa-flag-checkered" aria-hidden="true"></i></div>
+        <h5 style="color:var(--gl-brand-yellow);margin-bottom:0.75rem;">Нет доступных мероприятий</h5>
+        <p style="color:var(--gl-fg-4);font-size:0.9rem;margin-bottom:1.5rem;">
+            В данный момент нет этапов, открытых для онлайн-регистрации.<br>
+            Следите за обновлением календаря.
+        </p>
+        <button type="button" onclick="document.getElementById('no-events-modal').style.display='none'"
+                style="background:var(--gl-brand-yellow);color:var(--gl-fg-on-yellow);border:none;padding:0.6rem 2rem;border-radius:4px;font-weight:bold;cursor:pointer;">
+            Понятно
+        </button>
+    </div>
+</div>

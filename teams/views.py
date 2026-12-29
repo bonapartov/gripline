@@ -87,6 +87,17 @@ def _redirect_back(request, default='teams:dashboard'):
     return redirect(default)
 
 
+def has_registrable_stages():
+    """Есть ли опубликованные этапы, открытые для онлайн-регистрации."""
+    from organizers.models import Stage as OrgStage
+    return OrgStage.objects.filter(
+        is_published=True,
+        championship__is_published=True,
+        wagtail_page__isnull=False,
+        end_date__gte=timezone.now(),
+    ).exists()
+
+
 def send_team_verification_email(user, request):
     token = default_token_generator.make_token(user)
     uid = urlsafe_base64_encode(force_bytes(user.pk))
@@ -504,6 +515,7 @@ def dashboard(request):
         return render(request, 'teams/dashboard.html', {
             'team': team,
             'active_section': 'overview',
+            'has_registrable_stages': has_registrable_stages(),
             'stage_entries': stage_entries,
             'stage_entries_count': len(stage_entries),
             'driver_classes': driver_classes,

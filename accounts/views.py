@@ -428,11 +428,24 @@ from website.models import AdFavorite
 from website.models import AdResponse
 
 
+def _pilot_shell_context(request, active_section):
+    claim = (DriverClaim.objects.filter(
+        user=request.user, status='approved', driver__isnull=False,
+    ).select_related('driver').order_by('-created_at').first())
+    return {
+        'driver': claim.driver if claim else None,
+        'active_section': active_section,
+    }
+
+
 @login_required
 def my_responses(request):
     """Мои отклики (как автор откликов)"""
     responses = AdResponse.objects.filter(author=request.user).select_related('ad')
-    return render(request, 'accounts/my_responses.html', {'responses': responses})
+    return render(request, 'accounts/my_responses.html', {
+        'responses': responses,
+        **_pilot_shell_context(request, 'responses'),
+    })
 
 
 @login_required
@@ -440,7 +453,10 @@ def ad_responses(request, ad_id):
     """Отклики на моё объявление"""
     ad = get_object_or_404(Ad, id=ad_id, author=request.user)
     responses = ad.responses.all()
-    return render(request, 'accounts/ad_responses.html', {'ad': ad, 'responses': responses})
+    return render(request, 'accounts/ad_responses.html', {
+        'ad': ad, 'responses': responses,
+        **_pilot_shell_context(request, 'responses'),
+    })
 
 
 @login_required
@@ -461,7 +477,10 @@ def response_action(request, response_id, action):
 def favorite_ads(request):
     """Избранные объявления пользователя"""
     favorites = AdFavorite.objects.filter(user=request.user).select_related('ad')
-    return render(request, 'accounts/favorite_ads.html', {'favorites': favorites})
+    return render(request, 'accounts/favorite_ads.html', {
+        'favorites': favorites,
+        **_pilot_shell_context(request, 'favorites'),
+    })
 
 
 @login_required

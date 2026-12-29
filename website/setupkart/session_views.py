@@ -48,6 +48,38 @@ def _sessions():
             .select_related('track', 'driver', 'user', 'user__profile'))
 
 
+def _pilot_driver(user):
+    from accounts.models import DriverClaim
+    claim = (DriverClaim.objects.filter(user=user, status='approved', driver__isnull=False)
+             .select_related('driver').order_by('-created_at').first())
+    return claim.driver if claim else None
+
+
+def _pilot_cabinet_context(user, active_section):
+    return {
+        'cabinet_base': 'accounts/cabinet_base.html',
+        'active_section': active_section,
+        'driver': _pilot_driver(user),
+    }
+
+
+def _team_cabinet_context(request):
+    from teams.models import TeamManager
+    from teams.views import _manager_team
+
+    manager = _manager_team(request, request.GET.get('team'))
+    if not manager:
+        return None
+    manager_teams = list(TeamManager.objects.filter(user=request.user, is_active=True)
+                         .select_related('team').order_by('team__name'))
+    return {
+        'cabinet_base': 'teams/cabinet_base.html',
+        'team': manager.team,
+        'active_section': 'sessions',
+        'manager_teams': [m.team for m in manager_teams] if len(manager_teams) > 1 else [],
+    }
+
+
 def team_sessions_qs(user):
     drivers = _managed_driver_ids(user)
     return _sessions().filter(driver_id__in=drivers).filter(
@@ -131,6 +163,7 @@ def my_sessions(request):
     rows, options = _filter(_rows(_ordered(_sessions().filter(user=request.user))), request)
     return render(request, 'setupkart/sessions_list.html', {
         'mode': 'own', 'rows': rows, 'options': options, 'profile': profile, 'q': request.GET,
+        **_pilot_cabinet_context(request.user, 'sessions'),
     })
 
 
@@ -139,9 +172,13 @@ def my_sessions(request):
 def team_sessions(request):
     if not _managed_driver_ids(request.user) and not request.user.team_managers.filter(is_active=True).exists():
         raise Http404
+    shell = _team_cabinet_context(request)
+    if not shell:
+        return redirect('teams:dashboard')
     rows, options = _filter(_rows(_ordered(team_sessions_qs(request.user))), request)
     return render(request, 'setupkart/sessions_list.html', {
         'mode': 'team', 'rows': rows, 'options': options, 'q': request.GET,
+        **shell,
     })
 
 
@@ -153,11 +190,15 @@ def session_detail(request, uuid):
     if record is None:
         raise Http404
     own = record.user_id == request.user.pk
+    shell = _pilot_cabinet_context(request.user, 'sessions') if own else _team_cabinet_context(request)
+    if not shell:
+        return redirect('teams:dashboard')
     row = _rows([record])[0]
     setup = _setup(record)
     return render(request, 'setupkart/session_detail.html', {
         'row': row, 'record': record, 'own': own, 'sections': sections(setup),
         'profile': getattr(request.user, 'profile', None), 'notes': setup.get('notes') or '',
+        **shell,
     })
 
 
@@ -200,6 +241,7 @@ def sessions_analytics(request):
         'scatter': analytics.scatter(pts, x) if x in keys else [],
         'best': analytics.best_sessions(pts), 'best_temp': analytics.best_sessions(pts, temp) if temp is not None else None,
         'temp': temp, 'changes': analytics.changes(pts), 'count': len(pts),
+        **_pilot_cabinet_context(request.user, 'sessions'),
     })
 
 
@@ -210,7 +252,7 @@ def sessions_compare(request):
     a = qs.filter(uuid=request.GET.get('a', '')).first()
     b = qs.filter(uuid=request.GET.get('b', '')).first()
     choices = _rows(_ordered(_sessions().filter(user=request.user))[:300])
-    ctx = {'choices': choices, 'q': request.GET}
+    ctx = {'choices': choices, 'q': request.GET, **_pilot_cabinet_context(request.user, 'sessions')}
     if a and b:
         ra, rb = _rows([a, b])
         ctx.update({'a': ra, 'b': rb, 'rows': analytics.compare_rows(_setup(a), _setup(b))})

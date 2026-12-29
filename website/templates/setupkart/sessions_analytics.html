@@ -1,8 +1,16 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends "accounts/cabinet_base.html" %}
 
 {% block title %}Аналитика сессий{% endblock %}
 
-{% block content %}
+{% block breadcrumbs %}
+<a href="{% url 'accounts:profile' %}">Кабинет пилота</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% url 'accounts:app_sessions' %}">Сессии</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Аналитика</strong>
+{% endblock %}
+
+{% block cabinet_content %}
 <style>
     .gl-sess-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-md); color: var(--gl-fg-1); padding: 1.25rem; margin-bottom: 1rem; }
     .gl-sess-muted { color: var(--gl-fg-3); font-size: .9rem; }
@@ -14,7 +22,7 @@
     .gl-delta-good { color: var(--gl-signal-success); }
     .gl-delta-bad { color: var(--gl-signal-danger); }
 </style>
-<div class="container py-4" style="max-width:1100px;">
+<div>
     <a href="{% url 'accounts:app_sessions' %}" class="gl-sess-muted">← Мои сессии</a>
     <h1 class="h3 text-warning mt-2 mb-1">Аналитика сессий</h1>
     <p class="gl-sess-muted">По сессиям из приложения ({{ count }} с лучшим кругом). В день этапа время берётся из протокола соревнования (◆), в остальные дни — ваше из приложения (●). Тренировки в рейтинг и результаты не попадают.</p>

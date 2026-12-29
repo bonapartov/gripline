@@ -247,3 +247,18 @@ class PilotCabinetTests(TestCase):
         self.assertIn('class="pc-shell"', html)
         self.assertIn('Заявка на рассмотрении', html)
         self.assertIn('Иван Петров', html)
+
+    def test_sessions_and_ads_pages_use_shell(self):
+        pages = [
+            ('accounts:app_sessions', 'Мои сессии из приложения'),
+            ('accounts:app_sessions_analytics', 'Аналитика сессий'),
+            ('accounts:app_sessions_compare', 'Сравнение сессий'),
+            ('accounts:my_responses', 'Мои отклики'),
+            ('accounts:favorite_ads', 'Избранные объявления'),
+        ]
+        for name, marker in pages:
+            resp = self.client.get(reverse(name))
+            self.assertEqual(resp.status_code, 200, name)
+            html = resp.content.decode()
+            self.assertIn('class="pc-shell"', html, name)
+            self.assertIn(marker, html, name)

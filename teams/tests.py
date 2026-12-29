@@ -398,6 +398,36 @@ class TeamCabinetTests(TestCase):
         )
         self.assertRedirects(resp, reverse('teams:roster'), fetch_redirect_response=False)
 
+    def test_team_sessions_uses_cabinet_shell(self):
+        resp = self.client.get(reverse('teams:app_sessions'))
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode()
+        self.assertIn('class="tm-shell"', html)
+        self.assertIn('Сессии пилотов команды', html)
+        self.assertIn('aria-current="page"', html)
+
+    def test_select_stage_without_registrable_stages_opens_info_modal(self):
+        for name in ('teams:dashboard', 'teams:entries'):
+            resp = self.client.get(reverse(name))
+            html = resp.content.decode()
+            self.assertIn('id="no-events-modal"', html, name)
+            self.assertIn('Нет доступных мероприятий', html, name)
+            self.assertNotIn('class="tm-btn" href="/event_calendar/"', html, name)
+            self.assertNotIn('class="tm-btn tm-btn--primary" href="/event_calendar/"', html, name)
+            self.assertIn('Выбрать этап', html, name)
+
+    def test_select_stage_with_registrable_stages_links_to_calendar(self):
+        from unittest.mock import patch
+
+        with patch('teams.views.has_registrable_stages', return_value=True):
+            resp = self.client.get(reverse('teams:dashboard'))
+            self.assertEqual(resp.status_code, 200)
+            self.assertContains(resp, 'class="tm-btn" href="/event_calendar/"')
+        with patch('teams.cabinet_views.has_registrable_stages', return_value=True):
+            resp = self.client.get(reverse('teams:entries'))
+            self.assertEqual(resp.status_code, 200)
+            self.assertContains(resp, 'class="tm-btn tm-btn--primary" href="/event_calendar/"')
+
 
 class TeamVaultAccessTests(TestCase):
     def test_unconfirmed_roster_is_not_operational(self):

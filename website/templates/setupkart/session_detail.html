@@ -1,8 +1,16 @@
-{% extends "coderedcms/pages/web_page.html" %}
+{% extends cabinet_base %}
 
 {% block title %}{{ row.name|default:"Сессия" }} — сессия из приложения{% endblock %}
 
-{% block content %}
+{% block breadcrumbs %}
+<a href="{% if own %}{% url 'accounts:profile' %}{% else %}{% url 'teams:dashboard' %}{% endif %}">{% if own %}Кабинет пилота{% else %}Кабинет команды{% endif %}</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<a href="{% if own %}{% url 'accounts:app_sessions' %}{% else %}{% url 'teams:app_sessions' %}{% endif %}">Сессии</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Сессия</strong>
+{% endblock %}
+
+{% block cabinet_content %}
 <style>
     .gl-sess-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-md); color: var(--gl-fg-1); padding: 1.25rem; margin-bottom: 1rem; }
     .gl-sess-muted { color: var(--gl-fg-3); font-size: .9rem; }
@@ -11,7 +19,7 @@
     .gl-sess-kv span:first-child { color: var(--gl-fg-3); }
     .gl-sess-kv span:last-child { text-align: right; white-space: pre-line; }
 </style>
-<div class="container py-4" style="max-width:1100px;">
+<div>
     <a href="{% if own %}{% url 'accounts:app_sessions' %}{% else %}{% url 'teams:app_sessions' %}{% endif %}" class="gl-sess-muted">← Все сессии</a>
     <h1 class="h3 text-warning mt-2 mb-1"><span class="badge bg-secondary" style="font-size:12px; border-radius:4px; vertical-align:middle;" title="Тренировка — личные данные">Тр</span> {{ row.name|default:"Без названия" }}</h1>
     <p class="gl-sess-muted">{{ row.date|date:"d.m.Y H:i"|default:"" }}{% if row.track %} · {{ row.track }}{% endif %}{% if row.pilot %} · {{ row.pilot }}{% endif %}{% if row.race_class %} · {{ row.race_class }}{% endif %}{% if row.kart %} · {{ row.kart }}{% endif %}{% if row.engine %} · {{ row.engine }}{% endif %}{% if row.best %} · лучший круг {{ row.best }}{% endif %}{% if not own %} · сохранил(а): {{ record.user.get_full_name|default:"пилот" }}{% endif %}</p>

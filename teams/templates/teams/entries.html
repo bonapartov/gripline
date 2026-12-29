@@ -16,9 +16,15 @@
             <p class="tm-page-sub">Заявки команды на этапы и статусы пилотов</p>
         </div>
     </div>
+    {% if has_registrable_stages %}
     <a class="tm-btn tm-btn--primary" href="/event_calendar/">
         <i class="fas fa-flag-checkered" aria-hidden="true"></i>Выбрать этап
     </a>
+    {% else %}
+    <button type="button" class="tm-btn tm-btn--primary" onclick="document.getElementById('no-events-modal').style.display='flex'">
+        <i class="fas fa-flag-checkered" aria-hidden="true"></i>Выбрать этап
+    </button>
+    {% endif %}
 </div>
 
 <section class="tm-card tm-card--flush">
@@ -62,4 +68,5 @@
     </div>
     {% endif %}
 </section>
+{% include "teams/includes/no_events_modal.html" %}
 {% endblock %}
