@@ -151,7 +151,7 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 1rem;
-    align-items: start;
+    align-items: stretch;
   }
   @media (max-width: 720px) {
     .gl-offer__grid { grid-template-columns: 1fr; }
@@ -162,6 +162,9 @@
     border-radius: 10px;
     padding: 1.5rem 1.4rem;
     color: var(--gl-fg-2, #eceff1);
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
   }
   .gl-offer__card--paid {
     border-color: var(--gl-brand-yellow, #ffc107);
@@ -205,6 +208,16 @@
     color: var(--gl-brand-yellow, #ffc107);
   }
   .gl-offer__price span { color: var(--gl-fg-muted, #6c757d); }
+  .gl-offer__price span.gl-offer__discount {
+    display: inline-block;
+    padding: .12rem .5rem;
+    border-radius: 6px;
+    background: var(--gl-brand-yellow, #ffc107);
+    color: var(--gl-fg-on-yellow, #1a1a25);
+    font-weight: 800;
+    font-size: .85rem;
+    line-height: 1.35;
+  }
   .gl-offer__btn {
     display: block;
     width: 100%;
@@ -226,7 +239,7 @@
     border: 1px solid var(--gl-border-divider, #3a3a45);
   }
   .gl-offer__btn--outline:hover { border-color: var(--gl-brand-yellow, #ffc107); background: transparent; }
-  .gl-offer__details { margin-top: 1rem; }
+  .gl-offer__details { margin-top: auto; padding-top: 1rem; }
   .gl-offer__details summary {
     cursor: pointer;
     color: var(--gl-fg-muted, #6c757d);
@@ -386,7 +399,18 @@
   {% block related_content %}
   <div style="margin: 3rem auto; max-width: 1500px !important; width: 100% !important;">
     <div class="coderedcms-related-wrapper">
-      {{ block.super }}
+      {% if page.related_show %}
+      <div class="container">
+        <h2 class="text-center my-5">Похожие статьи</h2>
+        <div class="row g-4">
+          {% for rp in related_pages %}
+          <div class="col-sm-6 col-lg-4">
+            {% include rp.miniview_template with page=rp miniview_css_class="h-100" %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
     </div>
   </div>
   {% endblock %}

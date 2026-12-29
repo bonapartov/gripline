@@ -72,10 +72,12 @@ from .models import MaxSettings
 from .models import SeoAdvancedSettings
 from .models import SocialTag
 from .models import StagePage
+from .models import Payment
+from .models import PaywallOfferSettings
 from .models import Subscription
 from .models import SubscriptionNotification
+from .models import SubscriptionPromoSettings
 from .models import SubscriptionSettings
-from .models import Payment
 from .models import Team
 from .models import TeamStaff
 from .models import TeamStaffMembership
@@ -496,11 +498,36 @@ class SubscriptionNotificationAdmin(ModelAdmin):
     user_email.short_description = 'Email'
 
 
+class OfferTextsAdmin(ModelAdmin):
+    model = PaywallOfferSettings
+    menu_label = 'Тексты предложения'
+    menu_icon = 'fa-font'
+    list_display = ('offer_heading', 'free_title', 'paid_title', 'updated_at')
+
+    def get_queryset(self, request):
+        PaywallOfferSettings.get()
+        return super().get_queryset(request)
+
+
+class PromoAdmin(ModelAdmin):
+    model = SubscriptionPromoSettings
+    menu_label = 'Акция'
+    menu_icon = 'fa-tag'
+    list_display = ('old_price', 'discount_amount', 'discount_percent', 'updated_at')
+
+    def get_queryset(self, request):
+        SubscriptionPromoSettings.get()
+        return super().get_queryset(request)
+
+
 class SubscriptionGroup(ModelAdminGroup):
     menu_label = 'Подписка'
     menu_icon = 'fa-star'
     menu_order = 660
-    items = (SubscriptionSettingsAdmin, SubscriptionAdmin, PaymentAdmin, SubscriptionNotificationAdmin)
+    items = (
+        SubscriptionSettingsAdmin, SubscriptionAdmin, PaymentAdmin,
+        SubscriptionNotificationAdmin, OfferTextsAdmin, PromoAdmin,
+    )
 
 class MailGroup(ModelAdminGroup):
     # Вынесено 22.09.2026 по ТЗ gripline_tz_zaschita_pochty.md (компрометация

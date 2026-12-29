@@ -404,6 +404,22 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         context['article_paywall_locked'] = bool(self.is_paid) and not unlocked
         context['subscription_settings'] = settings_obj
         context['free_trial'] = free_state
+
+        # Текст активного пробного доступа с подстановками из настроек.
+        if free_state and free_state.get('active') and free_state.get('authenticated'):
+            from .subscription import PaywallOfferSettings
+            offer_settings = PaywallOfferSettings.get()
+            until = ''
+            if free_state.get('expires_at'):
+                until = f" до {free_state['expires_at']:%d.%m.%Y %H:%M}"
+            try:
+                context['trial_active_text'] = offer_settings.free_trial_active_text.format(
+                    remaining=free_state['remaining'],
+                    total=settings_obj.free_trial_articles,
+                    until=until,
+                )
+            except (KeyError, IndexError, ValueError):
+                context['trial_active_text'] = offer_settings.free_trial_active_text
         return context
 
 class ArticleIndexPage(TransliteratedSlugMixin, CoderedArticleIndexPage):

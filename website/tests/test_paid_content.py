@@ -268,3 +268,63 @@ def test_staff_sees_paywall_on_live_page(site, client):
     assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
     assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
     assert 'gl-offer__card--paid' in html
+
+
+@pytest.mark.django_db
+def test_offer_details_collapsed_by_default_and_equal_height_css(site, client):
+    idx = _index(site)
+    article = _article(idx)
+    html = client.get(article.url).content.decode()
+    assert '<details class="gl-offer__details">' in html
+    assert '<details class="gl-offer__details" open' not in html
+    # Карточки одинаковой высоты: grid stretch + flex-колонка
+    assert 'align-items: stretch' in html
+    assert 'flex-direction: column' in html
+
+
+@pytest.mark.django_db
+def test_offer_texts_editable_from_admin(site, client):
+    from website.models import PaywallOfferSettings
+    offer = PaywallOfferSettings.get()
+    offer.offer_heading = 'Заголовок из админки'
+    offer.free_title = 'Тест-бесплатно'
+    offer.free_button = 'Тест-кнопка'
+    offer.details_label = 'Тест-детали'
+    offer.paid_button = 'Тест-оплатить'
+    offer.save()
+    idx = _index(site)
+    article = _article(idx)
+    html = client.get(article.url).content.decode()
+    assert 'Заголовок из админки' in html
+    assert 'Тест-бесплатно' in html
+    assert 'Тест-кнопка' in html
+    assert 'Тест-детали' in html
+    assert 'Тест-оплатить' in html
+
+
+@pytest.mark.django_db
+def test_promo_old_price_and_discount_display(site, client):
+    from decimal import Decimal
+    from website.models import SubscriptionPromoSettings
+    promo = SubscriptionPromoSettings.get()
+    promo.old_price = Decimal('5900.00')
+    promo.discount_percent = 20
+    promo.save()
+    idx = _index(site)
+    article = _article(idx)
+    html = client.get(article.url).content.decode()
+    assert '<s>5900 ₽</s>' in html
+    assert '−20%' in html
+
+    promo.discount_percent = None
+    promo.discount_amount = Decimal('1000.00')
+    promo.save()
+    html = client.get(article.url).content.decode()
+    assert '−1000 ₽' in html
+    assert '−20%' not in html
+
+    promo.old_price = None
+    promo.discount_amount = None
+    promo.save()
+    html = client.get(article.url).content.decode()
+    assert 'class="gl-offer__discount"' not in html

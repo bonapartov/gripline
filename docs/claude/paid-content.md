@@ -88,15 +88,32 @@
 - **Градиентное затухание** открытой части: блоки статьи оборачиваются в
   `.gl-article-body` + `.gl-article-fade` (CSS-градиент в цвет фона), когда
   `article_paywall_locked=True`.
-- **Два блока с раскрывающимися деталями** (`<details open>` —
-  «Что входит»), шаблон `website/templates/coderedcms/snippets/paywall_cta.html`:
+- **Два блока с раскрывающимися деталями** (по умолчанию свёрнуты:
+  `<details>` без `open`, подпись из настроек), шаблон
+  `website/templates/coderedcms/snippets/paywall_cta.html`:
   - «Бесплатно» — регистрация читателя (ссылка `accounts:reader_register` с
     `next` на статью); для зарегистрированных — остаток пробного доступа или
-    «Пробный доступ использован»;
-  - «Подписка» — цена (и зачёркнутая старая цена, если задана), кнопка
-    «Оформить подписку» (POST на `subscription_checkout` для авторизованных,
-    для гостей — ссылка на страницу подписки), список «Что входит» и ссылка
+    «Пробный доступ использован»; для staff — пояснение, что это вид
+    неподписанного читателя;
+  - «Подписка» — цена (и зачёркнутая старая цена / бейдж скидки из «Акции»),
+    кнопка оплаты (POST на `subscription_checkout` для авторизованных, для
+    гостей — ссылка на страницу подписки), список «Что входит» и ссылка
     «Подробнее о подписке».
+  - **Одинаковая высота карточек** в свёрнутом и развёрнутом состоянии:
+    `.gl-offer__grid { align-items: stretch }` + `.gl-offer__card` —
+    flex-колонка, `.gl-offer__details { margin-top: auto }`.
+- **Тексты блока предложения** вынесены в отдельную модель
+  `PaywallOfferSettings` (админка: Подписка → **Тексты предложения**):
+  `offer_heading`, `login_prompt`/`login_label`, `free_title`,
+  `free_offer_subtitle`, `free_button`, `free_offer_bullets`,
+  `free_trial_active_text` (подстановки `{remaining}`, `{total}`, `{until}`),
+  `free_trial_used_text`, `staff_note`, `details_label`, `paid_badge`,
+  `paid_title`, `paid_button`, `paid_offer_bullets`, `more_link_label`.
+- **Акция** — отдельная модель `SubscriptionPromoSettings` (админка:
+  Подписка → **Акция**): `old_price` (зачёркнутая старая цена),
+  `discount_amount` (скидка в ₽ → «−N ₽»), `discount_percent` (скидка в % →
+  «−N%»). Что заполнено — то и показывается в платном блоке. Поля перенесены
+  из `SubscriptionSettings` миграцией `0123` (с копированием данных).
 - **Пробный доступ** («3 статьи за 24 часа однократно»):
   - модель `website.models.FreeArticleRead` (user, article, created_at;
     уникальность user+article);
@@ -104,16 +121,16 @@
     `try_free_read(user, article)` — окно 24 ч начинается с первого
     прочтения; повторное открытие той же статьи квоту не тратит; после
     окна или лимита доступ закрывается навсегда (повторно не выдаётся);
-  - проверка в `ArticlePage.get_context()`: staff/подписчик/preview — полный
+  - проверка в `ArticlePage.get_context()`: preview/подписчик — полный
     текст; зарегистрированный без подписки — через `try_free_read`;
-    иначе `article_paywall_locked=True` и в контекст кладётся `free_trial`.
+    staff пробный доступ не расходует; иначе `article_paywall_locked=True`
+    и в контекст кладётся `free_trial`.
   - настройки в `SubscriptionSettings` (админка): `free_trial_enabled`,
-    `free_trial_articles` (по умолчанию 3), `free_trial_hours` (24),
-    `offer_heading` («Читайте дальше»), `free_offer_subtitle`,
-    `free_offer_bullets`, `paid_offer_bullets` (по строке), `old_price`.
+    `free_trial_articles` (по умолчанию 3), `free_trial_hours` (24).
 - Тесты: `website/tests/test_paid_content.py` — два блока и затухание у
   анонима, 3 статьи за 24 ч, 4-я закрыта, повторное открытие прочитанной
-  в окне, истечение окна, выключенный пробный доступ.
+  в окне, истечение окна, выключенный пробный доступ, свёрнутые details и
+  равная высота, редактируемость текстов, отображение акции.
 
 ## Метка платной статьи
 
@@ -145,6 +162,10 @@ Wagtail Admin → «Подписка» (`website/wagtail_hooks.py`, `Subscriptio
 - **Платежи** — фильтры по статусу/провайдеру, действие «Отметить
   оплаченными (активировать подписку)».
 - **Уведомления** — журнал отправок (тип, канал, статус, ошибка).
+- **Тексты предложения** — `PaywallOfferSettings` (singleton): все тексты
+  двух блоков у обрыва.
+- **Акция** — `SubscriptionPromoSettings` (singleton): старая цена и скидка
+  (сумма или процент).
 
 ## Кэш
 

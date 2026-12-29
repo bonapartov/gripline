@@ -51,43 +51,6 @@ class SubscriptionSettings(models.Model):
         default=24,
         help_text="Отсчёт начинается с первого открытия платной статьи.",
     )
-    offer_heading = models.CharField(
-        "Заголовок блока предложения",
-        max_length=255,
-        default="Читайте дальше",
-    )
-    free_offer_subtitle = models.CharField(
-        "Подпись бесплатного блока",
-        max_length=255,
-        default="Просто зарегистрируйтесь",
-    )
-    free_offer_bullets = models.TextField(
-        "Что входит — бесплатный блок (по строке)",
-        blank=True,
-        default=(
-            "Доступ к 3 платным статьям за 24 часа (однократно)\n"
-            "Ограниченный доступ к платным материалам"
-        ),
-        help_text="Каждая строка — отдельный пункт списка «Что входит».",
-    )
-    paid_offer_bullets = models.TextField(
-        "Что входит — подписка (по строке)",
-        blank=True,
-        default=(
-            "Безлимитный доступ ко всем платным статьям\n"
-            "Новые платные материалы по мере выхода\n"
-            "Автопродление раз в год — можно отключить"
-        ),
-        help_text="Каждая строка — отдельный пункт списка «Что входит».",
-    )
-    old_price = models.DecimalField(
-        "Старая цена (зачёркнутая), ₽",
-        max_digits=10,
-        decimal_places=2,
-        null=True,
-        blank=True,
-        help_text="Необязательно: показывается зачёркнутой рядом с ценой (скидка).",
-    )
     icon = models.ForeignKey(
         Image,
         null=True,
@@ -97,21 +60,6 @@ class SubscriptionSettings(models.Model):
         verbose_name="Иконка платной статьи",
         help_text="Небольшая картинка-метка, которая показывается у платных статей "
                   "(в шапке, в списках и у обрыва).",
-    )
-    paywall_title = models.CharField(
-        "Заголовок блока у обрыва",
-        max_length=255,
-        default="Продолжение доступно по подписке",
-    )
-    paywall_text = models.TextField(
-        "Текст блока у обрыва",
-        blank=True,
-        default="Оформите подписку, чтобы читать все платные материалы сайта.",
-    )
-    paywall_button_text = models.CharField(
-        "Текст кнопки у обрыва",
-        max_length=100,
-        default="Оформить подписку",
     )
     subscription_page_url = models.CharField(
         "Ссылка на страницу «Подписка»",
@@ -150,6 +98,124 @@ class SubscriptionSettings(models.Model):
         if self.period_days == 30:
             return "месяц"
         return f"{self.period_days} дн."
+
+
+class PaywallOfferSettings(models.Model):
+    """Тексты блока предложения у обрыва платной статьи — отдельный пункт
+    админки «Подписка → Тексты предложения», чтобы править без кода."""
+
+    offer_heading = models.CharField(
+        "Заголовок блока", max_length=255, default="Читайте дальше",
+    )
+    login_prompt = models.CharField(
+        "Текст перед ссылкой входа", max_length=255, default="Уже есть аккаунт?",
+    )
+    login_label = models.CharField(
+        "Текст ссылки входа", max_length=100, default="Войти",
+    )
+    free_title = models.CharField(
+        "Заголовок бесплатного блока", max_length=100, default="Бесплатно",
+    )
+    free_offer_subtitle = models.CharField(
+        "Подпись бесплатного блока", max_length=255,
+        default="Просто зарегистрируйтесь",
+    )
+    free_button = models.CharField(
+        "Кнопка регистрации", max_length=100, default="Зарегистрироваться",
+    )
+    free_offer_bullets = models.TextField(
+        "Что входит — бесплатный блок (по строке)",
+        blank=True,
+        default=(
+            "Доступ к 3 платным статьям за 24 часа (однократно)\n"
+            "Ограниченный доступ к платным материалам"
+        ),
+        help_text="Каждая строка — отдельный пункт списка «Что входит».",
+    )
+    free_trial_active_text = models.CharField(
+        "Текст активного пробного доступа", max_length=255,
+        default="Пробный доступ активен: осталось {remaining} из {total} статей{until}.",
+        help_text="Подстановки: {remaining}, {total}, {until}.",
+    )
+    free_trial_used_text = models.CharField(
+        "Текст исчерпанного пробного доступа", max_length=255,
+        default="Пробный доступ использован. Оформите подписку, чтобы читать все платные статьи.",
+    )
+    staff_note = models.CharField(
+        "Пояснение для staff", max_length=255,
+        default="Так статья выглядит для неподписанного читателя. Полный текст — в предпросмотре в админке.",
+    )
+    details_label = models.CharField(
+        "Подпись «Что входит»", max_length=100, default="Что входит",
+    )
+    paid_badge = models.CharField(
+        "Бейдж платного блока", max_length=100, default="Подписка",
+    )
+    paid_title = models.CharField(
+        "Заголовок платного блока", max_length=100, default="Все платные статьи",
+    )
+    paid_button = models.CharField(
+        "Кнопка оплаты", max_length=100, default="Оформить подписку",
+    )
+    paid_offer_bullets = models.TextField(
+        "Что входит — подписка (по строке)",
+        blank=True,
+        default=(
+            "Безлимитный доступ ко всем платным статьям\n"
+            "Новые платные материалы по мере выхода\n"
+            "Автопродление раз в год — можно отключить"
+        ),
+        help_text="Каждая строка — отдельный пункт списка «Что входит».",
+    )
+    more_link_label = models.CharField(
+        "Ссылка «Подробнее о подписке»", max_length=100,
+        default="Подробнее о подписке",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Тексты предложения"
+        verbose_name_plural = "Тексты предложения"
+
+    def __str__(self):
+        return "Тексты предложения"
+
+    @classmethod
+    def get(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+
+class SubscriptionPromoSettings(models.Model):
+    """Акция: старая цена (зачёркнутая) и скидка — сумма или процент.
+    Что заполнено, то и показывается в блоке подписки."""
+
+    old_price = models.DecimalField(
+        "Старая цена (зачёркнутая), ₽",
+        max_digits=10, decimal_places=2, null=True, blank=True,
+        help_text="Необязательно: показывается зачёркнутой рядом с ценой.",
+    )
+    discount_amount = models.DecimalField(
+        "Скидка, ₽", max_digits=10, decimal_places=2, null=True, blank=True,
+        help_text="Показывается как «−N ₽». Заполните сумму или процент.",
+    )
+    discount_percent = models.PositiveSmallIntegerField(
+        "Скидка, %", null=True, blank=True,
+        help_text="Показывается как «−N%». Заполните сумму или процент.",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Акция"
+        verbose_name_plural = "Акция"
+
+    def __str__(self):
+        return "Акция"
+
+    @classmethod
+    def get(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
 
 
 class Subscription(models.Model):

@@ -28,8 +28,11 @@ def seo_site(request):
 
 
 def subscriptions(request):
-    """Настройки подписки и признак активной подписки для всех шаблонов
-    (иконка платной статьи, CTA у обрыва, ссылки на страницу «Подписка»)."""
+    """Настройки подписки, тексты блока предложения, акция и признак активной
+    подписки для всех шаблонов (иконка платной статьи, CTA у обрыва, ссылки на
+    страницу «Подписка»)."""
+    from .models import PaywallOfferSettings
+    from .models import SubscriptionPromoSettings
     from .models import SubscriptionSettings
     from .services.subscriptions import has_active_subscription
 
@@ -38,6 +41,14 @@ def subscriptions(request):
         context["subscription_settings"] = SubscriptionSettings.get()
     except Exception:  # noqa: BLE001 — таблицы может ещё не быть при migrate
         context["subscription_settings"] = None
+    try:
+        context["offer_settings"] = PaywallOfferSettings.get()
+    except Exception:  # noqa: BLE001
+        context["offer_settings"] = None
+    try:
+        context["promo_settings"] = SubscriptionPromoSettings.get()
+    except Exception:  # noqa: BLE001
+        context["promo_settings"] = None
     try:
         context["user_has_subscription"] = has_active_subscription(
             getattr(request, "user", None)
