@@ -22,6 +22,7 @@ from wagtail.admin.forms.pages import WagtailAdminPageForm
 from wagtail.admin.panels import FieldPanel
 from wagtail.admin.panels import InlinePanel
 from wagtail.api import APIField
+from wagtail.blocks import StaticBlock
 from wagtail.fields import StreamField
 from wagtail.models import Page
 from wagtailmarkdown.blocks import MarkdownBlock
@@ -90,6 +91,39 @@ class ArticlePageForm(WagtailAdminPageForm):
             auto_tags_filter |= models.Q(parent_page_id=parent.id)
         auto_tag_ids = SocialTag.objects.filter(auto_tags_filter).values_list('pk', flat=True)
         field.queryset = SocialTag.objects.exclude(pk__in=auto_tag_ids)
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if cleaned_data.get('is_paid'):
+            body_blocks = cleaned_data.get('body') or []
+            has_marker = any(
+                getattr(block, 'block_type', None) == 'paywall'
+                or (isinstance(block, dict) and block.get('type') == 'paywall')
+                for block in body_blocks
+            )
+            if not has_marker:
+                self.add_error(
+                    'body',
+                    forms.ValidationError(
+                        'У платной статьи в теле должен быть блок «Обрыв платной части '
+                        '(Paywall)» — место, где заканчивается открытая часть.'
+                    ),
+                )
+        return cleaned_data
+
+
+class PaywallBlock(StaticBlock):
+    """Служебный блок-разделитель платной части статьи.
+
+    Вставляется редактором в body в точке обрыва: всё, что выше, открыто
+    всем и индексируется, всё, что ниже, — только активным подписчикам.
+    Сам маркер в шаблон не выводится (см. ArticlePage.get_context)."""
+
+    class Meta:
+        icon = "lock"
+        label = "Обрыв платной части (Paywall)"
+        admin_text = "Всё, что ниже, доступно только подписчикам"
+        template = "coderedcms/blocks/paywall_block.html"
 
 
 def _article_body_streamblocks():
@@ -195,13 +229,37 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
             if categories:
                 sd_dict["about"] = categories
 
+        # Разметка paywall для поисковиков (Google: Paywalled Content).
+        # Закрытый текст в HTML отсутствует; помечаем страницу как платную.
+        if self.is_paid:
+            sd_dict["isAccessibleForFree"] = False
+            sd_dict["hasPart"] = {
+                "@type": "WebPageElement",
+                "isAccessibleForFree": False,
+                "cssSelector": ".gl-paywall-cta",
+            }
+
         return sd_dict
 
     body = StreamField(
-        _article_body_streamblocks() + [("markdown", MarkdownBlock(icon="code"))],
+        _article_body_streamblocks() + [
+            ("markdown", MarkdownBlock(icon="code")),
+            ("paywall", PaywallBlock()),
+        ],
         null=True,
         blank=True,
         use_json_field=True,
+    )
+
+    is_paid = models.BooleanField(
+        "Платная статья",
+        default=False,
+        help_text=(
+            "Статья доступна только подписчикам: в теле статьи поставьте блок "
+            "«Обрыв платной части (Paywall)» в том месте, где заканчивается "
+            "открытая часть. Без этого блока платная статья покажет только "
+            "шапку и приглашение оформить подписку."
+        ),
     )
 
     social_teaser = models.TextField(
@@ -238,11 +296,101 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
     )
 
     content_panels = CoderedArticlePage.content_panels + [
+        FieldPanel('is_paid'),
         FieldPanel('social_teaser'),
         FieldPanel('social_extra_tags'),
     ]
 
     base_form_class = ArticlePageForm
+
+    def has_paywall_marker(self):
+        return any(block.block_type == 'paywall' for block in (self.body or []))
+
+    def _open_body_text(self):
+        """Текст открытой части платной статьи (блоки до маркера Paywall).
+        Если маркера нет — пусто: закрытый текст не должен утекать в превью. """
+        from django.utils.html import strip_tags
+
+        if not self.is_paid:
+            return self.body_preview
+        parts = []
+        marker_found = False
+        for block in (self.body or []):
+            if block.block_type == 'paywall':
+                marker_found = True
+                break
+            parts.append(str(block.value))
+        if not marker_found:
+            return ''
+        text = strip_tags(' '.join(parts)).strip()
+        text = ' '.join(text.split())
+        return f'{text[:200]}...' if len(text) > 200 else text
+
+    @property
+    def body_preview(self):
+        """Превью тела для поиска/мета-описаний (CoderedWebPage.body_preview).
+
+        Для платной статьи показывает только открытую часть — блоки до
+        маркера Paywall; без маркера — пусто, чтобы закрытый текст не попадал
+        в meta description, поисковую выдачу и карточки.
+        """
+        if not self.is_paid:
+            return super().body_preview
+        return self._open_body_text()
+
+    @property
+    def seo_description(self):
+        """У платной статьи в meta description/OG не должно утекать что-либо
+        из закрытой части: явное search_description → caption → открытая
+        часть (body_preview уже обрезан маркером)."""
+        if self.is_paid:
+            if self.search_description:
+                return self.search_description
+            if self.caption:
+                return self.caption
+            return self._open_body_text()
+        return super().seo_description
+
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+
+        from website.services.subscriptions import has_active_subscription
+        from .subscription import SubscriptionSettings
+
+        user = getattr(request, 'user', None)
+        is_preview = bool(getattr(request, 'is_preview', False))
+        settings_obj = SubscriptionSettings.get()
+        # Выключенная подписка (кил-свитч) открывает все платные статьи всем.
+        unlocked = (
+            is_preview
+            or not settings_obj.enabled
+            or (
+                getattr(user, 'is_authenticated', False)
+                and (user.is_staff or has_active_subscription(user))
+            )
+        )
+
+        blocks = list(self.body or [])
+        paywall_index = next(
+            (i for i, block in enumerate(blocks) if block.block_type == 'paywall'),
+            None,
+        )
+
+        visible_blocks = blocks
+        if self.is_paid:
+            if paywall_index is None:
+                # Без маркера безопасный фолбэк: анонимам и неподписчикам не
+                # показываем вообще ничего из тела (только шапку/лид + CTA).
+                visible_blocks = blocks if unlocked else []
+            elif unlocked:
+                visible_blocks = blocks[:paywall_index] + blocks[paywall_index + 1:]
+            else:
+                visible_blocks = blocks[:paywall_index]
+
+        context['article_body_blocks'] = visible_blocks
+        context['article_paywall_locked'] = bool(self.is_paid) and not unlocked
+        context['subscription_settings'] = settings_obj
+        return context
 
 class ArticleIndexPage(TransliteratedSlugMixin, CoderedArticleIndexPage):
     class Meta:

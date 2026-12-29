@@ -91,6 +91,67 @@
   }
   .block-markdown pre code { background: none; padding: 0; }
 
+  /* Метка платной статьи */
+  .gl-paid-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin-bottom: .75rem;
+    text-decoration: none;
+    opacity: .95;
+    transition: opacity .15s;
+  }
+  .gl-paid-badge:hover { opacity: 1; }
+  .article-card-paid {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(0, 0, 0, .65);
+    border-radius: 8px;
+    padding: 4px 6px;
+  }
+  .article-card-paid img { display: block; width: 20px; height: 20px; }
+
+  /* Блок-приглашение у обрыва */
+  .gl-paywall-cta {
+    max-width: 800px;
+    margin: 2.5rem auto 0;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: var(--gl-surface-card, #1a1a25);
+    border: 1px solid var(--gl-border-card, #2a2a35);
+    border-radius: 10px;
+  }
+  .gl-paywall-cta img { margin-bottom: .75rem; }
+  .gl-paywall-cta__title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--gl-fg-1, #fff);
+    margin-bottom: .75rem;
+  }
+  .gl-paywall-cta__text {
+    color: var(--gl-fg-3, #b0bec5);
+    margin-bottom: 1.25rem;
+  }
+  .gl-paywall-cta__btn {
+    display: inline-block;
+    padding: .65rem 1.5rem;
+    background: var(--gl-brand-yellow, #ffc107);
+    color: var(--gl-fg-on-yellow, #1a1a25) !important;
+    font-weight: 700;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  .gl-paywall-cta__btn:hover { background: var(--gl-brand-yellow-hover, #ffca2c); }
+  .gl-paywall-cta__note {
+    margin-top: .85rem;
+    font-size: .9rem;
+    color: var(--gl-fg-muted, #6c757d);
+  }
+  .gl-paywall-cta__note a { color: var(--gl-brand-cyan, #0dcaf0); }
 </style>
 {% endblock %}
 
@@ -100,6 +161,7 @@
   {# ШАПКА СТАТЬИ #}
   {% block article_header %}
   <div style="margin: 2rem auto; text-align: center; max-width: 1500px !important; width: 100% !important;">
+    {% include "coderedcms/snippets/paid_badge.html" with article=self %}
     <h1>{{ self.title }}</h1>
     {% if self.caption %}
     <p class="lead">{{self.caption}}</p>
@@ -130,11 +192,14 @@
   {# ТЕЛО СТАТЬИ #}
   {% block article_body %}
   <div style="max-width: 800px !important; margin: 0 auto 3rem auto !important; padding: 0 !important;">
-    {% for block in self.body %}
+    {% for block in article_body_blocks %}
     <div style="max-width: 800px !important; margin: 0 auto !important;">
       {% include_block block with settings=settings %}
     </div>
     {% endfor %}
+    {% if article_paywall_locked %}
+      {% include "coderedcms/snippets/paywall_cta.html" %}
+    {% endif %}
   </div>
   {% endblock %}
 

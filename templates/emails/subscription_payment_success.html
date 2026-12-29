@@ -1,0 +1,11 @@
+{% extends "emails/base.html" %}{% load email_tags %}
+{% block title %}Оплата подписки Gripline получена{% endblock %}
+{% block preheader %}Подписка активна до {{ paid_until }}.{% endblock %}
+{% block content %}
+{% include "emails/_status.html" with kind="ok" label="ОПЛАЧЕНО" gap=16 %}
+{% include "emails/_h1.html" with text="Подписка активна" gap=16 %}
+{% row 16 %}<p style="{% s 'p' %}">Здравствуйте! Оплата подписки Gripline получена — все платные статьи открыты.</p>{% endrow %}
+{% include "emails/_rows.html" with rows=rows gap=24 %}
+{% include "emails/_button.html" with url=account_url label="Моя подписка" gap=12 %}
+{% include "emails/_fallback.html" with url=account_url gap=0 %}
+{% endblock %}

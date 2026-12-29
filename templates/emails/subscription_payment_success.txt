@@ -1,0 +1,11 @@
+{% autoescape off %}[ОПЛАЧЕНО]
+
+Подписка активна
+
+Здравствуйте! Оплата подписки Gripline получена — все платные статьи открыты.
+
+{% include "emails/_rows.txt" %}
+
+Моя подписка: {{ account_url }}
+{% endautoescape %}
+{% include "emails/_footer.txt" %}

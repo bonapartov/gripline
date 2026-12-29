@@ -1,0 +1,50 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="force-width-1500 pt-5 pb-5">
+    <div class="register-container">
+        <h1 class="register-title">Подтверждение email</h1>
+        <p class="text-center text-muted mb-4">
+            Мы отправили код на <strong>{{ email }}</strong>. Введите его и придумайте пароль.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_code" class="form-label">Код из письма*</label>
+                <input type="text" name="code" id="id_code" inputmode="numeric" maxlength="6" required
+                       class="form-control" autocomplete="one-time-code">
+            </div>
+
+            <div class="form-group">
+                <label for="id_password1" class="form-label">Пароль*</label>
+                <input type="password" name="password1" id="id_password1" required class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="id_password2" class="form-label">Подтверждение пароля*</label>
+                <input type="password" name="password2" id="id_password2" required class="form-control">
+            </div>
+
+            <button type="submit" class="btn-register">Зарегистрироваться</button>
+        </form>
+
+        <div class="auth-links">
+            Не пришёл код? <a href="{% url 'accounts:reader_register' %}">Отправить заново</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

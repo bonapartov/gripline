@@ -39,6 +39,7 @@ from teams.wagtail_hooks import TeamJoinRequestAdmin
 from teams.wagtail_hooks import TeamManagerAdmin
 from teams.wagtail_hooks import TeamMembershipAdmin
 
+from . import subscription_admin_views
 from .admin_views import analytics_dashboard
 from .admin_views import analytics_status
 from .feedback import admin_views as feedback_admin_views
@@ -71,6 +72,10 @@ from .models import MaxSettings
 from .models import SeoAdvancedSettings
 from .models import SocialTag
 from .models import StagePage
+from .models import Subscription
+from .models import SubscriptionNotification
+from .models import SubscriptionSettings
+from .models import Payment
 from .models import Team
 from .models import TeamStaff
 from .models import TeamStaffMembership
@@ -377,6 +382,122 @@ class MailSettingsAdmin(ModelAdmin):
     menu_label = 'Настройки'
     menu_icon = 'fa-envelope'
     list_display = ('enabled', 'host', 'host_user', 'use_proxy', 'default_from_email', 'updated_at')
+
+
+class SubscriptionSettingsAdmin(ModelAdmin):
+    model = SubscriptionSettings
+    menu_label = 'Настройки'
+    menu_icon = 'fa-star'
+    list_display = ('enabled', 'price', 'period_days', 'reminder_days_before', 'icon', 'updated_at')
+
+    def get_queryset(self, request):
+        SubscriptionSettings.get()
+        return super().get_queryset(request)
+
+
+class SubscriptionAdmin(ModelAdmin):
+    model = Subscription
+    menu_label = 'Подписчики'
+    menu_icon = 'group'
+    list_display = (
+        'user_email', 'status_label_display', 'paid_until', 'auto_renew',
+        'last_payment', 'last_payment_date', 'last_reminder',
+    )
+    list_filter = ('auto_renew',)
+    search_fields = ('user__email', 'user__first_name', 'user__last_name')
+    ordering = ('-paid_until',)
+
+    def user_email(self, obj):
+        return obj.user.email
+    user_email.short_description = 'Email'
+    user_email.admin_order_field = 'user__email'
+
+    def status_label_display(self, obj):
+        if obj.is_active:
+            return format_html(
+                '<span style="background:#28a745;color:#fff;padding:2px 8px;border-radius:4px;font-size:0.85em">Активна</span>'
+            )
+        return format_html(
+            '<span style="background:#6c757d;color:#fff;padding:2px 8px;border-radius:4px;font-size:0.85em">Истекла</span>'
+        )
+    status_label_display.short_description = 'Статус'
+
+    def last_payment(self, obj):
+        payment = obj.payments.order_by('-paid_at', '-created_at').first()
+        if not payment:
+            return '—'
+        return f'{payment.amount} {payment.currency}'
+    last_payment.short_description = 'Сумма'
+
+    def last_payment_date(self, obj):
+        payment = obj.payments.order_by('-paid_at', '-created_at').first()
+        if not payment:
+            return '—'
+        return payment.paid_at or payment.created_at
+    last_payment_date.short_description = 'Оплата'
+
+    def last_reminder(self, obj):
+        note = obj.notifications.order_by('-created_at').first()
+        if not note:
+            return '—'
+        label = note.get_kind_display()
+        date = note.created_at.strftime('%d.%m.%Y')
+        ok = note.status == 'sent'
+        color = '#28a745' if ok else '#dc3545'
+        return format_html('<span style="color:{}">{}</span><br><small>{} {}</small>',
+                           color, label, date, note.get_status_display())
+    last_reminder.short_description = 'Уведомления'
+
+
+class PaymentAdmin(ModelAdmin):
+    model = Payment
+    menu_label = 'Платежи'
+    menu_icon = 'fa-credit-card'
+    list_display = ('user_email', 'amount_display', 'status', 'paid_at', 'provider', 'action_buttons')
+    list_filter = ('status', 'provider')
+    search_fields = ('user__email', 'provider_payment_id')
+
+    def user_email(self, obj):
+        return obj.user.email
+    user_email.short_description = 'Email'
+    user_email.admin_order_field = 'user__email'
+
+    def amount_display(self, obj):
+        return f'{obj.amount} {obj.currency}'
+    amount_display.short_description = 'Сумма'
+
+    def action_buttons(self, obj):
+        if obj.status != 'pending':
+            return '—'
+        url = reverse('subscription_payment_mark_succeeded', args=[obj.pk])
+        return format_html(
+            '<a class="button button-small button-primary" href="{}">Отметить оплаченным</a>',
+            url,
+        )
+    action_buttons.short_description = 'Действия'
+
+
+class SubscriptionNotificationAdmin(ModelAdmin):
+    model = SubscriptionNotification
+    menu_label = 'Уведомления'
+    menu_icon = 'fa-bell'
+    list_display = ('created_at', 'user_email', 'kind', 'channel', 'status', 'error')
+    list_filter = ('kind', 'channel', 'status')
+    search_fields = ('user__email',)
+
+    def has_add_permission(self, request):
+        return False
+
+    def user_email(self, obj):
+        return obj.user.email if obj.user else '—'
+    user_email.short_description = 'Email'
+
+
+class SubscriptionGroup(ModelAdminGroup):
+    menu_label = 'Подписка'
+    menu_icon = 'fa-star'
+    menu_order = 660
+    items = (SubscriptionSettingsAdmin, SubscriptionAdmin, PaymentAdmin, SubscriptionNotificationAdmin)
 
 class MailGroup(ModelAdminGroup):
     # Вынесено 22.09.2026 по ТЗ gripline_tz_zaschita_pochty.md (компрометация
@@ -812,6 +933,7 @@ modeladmin_register(CompetitionsAdminGroup)
 modeladmin_register(EquipmentTracksAdminGroup)
 modeladmin_register(RequestsAdminGroup)
 modeladmin_register(AnalyticsSeoGroup)
+modeladmin_register(SubscriptionGroup)
 
 
 telegram_group = TelegramGroup()
@@ -1076,6 +1198,11 @@ def register_import_urls():
         path('article/<int:page_id>/max-send/', max_send, name='article_max_send'),
         path('article/<int:page_id>/vk-status/', vk_status, name='article_vk_status'),
         path('article/<int:page_id>/vk-send/', vk_send, name='article_vk_send'),
+        path(
+            'subscription/payment/<int:pk>/mark-succeeded/',
+            subscription_admin_views.payment_mark_succeeded,
+            name='subscription_payment_mark_succeeded',
+        ),
     ]
 
 @hooks.register('insert_global_admin_css')

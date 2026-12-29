@@ -1,0 +1,92 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block content %}
+<div style="max-width: 720px; margin: 2rem auto; padding: 0 1rem;">
+  <div class="gl-sub-card">
+    <h1>{{ subscription_settings.page_title }}</h1>
+    {% if subscription_settings.page_intro %}
+    <p class="gl-sub-intro">{{ subscription_settings.page_intro|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="gl-sub-message">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <div class="gl-sub-price">
+      <span class="gl-sub-price__amount">{{ subscription_settings.price|floatformat:"0" }} ₽</span>
+      <span class="gl-sub-price__period">/ {{ subscription_settings.period_label }}</span>
+    </div>
+
+    <ul class="gl-sub-benefits">
+      <li>Все платные статьи сайта без ограничений</li>
+      <li>Новые платные материалы по мере выхода</li>
+      <li>Автопродление раз в год — можно отключить в любой момент</li>
+    </ul>
+
+    {% if subscription_active %}
+      <p class="gl-sub-note">
+        Подписка активна до <strong>{{ subscription.paid_until|date:"d.m.Y" }}</strong>.
+      </p>
+      <a class="gl-sub-btn" href="{% url 'subscription_account' %}">Моя подписка</a>
+    {% elif request.user.is_authenticated %}
+      <form method="post" action="{% url 'subscription_checkout' %}">
+        {% csrf_token %}
+        <button type="submit" class="gl-sub-btn">Оформить подписку</button>
+      </form>
+      <p class="gl-sub-note">
+        Уже оплачивали? <a href="{% url 'subscription_account' %}">Проверить статус подписки</a>.
+      </p>
+    {% else %}
+      <div class="gl-sub-actions">
+        <a class="gl-sub-btn" href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">Зарегистрироваться</a>
+        <a class="gl-sub-btn gl-sub-btn--ghost" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Войти</a>
+      </div>
+      <p class="gl-sub-note">Регистрация читателя — через подтверждение email кодом из письма.</p>
+    {% endif %}
+
+    <p class="gl-sub-terms">
+      Подписка действует {{ subscription_settings.period_days }} дней и продлевается автоматически раз в год.
+      Отключить автопродление можно в разделе «Моя подписка».
+    </p>
+  </div>
+</div>
+
+<style>
+  .gl-sub-card {
+    background: var(--gl-surface-card, #1a1a25);
+    border: 1px solid var(--gl-border-card, #2a2a35);
+    border-radius: 12px;
+    padding: 2rem;
+    color: var(--gl-fg-2, #eceff1);
+  }
+  .gl-sub-card h1 { font-size: 2rem; font-weight: 800; color: var(--gl-fg-1, #fff); margin-bottom: 1rem; }
+  .gl-sub-intro { color: var(--gl-fg-3, #b0bec5); margin-bottom: 1.25rem; }
+  .gl-sub-message { background: var(--gl-surface-card-hover, #2a2a35); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
+  .gl-sub-price { display: flex; align-items: baseline; gap: .4rem; margin: 1.25rem 0; }
+  .gl-sub-price__amount { font-size: 2.4rem; font-weight: 900; color: var(--gl-brand-yellow, #ffc107); }
+  .gl-sub-price__period { color: var(--gl-fg-muted, #6c757d); font-size: 1.1rem; }
+  .gl-sub-benefits { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .gl-sub-benefits li { padding: .35rem 0; }
+  .gl-sub-benefits li::before { content: "✓"; color: var(--gl-brand-yellow, #ffc107); margin-right: .5rem; font-weight: 700; }
+  .gl-sub-btn {
+    display: inline-block;
+    padding: .7rem 1.6rem;
+    background: var(--gl-brand-yellow, #ffc107);
+    color: var(--gl-fg-on-yellow, #1a1a25) !important;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .gl-sub-btn:hover { background: var(--gl-brand-yellow-hover, #ffca2c); }
+  .gl-sub-btn--ghost { background: transparent; color: var(--gl-fg-1, #fff) !important; border: 1px solid var(--gl-border-divider, #3a3a45); }
+  .gl-sub-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+  .gl-sub-note { margin-top: .85rem; color: var(--gl-fg-muted, #6c757d); font-size: .95rem; }
+  .gl-sub-note a { color: var(--gl-brand-cyan, #0dcaf0); }
+  .gl-sub-terms { margin-top: 1.5rem; color: var(--gl-fg-muted, #6c757d); font-size: .85rem; }
+</style>
+{% endblock %}

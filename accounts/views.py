@@ -1,5 +1,8 @@
+import hmac
 import json
 import logging
+import secrets
+from datetime import timedelta
 
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
@@ -35,7 +38,9 @@ from .forms import RegistrationForm
 from .forms import SocialLinkFormSet
 from .models import DriverClaim
 from .models import PilotDocument
+from .models import ReaderEmailCode
 from .models import SocialAuthSettings
+from .models import UserProfile
 from .verification import NEUTRAL_RESEND_MESSAGE
 from .verification import confirm_email
 from .verification import handle_existing_email
@@ -93,6 +98,144 @@ def register(request):
 def verification_sent(request):
     """Страница «Письмо отправлено»"""
     return render(request, 'accounts/verification_sent.html')
+
+
+READER_CODE_TTL_MINUTES = 15
+READER_CODE_MAX_ATTEMPTS = 5
+
+
+def _safe_next_url(request, next_url):
+    """Разрешаем редирект только на свой же сайт (после регистрации/входа)."""
+    if next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return next_url
+    return ''
+
+
+@ratelimit_post('reader_register', limit=20, window_seconds=3600)
+def reader_register(request):
+    """Регистрация читателя (шаг 1): email → код подтверждения на почту.
+    Пользователям без пилотской заявки: нужен только email, после ввода кода
+    на следующем шаге задаётся пароль и создаётся аккаунт с ролью «читатель»."""
+    next_url = request.GET.get('next') or request.POST.get('next') or ''
+
+    if request.method == 'POST':
+        email = (request.POST.get('email') or '').strip().lower()
+        if not email or '@' not in email or '.' not in email.split('@')[-1]:
+            messages.error(request, 'Укажите корректный email.')
+            return render(request, 'accounts/reader_register.html', {
+                'email': email, 'next': next_url,
+            })
+        if User.objects.filter(email__iexact=email, is_active=True).exists():
+            messages.error(request, 'На этот email уже есть аккаунт — войдите.')
+            return render(request, 'accounts/reader_register.html', {
+                'email': email, 'next': next_url,
+            })
+
+        now = timezone.now()
+        code = f'{secrets.randbelow(1000000):06d}'
+        # Старые неиспользованные коды для этого email больше не действуют.
+        ReaderEmailCode.objects.filter(
+            email__iexact=email, used_at__isnull=True
+        ).update(used_at=now)
+        ReaderEmailCode.objects.create(
+            email=email,
+            code=code,
+            expires_at=now + timedelta(minutes=READER_CODE_TTL_MINUTES),
+        )
+        try:
+            send_templated_mail(
+                'reader_code',
+                'Код подтверждения регистрации — Gripline',
+                [email],
+                {'code': code, 'expires_minutes': READER_CODE_TTL_MINUTES},
+            )
+        except Exception:
+            logger.exception('reader register: письмо с кодом не отправлено')
+            messages.error(request, 'Не удалось отправить письмо. Попробуйте позже.')
+            return render(request, 'accounts/reader_register.html', {
+                'email': email, 'next': next_url,
+            })
+
+        request.session['reader_reg_email'] = email
+        request.session['reader_reg_next'] = _safe_next_url(request, next_url)
+        return redirect('accounts:reader_register_confirm')
+
+    return render(request, 'accounts/reader_register.html', {'next': next_url})
+
+
+@ratelimit_post('reader_register_confirm', limit=30, window_seconds=3600)
+def reader_register_confirm(request):
+    """Регистрация читателя (шаг 2): код из письма + пароль → аккаунт и вход."""
+    email = request.session.get('reader_reg_email')
+    if not email:
+        return redirect('accounts:reader_register')
+
+    if request.method == 'POST':
+        code = (request.POST.get('code') or '').strip()
+        password1 = request.POST.get('password1') or ''
+        password2 = request.POST.get('password2') or ''
+        now = timezone.now()
+
+        record = (
+            ReaderEmailCode.objects
+            .filter(email__iexact=email, used_at__isnull=True)
+            .order_by('-created_at')
+            .first()
+        )
+        if record is None or record.expires_at <= now or record.attempts >= READER_CODE_MAX_ATTEMPTS:
+            messages.error(request, 'Код истёк или недействителен — запросите новый.')
+            return redirect('accounts:reader_register')
+
+        if not hmac.compare_digest(record.code, code):
+            record.attempts += 1
+            record.save(update_fields=['attempts'])
+            messages.error(request, 'Неверный код. Проверьте письмо и попробуйте ещё раз.')
+            return render(request, 'accounts/reader_register_confirm.html', {'email': email})
+
+        if len(password1) < 8:
+            messages.error(request, 'Пароль должен быть не короче 8 символов.')
+            return render(request, 'accounts/reader_register_confirm.html', {'email': email})
+        if password1 != password2:
+            messages.error(request, 'Пароли не совпадают.')
+            return render(request, 'accounts/reader_register_confirm.html', {'email': email})
+
+        try:
+            with transaction.atomic():
+                locked = ReaderEmailCode.objects.select_for_update().get(pk=record.pk)
+                if locked.used_at is not None or locked.expires_at <= now:
+                    raise ValueError('code already used')
+                if User.objects.filter(email__iexact=email).exists():
+                    raise ValueError('email exists')
+                user = User(username=email, email=email)
+                user.set_password(password1)
+                user.save()
+                # Берём именно user.profile (создан сигналом): тот же
+                # закэшированный на user объект, иначе последующий
+                # post_save User (login обновляет last_login) перезапишет
+                # roles=[] устаревшим экземпляром.
+                profile, _ = UserProfile.objects.get_or_create(user=user)
+                profile.email_verified = True
+                profile.roles = ['reader']
+                profile.save(update_fields=['email_verified', 'roles', 'updated_at'])
+                user.profile = profile
+                locked.used_at = timezone.now()
+                locked.save(update_fields=['used_at'])
+        except Exception:
+            logger.exception('reader register confirm failed')
+            messages.error(request, 'Не удалось завершить регистрацию. Начните заново.')
+            return redirect('accounts:reader_register')
+
+        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+        next_url = _safe_next_url(request, request.session.pop('reader_reg_next', ''))
+        request.session.pop('reader_reg_email', None)
+        messages.success(request, 'Регистрация завершена. Добро пожаловать!')
+        return redirect(next_url or reverse('subscription_account'))
+
+    return render(request, 'accounts/reader_register_confirm.html', {'email': email})
 
 
 def _pilot_candidates(user):

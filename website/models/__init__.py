@@ -21,6 +21,7 @@ from .pages_extra import *  # noqa: F401,F403
 from .people import *  # noqa: F401,F403
 from .racing import *  # noqa: F401,F403
 from .site_settings import *  # noqa: F401,F403
+from .subscription import *  # noqa: F401,F403
 
 
 for _fn in (_private_storage, _feedback_attachment_storage,

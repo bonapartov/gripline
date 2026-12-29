@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% block title %}Код подтверждения регистрации на Gripline{% endblock %}
+{% block preheader %}Код подтверждения: {{ code }}. Действует {{ expiry_minutes }} мин.{% endblock %}
+{% block content %}{% load email_tags %}{% include "emails/_h1.html" with text="Подтвердите e-mail" gap=16 %}
+{% row 16 %}<p style="{% s 'p' %}">Здравствуйте!</p>{% endrow %}
+{% row 16 %}<p style="{% s 'p' %}">Ваш код подтверждения для регистрации читателя на Gripline:</p>{% endrow %}
+{% row 16 %}<p style="font-size:28px;letter-spacing:6px;font-weight:bold;color:{% c 'yellow' %};">{{ code }}</p>{% endrow %}
+{% row 0 %}<p style="{% s 'note' %}">Код действует {{ expiry_minutes }} мин. Если вы не регистрировались на Gripline, проигнорируйте это письмо.</p>{% endrow %}{% endblock %}

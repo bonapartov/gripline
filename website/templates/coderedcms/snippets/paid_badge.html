@@ -1,0 +1,9 @@
+{% load wagtailimages_tags %}
+{% comment %}Метка платной статьи: иконка из настроек подписки + подпись.
+Ожидает в контексте `article` (страница или specific).{% endcomment %}
+{% if article.specific.is_paid and subscription_settings.icon and subscription_settings.enabled %}
+<a href="{{ subscription_settings.subscription_page_url }}" class="gl-paid-badge" title="Платный материал — доступ по подписке" rel="nofollow">
+  {% image subscription_settings.icon height-22 preserve-svg as badge_icon %}
+  <img src="{{ badge_icon.url }}" alt="Платный материал" width="{{ badge_icon.width }}" height="{{ badge_icon.height }}" loading="lazy">
+</a>
+{% endif %}

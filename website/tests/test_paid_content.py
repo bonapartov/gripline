@@ -1,0 +1,170 @@
+import pytest
+from django.contrib.auth.models import User
+from django.test import Client
+from django.utils import timezone
+from wagtail.coreutils import get_supported_content_language_variant
+from wagtail.models import Locale
+from wagtail.models import Page
+from wagtail.models import Site
+
+from website.models import ArticleIndexPage
+from website.models import ArticlePage
+from website.models import Subscription
+from website.models import SubscriptionNotification
+from website.services.payments import create_subscription_payment
+from website.services.payments import mark_payment_succeeded
+from website.services.subscriptions import has_active_subscription
+
+
+@pytest.fixture
+def site(db, settings):
+    settings.EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    settings.BASE_URL = 'https://gripline.ru'
+    Locale.objects.get_or_create(
+        language_code=get_supported_content_language_variant(settings.LANGUAGE_CODE)
+    )
+    root = Page.add_root(title='Root', slug='root')
+    Site.objects.create(hostname='testserver', root_page=root, is_default_site=True)
+    return root
+
+
+def _article(parent, slug='paid-article', is_paid=True, marker=True):
+    blocks = [{'type': 'markdown', 'value': 'ОТКРЫТАЯ ЧАСТЬ АНОНСА'}]
+    if marker:
+        blocks.append({'type': 'paywall', 'value': None})
+    blocks.append({'type': 'markdown', 'value': 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА'})
+    page = ArticlePage(title='Платная статья', slug=slug, is_paid=is_paid, body=blocks)
+    parent.add_child(instance=page)
+    page.save_revision().publish()
+    return page
+
+
+def _index(root, slug='news-index'):
+    idx = ArticleIndexPage(title='Новости', slug=slug)
+    root.add_child(instance=idx)
+    idx.save_revision().publish()
+    return idx
+
+
+@pytest.mark.django_db
+def test_anonymous_does_not_see_closed_text(site, client):
+    idx = _index(site)
+    article = _article(idx)
+    resp = client.get(article.url)
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+
+
+@pytest.mark.django_db
+def test_subscriber_sees_full_article(site):
+    idx = _index(site)
+    article = _article(idx)
+    user = User.objects.create_user('sub@example.ru', password='x')
+    Subscription.objects.create(
+        user=user, paid_until=timezone.now() + timezone.timedelta(days=30)
+    )
+    client = Client()
+    client.force_login(user)
+    html = client.get(article.url).content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in html
+
+
+@pytest.mark.django_db
+def test_paid_without_marker_hides_all_body(site, client):
+    idx = _index(site)
+    article = _article(idx, marker=False)
+    html = client.get(article.url).content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' not in html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+
+
+@pytest.mark.django_db
+def test_free_article_shows_all(site, client):
+    idx = _index(site)
+    article = _article(idx, is_paid=False)
+    html = client.get(article.url).content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in html
+
+
+@pytest.mark.django_db
+def test_has_active_subscription():
+    user = User.objects.create_user('s@example.ru', password='x')
+    assert not has_active_subscription(user)
+    sub = Subscription.objects.create(
+        user=user, paid_until=timezone.now() + timezone.timedelta(days=1)
+    )
+    assert has_active_subscription(user)
+    sub.paid_until = timezone.now() - timezone.timedelta(days=1)
+    sub.save()
+    assert not has_active_subscription(user)
+
+
+@pytest.mark.django_db
+def test_mark_payment_succeeded_activates_and_notifies(settings):
+    settings.EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+    settings.BASE_URL = 'https://gripline.ru'
+    user = User.objects.create_user('p@example.ru', email='p@example.ru', password='x')
+    payment = create_subscription_payment(user)
+    assert payment.status == 'pending'
+    mark_payment_succeeded(payment)
+    payment.refresh_from_db()
+    assert payment.status == 'succeeded'
+    assert has_active_subscription(user)
+    assert SubscriptionNotification.objects.filter(
+        user=user, kind='payment_success', status='sent'
+    ).exists()
+
+
+@pytest.mark.django_db
+def test_anonymous_cache_not_poisoned_by_subscriber(site, settings):
+    """Сквозное правило проекта: wagtailcache не должен отдавать анониму
+    полную версию, которую получил подписчик."""
+    settings.WAGTAIL_CACHE = True
+    from django.core.cache import cache
+    cache.clear()
+    idx = _index(site)
+    article = _article(idx)
+    user = User.objects.create_user('cached@example.ru', password='x')
+    Subscription.objects.create(
+        user=user, paid_until=timezone.now() + timezone.timedelta(days=30)
+    )
+    from django.test import Client
+    sub_client = Client()
+    sub_client.force_login(user)
+    sub_html = sub_client.get(article.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in sub_html
+
+    anon_html = Client().get(article.url).content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in anon_html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in anon_html
+
+
+@pytest.mark.django_db
+def test_paid_article_jsonld_marks_paywalled(site):
+    idx = _index(site)
+    article = _article(idx)
+    sd = article.specific.seo_struct_article_dict
+    assert sd.get('isAccessibleForFree') is False
+    assert sd.get('hasPart', {}).get('isAccessibleForFree') is False
+
+
+@pytest.mark.django_db
+def test_free_article_jsonld_not_paywalled(site):
+    idx = _index(site)
+    article = _article(idx, is_paid=False)
+    sd = article.specific.seo_struct_article_dict
+    assert 'isAccessibleForFree' not in sd
+
+
+@pytest.mark.django_db
+def test_search_result_does_not_leak_closed_text(site, client):
+    idx = _index(site)
+    _article(idx)
+    resp = client.get('/search/?s=Платная')
+    assert resp.status_code == 200
+    html = resp.content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html

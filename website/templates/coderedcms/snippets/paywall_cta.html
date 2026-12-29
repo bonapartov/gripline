@@ -1,0 +1,26 @@
+{% load wagtailimages_tags %}
+{% comment %}Блок-приглашение вместо закрытой части платной статьи.{% endcomment %}
+<div class="gl-paywall-cta">
+  {% if subscription_settings.icon %}
+  <a href="{{ subscription_settings.subscription_page_url }}" rel="nofollow">
+    {% image subscription_settings.icon height-40 preserve-svg as cta_icon %}
+    <img src="{{ cta_icon.url }}" alt="Платный материал" width="{{ cta_icon.width }}" height="{{ cta_icon.height }}" loading="lazy">
+  </a>
+  {% endif %}
+  <h2 class="gl-paywall-cta__title">{{ subscription_settings.paywall_title }}</h2>
+  {% if subscription_settings.paywall_text %}
+  <p class="gl-paywall-cta__text">{{ subscription_settings.paywall_text|linebreaksbr }}</p>
+  {% endif %}
+  {% if user_has_subscription %}
+  <p class="gl-paywall-cta__note">У вас активна подписка — перезагрузите страницу после входа.</p>
+  {% else %}
+  <a class="gl-paywall-cta__btn" href="{{ subscription_settings.subscription_page_url }}" rel="nofollow">
+    {{ subscription_settings.paywall_button_text }}
+  </a>
+  {% if not request.user.is_authenticated %}
+  <p class="gl-paywall-cta__note">
+    Уже есть подписка? <a href="{% url 'accounts:login' %}">Войти</a>
+  </p>
+  {% endif %}
+  {% endif %}
+</div>

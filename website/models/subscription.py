@@ -1,0 +1,249 @@
+"""Платная подписка: настройки, подписчики, платежи и журнал уведомлений."""
+
+from decimal import Decimal
+
+from django.conf import settings
+from django.db import models
+from django.utils import timezone
+from wagtail.images.models import Image
+
+
+class SubscriptionSettings(models.Model):
+    """Настройки платного контента и подписки — редактируются в админке без
+    правок кода (Wagtail Admin → Подписка → Настройки)."""
+
+    enabled = models.BooleanField(
+        "Подписка включена",
+        default=True,
+        help_text="Выключено — платные статьи открываются всем, кнопки оплаты скрыты.",
+    )
+    price = models.DecimalField(
+        "Цена подписки, ₽",
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal("4900.00"),
+    )
+    period_days = models.PositiveIntegerField(
+        "Срок подписки, дней",
+        default=365,
+        help_text="На сколько дней открывается доступ после оплаты (по умолчанию год).",
+    )
+    reminder_days_before = models.PositiveSmallIntegerField(
+        "Напоминать за N дней до окончания",
+        default=7,
+        help_text="За сколько дней до конца подписки отправить письмо о продлении.",
+    )
+    icon = models.ForeignKey(
+        Image,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="+",
+        verbose_name="Иконка платной статьи",
+        help_text="Небольшая картинка-метка, которая показывается у платных статей "
+                  "(в шапке, в списках и у обрыва).",
+    )
+    paywall_title = models.CharField(
+        "Заголовок блока у обрыва",
+        max_length=255,
+        default="Продолжение доступно по подписке",
+    )
+    paywall_text = models.TextField(
+        "Текст блока у обрыва",
+        blank=True,
+        default="Оформите подписку, чтобы читать все платные материалы сайта.",
+    )
+    paywall_button_text = models.CharField(
+        "Текст кнопки у обрыва",
+        max_length=100,
+        default="Оформить подписку",
+    )
+    subscription_page_url = models.CharField(
+        "Ссылка на страницу «Подписка»",
+        max_length=255,
+        default="/subscription/",
+        help_text="Куда ведут иконка платной статьи и кнопка у обрыва.",
+    )
+    page_title = models.CharField(
+        "Заголовок страницы «Подписка»",
+        max_length=255,
+        default="Подписка Gripline",
+    )
+    page_intro = models.TextField(
+        "Описание на странице «Подписка»",
+        blank=True,
+        default="Доступ ко всем платным статьям сайта на год.",
+    )
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Настройки подписки"
+        verbose_name_plural = "Настройки подписки"
+
+    def __str__(self):
+        return "Настройки подписки"
+
+    @classmethod
+    def get(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
+
+    @property
+    def period_label(self):
+        if self.period_days == 365:
+            return "год"
+        if self.period_days == 30:
+            return "месяц"
+        return f"{self.period_days} дн."
+
+
+class Subscription(models.Model):
+    """Подписка пользователя. Одна запись на пользователя: продление/новый
+    платёж обновляет paid_until, история платежей — в Payment."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="subscription",
+        verbose_name="Пользователь",
+    )
+    started_at = models.DateTimeField("Начало подписки", default=timezone.now)
+    paid_until = models.DateTimeField("Оплачено до")
+    auto_renew = models.BooleanField("Автопродление", default=True)
+    provider = models.CharField("Платёжный провайдер", max_length=32, blank=True)
+    provider_subscription_id = models.CharField(
+        "ID подписки у провайдера", max_length=128, blank=True
+    )
+    payment_method_id = models.CharField(
+        "ID способа оплаты у провайдера", max_length=128, blank=True
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Подписка"
+        verbose_name_plural = "Подписки"
+        ordering = ("-paid_until",)
+
+    def __str__(self):
+        return f"Подписка {self.user.email} до {self.paid_until:%d.%m.%Y}"
+
+    @property
+    def is_active(self):
+        return self.paid_until is not None and self.paid_until > timezone.now()
+
+    @property
+    def days_left(self):
+        if not self.paid_until:
+            return 0
+        delta = self.paid_until - timezone.now()
+        return max(delta.days, 0)
+
+    @property
+    def status_label(self):
+        if self.is_active:
+            return "Активна"
+        return "Истекла"
+
+
+class Payment(models.Model):
+    """История платежей за подписку (в том числе рекуррентных)."""
+
+    STATUS_CHOICES = [
+        ("pending", "Ожидает оплаты"),
+        ("succeeded", "Оплачен"),
+        ("canceled", "Отменён"),
+        ("refunded", "Возврат"),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="subscription_payments",
+        verbose_name="Пользователь",
+    )
+    subscription = models.ForeignKey(
+        Subscription,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="payments",
+        verbose_name="Подписка",
+    )
+    provider = models.CharField("Платёжный провайдер", max_length=32, blank=True)
+    provider_payment_id = models.CharField(
+        "ID платежа у провайдера", max_length=128, blank=True, db_index=True
+    )
+    amount = models.DecimalField("Сумма", max_digits=10, decimal_places=2)
+    currency = models.CharField("Валюта", max_length=8, default="RUB")
+    status = models.CharField(
+        "Статус", max_length=16, choices=STATUS_CHOICES, default="pending"
+    )
+    description = models.CharField("Назначение", max_length=255, blank=True)
+    paid_at = models.DateTimeField("Дата оплаты", null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Платёж за подписку"
+        verbose_name_plural = "Платежи за подписку"
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        return f"{self.user.email}: {self.amount} {self.currency} ({self.get_status_display()})"
+
+
+class SubscriptionNotification(models.Model):
+    """Журнал отправленных уведомлений о подписке: напоминания о продлении,
+    подтверждения оплаты, ошибки списания. Нужен для «информера» в админке —
+    видно, что отправлено, когда и чем закончилось."""
+
+    KIND_CHOICES = [
+        ("reminder", "Напоминание о продлении"),
+        ("payment_success", "Оплата прошла"),
+        ("payment_failed", "Ошибка списания"),
+        ("renewed", "Подписка продлена"),
+        ("canceled", "Автопродление отключено"),
+    ]
+    CHANNEL_CHOICES = [
+        ("email", "Email"),
+        ("telegram", "Telegram"),
+    ]
+    STATUS_CHOICES = [
+        ("sent", "Отправлено"),
+        ("error", "Ошибка"),
+    ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="subscription_notifications",
+        verbose_name="Пользователь",
+    )
+    subscription = models.ForeignKey(
+        Subscription,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="notifications",
+        verbose_name="Подписка",
+    )
+    kind = models.CharField("Тип уведомления", max_length=20, choices=KIND_CHOICES)
+    channel = models.CharField(
+        "Канал", max_length=12, choices=CHANNEL_CHOICES, default="email"
+    )
+    status = models.CharField(
+        "Статус отправки", max_length=10, choices=STATUS_CHOICES, default="sent"
+    )
+    error = models.TextField("Текст ошибки", blank=True)
+    created_at = models.DateTimeField("Дата отправки", auto_now_add=True, db_index=True)
+
+    class Meta:
+        verbose_name = "Уведомление подписчику"
+        verbose_name_plural = "Уведомления подписчикам"
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        return f"{self.get_kind_display()} — {self.user} ({self.get_status_display()})"

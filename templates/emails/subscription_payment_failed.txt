@@ -1,0 +1,11 @@
+{% autoescape off %}ОШИБКА ОПЛАТЫ
+
+Не удалось продлить подписку
+
+Здравствуйте! Не получилось списать оплату за продление подписки Gripline. Доступ к платным статьям сохранится до {{ paid_until }}.
+
+{% include "emails/_rows.txt" %}
+
+Проверить подписку: {{ account_url }}
+{% endautoescape %}
+{% include "emails/_footer.txt" %}

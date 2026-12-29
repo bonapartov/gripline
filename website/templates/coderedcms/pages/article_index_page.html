@@ -337,6 +337,12 @@
                 <div class="bento-grid" id="post-wrapper">
                     {% for post in articles %}
                         <article class="post-card">
+                            {% if post.specific.is_paid and subscription_settings.icon and subscription_settings.enabled %}
+                            {% image subscription_settings.icon height-24 preserve-svg as paid_icon %}
+                            <a href="{{ subscription_settings.subscription_page_url }}" class="article-card-paid" title="Платный материал — доступ по подписке" rel="nofollow">
+                                <img src="{{ paid_icon.url }}" alt="Платный материал" width="{{ paid_icon.width }}" height="{{ paid_icon.height }}" loading="lazy">
+                            </a>
+                            {% endif %}
                             <a href="{% pageurl post %}">
                                 {% if post.specific.cover_image %}
                                     {% image post.specific.cover_image width-1200 %}
@@ -379,6 +385,12 @@
         <div class="bento-grid" id="post-wrapper">
             {% for post in articles %}
                 <article class="post-card">
+                    {% if post.specific.is_paid and subscription_settings.icon and subscription_settings.enabled %}
+                    {% image subscription_settings.icon height-24 preserve-svg as paid_icon %}
+                    <a href="{{ subscription_settings.subscription_page_url }}" class="article-card-paid" title="Платный материал — доступ по подписке" rel="nofollow">
+                        <img src="{{ paid_icon.url }}" alt="Платный материал" width="{{ paid_icon.width }}" height="{{ paid_icon.height }}" loading="lazy">
+                    </a>
+                    {% endif %}
                     <a href="{% pageurl post %}">
                         {% if post.specific.cover_image %}
                             {% image post.specific.cover_image width-1200 %}

@@ -1,0 +1,9 @@
+{% autoescape off %}Код подтверждения регистрации на Gripline
+
+Здравствуйте!
+
+Ваш код подтверждения: {{ code }}
+
+Код действует {{ expiry_minutes }} мин. Если вы не регистрировались на Gripline, проигнорируйте это письмо.
+{% endautoescape %}
+{% include "emails/_footer.txt" %}

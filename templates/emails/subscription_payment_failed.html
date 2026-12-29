@@ -1,0 +1,11 @@
+{% extends "emails/base.html" %}{% load email_tags %}
+{% block title %}Не удалось продлить подписку Gripline{% endblock %}
+{% block preheader %}Оплата не прошла. Проверьте способ оплаты в личном кабинете.{% endblock %}
+{% block content %}
+{% include "emails/_status.html" with kind="bad" label="ОШИБКА ОПЛАТЫ" gap=16 %}
+{% include "emails/_h1.html" with text="Не удалось продлить подписку" gap=16 %}
+{% row 16 %}<p style="{% s 'p' %}">Здравствуйте! Не получилось списать оплату за продление подписки Gripline. Доступ к платным статьям сохранится до {{ paid_until }}.</p>{% endrow %}
+{% include "emails/_rows.html" with rows=rows gap=24 %}
+{% include "emails/_button.html" with url=account_url label="Проверить подписку" gap=12 %}
+{% include "emails/_fallback.html" with url=account_url gap=0 %}
+{% endblock %}

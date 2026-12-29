@@ -1,0 +1,41 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="force-width-1500 pt-5 pb-5">
+    <div class="register-container">
+        <h1 class="register-title">Регистрация читателя</h1>
+        <p class="text-center text-muted mb-4">
+            Для доступа к платным статьям. Пришлём код подтверждения на email.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <div class="form-group">
+                <label for="id_email" class="form-label">Email*</label>
+                <input type="email" name="email" id="id_email" value="{{ email|default:'' }}" required class="form-control">
+            </div>
+
+            <button type="submit" class="btn-register">Получить код</button>
+        </form>
+
+        <div class="auth-links">
+            Уже есть аккаунт? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Войти</a><br>
+            Пилот, команда или организатор? <a href="{% url 'choose_role' %}">Выбрать роль</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

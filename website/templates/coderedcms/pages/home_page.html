@@ -181,7 +181,20 @@
         transition: all 0.2s;
         text-decoration: none;
         display: block;
+        position: relative;
     }
+    .news-card-paid {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 3;
+        display: inline-flex;
+        align-items: center;
+        background: rgba(0,0,0,.65);
+        border-radius: 8px;
+        padding: 4px 6px;
+    }
+    .news-card-paid img { display: block; width: 20px; height: 20px; }
     .news-card:hover {
         border-color: #ffc107;
         transform: translateY(-3px);
@@ -478,6 +491,12 @@
         <div class="news-grid">
             {% for article in latest_articles %}
             <a href="{{ article.url }}" class="news-card">
+                {% if article.is_paid and subscription_settings.icon and subscription_settings.enabled %}
+                {% image subscription_settings.icon height-24 preserve-svg as paid_icon %}
+                <span class="news-card-paid" title="Платный материал — доступ по подписке">
+                    <img src="{{ paid_icon.url }}" alt="Платный материал" width="{{ paid_icon.width }}" height="{{ paid_icon.height }}" loading="lazy">
+                </span>
+                {% endif %}
                 {% if article.cover_image %}
                     {% image article.cover_image width-400 format-webp preserve-svg as img %}
                     <img src="{{ img.url }}" class="news-card-img" alt="{{ article.title }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">
@@ -631,6 +650,12 @@
     <div class="news-grid">
         {% for article in latest_tech_articles %}
         <a href="{{ article.url }}" class="news-card">
+            {% if article.is_paid and subscription_settings.icon and subscription_settings.enabled %}
+            {% image subscription_settings.icon height-24 preserve-svg as paid_icon %}
+            <span class="news-card-paid" title="Платный материал — доступ по подписке">
+                <img src="{{ paid_icon.url }}" alt="Платный материал" width="{{ paid_icon.width }}" height="{{ paid_icon.height }}" loading="lazy">
+            </span>
+            {% endif %}
             {% if article.cover_image %}
                 {% image article.cover_image width-400 format-webp preserve-svg as img %}
                 <img src="{{ img.url }}" class="news-card-img" alt="{{ article.title }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy">

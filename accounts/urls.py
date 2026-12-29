@@ -9,6 +9,8 @@ app_name = 'accounts'
 
 urlpatterns = [
     path('register/', views.register, name='register'),
+    path('register/reader/', views.reader_register, name='reader_register'),
+    path('register/reader/confirm/', views.reader_register_confirm, name='reader_register_confirm'),
     path('select-driver/', views.select_driver, name='select_driver'),
     path('login/', views.login_view, name='login'),
     path('logout/', views.logout_view, name='logout'),

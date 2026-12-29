@@ -25,3 +25,23 @@ def seo_site(request):
     if path.startswith("/accounts/") or path.startswith("/search/"):
         context["seo_noindex"] = True
     return context
+
+
+def subscriptions(request):
+    """Настройки подписки и признак активной подписки для всех шаблонов
+    (иконка платной статьи, CTA у обрыва, ссылки на страницу «Подписка»)."""
+    from .models import SubscriptionSettings
+    from .services.subscriptions import has_active_subscription
+
+    context = {}
+    try:
+        context["subscription_settings"] = SubscriptionSettings.get()
+    except Exception:  # noqa: BLE001 — таблицы может ещё не быть при migrate
+        context["subscription_settings"] = None
+    try:
+        context["user_has_subscription"] = has_active_subscription(
+            getattr(request, "user", None)
+        )
+    except Exception:  # noqa: BLE001
+        context["user_has_subscription"] = False
+    return context

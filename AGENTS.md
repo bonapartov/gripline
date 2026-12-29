@@ -415,6 +415,7 @@ python manage.py migrate
 | `docs/claude/track-page.md` | Страница трассы: статистика, секторы, редактор схемы, 3D, PDF |
 | `docs/claude/weather.md` | Погода этапов: снимки по cron, Open-Meteo через VPN |
 | `docs/claude/result-data-rules.md` | Правила CSV → результаты → рейтинг → рекорды; статусы, порог 3 заезда, даты и безопасная проверка |
+| `docs/claude/paid-content.md` | Платные статьи и подписка: обрыв Paywall, `is_paid`, метка-иконка, `Subscription`/`Payment`, регистрация читателя кодом, страницы, админка, письма и команды напоминаний |
 
 ---
 

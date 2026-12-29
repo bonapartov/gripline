@@ -28,3 +28,4 @@ from .ratings import _track_record_row  # noqa: E402
 from .snippets import *  # noqa: F401,F403
 from .staff import *  # noqa: F401,F403
 from .stats import *  # noqa: F401,F403
+from .subscription import *  # noqa: F401,F403

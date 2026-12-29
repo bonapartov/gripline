@@ -1,0 +1,25 @@
+{% extends "wagtailadmin/base.html" %}
+{% load i18n wagtailadmin_tags %}
+
+{% block titletag %}Отметить платёж оплаченным{% endblock %}
+
+{% block content %}
+{% include "wagtailadmin/shared/header.html" with title="Отметить платёж оплаченным" icon="fa-credit-card" %}
+<div class="nice-padding" style="max-width: 640px;">
+  <p>
+    Пользователь: <strong>{{ payment.user.email }}</strong><br>
+    Сумма: <strong>{{ payment.amount }} {{ payment.currency }}</strong><br>
+    Создан: {{ payment.created_at|date:"d.m.Y H:i" }}
+  </p>
+  {% if payment.status == 'pending' %}
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" class="button button-primary">Отметить оплаченным и активировать подписку</button>
+    <a class="button button-secondary" href="{% url 'website_payment_modeladmin_index' %}">Отмена</a>
+  </form>
+  {% else %}
+  <p>Платёж уже обработан ({{ payment.get_status_display }}).</p>
+  <a class="button button-secondary" href="{% url 'website_payment_modeladmin_index' %}">К списку платежей</a>
+  {% endif %}
+</div>
+{% endblock %}

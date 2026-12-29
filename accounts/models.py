@@ -288,3 +288,23 @@ class PushToken(models.Model):
     class Meta:
         verbose_name = "Push-токен"
         verbose_name_plural = "Push-токены"
+
+
+class ReaderEmailCode(models.Model):
+    """Одноразовый код подтверждения email для регистрации читателя
+    (пользователь без пилотской заявки, покупает подписку на статьи)."""
+
+    email = models.EmailField("Email")
+    code = models.CharField("Код подтверждения", max_length=6)
+    created_at = models.DateTimeField("Создан", auto_now_add=True)
+    expires_at = models.DateTimeField("Действует до")
+    attempts = models.PositiveSmallIntegerField("Попыток ввода", default=0)
+    used_at = models.DateTimeField("Использован", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "Код регистрации читателя"
+        verbose_name_plural = "Коды регистрации читателей"
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        return f"{self.email} — {self.code}"

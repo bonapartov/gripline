@@ -1,0 +1,16 @@
+{% extends "emails/base.html" %}{% load email_tags %}
+{% block title %}Напоминание о продлении подписки Gripline{% endblock %}
+{% block preheader %}Подписка действует до {{ paid_until }}.{% if auto_renew %} Скоро автопродление.{% endif %}{% endblock %}
+{% block content %}
+{% include "emails/_status.html" with kind="wait" label="НАПОМИНАНИЕ" gap=16 %}
+{% include "emails/_h1.html" with text="Подписка скоро закончится" gap=16 %}
+{% row 16 %}<p style="{% s 'p' %}">Здравствуйте! Ваша подписка Gripline действует до {{ paid_until }} (осталось {{ days_left }} дн.).</p>{% endrow %}
+{% if auto_renew %}
+{% row 16 %}<p style="{% s 'p' %}">Автопродление включено — оплата произойдёт автоматически. Отключить автопродление можно в личном кабинете.</p>{% endrow %}
+{% else %}
+{% row 16 %}<p style="{% s 'p' %}">Автопродление выключено — чтобы сохранить доступ к платным статьям, продлите подписку в личном кабинете.</p>{% endrow %}
+{% endif %}
+{% include "emails/_rows.html" with rows=rows gap=24 %}
+{% include "emails/_button.html" with url=account_url label="Моя подписка" gap=12 %}
+{% include "emails/_fallback.html" with url=account_url gap=0 %}
+{% endblock %}
