@@ -3,6 +3,7 @@ from django.urls import path
 from applications import team_wizard
 from website.setupkart import session_views
 
+from . import cabinet_views
 from . import views
 
 
@@ -13,6 +14,10 @@ urlpatterns = [
     path('select-team/', views.select_team, name='select_team'),
     path('login/', views.login_view, name='login'),
     path('dashboard/', views.dashboard, name='dashboard'),
+    path('profile/', cabinet_views.profile, name='profile'),
+    path('roster/', cabinet_views.roster, name='roster'),
+    path('staff/', cabinet_views.staff, name='staff'),
+    path('entries/', cabinet_views.entries, name='entries'),
     path('app-sessions/', session_views.team_sessions, name='app_sessions'),
     path('invite-driver/', views.invite_driver, name='invite_driver'),
     path('invitation/<int:inv_id>/accept/', views.accept_invitation, name='accept_invitation'),

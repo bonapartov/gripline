@@ -1,1050 +1,240 @@
-{% extends "coderedcms/pages/web_page.html" %}
-{% load wagtailimages_tags %}
-{% load app_devices_tags %}
-
-{% block content %}
-<style>
-    .force-width-1500 {
-        max-width: 1500px !important;
-        margin-left: auto !important;
-        margin-right: auto !important;
-        padding-left: 1rem !important;
-        padding-right: 1rem !important;
-    }
-
-    .dashboard-card {
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-        padding: 2rem;
-        margin-bottom: 2rem;
-    }
-
-    .team-logo-wrapper {
-        width: 300px;
-        height: 300px;
-        margin: 0 auto 1rem auto;
-        border-radius: 12px;
-        overflow: hidden;
-        border: 3px solid #2a2a35;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-    }
-
-    .team-logo-wrapper img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    .team-logo-placeholder {
-        width: 100%;
-        height: 100%;
-        background-color: #2a2a35;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 3rem;
-        color: #6c757d;
-    }
-
-    .team-name {
-        color: #ffc107;
-        font-size: 2rem;
-        font-weight: bold;
-        margin-bottom: 0.5rem;
-        text-align: center;
-    }
-
-    .section-title {
-        color: #ffc107;
-        font-size: 1.3rem;
-        margin-bottom: 1.5rem;
-        border-bottom: 2px solid #2a2a35;
-        padding-bottom: 0.5rem;
-    }
-
-    .form-label {
-        color: #0dcaf0;
-        font-size: 0.85rem;
-        text-transform: uppercase;
-        font-weight: bold;
-        margin-bottom: 0.5rem;
-        display: block;
-    }
-
-    .form-control {
-        background-color: #15151c !important;
-        border: 1px solid #2a2a35 !important;
-        color: white !important;
-        border-radius: 4px;
-        padding: 0.5rem;
-        width: 100%;
-        margin-bottom: 1rem;
-    }
-
-    .form-control:focus {
-        border-color: #ffc107 !important;
-        outline: none;
-        box-shadow: none;
-    }
-
-    .btn-save {
-        background-color: #ffc107;
-        color: #000;
-        border: none;
-        padding: 0.75rem 2rem;
-        font-weight: bold;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-
-    .btn-save:hover {
-        background-color: #e0a800;
-        transform: translateY(-2px);
-    }
-
-    .driver-row {
-        display: flex;
-        align-items: center;
-        padding: 1rem;
-        background-color: #15151c;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-        margin-bottom: 1rem;
-    }
-
-    .driver-info {
-        flex: 1;
-    }
-
-    .driver-name {
-        color: white;
-        font-weight: bold;
-    }
-
-    .driver-class {
-        color: #0dcaf0;
-        font-size: 0.9rem;
-    }
-
-    .btn-remove {
-        background-color: transparent;
-        color: #dc3545;
-        border: 1px solid #dc3545;
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-
-    .btn-remove:hover {
-        background-color: #dc3545;
-        color: white;
-    }
-
-    .btn-add {
-        background-color: transparent;
-        color: #28a745;
-        border: 1px solid #28a745;
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-        width: 100%;
-    }
-
-    .btn-add:hover {
-        background-color: #28a745;
-        color: white;
-    }
-
-    .btn-edit {
-        background-color: transparent;
-        color: #0dcaf0;
-        border: 1px solid #0dcaf0;
-        padding: 0.25rem 0.5rem;
-        border-radius: 4px;
-        cursor: pointer;
-        transition: all 0.2s;
-        font-size: 0.9rem;
-    }
-    .btn-edit:hover {
-        background-color: #0dcaf0;
-        color: #000;
-    }
-
-    .alert {
-        background-color: #1a1a25;
-        border: 1px solid #2a2a35;
-        color: white;
-        border-radius: 8px;
-    }
-    .alert-success {
-        border-left: 4px solid #28a745;
-    }
-    .alert-danger {
-        border-left: 4px solid #dc3545;
-    }
-    .alert-info {
-        border-left: 4px solid #0dcaf0;
-    }
-    .btn-close-white {
-        filter: invert(1) grayscale(100%) brightness(200%);
-    }
-
-    .driver-photo-square {
-        width: 90px;
-        height: 90px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-right: 1rem;
-        border: 2px solid #2a2a35;
-    }
-
-    .driver-photo-square.bg-secondary {
-        width: 90px;
-        height: 90px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        background-color: #2a2a35 !important;
-    }
-
-    .driver-photo-square i {
-        font-size: 2rem;
-        color: #6c757d;
-    }
-
-    .btn-outline-secondary {
-        background-color: transparent;
-        color: #6c757d;
-        border: 1px solid #6c757d;
-        padding: 0.6rem 1rem;
-        font-weight: bold;
-        border-radius: 4px;
-        transition: all 0.2s;
-    }
-
-    .btn-outline-secondary:hover {
-        background-color: #6c757d;
-        color: white;
-    }
-
-    .class-group h4 {
-        font-size: 1.2rem;
-        color: #ffc107;
-        margin-top: 1.5rem;
-    }
-    .class-group:first-child h4 {
-        margin-top: 0;
-    }
-
-    .btn-view {
-        background-color: transparent;
-        color: #0dcaf0;
-        border: 1px solid #0dcaf0;
-        padding: 0.6rem 1rem;
-        font-weight: bold;
-        border-radius: 4px;
-        text-decoration: none;
-        transition: all 0.2s;
-    }
-    .btn-view:hover {
-        background-color: #0dcaf0;
-        color: #000;
-    }
-
-    .btn-logout {
-        background-color: transparent;
-        color: #dc3545;
-        border: 1px solid #dc3545;
-        padding: 0.6rem 1rem;
-        font-weight: bold;
-        border-radius: 4px;
-        text-decoration: none;
-        transition: all 0.2s;
-    }
-    .btn-logout:hover {
-        background-color: #dc3545;
-        color: white;
-    }
-</style>
-
-{% if messages %}
-    {% for message in messages %}
-        <div class="force-width-1500 my-3">
-            <div class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-danger{% else %}alert-info{% endif %} alert-dismissible fade show" role="alert">
-                {{ message }}
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-        </div>
-    {% endfor %}
-{% endif %}
-
-<div class="force-width-1500 pt-5 pb-5">
-    <!-- Шапка с названием команды и информацией -->
-    <div class="dashboard-card">
-        <div class="row align-items-center">
-            <!-- Лого слева -->
-            <div class="col-md-4 text-center">
-                <div class="team-logo-wrapper mx-auto">
-                    {% if team.logo %}
-                        {% image team.logo fill-300x300 as team_logo %}
-                        <img src="{{ team_logo.url }}" alt="{{ team.name }}">
-                    {% else %}
-                        <div class="team-logo-placeholder">
-                            <i class="fas fa-flag"></i>
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-
-            <!-- Информация справа -->
-            <div class="col-md-8">
-                {% if manager_teams %}
-                <div class="form-group">
-                    <label class="form-label">Команда</label>
-                    <select class="form-control" onchange="if(this.value){window.location='?team='+this.value}">
-                        {% for managed_team in manager_teams %}
-                        <option value="{{ managed_team.id }}" {% if managed_team.id == team.id %}selected{% endif %}>{{ managed_team.name }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                {% endif %}
-                <div class="team-name text-start mb-3">{{ team.name }}</div>
-
-                <!-- ЕДИНАЯ ФОРМА для всего -->
-                <form method="post" enctype="multipart/form-data" id="team-main-form">
-                    {% csrf_token %}
-                    <input type="hidden" name="team_id" value="{{ team.id }}">
-
-                    <!-- Основные поля -->
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Логотип команды</label>
-                                {{ form.logo_upload }}
-                                <div class="text-muted small mt-1">Рекомендуемый размер: 300x300 пикселей</div>
-                                {% if team.logo %}
-                                <div class="mt-2">
-                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="document.getElementById('delete_logo').value='true'; this.form.submit();">
-                                        <i class="fas fa-trash-alt me-1"></i>Удалить логотип
-                                    </button>
-                                    <input type="hidden" name="delete_logo" id="delete_logo" value="">
-                                </div>
-                                {% endif %}
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Описание команды</label>
-                                {{ form.description }}
-                                <div class="text-muted small mt-1">Расскажите о команде, её истории, достижениях</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Город / база</label>
-                                {{ form.city }}
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Руководитель команды -->
-                    <h3 class="section-title mt-4">Руководитель команды</h3>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">ФИО руководителя</label>
-                                {{ form.manager_name }}
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Фото руководителя</label>
-                                {% if team.manager_photo %}
-                                <div class="mb-2">
-                                    {% image team.manager_photo fill-120x120 as mgr_photo %}
-                                    <img src="{{ mgr_photo.url }}" alt="Фото руководителя"
-                                         style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:2px solid #2a2a35;">
-                                </div>
-                                {% endif %}
-                                {{ form.manager_photo_upload }}
-                                <div class="text-muted small mt-1">Рекомендуемый размер: 300x300 пикселей</div>
-                                {% if team.manager_photo %}
-                                <div class="mt-2">
-                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="document.getElementById('delete_manager_photo').value='true'; this.form.submit();">
-                                        <i class="fas fa-trash-alt me-1"></i>Удалить фото
-                                    </button>
-                                    <input type="hidden" name="delete_manager_photo" id="delete_manager_photo" value="">
-                                </div>
-                                {% endif %}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Email</label>
-                                {{ form.manager_email }}
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group">
-                                <label class="form-label">Телефон</label>
-                                {{ form.manager_phone }}
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label">Соцсети руководителя</label>
-                        {{ form.manager_social }}
-    <div class="text-muted small mt-1">Укажите ссылку на ВК, Telegram или другой мессенджер. Если не нужно — оставьте пустым.</div>
-                    </div>
-
-                   <!-- Социальные сети команды -->
-                    <h4 class="text-warning mt-4 mb-3">Социальные сети команды</h4>
-                    {{ formset.management_form }}
-                    {% for social_form in formset %}
-                        <div class="row mb-2 align-items-center">
-                            {% if social_form.instance.pk %}
-                                {{ social_form.id }}
-                            {% endif %}
-                            <div class="col-5">
-                                {{ social_form.network_name }}
-                            </div>
-                            <div class="col-5">
-                                {{ social_form.link_url }}
-                            </div>
-                            <div class="col-2">
-                                {% if social_form.instance.pk %}
-                                    <label class="text-danger small" style="cursor: pointer;">
-                                        {{ social_form.DELETE }} Удалить
-                                    </label>
-                                {% endif %}
-                            </div>
-                        </div>
-                    {% endfor %}
-
-                    <!-- Кнопки -->
-                    <div class="d-flex gap-2 mt-4">
-                        <button type="submit" class="btn-save" style="flex: 1;">Сохранить изменения</button>
-                        <a href="/teams/{{ team.slug }}/" target="_blank" class="btn-view" style="flex: 2;">
-                            <i class="fas fa-external-link-alt me-2"></i>Посмотреть страницу
-                        </a>
-                        <a href="{% url 'teams:logout' %}" class="btn-logout" style="flex: 1;">
-                            <i class="fas fa-sign-out-alt me-2"></i>Выйти
-                        </a>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Регистрация пилота на этап -->
-    <div class="dashboard-card" style="border-left: 4px solid #ffc107;">
-        <div class="d-flex justify-content-between align-items-center">
-            <div>
-                <h3 class="section-title mb-1" style="border:none; padding:0;">Регистрация на соревнования</h3>
-                <p class="text-muted small mb-0">Зарегистрируйте пилотов команды на предстоящие этапы</p>
-            </div>
-            <a href="/event_calendar/" class="btn-save" style="text-decoration:none; white-space:nowrap;">
-                <i class="fas fa-flag-checkered me-2"></i>Выбрать этап →
-            </a>
-        </div>
-        {% if stage_entries %}
-        <div class="table-responsive mt-3">
-            <table class="table table-dark table-sm mb-0 align-middle">
-                <thead><tr><th>Этап</th><th>Дата</th><th>Пилотов</th><th>Статус</th><th></th></tr></thead>
-                <tbody>
-                {% for row in stage_entries %}
-                <tr>
-                    <td>{{ row.entry.stage.title }}<div class="text-muted small">{{ row.entry.stage.championship.title }}</div></td>
-                    <td>{{ row.entry.stage.start_date|date:"d.m.Y" }}</td>
-                    <td>{{ row.total }}</td>
-                    <td class="small">{% if row.drafts %}<span class="text-warning">черновиков: {{ row.drafts }}</span><br>{% endif %}
-                        {% if row.confirmed %}<span class="text-success">подтверждено: {{ row.confirmed }}</span><br>{% endif %}
-                        {% if row.rejected %}<span class="text-danger">отклонено: {{ row.rejected }}</span>{% endif %}
-                        {% if not row.drafts and not row.confirmed and not row.rejected and row.total %}на рассмотрении{% endif %}</td>
-                    <td><a href="{% url 'teams:team_entry_review' row.entry.id %}" class="text-warning">Открыть →</a></td>
-                </tr>
-                {% endfor %}
-                </tbody>
-            </table>
-        </div>
-        {% endif %}
-    </div>
-
-    <div class="row">
-        <!-- Левая колонка - руководитель, соцсети и сотрудники -->
-        <div class="col-md-6">
-
-
-            <!-- Сотрудники команды -->
-            <div class="dashboard-card mt-4">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h3 class="section-title mb-0">Сотрудники команды</h3>
-                    <button class="btn btn-sm btn-outline-warning" data-bs-toggle="modal" data-bs-target="#addStaffModal">
-                        <i class="fas fa-plus-circle me-1"></i>Добавить
-                    </button>
-                </div>
-
-                {% for item in staff_members %}
-                <div class="driver-row">
-                    {% if item.staff.photo %}
-                        {% image item.staff.photo fill-90x90 as staff_photo %}
-                        <img src="{{ staff_photo.url }}" class="driver-photo-square">
-                    {% else %}
-                        <div class="driver-photo-square bg-secondary d-flex align-items-center justify-content-center">
-                            <i class="fas fa-user-tie text-dark"></i>
-                        </div>
-                    {% endif %}
-                    <div class="driver-info">
-                        <a href="{{ item.staff.get_absolute_url }}" class="driver-name text-decoration-none">{{ item.staff.full_name }}</a>
-                        <div class="small text-info">{{ item.staff.position|default:"Сотрудник" }}</div>
-                    </div>
-                    <div class="d-flex gap-1">
-                        <button class="btn-edit btn-sm" onclick="editStaff({{ item.staff.id }})">✎</button>
-                        <form method="post" action="{% url 'teams:remove_staff' item.staff.id %}">
-                            {% csrf_token %}
-                            <input type="hidden" name="team_id" value="{{ team.id }}">
-                            <button type="submit" class="btn-remove btn-sm" onclick="return confirm('Убрать сотрудника из команды?')">✕</button>
-                        </form>
-                    </div>
-                </div>
-                {% empty %}
-                <p class="text-muted text-center py-3">В команде пока нет сотрудников</p>
-                {% endfor %}
-            </div>
-        </div>
-
-        <!-- Правая колонка - состав и заявки -->
-        <div class="col-md-6">
-            <!-- Текущий состав -->
-            <div class="dashboard-card">
-                <h3 class="section-title">Состав команды</h3>
-                {% regroup driver_classes by class_name as classes_list %}
-                {% for class_group in classes_list %}
-                <div class="class-group mb-4">
-                    <h4 class="text-warning border-bottom border-secondary pb-2 mb-3">{{ class_group.grouper }}</h4>
-                    {% for item in class_group.list %}
-                    <div class="driver-row">
-                        {% if item.driver.photo %}
-                            {% image item.driver.photo fill-90x90 as driver_photo %}
-                            <img src="{{ driver_photo.url }}" class="driver-photo-square">
-                        {% else %}
-                            <div class="driver-photo-square bg-secondary d-flex align-items-center justify-content-center">
-                                <i class="fas fa-user text-dark"></i>
-                            </div>
-                        {% endif %}
-                        <div class="driver-info">
-                            <div class="driver-name">{{ item.driver.full_name }}</div>
-                            <div class="driver-class">{{ item.driver.city|default:"" }}</div>
-                            {% if not item.confirmed %}
-                            <div class="small text-warning">Доступ не подтверждён — документы и сессии закрыты</div>
-                            {% endif %}
-                        </div>
-                        <form method="post" action="{% url 'teams:remove_driver' item.driver.id %}">
-                            {% csrf_token %}
-                            <input type="hidden" name="team_id" value="{{ team.id }}">
-                            <button type="submit" class="btn-remove" onclick="return confirm('Убрать пилота из команды?')">Удалить</button>
-                        </form>
-                    </div>
-                    {% endfor %}
-                </div>
-                {% empty %}
-                <p class="text-muted text-center">В команде пока нет пилотов</p>
-                {% endfor %}
-                <button class="btn-add mt-3" data-bs-toggle="modal" data-bs-target="#addDriverModal">
-                    + Добавить пилота
-                </button>
-            </div>
-
-            <!-- Заявки на вступление -->
-            {% if pending_requests %}
-            <div class="dashboard-card mt-4">
-                <h3 class="section-title">Заявки на вступление</h3>
-                {% for request in pending_requests %}
-                <div class="driver-row">
-                    {% if request.driver.photo %}
-                        {% image request.driver.photo fill-60x60 as driver_photo %}
-                        <img src="{{ driver_photo.url }}" class="driver-photo">
-                    {% endif %}
-                    <div class="driver-info">
-                        <div class="driver-name">{{ request.driver.full_name }}</div>
-                        <div class="driver-class">{{ request.driver.city|default:"Город не указан" }}</div>
-                        {% if request.comment %}
-                        <div class="small text-muted">"{{ request.comment }}"</div>
-                        {% endif %}
-                    </div>
-                    <div class="d-flex gap-2">
-                        <form method="post" action="{% url 'teams:approve_request' request.id %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-success">✓</button>
-                        </form>
-                        <form method="post" action="{% url 'teams:reject_request' request.id %}">
-                            {% csrf_token %}
-                            <button type="submit" class="btn btn-sm btn-danger">✗</button>
-                        </form>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-            {% endif %}
-            <div class="mt-4">{% app_devices_card "dashboard-card" "team" %}</div>
-        </div>
-    </div>
-</div>
-
-<!-- Модальное окно приглашения пилота -->
-<div class="modal fade" id="addDriverModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content bg-dark">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title text-warning"><i class="fas fa-envelope me-2"></i>Пригласить пилота</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <p class="text-muted small mb-3">Выберите пилота — ему придёт приглашение на email и в личный кабинет</p>
-                {% if is_demo_team and all_drivers %}
-                <div class="alert alert-info small py-2 mb-3">
-                    Демо-режим: в списке только демо-пилоты («Пилот1 Демо» и т.д.), настоящих пилотов в демо-команду пригласить нельзя.
-                </div>
-                {% endif %}
-                {% if not all_drivers %}
-                <div class="alert alert-warning small py-2 mb-3">
-                    Список пилотов пуст — приглашать пока некого.{% if is_demo_team %} В демо-режиме доступны только демо-пилоты, привязанные к профилям, а таких нет.{% endif %}
-                </div>
-                {% endif %}
-                <div class="form-group mb-3">
-                    <label class="form-label">Поиск пилота</label>
-                    <input type="text" id="driverSearch" class="form-control" placeholder="Введите имя или фамилию...">
-                    <div id="driverSearchEmpty" class="form-text text-warning d-none">Никого не нашлось{% if is_demo_team %} — в демо-режиме доступны только демо-пилоты{% endif %}</div>
-                </div>
-                <form method="post" action="{% url 'teams:invite_driver' %}" id="add-driver-form">
-                    {% csrf_token %}
-                    <input type="hidden" name="team_id" value="{{ team.id }}">
-                    <div class="form-group mb-3">
-                        <label class="form-label">Пилот</label>
-                        <select name="driver_id" id="driverSelect" class="form-control" required size="6">
-                            <option value="">-- Выберите пилота --</option>
-                            {% for driver in all_drivers %}
-                            <option value="{{ driver.id }}" data-search="{{ driver.full_name|lower }} {{ driver.city|default_if_none:''|lower }}">
-                                {{ driver.full_name }}{% if driver.city %} ({{ driver.city }}){% endif %}
-                            </option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="form-group mb-3">
-                        <label class="form-label">Класс</label>
-                        <select name="race_class_id" class="form-control">
-                            <option value="">-- Выберите класс --</option>
-                            {% for rc in race_classes %}
-                            <option value="{{ rc.id }}">{{ rc.name }}</option>
-                            {% endfor %}
-                        </select>
-                    </div>
-                    <div class="d-flex gap-2 mt-4">
-                        <button type="submit" class="btn-save flex-grow-1"><i class="fas fa-paper-plane me-2"></i>Отправить приглашение</button>
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Модальное окно добавления сотрудника -->
-<div class="modal fade" id="addStaffModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content bg-dark">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title text-warning">
-                    <i class="fas fa-user-tie me-2"></i>Добавить сотрудника
-                </h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Вкладки: Новый / Существующий -->
-                <ul class="nav nav-tabs border-secondary mb-3" id="staffTab" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active bg-dark text-white border-secondary" id="new-staff-tab" data-bs-toggle="tab" data-bs-target="#new-staff" type="button" role="tab">Новый сотрудник</button>
-                    </li>
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link bg-dark text-white border-secondary" id="existing-staff-tab" data-bs-toggle="tab" data-bs-target="#existing-staff" type="button" role="tab">Выбрать из существующих</button>
-                    </li>
-                </ul>
-
-                <div class="tab-content" id="staffTabContent">
-                    <!-- Вкладка: Новый сотрудник -->
-                    <div class="tab-pane fade show active" id="new-staff" role="tabpanel">
-                        <form method="post" action="{% url 'teams:add_staff' %}" enctype="multipart/form-data" id="new-staff-form">
-                            {% csrf_token %}
-                            <input type="hidden" name="team_id" value="{{ team.id }}">
-                            <input type="hidden" name="staff_id" value="new">
-
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group mb-3">
-                                        <label class="form-label">Фамилия *</label>
-                                        <input type="text" name="last_name" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group mb-3">
-                                        <label class="form-label">Имя *</label>
-                                        <input type="text" name="first_name" class="form-control" required>
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group mb-3">
-                                        <label class="form-label">Отчество</label>
-                                        <input type="text" name="middle_name" class="form-control">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="form-label">Должность</label>
-                                        <input type="text" name="position" class="form-control" placeholder="Старший механик, тренер...">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                  <div class="form-group mb-3">
-                                      <label class="form-label">Фото</label>
-                                      <input type="file" name="photo_upload" class="form-control" accept="image/*">
-                                      <small class="text-muted">Рекомендуемый размер: 300x300 пикселей</small>
-                                  </div>
-                              </div>
-                            </div>
-
-                            <div class="form-group mb-3">
-                                <label class="form-label">Краткая информация</label>
-                                <textarea name="biography" class="form-control" rows="2"></textarea>
-                            </div>
-
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="form-label">Телефон</label>
-                                        <input type="text" name="phone" class="form-control" placeholder="+7 999 123-45-67">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="form-group mb-3">
-                                        <label class="form-label">Email</label>
-                                        <input type="email" name="email" class="form-control" placeholder="email@example.com">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <h6 class="text-warning mt-3 mb-2">Социальные сети</h6>
-                            <div class="staff-social-forms">
-                                <!-- Три пустых формы для соцсетей -->
-                                <div class="row mb-2">
-                                    <div class="col-5">
-                                        <input type="text" name="social_links-0-network_name" class="form-control" placeholder="Название">
-                                    </div>
-                                    <div class="col-7">
-                                        <input type="url" name="social_links-0-link_url" class="form-control" placeholder="https://...">
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class="col-5">
-                                        <input type="text" name="social_links-1-network_name" class="form-control" placeholder="Название">
-                                    </div>
-                                    <div class="col-7">
-                                        <input type="url" name="social_links-1-link_url" class="form-control" placeholder="https://...">
-                                    </div>
-                                </div>
-                                <div class="row mb-2">
-                                    <div class="col-5">
-                                        <input type="text" name="social_links-2-network_name" class="form-control" placeholder="Название">
-                                    </div>
-                                    <div class="col-7">
-                                        <input type="url" name="social_links-2-link_url" class="form-control" placeholder="https://...">
-                                    </div>
-                                </div>
-                            </div>
-                            <input type="hidden" name="social_links-TOTAL_FORMS" value="3">
-                            <input type="hidden" name="social_links-INITIAL_FORMS" value="0">
-                            <input type="hidden" name="social_links-MIN_NUM_FORMS" value="0">
-                            <input type="hidden" name="social_links-MAX_NUM_FORMS" value="3">
-
-                            <div class="d-flex gap-2 mt-4">
-                                <button type="submit" class="btn-save flex-grow-1">Добавить сотрудника</button>
-                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- Вкладка: Выбрать из существующих -->
-                    <div class="tab-pane fade" id="existing-staff" role="tabpanel">
-                        <div class="form-group mb-3">
-                            <label class="form-label">Поиск сотрудника</label>
-                            <input type="text" id="staffSearch" class="form-control" placeholder="Введите имя или фамилию...">
-                        </div>
-
-                        <form method="post" action="{% url 'teams:add_staff' %}" id="existing-staff-form">
-                            {% csrf_token %}
-                            <input type="hidden" name="team_id" value="{{ team.id }}">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Выберите сотрудника</label>
-                                <select name="staff_id" id="staffSelect" class="form-control" required size="8">
-                                    <option value="">-- Выберите сотрудника --</option>
-                                    {% for staff in all_staff %}
-                                    <option value="{{ staff.id }}" data-search="{{ staff.full_name|lower }}">
-                                        {{ staff.full_name }} {% if staff.position %} ({{ staff.position }}){% endif %}
-                                    </option>
-                                    {% endfor %}
-                                </select>
-                            </div>
-
-                            <div class="d-flex gap-2 mt-4">
-                                <button type="submit" class="btn-save flex-grow-1">Добавить в команду</button>
-                                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Модальное окно редактирования сотрудника -->
-<div class="modal fade" id="editStaffModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content bg-dark">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title text-warning"><i class="fas fa-user-edit me-2"></i>Редактировать сотрудника</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <form method="post" enctype="multipart/form-data" id="edit-staff-form" action="">
-                    {% csrf_token %}
-                    {{ formset.management_form }}
-                    <input type="hidden" name="team_id" value="{{ team.id }}">
-                    <input type="hidden" name="staff_id" id="edit_staff_id" value="">
-
-                    <div class="row">
-                        <div class="col-md-4">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Фамилия *</label>
-                                <input type="text" name="last_name" id="edit_last_name" class="form-control" required>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Имя *</label>
-                                <input type="text" name="first_name" id="edit_first_name" class="form-control" required>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Отчество</label>
-                                <input type="text" name="middle_name" id="edit_middle_name" class="form-control">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Должность</label>
-                                <input type="text" name="position" id="edit_position" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                          <div class="form-group mb-3">
-                              <label class="form-label">Новое фото</label>
-                              <input type="file" name="photo_upload" class="form-control" accept="image/*">
-                              <small class="text-muted">Оставьте пустым, чтобы не менять текущее фото</small>
-                          </div>
-                      </div>
-                    </div>
-
-                    <div class="form-group mb-3">
-                        <label class="form-label">Краткая информация</label>
-                        <textarea name="biography" id="edit_biography" class="form-control" rows="2"></textarea>
-                    </div>
-
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Телефон</label>
-                                <input type="text" name="phone" id="edit_phone" class="form-control">
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="form-group mb-3">
-                                <label class="form-label">Email</label>
-                                <input type="email" name="email" id="edit_email" class="form-control">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Социальные сети -->
-                    <div class="form-group mb-3">
-                        <label class="form-label">Социальные сети</label>
-                        {{ formset.management_form }}
-                        <div class="staff-social-forms-edit">
-                            <div class="row mb-2">
-                                <div class="col-5">
-                                    <input type="text" name="social_links-0-network_name" class="form-control" placeholder="Название (ВК, Instagram)">
-                                </div>
-                                <div class="col-7">
-                                    <input type="url" name="social_links-0-link_url" class="form-control" placeholder="https://...">
-                                </div>
-                            </div>
-                            <div class="row mb-2">
-                                <div class="col-5">
-                                    <input type="text" name="social_links-1-network_name" class="form-control" placeholder="Название">
-                                </div>
-                                <div class="col-7">
-                                    <input type="url" name="social_links-1-link_url" class="form-control" placeholder="https://...">
-                                </div>
-                            </div>
-                            <div class="row mb-2">
-                                <div class="col-5">
-                                    <input type="text" name="social_links-2-network_name" class="form-control" placeholder="Название">
-                                </div>
-                                <div class="col-7">
-                                    <input type="url" name="social_links-2-link_url" class="form-control" placeholder="https://...">
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Убираем дублирующие скрытые поля, так как они уже в management_form -->
-                    </div>
-                        <input type="hidden" name="social_links-TOTAL_FORMS" value="3">
-                        <input type="hidden" name="social_links-INITIAL_FORMS" value="0">
-                        <input type="hidden" name="social_links-MIN_NUM_FORMS" value="0">
-                        <input type="hidden" name="social_links-MAX_NUM_FORMS" value="3">
-
-
-                    <div class="d-flex gap-2 mt-4">
-                        <button type="submit" class="btn-save flex-grow-1">Сохранить изменения</button>
-                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-</div>
-
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Поиск в списках «Пилот» / «Сотрудник». Не display:none на <option> (Safari/iOS
-    // его игнорируют) — список пересобирается из исходных option. Слова запроса ищутся
-    // в любом порядке («иван иванов» = «Иванов Иван»), е/ё не различаются.
-    function attachListFilter(inputId, selectId, emptyId) {
-        const input = document.getElementById(inputId);
-        const select = document.getElementById(selectId);
-        const empty = emptyId ? document.getElementById(emptyId) : null;
-        if (!input || !select) return;
-        const placeholder = select.options[0];
-        const items = Array.from(select.options).slice(1).map(function(o) {
-            const raw = o.getAttribute('data-search') || o.text;
-            return { option: o, key: raw.toLowerCase().replace(/ё/g, 'е') };
-        });
-        function apply() {
-            const words = input.value.toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
-            const selected = select.value;
-            select.innerHTML = '';
-            select.appendChild(placeholder);
-            let found = 0;
-            items.forEach(function(it) {
-                if (words.every(function(w) { return it.key.indexOf(w) !== -1; })) {
-                    select.appendChild(it.option);
-                    found++;
-                }
-            });
-            select.value = selected;
-            if (empty) empty.classList.toggle('d-none', found > 0 || words.length === 0);
-        }
-        input.addEventListener('input', apply);
-        input.addEventListener('keyup', apply);
-    }
-    attachListFilter('driverSearch', 'driverSelect', 'driverSearchEmpty');
-    attachListFilter('staffSearch', 'staffSelect');
-});
-
-function editStaff(staffId) {
-    fetch(`/api/staff/${staffId}/`)
-        .then(response => response.json())
-        .then(data => {
-            document.getElementById('edit_staff_id').value = data.id;
-            document.getElementById('edit_last_name').value = data.last_name;
-            document.getElementById('edit_first_name').value = data.first_name;
-            document.getElementById('edit_middle_name').value = data.middle_name || '';
-            document.getElementById('edit_position').value = data.position || '';
-            document.getElementById('edit_biography').value = data.biography || '';
-            document.getElementById('edit_phone').value = data.phone || '';
-            document.getElementById('edit_email').value = data.email || '';
-
-            document.querySelector('#edit-staff-form input[type="file"]').value = '';
-            document.getElementById('edit-staff-form').action = `/teams/edit-staff/${staffId}/`;
-
-            new bootstrap.Modal(document.getElementById('editStaffModal')).show();
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('Ошибка загрузки данных сотрудника');
-        });
-}
-</script>
+{% extends "teams/cabinet_base.html" %}
+{% load wagtailimages_tags app_devices_tags %}
+
+{% block breadcrumbs %}
+<a href="{% url 'teams:dashboard' %}">Кабинет команды</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Обзор</strong>
 {% endblock %}
 
-<style>
-.alert-success {
-    background-color: #28a745 !important;
-    color: white !important;
-    border: 1px solid #2a2a35 !important;
-    border-left: 4px solid #ffc107 !important;
-    padding: 1rem !important;
-    border-radius: 4px !important;
-    margin-bottom: 1rem !important;
-}
-.alert-success i {
-    margin-right: 0.5rem;
-}
-</style>
+{% block cabinet_content %}
+<div class="tm-hero">
+    <div class="tm-hero-team">
+        <div class="tm-hero-logo">
+            {% if team.logo %}
+                {% image team.logo fill-152x152 as hero_logo %}
+                <img src="{{ hero_logo.url }}" alt="{{ team.name }}">
+            {% else %}
+                <i class="fas fa-flag" aria-hidden="true"></i>
+            {% endif %}
+        </div>
+        <div class="tm-hero-meta">
+            <div class="tm-eyebrow">Команда</div>
+            <h1 class="tm-page-title">{{ team.name }}</h1>
+            <div class="tm-hero-city">
+                {% if team.city %}{{ team.city }}{% else %}Город не указан{% endif %}
+            </div>
+        </div>
+    </div>
+</div>
 
-<style>
-/* Стили для сообщений */
-.alert {
-    padding: 1rem;
-    border-radius: 4px;
-    margin-bottom: 1rem;
-    font-weight: bold;
-}
-.alert-success {
-    background-color: #28a745 !important;
-    color: white !important;
-    border: none !important;
-    border-left: 4px solid #ffc107 !important;
-}
-.alert-success i {
-    margin-right: 0.5rem;
-}
-.alert-error {
-    background-color: #dc3545 !important;
-    color: white !important;
-    border: none !important;
-    border-left: 4px solid #ffc107 !important;
-}
-.alert-warning {
-    background-color: #ffc107 !important;
-    color: #1a1a25 !important;
-    border: none !important;
-    border-left: 4px solid #28a745 !important;
-}
-</style>
+<div class="tm-kpi-grid">
+    <a class="tm-kpi" href="{% url 'teams:roster' %}">
+        <span class="tm-kpi-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+        <div class="tm-kpi-label">Пилоты</div>
+        <div class="tm-kpi-value">{{ drivers_count }}</div>
+        <div class="tm-kpi-note">в активном составе</div>
+    </a>
+    <a class="tm-kpi" href="{% url 'teams:staff' %}">
+        <span class="tm-kpi-icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
+        <div class="tm-kpi-label">Сотрудники</div>
+        <div class="tm-kpi-value">{{ staff_count }}</div>
+        <div class="tm-kpi-note">в команде</div>
+    </a>
+    <a class="tm-kpi{% if pending_requests_count or pending_invitations_count %} tm-kpi--alert{% endif %}" href="{% url 'teams:roster' %}#requests">
+        <span class="tm-kpi-icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></span>
+        <div class="tm-kpi-label">Новые заявки</div>
+        <div class="tm-kpi-value">{{ pending_requests_count }}</div>
+        <div class="tm-kpi-note">{% if pending_invitations_count %}приглашений ждут ответа: {{ pending_invitations_count }}{% else %}заявок на вступление{% endif %}</div>
+    </a>
+    <a class="tm-kpi" href="{% url 'teams:entries' %}">
+        <span class="tm-kpi-icon"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span>
+        <div class="tm-kpi-label">Заявки на этапы</div>
+        <div class="tm-kpi-value">{{ stage_entries_count }}</div>
+        <div class="tm-kpi-note">заявок команды</div>
+    </a>
+</div>
+
+<div class="tm-overview-grid">
+    <div class="tm-stack">
+        <section class="tm-card" id="attention">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Требует внимания</h2>
+            </div>
+            <div class="tm-attention">
+                {% if pending_requests_count %}
+                <div class="tm-attention-row">
+                    <span class="tm-attention-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span>
+                    <div class="tm-attention-body">
+                        <div class="tm-attention-title">Новые заявки на вступление: {{ pending_requests_count }}</div>
+                        <div class="tm-attention-note">Пилоты хотят присоединиться к команде</div>
+                    </div>
+                    <a class="tm-btn tm-btn--sm tm-btn--primary" href="{% url 'teams:roster' %}#requests">Открыть</a>
+                </div>
+                {% endif %}
+                {% if pending_invitations_count %}
+                <div class="tm-attention-row">
+                    <span class="tm-attention-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+                    <div class="tm-attention-body">
+                        <div class="tm-attention-title">Приглашения ждут ответа: {{ pending_invitations_count }}</div>
+                        <div class="tm-attention-note">Отправлены пилотам, но ещё не приняты</div>
+                    </div>
+                    <a class="tm-btn tm-btn--sm" href="{% url 'teams:roster' %}#invitations">Посмотреть</a>
+                </div>
+                {% endif %}
+                {% if unconfirmed_count %}
+                <div class="tm-attention-row">
+                    <span class="tm-attention-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></span>
+                    <div class="tm-attention-body">
+                        <div class="tm-attention-title">Доступ не подтверждён: {{ unconfirmed_count }}</div>
+                        <div class="tm-attention-note">У пилотов не подтверждено членство — документы и сессии закрыты</div>
+                    </div>
+                    <a class="tm-btn tm-btn--sm" href="{% url 'teams:roster' %}#roster">К составу</a>
+                </div>
+                {% endif %}
+                {% if not pending_requests_count and not pending_invitations_count and not unconfirmed_count %}
+                <div class="tm-empty">
+                    <i class="fas fa-check-circle" aria-hidden="true"></i>
+                    Сейчас всё спокойно — новых заявок и приглашений нет
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="tm-card tm-card--flush">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Последние заявки на этапы</h2>
+                <a class="tm-card-link" href="{% url 'teams:entries' %}">Все заявки →</a>
+            </div>
+            {% if stage_entries %}
+            <div class="tm-table-wrap">
+                <table class="tm-table">
+                    <thead>
+                        <tr>
+                            <th>Этап</th>
+                            <th>Дата</th>
+                            <th>Пилотов</th>
+                            <th>Статус</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in stage_entries|slice:":4" %}
+                        <tr>
+                            <td>
+                                {{ row.entry.stage.title }}
+                                <div><small>{{ row.entry.stage.championship.title }}</small></div>
+                            </td>
+                            <td>{{ row.entry.stage.start_date|date:"d.m.Y" }}</td>
+                            <td>{{ row.total }}</td>
+                            <td>
+                                {% if row.drafts %}<span class="tm-badge tm-badge--warn">черновиков: {{ row.drafts }}</span> {% endif %}
+                                {% if row.confirmed %}<span class="tm-badge tm-badge--ok">подтверждено: {{ row.confirmed }}</span> {% endif %}
+                                {% if row.rejected %}<span class="tm-badge tm-badge--danger">отклонено: {{ row.rejected }}</span> {% endif %}
+                                {% if not row.drafts and not row.confirmed and not row.rejected and row.total %}<span class="tm-badge">на рассмотрении</span>{% endif %}
+                            </td>
+                            <td><a class="tm-card-link" href="{% url 'teams:team_entry_review' row.entry.id %}">Открыть →</a></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="tm-empty">
+                <i class="fas fa-flag-checkered" aria-hidden="true"></i>
+                Заявок команды на этапы пока нет
+            </div>
+            {% endif %}
+        </section>
+
+        <section class="tm-card" id="roster">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Состав команды</h2>
+                <a class="tm-card-link" href="{% url 'teams:roster' %}">Открыть состав →</a>
+            </div>
+            {% if driver_classes %}
+            <div class="tm-list">
+                {% for item in driver_classes|slice:":5" %}
+                <div class="tm-list-row">
+                    <span class="tm-avatar-sm">
+                        {% if item.driver.photo %}
+                            {% image item.driver.photo fill-90x90 as driver_photo %}
+                            <img src="{{ driver_photo.url }}" alt="">
+                        {% else %}
+                            <i class="fas fa-user" aria-hidden="true"></i>
+                        {% endif %}
+                    </span>
+                    <div class="tm-list-main">
+                        <div class="tm-list-title">{{ item.driver.full_name }}</div>
+                        <div class="tm-list-note">{{ item.class_name }}{% if item.driver.city %} · {{ item.driver.city }}{% endif %}</div>
+                        {% if not item.confirmed %}<div class="tm-driver-warning">Доступ не подтверждён — документы и сессии закрыты</div>{% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="tm-empty">
+                <i class="fas fa-users" aria-hidden="true"></i>
+                В команде пока нет пилотов
+            </div>
+            {% endif %}
+        </section>
+    </div>
+
+    <aside class="tm-stack">
+        <section class="tm-card">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Быстрые действия</h2>
+            </div>
+            <div class="tm-quick-actions">
+                <a class="tm-btn tm-btn--primary" href="{% url 'teams:roster' %}#add-driver">
+                    <i class="fas fa-user-plus" aria-hidden="true"></i>Пригласить пилота
+                </a>
+                <a class="tm-btn" href="{% url 'teams:staff' %}#add-staff">
+                    <i class="fas fa-user-tie" aria-hidden="true"></i>Добавить сотрудника
+                </a>
+                <a class="tm-btn" href="/event_calendar/">
+                    <i class="fas fa-calendar-plus" aria-hidden="true"></i>Выбрать этап
+                </a>
+                <a class="tm-btn tm-btn--ghost" href="{% url 'teams:profile' %}">
+                    <i class="fas fa-sliders-h" aria-hidden="true"></i>Профиль команды
+                </a>
+            </div>
+        </section>
+
+        <section class="tm-card">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Приложение SetupKart</h2>
+                <a class="tm-card-link" href="{% url 'teams:app_sessions' %}">Сессии →</a>
+            </div>
+            <p class="tm-card-sub">Сессии пилотов из приложения и устройства, с которых выполнен вход.</p>
+        </section>
+        {% app_devices_card "tm-card" "team" %}
+
+        <section class="tm-card">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Профиль команды</h2>
+                <a class="tm-card-link" href="{% url 'teams:profile' %}">Редактировать →</a>
+            </div>
+            <div class="tm-info-grid">
+                <div>
+                    <div class="tm-info-label">Руководитель</div>
+                    <div class="tm-info-value">{{ team.manager_name|default:"Не указан" }}</div>
+                </div>
+                <div>
+                    <div class="tm-info-label">Город / база</div>
+                    <div class="tm-info-value">{{ team.city|default:"Не указан" }}</div>
+                </div>
+                <div>
+                    <div class="tm-info-label">Email</div>
+                    <div class="tm-info-value">{{ team.manager_email|default:"Не указан" }}</div>
+                </div>
+                <div>
+                    <div class="tm-info-label">Телефон</div>
+                    <div class="tm-info-value">{{ team.manager_phone|default:"Не указан" }}</div>
+                </div>
+            </div>
+        </section>
+    </aside>
+</div>
+{% endblock %}

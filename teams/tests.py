@@ -339,6 +339,66 @@ class TeamScopedManagerTests(TestCase):
             team=self.team_a, driver=self.driver, status='pending').exists())
 
 
+class TeamCabinetTests(TestCase):
+    def setUp(self):
+        make_site()
+        self.team = Team.objects.create(name='Альфа', slug='alfa', city='Москва')
+        self.manager = make_user('cabinet@example.com')
+        TeamManager.objects.create(user=self.manager, team=self.team, is_active=True)
+        self.driver = make_driver()
+        make_membership(self.driver, self.team)
+        self.client.force_login(self.manager)
+
+    def test_overview_has_shell_navigation_and_summary(self):
+        resp = self.client.get(reverse('teams:dashboard'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertTemplateUsed(resp, 'teams/cabinet_base.html')
+        self.assertTemplateUsed(resp, 'teams/dashboard.html')
+        html = resp.content.decode()
+        self.assertIn('class="tm-shell"', html)
+        for url_name in ('dashboard', 'roster', 'staff', 'entries', 'app_sessions', 'profile'):
+            self.assertIn(reverse(f'teams:{url_name}'), html)
+        self.assertIn('Требует внимания', html)
+        self.assertIn('Быстрые действия', html)
+        self.assertIn('Пилоты', html)
+
+    def test_cabinet_pages_use_shell_and_sidebar(self):
+        pages = [
+            ('teams:roster', 'Состав команды'),
+            ('teams:staff', 'Сотрудники команды'),
+            ('teams:entries', 'Заявки на этапы'),
+            ('teams:profile', 'Профиль команды'),
+        ]
+        for name, marker in pages:
+            resp = self.client.get(reverse(name))
+            self.assertEqual(resp.status_code, 200, name)
+            html = resp.content.decode()
+            self.assertIn('class="tm-shell"', html, name)
+            self.assertIn(marker, html, name)
+            self.assertIn('aria-current="page"', html, name)
+
+    def test_roster_shows_pending_invitations_and_requests(self):
+        TeamInvitation.objects.create(
+            team=self.team, driver=self.driver, invited_by=self.manager, status='pending')
+        other = make_driver('Борис', 'Петров', 'borispetrov')
+        TeamJoinRequest.objects.create(
+            team=self.team, driver=other, status='pending', comment='Хочу в команду')
+        resp = self.client.get(reverse('teams:roster'))
+        html = resp.content.decode()
+        self.assertIn('Отправленные приглашения', html)
+        self.assertIn('ждёт ответа', html)
+        self.assertIn('Хочу в команду', html)
+
+    def test_action_with_next_returns_to_roster(self):
+        other = make_driver('Борис', 'Петров', 'borispetrov')
+        join_request = TeamJoinRequest.objects.create(team=self.team, driver=other, status='pending')
+        resp = self.client.post(
+            reverse('teams:approve_request', args=[join_request.pk]),
+            {'next': reverse('teams:roster')},
+        )
+        self.assertRedirects(resp, reverse('teams:roster'), fetch_redirect_response=False)
+
+
 class TeamVaultAccessTests(TestCase):
     def test_unconfirmed_roster_is_not_operational(self):
         team = Team.objects.create(name='Альфа', slug='alfa')

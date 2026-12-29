@@ -79,6 +79,14 @@ def _manager_team(request, team_id=None):
     return teams[0] if len(teams) == 1 else None
 
 
+def _redirect_back(request, default='teams:dashboard'):
+    """Возврат на страницу кабинета, из которой пришла форма, только внутри /teams/."""
+    next_url = request.POST.get('next', '')
+    if next_url.startswith('/teams/') and not next_url.startswith('//'):
+        return redirect(next_url)
+    return redirect(default)
+
+
 def send_team_verification_email(user, request):
     token = default_token_generator.make_token(user)
     uid = urlsafe_base64_encode(force_bytes(user.pk))
@@ -178,7 +186,7 @@ def select_team(request):
         return redirect('teams:team_resend_verification')
     requested_team_name = user.profile.pending_team_name
     if not requested_team_name:
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     found = Team.objects.filter(name__icontains=requested_team_name)
 
@@ -199,7 +207,7 @@ def select_team(request):
             messages.success(request, f'Заявка на управление командой {team.name} отправлена администратору')
         else:
             messages.success(request, 'Заявка на создание команды отправлена администратору')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     return render(request, 'teams/select_team.html', {
         'teams': [{'id': t.id, 'name': t.name} for t in found],
@@ -229,7 +237,7 @@ def login_view(request):
                 if hasattr(user, 'organizer_profile'):
                     return redirect('organizers:dashboard')
                 if TeamManager.objects.filter(user=user).exists():
-                    return redirect('teams:dashboard')
+                    return _redirect_back(request)
                 return redirect('accounts:profile')
             else:
                 messages.error(request, 'Аккаунт не активирован. Проверьте почту.')
@@ -456,7 +464,7 @@ def dashboard(request):
 
                 formset.save()
                 messages.success(request, 'Информация обновлена')
-                return redirect('teams:dashboard')
+                return _redirect_back(request)
             else:
                 messages.error(request, f'Ошибка в форме: {form.errors}')
 
@@ -490,19 +498,30 @@ def dashboard(request):
             stage_entries.append({'entry': entry, 'total': len(apps), 'drafts': apps.count('draft'),
                                   'confirmed': apps.count('confirmed'), 'rejected': apps.count('rejected')})
 
+        unconfirmed_count = sum(1 for driver in drivers if driver.id not in operational_driver_ids)
+        pending_requests_count = pending_requests.count()
+        pending_invitations_count = pending_invitations.count()
         return render(request, 'teams/dashboard.html', {
             'team': team,
+            'active_section': 'overview',
             'stage_entries': stage_entries,
+            'stage_entries_count': len(stage_entries),
             'driver_classes': driver_classes,
+            'drivers_count': drivers.count(),
+            'unconfirmed_count': unconfirmed_count,
             'pending_requests': pending_requests,
+            'pending_requests_count': pending_requests_count,
+            'new_requests_count': pending_requests_count,
             'all_drivers': all_drivers,
             'is_demo_team': is_demo_team,
             'all_staff': all_staff,
             'staff_members': staff_list,
+            'staff_count': len(staff_list),
             'form': form,
             'formset': formset,
             'race_classes': RaceClass.objects.all(),
             'pending_invitations': pending_invitations,
+            'pending_invitations_count': pending_invitations_count,
             'manager_teams': manager_teams if len(manager_teams) > 1 else [],
         })
 
@@ -516,12 +535,12 @@ def dashboard(request):
 def invite_driver(request):
     """Пригласить пилота в команду (создаёт TeamInvitation + отправляет email)"""
     if request.method != 'POST':
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     manager = _manager_team(request, request.POST.get('team_id'))
     if not manager:
         messages.error(request, 'Нет прав')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     team = manager.team
     driver_id = request.POST.get('driver_id')
@@ -529,7 +548,7 @@ def invite_driver(request):
 
     if not driver_id:
         messages.error(request, 'Выберите пилота')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     driver = get_object_or_404(Driver, id=driver_id)
 
@@ -538,17 +557,17 @@ def invite_driver(request):
     claim = DriverClaim.objects.filter(driver=driver, status='approved').first()
     if not claim:
         messages.error(request, f'{driver.full_name} не зарегистрирован на сайте — отправить приглашение невозможно.')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     # Демо-фильтрация
     is_demo_team = request.user.email.startswith('demo_team_')
     is_demo_pilot = claim.user.email.startswith('demo_pilot_')
     if is_demo_team and not is_demo_pilot:
         messages.error(request, 'Демо-команда может приглашать только демо-пилотов.')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
     if not is_demo_team and is_demo_pilot:
         messages.error(request, 'Нельзя приглашать демо-пилотов в реальную команду.')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     # Проверяем уже существующее приглашение
     existing = TeamInvitation.objects.filter(driver=driver, team=team).first()
@@ -571,12 +590,12 @@ def invite_driver(request):
             existing.save()
             _send_team_invitation_email(driver, team, claim.user, existing)
             messages.success(request, f'Повторное приглашение отправлено {driver.full_name}.')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     # Проверяем уже в команде
     if has_confirmed_membership(driver.id, team.id):
         messages.warning(request, f'{driver.full_name} уже в команде.')
-        return redirect('teams:dashboard')
+        return _redirect_back(request)
 
     race_class = None
     if race_class_id:
@@ -595,7 +614,7 @@ def invite_driver(request):
     )
     _send_team_invitation_email(driver, team, claim.user, invitation)
     messages.success(request, f'Приглашение отправлено {driver.full_name}.')
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 
 def _send_team_invitation_email(driver, team, user, invitation):
@@ -693,7 +712,7 @@ def remove_driver(request, driver_id):
 
         if not manager:
             messages.error(request, 'Нет прав')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         driver = get_object_or_404(Driver, id=driver_id)
 
@@ -711,7 +730,7 @@ def remove_driver(request, driver_id):
         else:
             messages.warning(request, f'{driver.full_name} не найден в команде')
 
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 
 @login_required
@@ -728,7 +747,7 @@ def approve_request(request, request_id):
 
         if not manager:
             messages.error(request, 'Нет прав')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         with transaction.atomic():
             membership = (TeamMembership.objects
@@ -753,7 +772,7 @@ def approve_request(request, request_id):
 
         messages.success(request, f'{join_request.driver.full_name} принят в команду')
 
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 
 @login_required
@@ -770,7 +789,7 @@ def reject_request(request, request_id):
 
         if not manager:
             messages.error(request, 'Нет прав')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         join_request.status = 'rejected'
         join_request.reviewed_by = request.user
@@ -779,7 +798,7 @@ def reject_request(request, request_id):
 
         messages.success(request, f'Заявка {join_request.driver.full_name} отклонена')
 
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 
 @login_required
@@ -797,7 +816,7 @@ def add_staff(request):
 
         if not manager:
             messages.error(request, 'Нет прав')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         team = manager.team
         staff_id = request.POST.get('staff_id')
@@ -865,7 +884,7 @@ def add_staff(request):
             except TeamStaff.DoesNotExist:
                 messages.error(request, 'Сотрудник не найден')
 
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 
 @login_required
@@ -876,7 +895,7 @@ def remove_staff(request, staff_id):
 
         if not manager:
             messages.error(request, 'Нет прав')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         membership = TeamStaffMembership.objects.filter(
             staff_id=staff_id,
@@ -892,7 +911,7 @@ def remove_staff(request, staff_id):
         else:
             messages.warning(request, 'Сотрудник не найден в команде')
 
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 
 @login_required
@@ -903,7 +922,7 @@ def edit_staff(request, staff_id):
 
         if not manager:
             messages.error(request, 'Нет прав')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         staff = get_object_or_404(TeamStaff, id=staff_id)
 
@@ -915,7 +934,7 @@ def edit_staff(request, staff_id):
 
         if not membership:
             messages.error(request, 'Этот сотрудник не в вашей команде')
-            return redirect('teams:dashboard')
+            return _redirect_back(request)
 
         form = TeamStaffForm(request.POST, request.FILES, instance=staff)
         formset = TeamStaffSocialLinkFormSet(request.POST, instance=staff)
@@ -939,7 +958,7 @@ def edit_staff(request, staff_id):
         else:
             messages.error(request, f'Ошибка в форме: {form.errors}')
 
-    return redirect('teams:dashboard')
+    return _redirect_back(request)
 
 def join_team(request, team_slug):
     """Заявка авторизованного пилота на вступление в команду."""

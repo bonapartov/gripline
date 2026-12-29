@@ -1,0 +1,73 @@
+{% load wagtailimages_tags %}
+<aside class="tm-sidebar" aria-label="Кабинет команды">
+    <div class="tm-role">Кабинет команды</div>
+
+    <div class="tm-team-box">
+        <span class="tm-team-mark">
+            {% if team.logo %}
+                {% image team.logo fill-88x88 as team_logo %}
+                <img src="{{ team_logo.url }}" alt="{{ team.name }}">
+            {% else %}
+                <i class="fas fa-flag" aria-hidden="true"></i>
+            {% endif %}
+        </span>
+        <div class="tm-team-meta">
+            <div class="tm-team-name" title="{{ team.name }}">{{ team.name }}</div>
+            <div class="tm-team-city">{{ team.city|default:"Команда Gripline" }}</div>
+        </div>
+    </div>
+
+    {% if manager_teams %}
+    <label class="tm-team-switch-label" for="tm-team-switch">Команда</label>
+    <select id="tm-team-switch" class="tm-team-switch" onchange="if (this.value) { var url = new URL(window.location.href); url.searchParams.set('team', this.value); window.location.href = url.toString(); }">
+        {% for managed_team in manager_teams %}
+        <option value="{{ managed_team.id }}"{% if managed_team.id == team.id %} selected{% endif %}>{{ managed_team.name }}</option>
+        {% endfor %}
+    </select>
+    {% endif %}
+
+    <nav class="tm-nav" aria-label="Разделы кабинета">
+        <a class="tm-nav-item{% if active_section == 'overview' %} is-active{% endif %}" href="{% url 'teams:dashboard' %}"{% if active_section == 'overview' %} aria-current="page"{% endif %}>
+            <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+            <span>Обзор</span>
+        </a>
+        <a class="tm-nav-item{% if active_section == 'roster' %} is-active{% endif %}" href="{% url 'teams:roster' %}"{% if active_section == 'roster' %} aria-current="page"{% endif %}>
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span>Состав</span>
+            {% if new_requests_count %}<span class="tm-nav-count tm-nav-count--alert">{{ new_requests_count }}</span>{% endif %}
+        </a>
+        <a class="tm-nav-item{% if active_section == 'staff' %} is-active{% endif %}" href="{% url 'teams:staff' %}"{% if active_section == 'staff' %} aria-current="page"{% endif %}>
+            <i class="fas fa-user-tie" aria-hidden="true"></i>
+            <span>Сотрудники</span>
+        </a>
+        <a class="tm-nav-item{% if active_section == 'entries' %} is-active{% endif %}" href="{% url 'teams:entries' %}"{% if active_section == 'entries' %} aria-current="page"{% endif %}>
+            <i class="fas fa-flag-checkered" aria-hidden="true"></i>
+            <span>Заявки на этапы</span>
+        </a>
+        <a class="tm-nav-item{% if active_section == 'sessions' %} is-active{% endif %}" href="{% url 'teams:app_sessions' %}"{% if active_section == 'sessions' %} aria-current="page"{% endif %}>
+            <i class="fas fa-chart-line" aria-hidden="true"></i>
+            <span>Сессии</span>
+        </a>
+    </nav>
+
+    <div class="tm-nav-label">Команда</div>
+    <nav class="tm-nav" aria-label="Настройки команды">
+        <a class="tm-nav-item{% if active_section == 'profile' %} is-active{% endif %}" href="{% url 'teams:profile' %}"{% if active_section == 'profile' %} aria-current="page"{% endif %}>
+            <i class="fas fa-sliders-h" aria-hidden="true"></i>
+            <span>Профиль команды</span>
+        </a>
+    </nav>
+
+    <div class="tm-sidebar-foot">
+        <div class="tm-user">
+            <span class="tm-avatar" aria-hidden="true">{% if request.user.first_name or request.user.last_name %}{{ request.user.first_name|slice:":1" }}{{ request.user.last_name|slice:":1" }}{% else %}{{ request.user.email|slice:":2"|upper }}{% endif %}</span>
+            <div style="min-width:0;">
+                <div class="tm-user-name">{{ request.user.get_full_name|default:request.user.email }}</div>
+                <div class="tm-user-mail">{{ request.user.email }}</div>
+            </div>
+        </div>
+        <a class="tm-logout" href="{% url 'teams:logout' %}" aria-label="Выйти из кабинета" title="Выйти">
+            <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+        </a>
+    </div>
+</aside>

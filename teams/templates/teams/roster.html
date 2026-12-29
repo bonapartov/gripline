@@ -1,0 +1,253 @@
+{% extends "teams/cabinet_base.html" %}
+{% load wagtailimages_tags %}
+
+{% block breadcrumbs %}
+<a href="{% url 'teams:dashboard' %}">Кабинет команды</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Состав</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="tm-page-head">
+    <div class="tm-page-head-main">
+        <div>
+            <div class="tm-eyebrow">Пилоты</div>
+            <h1 class="tm-page-title tm-page-title--sm">Состав команды</h1>
+            <p class="tm-page-sub">Пилоты, приглашения и заявки на вступление</p>
+        </div>
+    </div>
+    <button type="button" class="tm-btn tm-btn--primary" id="add-driver" data-bs-toggle="modal" data-bs-target="#addDriverModal">
+        <i class="fas fa-user-plus" aria-hidden="true"></i>Пригласить пилота
+    </button>
+</div>
+
+{% if unconfirmed_count %}
+<div class="tm-card" style="border-color: rgba(255, 193, 7, .55);">
+    <div class="tm-attention-row" style="border:0; background:transparent; padding:0;">
+        <span class="tm-attention-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></span>
+        <div class="tm-attention-body">
+            <div class="tm-attention-title">Доступ не подтверждён: {{ unconfirmed_count }}</div>
+            <div class="tm-attention-note">У пилотов не подтверждено членство — документы и сессии закрыты</div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="tm-grid-2">
+    <section class="tm-card" id="roster">
+        <div class="tm-card-head">
+            <h2 class="tm-card-title">Пилоты</h2>
+            <span class="tm-badge">{{ drivers_count }}</span>
+        </div>
+        {% regroup driver_classes by class_name as classes_list %}
+        {% for class_group in classes_list %}
+        <div class="tm-class-title">
+            <span>{{ class_group.grouper }}</span>
+        </div>
+        {% for item in class_group.list %}
+        <div class="tm-driver-row">
+            <span class="tm-driver-photo">
+                {% if item.driver.photo %}
+                    {% image item.driver.photo fill-90x90 as driver_photo %}
+                    <img src="{{ driver_photo.url }}" alt="">
+                {% else %}
+                    <i class="fas fa-user" aria-hidden="true"></i>
+                {% endif %}
+            </span>
+            <div class="tm-driver-info">
+                <div class="tm-driver-name">{{ item.driver.full_name }}</div>
+                <div class="tm-driver-meta">{{ item.driver.city|default:"Город не указан" }}</div>
+                {% if not item.confirmed %}
+                <div class="tm-driver-warning">Доступ не подтверждён — документы и сессии закрыты</div>
+                {% endif %}
+            </div>
+            <form method="post" action="{% url 'teams:remove_driver' item.driver.id %}" class="m-0">
+                {% csrf_token %}
+                <input type="hidden" name="team_id" value="{{ team.id }}">
+                <input type="hidden" name="next" value="{% url 'teams:roster' %}">
+                <button type="submit" class="tm-btn tm-btn--danger tm-btn--sm" onclick="return confirm('Убрать пилота из команды?')">
+                    <i class="fas fa-user-minus" aria-hidden="true"></i>Удалить
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+        {% empty %}
+        <div class="tm-empty">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            В команде пока нет пилотов
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="tm-stack">
+        <section class="tm-card" id="requests">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Заявки на вступление</h2>
+                {% if pending_requests_count %}<span class="tm-badge tm-badge--warn">{{ pending_requests_count }}</span>{% endif %}
+            </div>
+            {% for request in pending_requests %}
+            <div class="tm-driver-row">
+                <span class="tm-driver-photo">
+                    {% if request.driver.photo %}
+                        {% image request.driver.photo fill-60x60 as request_photo %}
+                        <img src="{{ request_photo.url }}" alt="">
+                    {% else %}
+                        <i class="fas fa-user" aria-hidden="true"></i>
+                    {% endif %}
+                </span>
+                <div class="tm-driver-info">
+                    <div class="tm-driver-name">{{ request.driver.full_name }}</div>
+                    <div class="tm-driver-meta">{{ request.driver.city|default:"Город не указан" }}</div>
+                    {% if request.comment %}<div class="tm-driver-meta">«{{ request.comment }}»</div>{% endif %}
+                </div>
+                <div class="d-flex gap-1">
+                    <form method="post" action="{% url 'teams:approve_request' request.id %}" class="m-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'teams:roster' %}">
+                        <button type="submit" class="tm-btn tm-btn--sm" title="Принять" aria-label="Принять">
+                            <i class="fas fa-check" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                    <form method="post" action="{% url 'teams:reject_request' request.id %}" class="m-0">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'teams:roster' %}">
+                        <button type="submit" class="tm-btn tm-btn--sm tm-btn--danger" title="Отклонить" aria-label="Отклонить">
+                            <i class="fas fa-xmark" aria-hidden="true"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% empty %}
+            <div class="tm-empty">
+                <i class="fas fa-user-check" aria-hidden="true"></i>
+                Новых заявок нет
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="tm-card" id="invitations">
+            <div class="tm-card-head">
+                <h2 class="tm-card-title">Отправленные приглашения</h2>
+                {% if pending_invitations_count %}<span class="tm-badge">{{ pending_invitations_count }}</span>{% endif %}
+            </div>
+            {% for invitation in pending_invitations %}
+            <div class="tm-list-row">
+                <div class="tm-list-main">
+                    <div class="tm-list-title">{{ invitation.driver.full_name }}</div>
+                    <div class="tm-list-note">
+                        {% if invitation.race_class %}{{ invitation.race_class.name }} · {% endif %}
+                        отправлено {{ invitation.created_at|date:"d.m.Y" }}
+                    </div>
+                </div>
+                <span class="tm-badge tm-badge--warn">ждёт ответа</span>
+            </div>
+            {% empty %}
+            <div class="tm-empty">
+                <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                Активных приглашений нет
+            </div>
+            {% endfor %}
+        </section>
+
+        <section class="tm-card">
+            <p class="tm-card-sub mb-0">Пилот может подать заявку на вступление со своей страницы команды. Заявки и приглашения появятся здесь.</p>
+        </section>
+    </div>
+</div>
+
+<div class="modal fade tm-modal" id="addDriverModal" tabindex="-1" aria-labelledby="addDriverModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addDriverModalLabel"><i class="fas fa-envelope me-2" aria-hidden="true"></i>Пригласить пилота</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <p class="tm-card-sub mb-3">Выберите пилота — ему придёт приглашение на email и в личный кабинет</p>
+                {% if is_demo_team and all_drivers %}
+                <div class="alert alert-info small py-2 mb-3">
+                    Демо-режим: в списке только демо-пилоты («Пилот1 Демо» и т.д.), настоящих пилотов в демо-команду пригласить нельзя.
+                </div>
+                {% endif %}
+                {% if not all_drivers %}
+                <div class="alert alert-warning small py-2 mb-3">
+                    Список пилотов пуст — приглашать пока некого.{% if is_demo_team %} В демо-режиме доступны только демо-пилоты, привязанные к профилям, а таких нет.{% endif %}
+                </div>
+                {% endif %}
+                <div class="tm-field">
+                    <label class="tm-label" for="driverSearch">Поиск пилота</label>
+                    <input type="text" id="driverSearch" class="form-control" placeholder="Введите имя или фамилию...">
+                    <div id="driverSearchEmpty" class="form-text text-warning d-none">Никого не нашлось{% if is_demo_team %} — в демо-режиме доступны только демо-пилоты{% endif %}</div>
+                </div>
+                <form method="post" action="{% url 'teams:invite_driver' %}" id="add-driver-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="team_id" value="{{ team.id }}">
+                    <input type="hidden" name="next" value="{% url 'teams:roster' %}">
+                    <div class="tm-field">
+                        <label class="tm-label" for="driverSelect">Пилот</label>
+                        <select name="driver_id" id="driverSelect" class="form-control" required size="6">
+                            <option value="">-- Выберите пилота --</option>
+                            {% for driver in all_drivers %}
+                            <option value="{{ driver.id }}" data-search="{{ driver.full_name|lower }} {{ driver.city|default_if_none:''|lower }}">
+                                {{ driver.full_name }}{% if driver.city %} ({{ driver.city }}){% endif %}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="tm-field">
+                        <label class="tm-label" for="raceClassSelect">Класс</label>
+                        <select name="race_class_id" id="raceClassSelect" class="form-control">
+                            <option value="">-- Выберите класс --</option>
+                            {% for rc in race_classes %}
+                            <option value="{{ rc.id }}">{{ rc.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="tm-form-actions">
+                        <button type="submit" class="tm-btn tm-btn--primary">
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>Отправить приглашение
+                        </button>
+                        <button type="button" class="tm-btn" data-bs-dismiss="modal">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block cabinet_extra_head %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    function attachListFilter(inputId, selectId, emptyId) {
+        var input = document.getElementById(inputId);
+        var select = document.getElementById(selectId);
+        var empty = emptyId ? document.getElementById(emptyId) : null;
+        if (!input || !select) return;
+        var placeholder = select.options[0];
+        var items = Array.from(select.options).slice(1).map(function (o) {
+            var raw = o.getAttribute('data-search') || o.text;
+            return { option: o, key: raw.toLowerCase().replace(/ё/g, 'е') };
+        });
+        function apply() {
+            var words = input.value.toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
+            var selected = select.value;
+            select.innerHTML = '';
+            select.appendChild(placeholder);
+            var found = 0;
+            items.forEach(function (it) {
+                if (words.every(function (w) { return it.key.indexOf(w) !== -1; })) {
+                    select.appendChild(it.option);
+                    found++;
+                }
+            });
+            select.value = selected;
+            if (empty) empty.classList.toggle('d-none', found > 0 || words.length === 0);
+        }
+        input.addEventListener('input', apply);
+        input.addEventListener('keyup', apply);
+    }
+    attachListFilter('driverSearch', 'driverSelect', 'driverSearchEmpty');
+});
+</script>
+{% endblock %}

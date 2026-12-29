@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛК команды — Обзор · превью</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --gl-brand-yellow: #ffc107;
+  --gl-brand-yellow-hover: #ffca2c;
+  --gl-brand-cyan: #0dcaf0;
+  --gl-signal-green: #28a745;
+  --gl-signal-danger: #dc3545;
+
+  --gl-surface-deepest: #000;
+  --gl-surface-inset: #0d0d15;
+  --gl-surface-navbar: #0e131a;
+  --gl-surface-body: #15151c;
+  --gl-surface-card: #1a1a25;
+  --gl-surface-card-hover: #2a2a35;
+  --gl-surface-divider: #3a3a45;
+
+  --gl-border-card: #2a2a35;
+  --gl-border-mid: #333;
+  --gl-border-divider: #3a3a45;
+
+  --gl-fg-1: #fff;
+  --gl-fg-2: #eceff1;
+  --gl-fg-3: #b0bec5;
+  --gl-fg-4: #adb5bd;
+  --gl-fg-muted: #6c757d;
+  --gl-fg-on-yellow: #1a1a25;
+
+  --gl-font-display: 'Inter Tight', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gl-font-body: var(--gl-font-display);
+  --gl-font-mono: 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --gl-radius-sm: 4px;
+  --gl-radius-md: 6px;
+  --gl-radius-lg: 8px;
+  --gl-radius-xl: 12px;
+  --gl-radius-pill: 20px;
+
+  --gl-cyan-tint-10: rgba(13, 202, 240, .10);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--gl-surface-body); }
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--gl-surface-body);
+  color: var(--gl-fg-2);
+  font-family: var(--gl-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, select { font: inherit; }
+
+.preview-nav {
+  background: var(--gl-surface-navbar);
+  border-bottom: 1px solid var(--gl-border-card);
+}
+.preview-nav-inner {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--gl-fg-3);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  font-weight: 700;
+}
+.preview-logo { color: var(--gl-brand-yellow); font-size: 20px; letter-spacing: 2px; font-weight: 900; }
+.preview-nav a:hover { color: var(--gl-brand-yellow); }
+.preview-nav span.spacer { flex: 1; }
+.preview-foot {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 18px 28px 28px;
+  color: var(--gl-fg-muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== ЛК команды Gripline — те же стили, что в teams/css/dashboard.css ===== */
+.tm-shell {
+  --tm-yellow-tint: rgba(255, 193, 7, .10);
+  --tm-green-tint: rgba(40, 167, 69, .12);
+  --tm-danger-tint: rgba(220, 53, 69, .10);
+  --tm-cyan-tint: var(--gl-cyan-tint-10);
+  --tm-sidebar-w: 252px;
+  --tm-pad: 28px;
+
+  display: grid;
+  grid-template-columns: var(--tm-sidebar-w) minmax(0, 1fr);
+  max-width: 1500px;
+  margin: 0 auto;
+  min-height: 70vh;
+  color: var(--gl-fg-2);
+  font-family: var(--gl-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tm-shell *, .tm-shell *::before, .tm-shell *::after { box-sizing: border-box; }
+.tm-shell a { color: inherit; text-decoration: none; }
+.tm-shell button { font: inherit; }
+.tm-shell :focus-visible { outline: 2px solid var(--gl-brand-cyan); outline-offset: 2px; border-radius: var(--gl-radius-sm); }
+
+/* ---------- Каркас ---------- */
+.tm-sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px 16px;
+  background: var(--gl-surface-inset);
+  border-right: 1px solid var(--gl-border-card);
+  overflow-y: auto;
+}
+.tm-role {
+  padding: 2px 8px 14px;
+  border-bottom: 1px solid var(--gl-border-card);
+  margin-bottom: 14px;
+  color: var(--gl-brand-cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.tm-team-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 16px;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-lg);
+  background: var(--gl-surface-card);
+}
+.tm-team-mark {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--gl-radius-md);
+  background: var(--gl-surface-card-hover);
+  color: var(--gl-brand-yellow);
+  overflow: hidden;
+  font-size: 16px;
+}
+.tm-team-meta { min-width: 0; flex: 1; }
+.tm-team-name { color: var(--gl-fg-1); font-size: 13px; font-weight: 700; line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-team-city { color: var(--gl-fg-muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tm-team-switch-label { display: block; margin: 0 0 4px 8px; color: var(--gl-fg-muted); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.tm-team-switch {
+  width: 100%;
+  padding: 7px 8px;
+  margin-bottom: 16px;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-md);
+  background: var(--gl-surface-card);
+  color: var(--gl-fg-2);
+  font-size: 12.5px;
+}
+.tm-nav { display: flex; flex-direction: column; gap: 3px; }
+.tm-nav-label { margin: 20px 8px 8px; color: var(--gl-fg-muted); font-size: 10px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+.tm-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: var(--gl-radius-md);
+  color: var(--gl-fg-4);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background .15s ease, color .15s ease;
+}
+.tm-nav-item i { width: 18px; text-align: center; font-size: 14px; color: var(--gl-fg-muted); }
+.tm-nav-item:hover { background: var(--gl-surface-card-hover); color: var(--gl-fg-1); }
+.tm-nav-item:hover i { color: var(--gl-brand-cyan); }
+.tm-nav-item.is-active { background: var(--tm-yellow-tint); color: var(--gl-brand-yellow); font-weight: 700; }
+.tm-nav-item.is-active::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gl-brand-yellow); }
+.tm-nav-item.is-active i { color: var(--gl-brand-yellow); }
+.tm-nav-count { margin-left: auto; min-width: 22px; padding: 1px 7px; border-radius: var(--gl-radius-pill); background: var(--gl-surface-card-hover); color: var(--gl-fg-3); font-family: var(--gl-font-mono); font-size: 11px; font-weight: 700; text-align: center; }
+.tm-nav-count--alert { background: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); }
+.tm-sidebar-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; border-top: 1px solid var(--gl-border-card); }
+.tm-user { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: var(--gl-radius-lg); background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); }
+.tm-avatar { flex: 0 0 34px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); font-size: 12px; font-weight: 800; }
+.tm-user-name { color: var(--gl-fg-1); font-size: 12.5px; font-weight: 700; line-height: 1.3; }
+.tm-user-mail { color: var(--gl-fg-muted); font-size: 11px; line-height: 1.35; word-break: break-all; }
+.tm-logout { flex: 0 0 32px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--gl-radius-md); color: var(--gl-fg-muted); }
+.tm-logout:hover { background: var(--gl-surface-card-hover); color: var(--gl-fg-1); }
+
+.tm-main { min-width: 0; }
+.tm-topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px var(--tm-pad); background: var(--gl-surface-navbar); border-bottom: 1px solid var(--gl-border-card); }
+.tm-breadcrumb { display: flex; align-items: center; gap: 8px; color: var(--gl-fg-muted); font-size: 12px; flex-wrap: wrap; }
+.tm-breadcrumb i { font-size: 9px; opacity: .7; }
+.tm-breadcrumb a { color: var(--gl-fg-muted); }
+.tm-breadcrumb a:hover { color: var(--gl-brand-yellow); }
+.tm-breadcrumb strong { color: var(--gl-fg-3); font-weight: 600; }
+.tm-topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.tm-content { max-width: 1240px; margin: 0 auto; padding: 28px var(--tm-pad) 56px; }
+
+/* ---------- Header and buttons ---------- */
+.tm-hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.tm-eyebrow { margin-bottom: 6px; color: var(--gl-brand-cyan); font-size: 10px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; }
+.tm-page-title { margin: 0; color: var(--gl-fg-1); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.15; letter-spacing: .2px; }
+.tm-hero-team { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.tm-hero-logo { flex: 0 0 76px; width: 76px; height: 76px; border-radius: var(--gl-radius-xl); overflow: hidden; border: 1px solid var(--gl-border-card); background: var(--gl-surface-card); display: flex; align-items: center; justify-content: center; color: var(--gl-brand-yellow); font-size: 28px; }
+.tm-hero-meta { min-width: 0; }
+.tm-hero-city { margin-top: 5px; color: var(--gl-fg-muted); font-size: 12.5px; }
+
+.tm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 8px 12px; border-radius: var(--gl-radius-md); border: 1px solid var(--gl-border-card); background: transparent; color: var(--gl-fg-2); font-size: 12.5px; font-weight: 700; line-height: 1.2; cursor: pointer; white-space: nowrap; transition: border-color .15s ease, color .15s ease, background .15s ease; }
+.tm-btn i { font-size: 12px; }
+.tm-btn:hover { border-color: var(--gl-brand-yellow); color: var(--gl-brand-yellow); }
+.tm-btn--primary { background: var(--gl-brand-yellow); border-color: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); }
+.tm-btn--primary:hover { background: var(--gl-brand-yellow-hover); border-color: var(--gl-brand-yellow-hover); color: var(--gl-fg-on-yellow); }
+.tm-btn--ghost { color: var(--gl-fg-3); }
+.tm-btn--danger { border-color: rgba(220, 53, 69, .55); color: #f1aeb5; }
+.tm-btn--danger:hover { background: var(--gl-signal-danger); border-color: var(--gl-signal-danger); color: var(--gl-fg-1); }
+.tm-btn--sm { min-height: 30px; padding: 5px 9px; font-size: 11.5px; }
+
+/* ---------- Cards and overview ---------- */
+.tm-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-xl); padding: 20px; margin-bottom: 18px; }
+.tm-card--flush { padding: 0; overflow: hidden; }
+.tm-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.tm-card--flush .tm-card-head { margin: 0; padding: 18px 20px 14px; }
+.tm-card-title { margin: 0; color: var(--gl-fg-1); font-size: 15px; font-weight: 700; line-height: 1.3; }
+.tm-card-link { color: var(--gl-brand-cyan); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.tm-card-link:hover { color: var(--gl-brand-yellow); }
+.tm-card-sub { margin: 4px 0 0; color: var(--gl-fg-muted); font-size: 12.5px; }
+
+.tm-kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+.tm-kpi { position: relative; display: block; min-height: 112px; padding: 16px 18px; border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-xl); background: var(--gl-surface-card); transition: border-color .15s ease, transform .15s ease; }
+a.tm-kpi:hover { border-color: var(--gl-brand-yellow); transform: translateY(-2px); }
+.tm-kpi-label { color: var(--gl-fg-4); font-size: 11px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; }
+.tm-kpi-value { margin-top: 8px; color: var(--gl-fg-1); font-family: var(--gl-font-mono); font-size: 31px; font-weight: 800; line-height: 1; }
+.tm-kpi-note { margin-top: 8px; color: var(--gl-fg-muted); font-size: 11.5px; line-height: 1.35; }
+.tm-kpi-icon { position: absolute; top: 14px; right: 16px; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--gl-radius-md); background: var(--gl-surface-deepest); color: var(--gl-brand-cyan); font-size: 13px; }
+.tm-kpi--alert .tm-kpi-value, .tm-kpi--alert .tm-kpi-icon { color: var(--gl-brand-yellow); }
+.tm-kpi--alert .tm-kpi-icon { background: var(--tm-yellow-tint); }
+
+.tm-overview-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(290px, 1fr); gap: 18px; align-items: start; }
+.tm-stack > :last-child { margin-bottom: 0; }
+
+.tm-attention { display: flex; flex-direction: column; gap: 8px; }
+.tm-attention-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); background: var(--gl-surface-deepest); }
+.tm-attention-icon { flex: 0 0 32px; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--gl-radius-md); background: var(--tm-yellow-tint); color: var(--gl-brand-yellow); font-size: 13px; }
+.tm-attention-body { flex: 1; min-width: 0; }
+.tm-attention-title { color: var(--gl-fg-1); font-size: 13px; font-weight: 600; }
+.tm-attention-note { margin-top: 2px; color: var(--gl-fg-muted); font-size: 11.5px; }
+.tm-empty { padding: 20px 12px; color: var(--gl-fg-muted); font-size: 13px; text-align: center; }
+.tm-empty i { display: block; margin-bottom: 8px; font-size: 20px; opacity: .7; }
+
+.tm-list { display: flex; flex-direction: column; }
+.tm-list-row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--gl-border-card); }
+.tm-list-row:first-child { border-top: 0; }
+.tm-list-main { flex: 1; min-width: 0; }
+.tm-list-title { color: var(--gl-fg-1); font-size: 13px; font-weight: 600; }
+.tm-list-note { margin-top: 2px; color: var(--gl-fg-muted); font-size: 11.5px; }
+.tm-avatar-sm { flex: 0 0 36px; width: 36px; height: 36px; border-radius: var(--gl-radius-md); object-fit: cover; display: flex; align-items: center; justify-content: center; background: var(--gl-surface-card-hover); color: var(--gl-fg-muted); overflow: hidden; }
+
+.tm-quick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tm-table-wrap { overflow-x: auto; }
+.tm-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tm-table th { padding: 9px 10px; color: var(--gl-fg-muted); font-size: 10px; font-weight: 700; letter-spacing: .9px; text-align: left; text-transform: uppercase; white-space: nowrap; }
+.tm-table td { padding: 11px 10px; border-top: 1px solid var(--gl-border-card); color: var(--gl-fg-2); vertical-align: middle; }
+.tm-table tr:hover td { background: var(--tm-cyan-tint); }
+.tm-table small { color: var(--gl-fg-muted); }
+
+.tm-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border: 1px solid var(--gl-border-mid); border-radius: var(--gl-radius-pill); color: var(--gl-fg-3); font-size: 10.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.tm-badge--ok { border-color: rgba(40, 167, 69, .5); color: var(--gl-signal-green); }
+.tm-badge--warn { border-color: rgba(255, 193, 7, .55); color: var(--gl-brand-yellow); }
+.tm-badge--danger { border-color: rgba(220, 53, 69, .55); color: #f1aeb5; }
+
+.tm-info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; }
+.tm-info-label { color: var(--gl-brand-cyan); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.tm-info-value { margin-top: 4px; color: var(--gl-fg-2); font-size: 13px; line-height: 1.45; }
+.tm-driver-warning { margin-top: 3px; color: var(--gl-brand-yellow); font-size: 11.5px; }
+
+@media (max-width: 1080px) {
+  .tm-kpi-grid { grid-template-columns: 1fr 1fr; }
+  .tm-overview-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .tm-shell { display: block; }
+  .tm-sidebar { position: static; height: auto; padding: 14px 16px; border-right: 0; border-bottom: 1px solid var(--gl-border-card); overflow: visible; }
+  .tm-role { display: none; }
+  .tm-team-box { margin-bottom: 10px; }
+  .tm-nav { flex-direction: row; flex-wrap: wrap; overflow: visible; padding-bottom: 3px; gap: 4px; }
+  .tm-nav-item { flex: 0 0 auto; min-height: 38px; padding: 6px 9px; font-size: 13px; }
+  .tm-nav-item.is-active::before { display: none; }
+  .tm-nav-label { display: none; }
+  .tm-sidebar-foot { margin-top: 12px; padding-top: 12px; }
+  .tm-topbar { padding: 12px 16px; }
+  .tm-breadcrumb { display: none; }
+  .tm-topbar-actions { margin-left: auto; }
+  .tm-content { padding: 20px 16px 40px; }
+  .tm-hero { align-items: flex-start; flex-direction: column; gap: 12px; }
+}
+@media (max-width: 720px) {
+  .tm-kpi-grid { grid-template-columns: 1fr; gap: 12px; }
+  .tm-kpi { min-height: 0; }
+  .tm-hero-logo { flex-basis: 60px; width: 60px; height: 60px; font-size: 22px; }
+  .tm-topbar-actions .tm-btn--ghost { display: none; }
+  .preview-nav-inner { overflow-x: auto; padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tm-shell *, .tm-shell *::before, .tm-shell *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="preview-nav">
+  <div class="preview-nav-inner">
+    <span class="preview-logo">GRIPLINE</span>
+    <a href="#">Рейтинг пилотов</a>
+    <a href="#">Календарь событий</a>
+    <a href="#">Новости</a>
+    <a href="#">Матчасть</a>
+    <a href="#">Сравнение шасси</a>
+    <span class="spacer"></span>
+    <a href="#" style="color: var(--gl-brand-yellow);">Личный кабинет</a>
+  </div>
+</header>
+
+<div class="tm-shell">
+  <aside class="tm-sidebar" aria-label="Кабинет команды">
+    <div class="tm-role">Кабинет команды</div>
+
+    <div class="tm-team-box">
+      <span class="tm-team-mark"><i class="fas fa-flag" aria-hidden="true"></i></span>
+      <div class="tm-team-meta">
+        <div class="tm-team-name">Демо Команда 1</div>
+        <div class="tm-team-city">Москва</div>
+      </div>
+    </div>
+
+    <label class="tm-team-switch-label" for="tm-team-switch">Команда</label>
+    <select id="tm-team-switch" class="tm-team-switch">
+      <option selected>Демо Команда 1</option>
+      <option>Демо Команда 2</option>
+    </select>
+
+    <nav class="tm-nav" aria-label="Разделы кабинета">
+      <a class="tm-nav-item is-active" href="#" aria-current="page">
+        <i class="fas fa-tachometer-alt" aria-hidden="true"></i>
+        <span>Обзор</span>
+      </a>
+      <a class="tm-nav-item" href="#">
+        <i class="fas fa-users" aria-hidden="true"></i>
+        <span>Состав</span>
+        <span class="tm-nav-count tm-nav-count--alert">1</span>
+      </a>
+      <a class="tm-nav-item" href="#">
+        <i class="fas fa-user-tie" aria-hidden="true"></i>
+        <span>Сотрудники</span>
+      </a>
+      <a class="tm-nav-item" href="#">
+        <i class="fas fa-flag-checkered" aria-hidden="true"></i>
+        <span>Заявки на этапы</span>
+      </a>
+      <a class="tm-nav-item" href="#">
+        <i class="fas fa-chart-line" aria-hidden="true"></i>
+        <span>Сессии</span>
+      </a>
+    </nav>
+
+    <div class="tm-nav-label">Команда</div>
+    <nav class="tm-nav" aria-label="Настройки команды">
+      <a class="tm-nav-item" href="#">
+        <i class="fas fa-sliders-h" aria-hidden="true"></i>
+        <span>Профиль команды</span>
+      </a>
+    </nav>
+
+    <div class="tm-sidebar-foot">
+      <div class="tm-user">
+        <span class="tm-avatar" aria-hidden="true">ДК</span>
+        <div style="min-width:0;">
+          <div class="tm-user-name">Демо Руководитель 1</div>
+          <div class="tm-user-mail">demo_team_1@email.ru</div>
+        </div>
+      </div>
+      <a class="tm-logout" href="#" aria-label="Выйти из кабинета" title="Выйти">
+        <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+      </a>
+    </div>
+  </aside>
+
+  <main class="tm-main">
+    <header class="tm-topbar">
+      <nav class="tm-breadcrumb" aria-label="Навигация">
+        <a href="#">Кабинет команды</a>
+        <i class="fas fa-chevron-right" aria-hidden="true"></i>
+        <strong>Обзор</strong>
+      </nav>
+      <div class="tm-topbar-actions">
+        <a class="tm-btn tm-btn--ghost" href="#">
+          <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+          Страница команды
+        </a>
+        <a class="tm-btn tm-btn--ghost" href="#">
+          <i class="fas fa-file-pdf" aria-hidden="true"></i>
+          Медиа-кит
+        </a>
+      </div>
+    </header>
+
+    <div class="tm-content">
+      <div class="tm-hero">
+        <div class="tm-hero-team">
+          <div class="tm-hero-logo">
+            <i class="fas fa-flag" aria-hidden="true"></i>
+          </div>
+          <div class="tm-hero-meta">
+            <div class="tm-eyebrow">Команда</div>
+            <h1 class="tm-page-title">Демо Команда 1</h1>
+            <div class="tm-hero-city">Москва</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tm-kpi-grid">
+        <a class="tm-kpi" href="#">
+          <span class="tm-kpi-icon"><i class="fas fa-users" aria-hidden="true"></i></span>
+          <div class="tm-kpi-label">Пилоты</div>
+          <div class="tm-kpi-value">4</div>
+          <div class="tm-kpi-note">в активном составе</div>
+        </a>
+        <a class="tm-kpi" href="#">
+          <span class="tm-kpi-icon"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
+          <div class="tm-kpi-label">Сотрудники</div>
+          <div class="tm-kpi-value">4</div>
+          <div class="tm-kpi-note">в команде</div>
+        </a>
+        <a class="tm-kpi tm-kpi--alert" href="#">
+          <span class="tm-kpi-icon"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></span>
+          <div class="tm-kpi-label">Новые заявки</div>
+          <div class="tm-kpi-value">1</div>
+          <div class="tm-kpi-note">приглашений ждут ответа: 1</div>
+        </a>
+        <a class="tm-kpi" href="#">
+          <span class="tm-kpi-icon"><i class="fas fa-flag-checkered" aria-hidden="true"></i></span>
+          <div class="tm-kpi-label">Заявки на этапы</div>
+          <div class="tm-kpi-value">2</div>
+          <div class="tm-kpi-note">заявок команды</div>
+        </a>
+      </div>
+
+      <div class="tm-overview-grid">
+        <div class="tm-stack">
+          <section class="tm-card">
+            <div class="tm-card-head">
+              <h2 class="tm-card-title">Требует внимания</h2>
+            </div>
+            <div class="tm-attention">
+              <div class="tm-attention-row">
+                <span class="tm-attention-icon"><i class="fas fa-user-plus" aria-hidden="true"></i></span>
+                <div class="tm-attention-body">
+                  <div class="tm-attention-title">Новые заявки на вступление: 1</div>
+                  <div class="tm-attention-note">Пилоты хотят присоединиться к команде</div>
+                </div>
+                <a class="tm-btn tm-btn--sm tm-btn--primary" href="#">Открыть</a>
+              </div>
+              <div class="tm-attention-row">
+                <span class="tm-attention-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+                <div class="tm-attention-body">
+                  <div class="tm-attention-title">Приглашения ждут ответа: 1</div>
+                  <div class="tm-attention-note">Отправлены пилотам, но ещё не приняты</div>
+                </div>
+                <a class="tm-btn tm-btn--sm" href="#">Посмотреть</a>
+              </div>
+              <div class="tm-attention-row">
+                <span class="tm-attention-icon"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i></span>
+                <div class="tm-attention-body">
+                  <div class="tm-attention-title">Доступ не подтверждён: 1</div>
+                  <div class="tm-attention-note">У пилотов не подтверждено членство — документы и сессии закрыты</div>
+                </div>
+                <a class="tm-btn tm-btn--sm" href="#">К составу</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="tm-card tm-card--flush">
+            <div class="tm-card-head">
+              <h2 class="tm-card-title">Последние заявки на этапы</h2>
+              <a class="tm-card-link" href="#">Все заявки →</a>
+            </div>
+            <div class="tm-table-wrap">
+              <table class="tm-table">
+                <thead>
+                  <tr>
+                    <th>Этап</th>
+                    <th>Дата</th>
+                    <th>Пилотов</th>
+                    <th>Статус</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      Этап 2 · Зимний Кубок РМ
+                      <div><small>Зимний Кубок РМ</small></div>
+                    </td>
+                    <td>15.02.2026</td>
+                    <td>3</td>
+                    <td>
+                      <span class="tm-badge tm-badge--warn">черновиков: 1</span>
+                      <span class="tm-badge tm-badge--ok">подтверждено: 1</span>
+                    </td>
+                    <td><a class="tm-card-link" href="#">Открыть →</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      Этап 1 · Чемпионат Москвы
+                      <div><small>Чемпионат Москвы</small></div>
+                    </td>
+                    <td>01.03.2026</td>
+                    <td>2</td>
+                    <td><span class="tm-badge">на рассмотрении</span></td>
+                    <td><a class="tm-card-link" href="#">Открыть →</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="tm-card">
+            <div class="tm-card-head">
+              <h2 class="tm-card-title">Состав команды</h2>
+              <a class="tm-card-link" href="#">Открыть состав →</a>
+            </div>
+            <div class="tm-list">
+              <div class="tm-list-row">
+                <span class="tm-avatar-sm"><i class="fas fa-user" aria-hidden="true"></i></span>
+                <div class="tm-list-main">
+                  <div class="tm-list-title">Пилот1 Демо</div>
+                  <div class="tm-list-note">Мини · Москва</div>
+                </div>
+              </div>
+              <div class="tm-list-row">
+                <span class="tm-avatar-sm"><i class="fas fa-user" aria-hidden="true"></i></span>
+                <div class="tm-list-main">
+                  <div class="tm-list-title">Пилот2 Демо</div>
+                  <div class="tm-list-note">Ротакс Макс · Москва</div>
+                </div>
+              </div>
+              <div class="tm-list-row">
+                <span class="tm-avatar-sm"><i class="fas fa-user" aria-hidden="true"></i></span>
+                <div class="tm-list-main">
+                  <div class="tm-list-title">Пилот3 Демо</div>
+                  <div class="tm-list-note">Мини-4Т · Москва</div>
+                </div>
+              </div>
+              <div class="tm-list-row">
+                <span class="tm-avatar-sm"><i class="fas fa-user" aria-hidden="true"></i></span>
+                <div class="tm-list-main">
+                  <div class="tm-list-title">Пилот4 Демо</div>
+                  <div class="tm-list-note">Мини · Москва</div>
+                  <div class="tm-driver-warning">Доступ не подтверждён — документы и сессии закрыты</div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="tm-stack">
+          <section class="tm-card">
+            <div class="tm-card-head">
+              <h2 class="tm-card-title">Быстрые действия</h2>
+            </div>
+            <div class="tm-quick-actions">
+              <a class="tm-btn tm-btn--primary" href="#">
+                <i class="fas fa-user-plus" aria-hidden="true"></i>Пригласить пилота
+              </a>
+              <a class="tm-btn" href="#">
+                <i class="fas fa-user-tie" aria-hidden="true"></i>Добавить сотрудника
+              </a>
+              <a class="tm-btn" href="#">
+                <i class="fas fa-calendar-plus" aria-hidden="true"></i>Выбрать этап
+              </a>
+              <a class="tm-btn tm-btn--ghost" href="#">
+                <i class="fas fa-sliders-h" aria-hidden="true"></i>Профиль команды
+              </a>
+            </div>
+          </section>
+
+          <section class="tm-card">
+            <div class="tm-card-head">
+              <h2 class="tm-card-title">Приложение SetupKart</h2>
+              <a class="tm-card-link" href="#">Сессии →</a>
+            </div>
+            <p class="tm-card-sub">Сессии пилотов из приложения и устройства, с которых выполнен вход.</p>
+          </section>
+
+          <section class="tm-card">
+            <div class="tm-card-head">
+              <h2 class="tm-card-title">Профиль команды</h2>
+              <a class="tm-card-link" href="#">Редактировать →</a>
+            </div>
+            <div class="tm-info-grid">
+              <div>
+                <div class="tm-info-label">Руководитель</div>
+                <div class="tm-info-value">Демо Руководитель 1</div>
+              </div>
+              <div>
+                <div class="tm-info-label">Город / база</div>
+                <div class="tm-info-value">Москва</div>
+              </div>
+              <div>
+                <div class="tm-info-label">Email</div>
+                <div class="tm-info-value">demo_team_1@email.ru</div>
+              </div>
+              <div>
+                <div class="tm-info-label">Телефон</div>
+                <div class="tm-info-value">+7 999 123-45-67</div>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="preview-foot">Превью ЛК команды Gripline · данные демонстрационные</div>
+
+</body>
+</html>

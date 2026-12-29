@@ -1,0 +1,44 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'teams/css/dashboard.css' %}">
+{% block cabinet_extra_head %}{% endblock %}
+{% endblock %}
+
+{% block content %}
+<div class="tm-shell">
+    {% include "teams/includes/sidebar.html" %}
+    <main class="tm-main">
+        <header class="tm-topbar">
+            <nav class="tm-breadcrumb" aria-label="Навигация">
+                {% block breadcrumbs %}{% endblock %}
+            </nav>
+            <div class="tm-topbar-actions">
+                {% block topbar_actions %}
+                {% if team %}
+                <a class="tm-btn tm-btn--ghost" href="{% url 'team_detail' team.slug %}" target="_blank" rel="noopener">
+                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                    Страница команды
+                </a>
+                <a class="tm-btn tm-btn--ghost" href="{% url 'team_detail' team.slug %}mediakit/" target="_blank" rel="noopener">
+                    <i class="fas fa-file-pdf" aria-hidden="true"></i>
+                    Медиа-кит
+                </a>
+                {% endif %}
+                {% endblock %}
+            </div>
+        </header>
+        <div class="tm-content">
+            {% if messages %}
+            <div class="tm-messages" role="status">
+                {% for message in messages %}
+                <div class="alert {% if 'error' in message.tags %}alert-danger{% elif 'warning' in message.tags %}alert-warning{% else %}alert-success{% endif %}" role="alert">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% block cabinet_content %}{% endblock %}
+        </div>
+    </main>
+</div>
+{% endblock %}

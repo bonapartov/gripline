@@ -1,0 +1,65 @@
+{% extends "teams/cabinet_base.html" %}
+{% load wagtailimages_tags %}
+
+{% block breadcrumbs %}
+<a href="{% url 'teams:dashboard' %}">Кабинет команды</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Заявки на этапы</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="tm-page-head">
+    <div class="tm-page-head-main">
+        <div>
+            <div class="tm-eyebrow">Соревнования</div>
+            <h1 class="tm-page-title tm-page-title--sm">Заявки на этапы</h1>
+            <p class="tm-page-sub">Заявки команды на этапы и статусы пилотов</p>
+        </div>
+    </div>
+    <a class="tm-btn tm-btn--primary" href="/event_calendar/">
+        <i class="fas fa-flag-checkered" aria-hidden="true"></i>Выбрать этап
+    </a>
+</div>
+
+<section class="tm-card tm-card--flush">
+    {% if stage_entries %}
+    <div class="tm-table-wrap">
+        <table class="tm-table">
+            <thead>
+                <tr>
+                    <th>Этап</th>
+                    <th>Дата</th>
+                    <th>Пилотов</th>
+                    <th>Статус</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in stage_entries %}
+                <tr>
+                    <td>
+                        {{ row.entry.stage.title }}
+                        <div><small>{{ row.entry.stage.championship.title }}</small></div>
+                    </td>
+                    <td>{{ row.entry.stage.start_date|date:"d.m.Y" }}</td>
+                    <td>{{ row.total }}</td>
+                    <td>
+                        {% if row.drafts %}<span class="tm-badge tm-badge--warn">черновиков: {{ row.drafts }}</span><br>{% endif %}
+                        {% if row.confirmed %}<span class="tm-badge tm-badge--ok">подтверждено: {{ row.confirmed }}</span><br>{% endif %}
+                        {% if row.rejected %}<span class="tm-badge tm-badge--danger">отклонено: {{ row.rejected }}</span>{% endif %}
+                        {% if not row.drafts and not row.confirmed and not row.rejected and row.total %}<span class="tm-badge">на рассмотрении</span>{% endif %}
+                    </td>
+                    <td><a class="tm-card-link" href="{% url 'teams:team_entry_review' row.entry.id %}">Открыть →</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="tm-empty">
+        <i class="fas fa-flag-checkered" aria-hidden="true"></i>
+        Заявок команды на этапы пока нет. Выберите этап в календаре, чтобы заявить пилотов.
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

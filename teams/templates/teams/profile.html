@@ -1,0 +1,139 @@
+{% extends "teams/cabinet_base.html" %}
+{% load wagtailimages_tags %}
+
+{% block breadcrumbs %}
+<a href="{% url 'teams:dashboard' %}">Кабинет команды</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Профиль команды</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="tm-page-head">
+    <div class="tm-page-head-main">
+        <div>
+            <div class="tm-eyebrow">Профиль</div>
+            <h1 class="tm-page-title tm-page-title--sm">Профиль команды</h1>
+            <p class="tm-page-sub">Информация, которая показывается на публичной странице команды</p>
+        </div>
+    </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" id="team-profile-form" class="tm-narrow">
+    {% csrf_token %}
+    <input type="hidden" name="team_id" value="{{ team.id }}">
+
+    <section class="tm-card">
+        <div class="tm-card-head">
+            <h2 class="tm-card-title">Основное</h2>
+        </div>
+        <div class="tm-grid-2">
+            <div class="tm-field">
+                <label class="tm-label" for="{{ form.description.id_for_label }}">Описание команды</label>
+                {{ form.description }}
+                <div class="tm-help">Расскажите о команде, её истории и достижениях</div>
+            </div>
+            <div>
+                <div class="tm-field">
+                    <label class="tm-label" for="{{ form.logo_upload.id_for_label }}">Логотип команды</label>
+                    {% if team.logo %}
+                    <div class="mb-2">
+                        {% image team.logo fill-120x120 as current_logo %}
+                        <img src="{{ current_logo.url }}" alt="{{ team.name }}" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--gl-border-card);">
+                    </div>
+                    {% endif %}
+                    {{ form.logo_upload }}
+                    <div class="tm-help">Рекомендуемый размер: 300×300 пикселей</div>
+                    {% if team.logo %}
+                    <div class="mt-2">
+                        <button type="button" class="tm-btn tm-btn--danger tm-btn--sm" onclick="if (confirm('Удалить логотип?')) { document.getElementById('delete_logo').value = 'true'; this.form.submit(); }">
+                            <i class="fas fa-trash-alt" aria-hidden="true"></i>Удалить логотип
+                        </button>
+                        <input type="hidden" name="delete_logo" id="delete_logo" value="">
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="tm-field mb-0">
+                    <label class="tm-label" for="{{ form.city.id_for_label }}">Город / база</label>
+                    {{ form.city }}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tm-card">
+        <div class="tm-card-head">
+            <h2 class="tm-card-title">Руководитель команды</h2>
+        </div>
+        <div class="tm-grid-2">
+            <div>
+                <div class="tm-field">
+                    <label class="tm-label" for="{{ form.manager_name.id_for_label }}">ФИО руководителя</label>
+                    {{ form.manager_name }}
+                </div>
+                <div class="tm-field">
+                    <label class="tm-label" for="{{ form.manager_email.id_for_label }}">Email</label>
+                    {{ form.manager_email }}
+                </div>
+                <div class="tm-field">
+                    <label class="tm-label" for="{{ form.manager_phone.id_for_label }}">Телефон</label>
+                    {{ form.manager_phone }}
+                </div>
+                <div class="tm-field mb-0">
+                    <label class="tm-label" for="{{ form.manager_social.id_for_label }}">Соцсети руководителя</label>
+                    {{ form.manager_social }}
+                    <div class="tm-help">Ссылка на ВК, Telegram или другой мессенджер. Если не нужно — оставьте пустым.</div>
+                </div>
+            </div>
+            <div>
+                <div class="tm-field">
+                    <label class="tm-label" for="{{ form.manager_photo_upload.id_for_label }}">Фото руководителя</label>
+                    {% if team.manager_photo %}
+                    <div class="mb-2">
+                        {% image team.manager_photo fill-120x120 as mgr_photo %}
+                        <img src="{{ mgr_photo.url }}" alt="Фото руководителя" style="width:120px;height:120px;object-fit:cover;border-radius:8px;border:1px solid var(--gl-border-card);">
+                    </div>
+                    {% endif %}
+                    {{ form.manager_photo_upload }}
+                    <div class="tm-help">Рекомендуемый размер: 300×300 пикселей</div>
+                    {% if team.manager_photo %}
+                    <div class="mt-2">
+                        <button type="button" class="tm-btn tm-btn--danger tm-btn--sm" onclick="if (confirm('Удалить фото руководителя?')) { document.getElementById('delete_manager_photo').value = 'true'; this.form.submit(); }">
+                            <i class="fas fa-trash-alt" aria-hidden="true"></i>Удалить фото
+                        </button>
+                        <input type="hidden" name="delete_manager_photo" id="delete_manager_photo" value="">
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tm-card">
+        <div class="tm-card-head">
+            <h2 class="tm-card-title">Социальные сети команды</h2>
+        </div>
+        {{ formset.management_form }}
+        {% for social_form in formset %}
+        <div class="row g-2 align-items-center mb-2">
+            {% if social_form.instance.pk %}{{ social_form.id }}{% endif %}
+            <div class="col-md-5">{{ social_form.network_name }}</div>
+            <div class="col-md-5">{{ social_form.link_url }}</div>
+            <div class="col-md-2">
+                {% if social_form.instance.pk %}
+                <label class="text-danger small" style="cursor:pointer;">{{ social_form.DELETE }} Удалить</label>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <div class="tm-form-actions">
+        <button type="submit" class="tm-btn tm-btn--primary">
+            <i class="fas fa-save" aria-hidden="true"></i>Сохранить изменения
+        </button>
+        <a class="tm-btn" href="{% url 'team_detail' team.slug %}" target="_blank" rel="noopener">
+            <i class="fas fa-external-link-alt" aria-hidden="true"></i>Посмотреть страницу
+        </a>
+    </div>
+</form>
+{% endblock %}

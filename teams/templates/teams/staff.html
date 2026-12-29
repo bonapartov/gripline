@@ -1,0 +1,243 @@
+{% extends "teams/cabinet_base.html" %}
+{% load wagtailimages_tags %}
+
+{% block breadcrumbs %}
+<a href="{% url 'teams:dashboard' %}">Кабинет команды</a>
+<i class="fas fa-chevron-right" aria-hidden="true"></i>
+<strong>Сотрудники</strong>
+{% endblock %}
+
+{% block cabinet_content %}
+<div class="tm-page-head">
+    <div class="tm-page-head-main">
+        <div>
+            <div class="tm-eyebrow">Персонал</div>
+            <h1 class="tm-page-title tm-page-title--sm">Сотрудники команды</h1>
+            <p class="tm-page-sub">Люди, которые работают с командой: механики, тренеры, менеджеры</p>
+        </div>
+    </div>
+    <button type="button" class="tm-btn tm-btn--primary" id="add-staff" data-bs-toggle="modal" data-bs-target="#addStaffModal">
+        <i class="fas fa-plus" aria-hidden="true"></i>Добавить сотрудника
+    </button>
+</div>
+
+<section class="tm-card">
+    <div class="tm-card-head">
+        <h2 class="tm-card-title">Сотрудники</h2>
+        <span class="tm-badge">{{ staff_count }}</span>
+    </div>
+    {% for item in staff_members %}
+    <div class="tm-driver-row">
+        <span class="tm-driver-photo">
+            {% if item.staff.photo %}
+                {% image item.staff.photo fill-90x90 as staff_photo %}
+                <img src="{{ staff_photo.url }}" alt="">
+            {% else %}
+                <i class="fas fa-user-tie" aria-hidden="true"></i>
+            {% endif %}
+        </span>
+        <div class="tm-driver-info">
+            <a class="tm-driver-name" href="{{ item.staff.get_absolute_url }}">{{ item.staff.full_name }}</a>
+            <div class="tm-driver-meta">{{ item.staff.position|default:"Сотрудник" }}</div>
+        </div>
+        <div class="d-flex gap-1">
+            <button type="button" class="tm-btn tm-btn--sm" onclick="editStaff({{ item.staff.id }})" title="Редактировать" aria-label="Редактировать">
+                <i class="fas fa-pen" aria-hidden="true"></i>
+            </button>
+            <form method="post" action="{% url 'teams:remove_staff' item.staff.id %}" class="m-0">
+                {% csrf_token %}
+                <input type="hidden" name="team_id" value="{{ team.id }}">
+                <input type="hidden" name="next" value="{% url 'teams:staff' %}">
+                <button type="submit" class="tm-btn tm-btn--danger tm-btn--sm" onclick="return confirm('Убрать сотрудника из команды?')" title="Убрать" aria-label="Убрать">
+                    <i class="fas fa-user-minus" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+    {% empty %}
+    <div class="tm-empty">
+        <i class="fas fa-user-tie" aria-hidden="true"></i>
+        В команде пока нет сотрудников
+    </div>
+    {% endfor %}
+</section>
+
+<div class="modal fade tm-modal" id="addStaffModal" tabindex="-1" aria-labelledby="addStaffModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addStaffModalLabel"><i class="fas fa-user-tie me-2" aria-hidden="true"></i>Добавить сотрудника</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs mb-3" id="staffTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="new-staff-tab" data-bs-toggle="tab" data-bs-target="#new-staff" type="button" role="tab">Новый сотрудник</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="existing-staff-tab" data-bs-toggle="tab" data-bs-target="#existing-staff" type="button" role="tab">Выбрать из существующих</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="staffTabContent">
+                    <div class="tab-pane fade show active" id="new-staff" role="tabpanel">
+                        <form method="post" action="{% url 'teams:add_staff' %}" enctype="multipart/form-data" id="new-staff-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="team_id" value="{{ team.id }}">
+                            <input type="hidden" name="staff_id" value="new">
+                            <input type="hidden" name="next" value="{% url 'teams:staff' %}">
+                            <div class="row g-2">
+                                <div class="col-md-4"><div class="tm-field"><label class="tm-label">Фамилия *</label><input type="text" name="last_name" class="form-control" required></div></div>
+                                <div class="col-md-4"><div class="tm-field"><label class="tm-label">Имя *</label><input type="text" name="first_name" class="form-control" required></div></div>
+                                <div class="col-md-4"><div class="tm-field"><label class="tm-label">Отчество</label><input type="text" name="middle_name" class="form-control"></div></div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-md-6"><div class="tm-field"><label class="tm-label">Должность</label><input type="text" name="position" class="form-control" placeholder="Старший механик, тренер..."></div></div>
+                                <div class="col-md-6"><div class="tm-field"><label class="tm-label">Фото</label><input type="file" name="photo_upload" class="form-control" accept="image/*"><div class="tm-help">Рекомендуемый размер: 300×300 пикселей</div></div></div>
+                            </div>
+                            <div class="tm-field"><label class="tm-label">Краткая информация</label><textarea name="biography" class="form-control" rows="2"></textarea></div>
+                            <div class="row g-2">
+                                <div class="col-md-6"><div class="tm-field"><label class="tm-label">Телефон</label><input type="text" name="phone" class="form-control" placeholder="+7 999 123-45-67"></div></div>
+                                <div class="col-md-6"><div class="tm-field"><label class="tm-label">Email</label><input type="email" name="email" class="form-control" placeholder="email@example.com"></div></div>
+                            </div>
+                            <h6 class="tm-label mt-3">Социальные сети</h6>
+                            <div class="row g-2 mb-2"><div class="col-5"><input type="text" name="social_links-0-network_name" class="form-control" placeholder="Название"></div><div class="col-7"><input type="url" name="social_links-0-link_url" class="form-control" placeholder="https://..."></div></div>
+                            <div class="row g-2 mb-2"><div class="col-5"><input type="text" name="social_links-1-network_name" class="form-control" placeholder="Название"></div><div class="col-7"><input type="url" name="social_links-1-link_url" class="form-control" placeholder="https://..."></div></div>
+                            <div class="row g-2 mb-2"><div class="col-5"><input type="text" name="social_links-2-network_name" class="form-control" placeholder="Название"></div><div class="col-7"><input type="url" name="social_links-2-link_url" class="form-control" placeholder="https://..."></div></div>
+                            <input type="hidden" name="social_links-TOTAL_FORMS" value="3">
+                            <input type="hidden" name="social_links-INITIAL_FORMS" value="0">
+                            <input type="hidden" name="social_links-MIN_NUM_FORMS" value="0">
+                            <input type="hidden" name="social_links-MAX_NUM_FORMS" value="3">
+                            <div class="tm-form-actions">
+                                <button type="submit" class="tm-btn tm-btn--primary">Добавить сотрудника</button>
+                                <button type="button" class="tm-btn" data-bs-dismiss="modal">Отмена</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane fade" id="existing-staff" role="tabpanel">
+                        <div class="tm-field">
+                            <label class="tm-label" for="staffSearch">Поиск сотрудника</label>
+                            <input type="text" id="staffSearch" class="form-control" placeholder="Введите имя или фамилию...">
+                        </div>
+                        <form method="post" action="{% url 'teams:add_staff' %}" id="existing-staff-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="team_id" value="{{ team.id }}">
+                            <input type="hidden" name="next" value="{% url 'teams:staff' %}">
+                            <div class="tm-field">
+                                <label class="tm-label" for="staffSelect">Выберите сотрудника</label>
+                                <select name="staff_id" id="staffSelect" class="form-control" required size="8">
+                                    <option value="">-- Выберите сотрудника --</option>
+                                    {% for staff in all_staff %}
+                                    <option value="{{ staff.id }}" data-search="{{ staff.full_name|lower }}">
+                                        {{ staff.full_name }}{% if staff.position %} ({{ staff.position }}){% endif %}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="tm-form-actions">
+                                <button type="submit" class="tm-btn tm-btn--primary">Добавить в команду</button>
+                                <button type="button" class="tm-btn" data-bs-dismiss="modal">Отмена</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade tm-modal" id="editStaffModal" tabindex="-1" aria-labelledby="editStaffModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editStaffModalLabel"><i class="fas fa-user-edit me-2" aria-hidden="true"></i>Редактировать сотрудника</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+            </div>
+            <div class="modal-body">
+                <form method="post" enctype="multipart/form-data" id="edit-staff-form" action="">
+                    {% csrf_token %}
+                    <input type="hidden" name="team_id" value="{{ team.id }}">
+                    <input type="hidden" name="next" value="{% url 'teams:staff' %}">
+                    <div class="row g-2">
+                        <div class="col-md-4"><div class="tm-field"><label class="tm-label">Фамилия *</label><input type="text" name="last_name" id="edit_last_name" class="form-control" required></div></div>
+                        <div class="col-md-4"><div class="tm-field"><label class="tm-label">Имя *</label><input type="text" name="first_name" id="edit_first_name" class="form-control" required></div></div>
+                        <div class="col-md-4"><div class="tm-field"><label class="tm-label">Отчество</label><input type="text" name="middle_name" id="edit_middle_name" class="form-control"></div></div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6"><div class="tm-field"><label class="tm-label">Должность</label><input type="text" name="position" id="edit_position" class="form-control"></div></div>
+                        <div class="col-md-6"><div class="tm-field"><label class="tm-label">Новое фото</label><input type="file" name="photo_upload" class="form-control" accept="image/*"><div class="tm-help">Оставьте пустым, чтобы не менять текущее фото</div></div></div>
+                    </div>
+                    <div class="tm-field"><label class="tm-label">Краткая информация</label><textarea name="biography" id="edit_biography" class="form-control" rows="2"></textarea></div>
+                    <div class="row g-2">
+                        <div class="col-md-6"><div class="tm-field"><label class="tm-label">Телефон</label><input type="text" name="phone" id="edit_phone" class="form-control"></div></div>
+                        <div class="col-md-6"><div class="tm-field"><label class="tm-label">Email</label><input type="email" name="email" id="edit_email" class="form-control"></div></div>
+                    </div>
+                    <h6 class="tm-label mt-3">Социальные сети</h6>
+                    <div class="row g-2 mb-2"><div class="col-5"><input type="text" name="social_links-0-network_name" class="form-control" placeholder="Название (ВК, Telegram)"></div><div class="col-7"><input type="url" name="social_links-0-link_url" class="form-control" placeholder="https://..."></div></div>
+                    <div class="row g-2 mb-2"><div class="col-5"><input type="text" name="social_links-1-network_name" class="form-control" placeholder="Название"></div><div class="col-7"><input type="url" name="social_links-1-link_url" class="form-control" placeholder="https://..."></div></div>
+                    <div class="row g-2 mb-2"><div class="col-5"><input type="text" name="social_links-2-network_name" class="form-control" placeholder="Название"></div><div class="col-7"><input type="url" name="social_links-2-link_url" class="form-control" placeholder="https://..."></div></div>
+                    <input type="hidden" name="social_links-TOTAL_FORMS" value="3">
+                    <input type="hidden" name="social_links-INITIAL_FORMS" value="0">
+                    <input type="hidden" name="social_links-MIN_NUM_FORMS" value="0">
+                    <input type="hidden" name="social_links-MAX_NUM_FORMS" value="3">
+                    <div class="tm-form-actions">
+                        <button type="submit" class="tm-btn tm-btn--primary">Сохранить изменения</button>
+                        <button type="button" class="tm-btn" data-bs-dismiss="modal">Отмена</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block cabinet_extra_head %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var input = document.getElementById('staffSearch');
+    var select = document.getElementById('staffSelect');
+    if (!input || !select) return;
+    var placeholder = select.options[0];
+    var items = Array.from(select.options).slice(1).map(function (o) {
+        var raw = o.getAttribute('data-search') || o.text;
+        return { option: o, key: raw.toLowerCase().replace(/ё/g, 'е') };
+    });
+    function apply() {
+        var words = input.value.toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
+        var selected = select.value;
+        select.innerHTML = '';
+        select.appendChild(placeholder);
+        items.forEach(function (it) {
+            if (words.every(function (w) { return it.key.indexOf(w) !== -1; })) {
+                select.appendChild(it.option);
+            }
+        });
+        select.value = selected;
+    }
+    input.addEventListener('input', apply);
+    input.addEventListener('keyup', apply);
+});
+
+function editStaff(staffId) {
+    fetch(`/api/staff/${staffId}/`)
+        .then(function (response) { return response.json(); })
+        .then(function (data) {
+            document.getElementById('edit_last_name').value = data.last_name || '';
+            document.getElementById('edit_first_name').value = data.first_name || '';
+            document.getElementById('edit_middle_name').value = data.middle_name || '';
+            document.getElementById('edit_position').value = data.position || '';
+            document.getElementById('edit_biography').value = data.biography || '';
+            document.getElementById('edit_phone').value = data.phone || '';
+            document.getElementById('edit_email').value = data.email || '';
+            document.querySelector('#edit-staff-form input[type="file"]').value = '';
+            document.getElementById('edit-staff-form').action = `/teams/edit-staff/${staffId}/`;
+            new bootstrap.Modal(document.getElementById('editStaffModal')).show();
+        })
+        .catch(function (error) {
+            console.error('Error:', error);
+            alert('Ошибка загрузки данных сотрудника');
+        });
+}
+</script>
+{% endblock %}
