@@ -364,17 +364,21 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         settings_obj = SubscriptionSettings.get()
         is_authenticated = bool(getattr(user, 'is_authenticated', False))
         # Выключенная подписка (кил-свитч) открывает все платные статьи всем.
+        # Staff на опубликованной странице видит тот же пейволл, что и читатели;
+        # полный текст редактору доступен в предпросмотре Wagtail (is_preview).
         unlocked = (
             is_preview
             or not settings_obj.enabled
-            or (is_authenticated and (user.is_staff or has_active_subscription(user)))
+            or (is_authenticated and has_active_subscription(user))
         )
 
         free_state = None
         if self.is_paid and not unlocked:
             # Бесплатный пробный доступ: зарегистрированный читатель без
             # подписки может открыть N статей за 24 часа (однократно).
-            if is_authenticated and try_free_read(user, self):
+            # Staff пробным доступом не пользуется — на живой странице видит
+            # пейволл как читатель (полный текст — в предпросмотре Wagtail).
+            if is_authenticated and not user.is_staff and try_free_read(user, self):
                 unlocked = True
             else:
                 free_state = free_trial_state(user)

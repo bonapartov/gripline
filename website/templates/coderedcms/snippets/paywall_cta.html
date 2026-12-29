@@ -17,7 +17,12 @@
     {% if subscription_settings.free_trial_enabled %}
     <div class="gl-offer__card">
       <h3 class="gl-offer__title">Бесплатно</h3>
-      {% if not request.user.is_authenticated %}
+      {% if request.user.is_staff %}
+        <p class="gl-offer__sub">
+          Так статья выглядит для неподписанного читателя. Полный текст —
+          в предпросмотре в админке.
+        </p>
+      {% elif not request.user.is_authenticated %}
         <p class="gl-offer__sub">{{ subscription_settings.free_offer_subtitle }}</p>
         <a class="gl-offer__btn gl-offer__btn--outline"
            href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">Зарегистрироваться</a>

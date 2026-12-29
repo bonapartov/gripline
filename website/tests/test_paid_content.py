@@ -242,3 +242,29 @@ def test_free_trial_disabled_locks_registered_user(site):
     html = c.get(article.url).content.decode()
     assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
     assert 'gl-offer__card--paid' in html
+
+
+@pytest.mark.django_db
+def test_offer_css_and_gradient_styles_are_rendered(site, client):
+    """Стили блока предложения и градиента должны реально попадать в HTML
+    (блок extra_head, а не несуществующий extra_css)."""
+    idx = _index(site)
+    article = _article(idx)
+    html = client.get(article.url).content.decode()
+    assert '.gl-offer__card' in html
+    assert '.gl-article-body--cut .gl-article-fade' in html
+    assert 'linear-gradient' in html
+
+
+@pytest.mark.django_db
+def test_staff_sees_paywall_on_live_page(site, client):
+    """Staff на опубликованной странице видит пейволл как читатель
+    (полный текст — только в предпросмотре Wagtail)."""
+    idx = _index(site)
+    article = _article(idx)
+    staff = User.objects.create_superuser('admin2@example.ru', email='admin2@example.ru', password='x')
+    client.force_login(staff)
+    html = client.get(article.url).content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+    assert 'gl-offer__card--paid' in html

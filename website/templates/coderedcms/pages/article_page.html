@@ -2,7 +2,7 @@
 
 {% load wagtailadmin_tags wagtailcore_tags wagtailimages_tags coderedcms_tags %}
 
-{% block extra_css %}
+{% block extra_head %}
 <style>
   /* ОСНОВНОЙ КОНТЕЙНЕР ВСЕЙ СТРАНИЦЫ */
   body main,
@@ -394,7 +394,7 @@
 </article>
 {% endblock %}
 
-{% block extra_js %}
+{% block custom_scripts %}{{ block.super }}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
   // Эффект карточек
