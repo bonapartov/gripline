@@ -1,61 +1,5 @@
 {% extends "organizers/cabinet_base.html" %}
 
-{% block cabinet_extra_head %}
-<style>
-    .form-control-dark {
-        background-color: #15151c !important;
-        border: 1px solid #2a2a35 !important;
-        color: white !important;
-        border-radius: 4px;
-        padding: 0.75rem;
-        width: 100%;
-    }
-    .form-control-dark:focus {
-        border-color: #ffc107 !important;
-        outline: none;
-    }
-    select.form-control-dark {
-        background-color: #15151c !important;
-    }
-    .form-check-input {
-        background-color: #15151c;
-        border-color: #2a2a35;
-    }
-    .form-check-input:checked {
-        background-color: #ffc107;
-        border-color: #ffc107;
-    }
-    .form-check-label {
-        color: white;
-    }
-    .checkbox-container {
-        background-color: #15151c;
-        border: 1px solid #2a2a35;
-        border-radius: 8px;
-        padding: 1rem;
-        max-height: 200px;
-        overflow-y: auto;
-    }
-    .checkbox-container .form-check {
-        margin-bottom: 0.5rem;
-    }
-    .checkbox-container .form-check:last-child {
-        margin-bottom: 0;
-    }
-    .checkbox-container::-webkit-scrollbar {
-        width: 8px;
-    }
-    .checkbox-container::-webkit-scrollbar-track {
-        background: #1a1a25;
-        border-radius: 4px;
-    }
-    .checkbox-container::-webkit-scrollbar-thumb {
-        background: #ffc107;
-        border-radius: 4px;
-    }
-</style>
-{% endblock %}
-
 {% block breadcrumbs %}
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -99,103 +43,109 @@
 </nav>
 {% endif %}
 <div class="org-narrow">
-    <div class="card bg-dark border-secondary">
-        <div class="card-body">
-            <form method="post" enctype="multipart/form-data" data-validate novalidate>
-                {% csrf_token %}
-                
-                <div class="mb-3">
-                    <label class="form-label text-info">Название чемпионата</label>
-                    {{ form.title }}
-                </div>
-                
-                
-                
-                <div class="mb-3">
-                    <label class="form-label text-info">Обложка чемпионата (фото)</label>
-                    <input type="file" name="cover_image" class="form-control form-control-dark" accept="image/*">
-                    {% if form.instance.cover_image %}
-                        <small class="text-muted">Текущее фото: {{ form.instance.cover_image.title }}</small>
-                    {% endif %}
-                </div>
-                
-                <div class="mb-3">
-                    <label class="form-label text-info">Краткое описание мероприятия</label>
-                    {{ form.budget }}
-                </div>
-                
-                <div class="mb-3">
-                    <label class="form-label text-info">Тип соревнований</label>
-                    <div class="checkbox-container">
-                        {{ form.competition_types }}
-                    </div>
-                    <small class="text-muted">Выберите один или несколько типов</small>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label text-info">Классы гонок</label>
-                    <div class="checkbox-container">
-                        {{ form.race_classes }}
-                    </div>
-                    <small class="text-muted">Выберите классы, которые участвуют в чемпионате</small>
-                </div>
-                
-                <div class="mb-3">
-                    <label class="form-label text-info">Настройки регистрации</label>
-                    <div class="d-flex flex-column gap-2">
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="registration_mode" id="reg_mode_per_stage" value="per_stage" {% if form.instance.registration_mode != 'all' %}checked{% endif %}>
-                            <label class="form-check-label text-white" for="reg_mode_per_stage">Настройки для каждого этапа отдельно</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="registration_mode" id="reg_mode_all" value="all" {% if form.instance.registration_mode == 'all' %}checked{% endif %}>
-                            <label class="form-check-label text-white" for="reg_mode_all">Общие настройки для всех этапов</label>
-                        </div>
-                    </div>
-                </div>
+    <form method="post" enctype="multipart/form-data" data-validate novalidate>
+        {% csrf_token %}
 
-                <div class="mb-3">
-                    <label class="form-label text-info">Назначение шин</label>
-                    <div class="d-flex flex-column gap-2">
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="tyre_mode" id="tyre_mode_all" value="all" {% if form.instance.tyre_mode != 'per_stage' %}checked{% endif %}>
-                            <label class="form-check-label text-white" for="tyre_mode_all">Одни шины для всех этапов</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="tyre_mode" id="tyre_mode_per_stage" value="per_stage" {% if form.instance.tyre_mode == 'per_stage' %}checked{% endif %}>
-                            <label class="form-check-label text-white" for="tyre_mode_per_stage">Шины на каждый этап отдельно</label>
-                        </div>
-                    </div>
+        <section class="org-form-card">
+            <div class="org-form-card-head">
+                <div>
+                    <h2 class="org-form-title">Основное</h2>
+                    <p class="org-form-sub">Название, описание и обложка мероприятия</p>
                 </div>
+            </div>
+            <div class="org-field">
+                <label class="form-label" for="{{ form.title.id_for_label }}">Название чемпионата</label>
+                {{ form.title }}
+            </div>
+            <div class="org-field">
+                <label class="form-label" for="id_cover_image">Обложка чемпионата (фото)</label>
+                <input type="file" name="cover_image" id="id_cover_image" class="form-control" accept="image/*">
+                {% if form.instance.cover_image %}
+                <div class="org-help">Текущее фото: {{ form.instance.cover_image.title }}</div>
+                {% endif %}
+            </div>
+            <div class="org-field">
+                <label class="form-label" for="{{ form.budget.id_for_label }}">Краткое описание мероприятия</label>
+                {{ form.budget }}
+            </div>
+        </section>
 
-                <div class="mb-3" id="default-tyres-block">
-                    <label class="form-label text-info">Разрешённые шины</label>
-                    <div class="checkbox-container">
-                        {{ form.default_tyres }}
-                    </div>
-                    <small class="text-muted">Шины, разрешённые на всех этапах (видно участникам)</small>
+        <section class="org-form-card">
+            <div class="org-form-card-head">
+                <div>
+                    <h2 class="org-form-title">Соревнования и классы</h2>
+                    <p class="org-form-sub">Типы соревнований и классы гонок чемпионата</p>
                 </div>
+            </div>
+            <div class="org-field">
+                <label class="form-label">Тип соревнований</label>
+                <div class="org-checkbox-grid">
+                    {{ form.competition_types }}
+                </div>
+                <div class="org-help">Выберите один или несколько типов</div>
+            </div>
+            <div class="org-field">
+                <label class="form-label">Классы гонок</label>
+                <div class="org-checkbox-grid">
+                    {{ form.race_classes }}
+                </div>
+                <div class="org-help">Выберите классы, которые участвуют в чемпионате</div>
+            </div>
+        </section>
 
-                <button type="submit" class="btn btn-warning w-100 py-2">Сохранить чемпионат</button>
-            </form>
-        </div>
-    </div>
+        <section class="org-form-card">
+            <div class="org-form-card-head">
+                <div>
+                    <h2 class="org-form-title">Регистрация и шины</h2>
+                    <p class="org-form-sub">Как настраивается регистрация и назначаются шины</p>
+                </div>
+            </div>
+            <div class="org-field">
+                <label class="form-label">Настройки регистрации</label>
+                <div class="org-radio-list">
+                    <label>
+                        <input class="form-check-input" type="radio" name="registration_mode" id="reg_mode_per_stage" value="per_stage" {% if form.instance.registration_mode != 'all' %}checked{% endif %}>
+                        Настройки для каждого этапа отдельно
+                    </label>
+                    <label>
+                        <input class="form-check-input" type="radio" name="registration_mode" id="reg_mode_all" value="all" {% if form.instance.registration_mode == 'all' %}checked{% endif %}>
+                        Общие настройки для всех этапов
+                    </label>
+                </div>
+            </div>
+
+            <div class="org-field">
+                <label class="form-label">Назначение шин</label>
+                <div class="org-radio-list">
+                    <label>
+                        <input class="form-check-input" type="radio" name="tyre_mode" id="tyre_mode_all" value="all" {% if form.instance.tyre_mode != 'per_stage' %}checked{% endif %}>
+                        Одни шины для всех этапов
+                    </label>
+                    <label>
+                        <input class="form-check-input" type="radio" name="tyre_mode" id="tyre_mode_per_stage" value="per_stage" {% if form.instance.tyre_mode == 'per_stage' %}checked{% endif %}>
+                        Шины на каждый этап отдельно
+                    </label>
+                </div>
+            </div>
+
+            <div class="org-field" id="default-tyres-block">
+                <label class="form-label">Разрешённые шины</label>
+                <div class="org-checkbox-grid">
+                    {{ form.default_tyres }}
+                </div>
+                <div class="org-help">Шины, разрешённые на всех этапах (видно участникам)</div>
+            </div>
+
+            <div class="org-form-actions">
+                <button type="submit" class="org-btn org-btn--warning">
+                    <i class="fas fa-save" aria-hidden="true"></i>Сохранить чемпионат
+                </button>
+            </div>
+        </section>
+    </form>
 </div>
 
 <script>
-    document.querySelectorAll('input[type="text"], input[type="file"], select, textarea').forEach(field => {
-        if (!field.classList.contains('form-control-dark')) {
-            field.classList.add('form-control-dark');
-        }
-    });
-    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.classList.add('form-check-input');
-    });
-    document.querySelectorAll('label').forEach(label => {
-        if (label.htmlFor && label.htmlFor.includes('competition_types')) {
-            label.classList.add('form-check-label');
-        }
-    });
-
     // Показываем/скрываем блок шин в зависимости от режима
     function updateTyreBlock() {
         const selected = document.querySelector('input[name="tyre_mode"]:checked');

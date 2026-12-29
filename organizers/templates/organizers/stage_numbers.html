@@ -1,29 +1,5 @@
 {% extends "organizers/cabinet_base.html" %}
 
-{% block cabinet_extra_head %}
-<style>
-.num-cell {
-    display: flex; align-items: center; justify-content: center;
-    height: 28px; border-radius: 4px; font-weight: bold;
-    font-size: 0.7rem; cursor: default; user-select: none;
-    transition: transform 0.1s;
-}
-.num-cell.clickable { cursor: pointer; }
-.num-cell.clickable:hover { transform: scale(1.1); z-index: 1; position: relative; }
-.num-free     { background: #2a2a35; color: #555; }
-.num-reserved { background: #3a3a45; color: #888; }
-.num-submitted  { background: #ffc107; color: #000; }
-.num-confirmed  { background: #198754; color: #fff; }
-.num-draft      { background: #0dcaf0; color: #000; }
-.numbers-grid {
-    display: grid;
-    grid-template-columns: repeat(10, 1fr);
-    gap: 4px;
-}
-.legend-box { width:20px; height:20px; border-radius:4px; display:inline-block; vertical-align:middle; }
-</style>
-{% endblock %}
-
 {% block breadcrumbs %}
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -46,96 +22,94 @@
 {% block cabinet_content %}
 {% include "organizers/includes/stage_header.html" with active_tab="numbers" %}
 
-    <!-- Статистика -->
-    <div class="d-flex flex-wrap gap-3 mb-3">
-        <span class="badge bg-secondary fs-6">Всего: {{ total_all }}</span>
-        <span class="badge bg-warning text-dark fs-6">Занято: {{ total_taken }}</span>
-        <span class="badge bg-success fs-6">Свободно: {{ total_free }}</span>
-    </div>
+<div class="org-number-stats">
+    <span class="org-pill org-pill--info">Всего: {{ total_all }}</span>
+    <span class="org-pill org-pill--warning">Занято: {{ total_taken }}</span>
+    <span class="org-pill org-pill--success">Свободно: {{ total_free }}</span>
+</div>
 
-    <!-- Легенда -->
-    <div class="d-flex flex-wrap gap-3 mb-4 small">
-        <span><span class="legend-box" style="background:#198754"></span> Допущен</span>
-        <span><span class="legend-box" style="background:#ffc107"></span> На проверке</span>
-        <span><span class="legend-box" style="background:#0dcaf0"></span> Черновик</span>
-        <span><span class="legend-box" style="background:#3a3a45"></span> Зарезервирован</span>
-        <span><span class="legend-box" style="background:#2a2a35; border:1px solid #444"></span> Свободен</span>
-    </div>
+<div class="org-legend-row">
+    <span><span class="org-legend-box org-num-confirmed"></span> Допущен</span>
+    <span><span class="org-legend-box org-num-submitted"></span> На проверке</span>
+    <span><span class="org-legend-box org-num-draft"></span> Черновик</span>
+    <span><span class="org-legend-box org-num-reserved"></span> Зарезервирован</span>
+    <span><span class="org-legend-box org-num-free"></span> Свободен</span>
+</div>
 
-    <!-- Сетка (две, если у «только УТС» свой формат номеров) -->
-    {% for grid in grids %}
-    {% if grid.title %}<h5 class="text-info mt-4 mb-2" style="font-size:.95rem;">{{ grid.title }}</h5>{% endif %}
-    <div class="numbers-grid">
-        {% for cell in grid.cells %}
-            {% if cell.app %}
-                {% if cell.app.status == 'confirmed' %}
-                    <div class="num-cell num-confirmed clickable"
-                {% elif cell.app.status == 'submitted' %}
-                    <div class="num-cell num-submitted clickable"
-                {% else %}
-                    <div class="num-cell num-draft clickable"
-                {% endif %}
-                    data-app-id="{{ cell.app.id }}"
-                    data-number="{{ cell.number }}"
-                    data-pilot="{% if cell.app.pilot and cell.app.pilot.driver %}{{ cell.app.pilot.driver.full_name }}{% else %}{{ cell.app.pilot.email }}{% endif %}"
-                    data-class="{% if cell.app.race_class %}{{ cell.app.race_class.name }}{% else %}—{% endif %}"
-                    data-status="{{ cell.app.get_status_display }}"
-                    data-fee="{{ cell.app.entry_fee_amount }}"
-                    data-participation="{% if stage.has_training %}{{ cell.app.get_participation_display }}{% endif %}"
-                    onclick="showNumberInfo(this)">
-                    {{ cell.number }}
-                </div>
-            {% elif cell.reserved %}
-                <div class="num-cell num-reserved" title="Зарезервирован">{{ cell.number }}</div>
+{% for grid in grids %}
+{% if grid.title %}<h2 class="org-numbers-title">{{ grid.title }}</h2>{% endif %}
+<div class="org-numbers-grid">
+    {% for cell in grid.cells %}
+        {% if cell.app %}
+            {% if cell.app.status == 'confirmed' %}
+                <div class="org-num-cell org-num-confirmed is-clickable"
+            {% elif cell.app.status == 'submitted' %}
+                <div class="org-num-cell org-num-submitted is-clickable"
             {% else %}
-                <div class="num-cell num-free">{{ cell.number }}</div>
+                <div class="org-num-cell org-num-draft is-clickable"
             {% endif %}
-        {% endfor %}
-    </div>
+                data-app-id="{{ cell.app.id }}"
+                data-number="{{ cell.number }}"
+                data-pilot="{% if cell.app.pilot and cell.app.pilot.driver %}{{ cell.app.pilot.driver.full_name }}{% else %}{{ cell.app.pilot.email }}{% endif %}"
+                data-class="{% if cell.app.race_class %}{{ cell.app.race_class.name }}{% else %}—{% endif %}"
+                data-status="{{ cell.app.get_status_display }}"
+                data-fee="{{ cell.app.entry_fee_amount }}"
+                data-participation="{% if stage.has_training %}{{ cell.app.get_participation_display }}{% endif %}"
+                onclick="showNumberInfo(this)">
+                {{ cell.number }}
+            </div>
+        {% elif cell.reserved %}
+            <div class="org-num-cell org-num-reserved" title="Зарезервирован">{{ cell.number }}</div>
+        {% else %}
+            <div class="org-num-cell org-num-free">{{ cell.number }}</div>
+        {% endif %}
     {% endfor %}
+</div>
+{% endfor %}
 
 <!-- Модал: информация о номере -->
-<div class="modal fade" id="numberModal" tabindex="-1">
+<div class="modal fade org-modal" id="numberModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content" style="background:#1a1a25; border:1px solid #2a2a35; color:white;">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title text-warning">Номер <span id="mNumber" class="text-white fs-3 fw-bold"></span></h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Номер <span id="mNumber" class="text-white fs-3 fw-bold"></span></h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
             </div>
             <div class="modal-body">
                 <div class="mb-2"><span class="text-muted small">Пилот:</span> <span id="mPilot" class="fw-bold"></span></div>
                 <div class="mb-2"><span class="text-muted small">Класс:</span> <span id="mClass"></span></div>
-                <div class="mb-2"><span class="text-muted small">Статус:</span> <span id="mStatus" class="badge"></span></div>
+                <div class="mb-2"><span class="text-muted small">Статус:</span> <span id="mStatus" class="org-pill"></span></div>
                 <div class="mb-2"><span class="text-muted small">Взнос:</span> <span id="mFee"></span> ₽</div>
             </div>
-            <div class="modal-footer border-secondary">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Закрыть</button>
-                <button type="button" class="btn btn-warning" onclick="openReassign()">Переназначить номер</button>
+            <div class="modal-footer">
+                <button type="button" class="org-btn org-btn--ghost org-btn--sm" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="org-btn org-btn--warning org-btn--sm" onclick="openReassign()">Переназначить номер</button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- Модал: переназначение -->
-<div class="modal fade" id="reassignModal" tabindex="-1">
+<div class="modal fade org-modal" id="reassignModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog">
-        <div class="modal-content" style="background:#1a1a25; border:1px solid #2a2a35; color:white;">
-            <div class="modal-header border-secondary">
-                <h5 class="modal-title text-warning">Переназначить номер</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Переназначить номер</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Закрыть"></button>
             </div>
             <div class="modal-body">
                 <p class="text-muted small">Пилот: <span id="rPilot" class="text-white"></span></p>
-                <label class="form-label">Новый номер</label>
-                <input type="number" id="rNewNumber" class="form-control"
-                    style="background:#15151c; border:1px solid #2a2a35; color:white;"
-                    min="{% if stage.separate_training_numbers or stage.start_number_digits == 2 %}10{% else %}100{% endif %}"
-                    max="{% if stage.separate_training_numbers or stage.start_number_digits == 3 %}999{% else %}99{% endif %}">
+                <div class="org-field mb-0">
+                    <label class="form-label" for="rNewNumber">Новый номер</label>
+                    <input type="number" id="rNewNumber" class="form-control"
+                        min="{% if stage.separate_training_numbers or stage.start_number_digits == 2 %}10{% else %}100{% endif %}"
+                        max="{% if stage.separate_training_numbers or stage.start_number_digits == 3 %}999{% else %}99{% endif %}">
+                </div>
                 <div id="rError" class="text-danger small mt-2"></div>
             </div>
-            <div class="modal-footer border-secondary">
-                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Отмена</button>
-                <button type="button" class="btn btn-warning" onclick="doReassign()">Сохранить</button>
+            <div class="modal-footer">
+                <button type="button" class="org-btn org-btn--ghost org-btn--sm" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="org-btn org-btn--warning org-btn--sm" onclick="doReassign()">Сохранить</button>
             </div>
         </div>
     </div>
@@ -162,10 +136,10 @@ function showNumberInfo(el) {
     const statusEl = document.getElementById('mStatus');
     statusEl.textContent = el.dataset.status;
     const statusMap = {
-        'confirmed': 'bg-success', 'submitted': 'bg-warning text-dark',
-        'rejected': 'bg-danger', 'draft': 'bg-info text-dark'
+        'confirmed': 'org-pill org-pill--success', 'submitted': 'org-pill org-pill--warning',
+        'rejected': 'org-pill org-pill--danger', 'draft': 'org-pill org-pill--draft'
     };
-    statusEl.className = 'badge ' + (statusMap[el.dataset.status] || 'bg-secondary');
+    statusEl.className = statusMap[el.dataset.status] || 'org-pill org-pill--draft';
     new bootstrap.Modal(document.getElementById('numberModal')).show();
 }
 

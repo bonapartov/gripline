@@ -1,17 +1,5 @@
 {% extends "organizers/cabinet_base.html" %}
 
-{% block cabinet_extra_head %}
-<style>
-    .reg-card { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); padding: 1.25rem; margin-bottom: 1rem; }
-    .status-badge { font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 20px; font-weight: 600; }
-    .status-submitted{ background: rgba(13,202,240,.15); color: var(--gl-brand-cyan); border: 1px solid var(--gl-brand-cyan); }
-    .status-confirmed{ background: rgba(40,167,69,.15); color: var(--gl-signal-green); border: 1px solid var(--gl-signal-green); }
-    .status-rejected { background: rgba(220,53,69,.15); color: #dc3545; border: 1px solid #dc3545; }
-    .status-draft    { background: rgba(108,117,125,.2); color: var(--gl-fg-4); border: 1px solid var(--gl-fg-muted); }
-    .pay-ok { color: var(--gl-signal-green); } .pay-no { color: var(--gl-fg-muted); } .pay-wait { color: var(--gl-brand-cyan); }
-</style>
-{% endblock %}
-
 {% block breadcrumbs %}
 <a href="{% url 'organizers:dashboard' %}">Кабинет организатора</a>
 <i class="fas fa-chevron-right" aria-hidden="true"></i>
@@ -37,23 +25,26 @@
 {% if team_filters %}
 <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
     <span class="text-muted small">Заявки команд:</span>
-    <a href="?" class="btn btn-sm {% if not team_id %}btn-warning{% else %}btn-outline-secondary{% endif %}">Все</a>
+    <a href="?" class="org-btn org-btn--sm {% if not team_id %}org-btn--warning{% else %}org-btn--ghost{% endif %}">Все</a>
     {% for t in team_filters %}
-    <a href="?team={{ t.team_entry__team_id }}" class="btn btn-sm {% if team_id == t.team_entry__team_id %}btn-warning{% else %}btn-outline-info{% endif %}">{{ t.team_entry__team__name }} · {{ t.n }}</a>
+    <a href="?team={{ t.team_entry__team_id }}" class="org-btn org-btn--sm {% if team_id == t.team_entry__team_id %}org-btn--warning{% else %}org-btn--ghost{% endif %}">{{ t.team_entry__team__name }} · {{ t.n }}</a>
     {% endfor %}
 </div>
 {% endif %}
 
 {% if by_class %}
     {% for cls_name, apps in by_class.items %}
-    <div class="reg-card mb-4">
-        <div class="text-info fw-bold text-uppercase small mb-3">
-            {{ cls_name }} <span class="text-muted ms-2">({{ apps|length }})</span>
+    <section class="org-form-card">
+        <div class="org-form-card-head">
+            <div>
+                <h2 class="org-form-title">{{ cls_name }} <span class="org-section-count">{{ apps|length }}</span></h2>
+                <p class="org-form-sub">Заявки участников класса</p>
+            </div>
         </div>
-        <div class="table-responsive">
-            <table class="table table-dark table-hover table-sm mb-0" style="--bs-table-bg: transparent;">
+        <div class="org-table-wrap">
+            <table class="org-table">
                 <thead>
-                    <tr class="text-muted" style="font-size:0.8rem;">
+                    <tr>
                         <th>#</th>
                         <th>Пилот</th>
                         <th>Заявитель</th>
@@ -66,31 +57,38 @@
                 <tbody>
                     {% for app in apps %}
                     <tr>
-                        <td class="text-warning fw-bold">{{ app.start_number|default:"—" }}{% if stage.has_training %}<div class="small text-info fw-normal">{{ app.get_participation_display }}</div>{% endif %}</td>
+                        <td class="org-table-num">{{ app.start_number|default:"—" }}{% if stage.has_training %}<div class="small text-info fw-normal">{{ app.get_participation_display }}</div>{% endif %}</td>
                         <td>
                             {% if app.pilot.driver %}
-                            <a href="{{ app.pilot.driver.get_absolute_url }}" class="text-info text-decoration-none">{{ app.pilot.full_name }}</a>
+                            <a href="{{ app.pilot.driver.get_absolute_url }}">{{ app.pilot.full_name }}</a>
                             {% else %}
-                            <span class="text-white">{{ app.pilot.full_name }}</span>
+                            <span class="org-table-strong">{{ app.pilot.full_name }}</span>
                             {% endif %}
-                            {% if app.pilot.is_minor %}<span class="badge bg-warning text-dark ms-1" style="font-size:0.6rem;">н/л</span>{% endif %}
+                            {% if app.pilot.is_minor %}<span class="org-pill org-pill--warning ms-1">н/л</span>{% endif %}
                         </td>
-                        <td class="text-muted small">{% if app.team_entry %}<a href="?team={{ app.team_entry.team_id }}" class="badge bg-info text-dark text-decoration-none" title="Заявка команды — показать всех её пилотов">Команда {{ app.team_entry.team.name }}</a>{% if app.team_entry.payment_mode == 'single' %}<div class="mt-1">оплата одной квитанцией</div>{% endif %}{% else %}{{ app.applicant.name|default:"—" }}{% endif %}</td>
+                        <td class="text-muted small">
+                            {% if app.team_entry %}
+                            <a href="?team={{ app.team_entry.team_id }}" class="org-pill org-pill--info" title="Заявка команды — показать всех её пилотов">Команда {{ app.team_entry.team.name }}</a>
+                            {% if app.team_entry.payment_mode == 'single' %}<div class="mt-1">оплата одной квитанцией</div>{% endif %}
+                            {% else %}
+                            {{ app.applicant.name|default:"—" }}
+                            {% endif %}
+                        </td>
                         <td>
                             {% if app.docs_total %}
-                                <span class="{% if app.docs_verified == app.docs_total %}pay-ok{% else %}pay-wait{% endif %}">
+                                <span class="{% if app.docs_verified == app.docs_total %}text-success{% else %}text-info{% endif %}">
                                     {{ app.docs_verified }}/{{ app.docs_total }}
                                 </span>
-                                {% if app.docs_missing %}<div class="pay-no small">не полные: нет {{ app.docs_missing }}</div>{% endif %}
+                                {% if app.docs_missing %}<div class="text-muted small">не полные: нет {{ app.docs_missing }}</div>{% endif %}
                             {% else %}<span class="text-muted">—</span>{% endif %}
                         </td>
                         <td>
-                            {% if app.payment.status == 'verified' %}<span class="pay-ok">✓ оплачено</span>
-                            {% elif app.payment.status == 'uploaded' %}<span class="pay-wait">⏳ проверка</span>
-                            {% else %}<span class="pay-no">не оплачено</span>{% endif %}
+                            {% if app.payment.status == 'verified' %}<span class="text-success"><i class="fas fa-check me-1" aria-hidden="true"></i>оплачено</span>
+                            {% elif app.payment.status == 'uploaded' %}<span class="text-info"><i class="fas fa-hourglass-half me-1" aria-hidden="true"></i>проверка</span>
+                            {% else %}<span class="text-muted">не оплачено</span>{% endif %}
                         </td>
                         <td>
-                            <span class="status-badge status-{{ app.status }}">
+                            <span class="org-pill {% if app.status == 'submitted' %}org-pill--info{% elif app.status == 'confirmed' %}org-pill--success{% elif app.status == 'rejected' %}org-pill--danger{% else %}org-pill--draft{% endif %}">
                                 {% if app.status == 'submitted' %}На рассмотрении
                                 {% elif app.status == 'confirmed' %}Подтверждена
                                 {% elif app.status == 'rejected' %}Отклонена
@@ -98,19 +96,18 @@
                             </span>
                         </td>
                         <td>
-                            <a href="{% url 'applications:detail' app.id %}" class="btn btn-xs btn-outline-info" style="font-size:0.7rem; padding:2px 10px;">Открыть</a>
+                            <a href="{% url 'applications:detail' app.id %}" class="org-btn org-btn--ghost org-btn--sm">Открыть</a>
                         </td>
                     </tr>
                     {% endfor %}
                 </tbody>
             </table>
         </div>
-    </div>
+    </section>
     {% endfor %}
 {% else %}
-<div class="text-center text-muted py-5">
-    <i class="fas fa-clipboard-list fa-3x mb-3 d-block opacity-25"></i>
-    Заявок пока нет
+<div class="org-empty org-empty--section">
+    <p class="mb-0">Заявок пока нет</p>
 </div>
 {% endif %}
 
@@ -119,14 +116,22 @@
 {% endif %}
 
 {% if withdrawn %}
-<div class="reg-card mt-4">
-    <div class="text-muted fw-bold text-uppercase small mb-3">Отозваны участниками ({{ withdrawn|length }})</div>
-    {% for app in withdrawn %}
-    <div class="d-flex flex-wrap justify-content-between gap-2 py-1 border-bottom border-secondary small">
-        <span>{{ app.pilot.full_name|default:app.submitted_by.email }} · {{ app.race_class.name|default:"—" }}{% if app.start_number %} · №{{ app.start_number }} освобождён{% endif %}</span>
-        <span class="text-muted">{{ app.withdrawn_at|date:"d.m.Y H:i" }}{% if app.withdraw_reason %} — {{ app.withdraw_reason }}{% endif %}</span>
+<section class="org-form-card mt-4">
+    <div class="org-form-card-head">
+        <div>
+            <h2 class="org-form-title">Отозваны участниками ({{ withdrawn|length }})</h2>
+        </div>
     </div>
-    {% endfor %}
-</div>
+    <div class="org-list">
+        {% for app in withdrawn %}
+        <div class="org-list-row">
+            <div class="org-list-main">
+                <div class="org-list-title">{{ app.pilot.full_name|default:app.submitted_by.email }} · {{ app.race_class.name|default:"—" }}{% if app.start_number %} · №{{ app.start_number }} освобождён{% endif %}</div>
+                <div class="org-list-meta">{{ app.withdrawn_at|date:"d.m.Y H:i" }}{% if app.withdraw_reason %} — {{ app.withdraw_reason }}{% endif %}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
 {% endif %}
 {% endblock %}
