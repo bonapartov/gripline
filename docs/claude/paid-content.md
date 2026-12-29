@@ -60,12 +60,16 @@
   макета `templates/emails/base.html` — `subscription_payment_success`,
   `subscription_reminder`, `subscription_payment_failed`; каждая отправка
   пишется в `SubscriptionNotification` (статус sent/error + текст ошибки).
-- Команды (cron, только с `--dry-run` на проде):
+- Команды (cron, только с `--dry-run` на проде при ручном запуске):
   - `python manage.py subscription_reminders [--dry-run]` — напоминания
     подписчикам, у которых осталось ≤ reminder_days_before дней (повторно в
     тот же период не шлёт);
   - `python manage.py subscription_renewals [--dry-run]` — автопродление
     (пока manual-режим — сообщает, что провайдер не подключён).
+  - На проде стоят в crontab root (systemd-cron): `subscription_reminders` —
+    ежедневно 10:15, `subscription_renewals` — ежедневно 10:30 (MSK);
+    логи — `/var/log/gripline-subscription-reminders.log` и
+    `/var/log/gripline-subscription-renewals.log`.
 
 ## Страницы
 
