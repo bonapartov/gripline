@@ -258,14 +258,54 @@ a.tm-kpi:hover { border-color: var(--gl-brand-yellow); transform: translateY(-2p
 
 .tm-divider { height: 1px; margin: 18px 0; background: var(--gl-border-card); }
 
-.tm-shell .modal-content { background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-xl); color: var(--gl-fg-2); }
-.tm-shell .modal-header, .tm-shell .modal-footer { border-color: var(--gl-border-card); }
+.tm-shell .modal-content { background: var(--gl-surface-card) !important; border: 1px solid var(--gl-border-card) !important; border-radius: var(--gl-radius-xl) !important; color: var(--gl-fg-2) !important; box-shadow: 0 20px 60px rgba(0, 0, 0, .45); }
+.tm-shell .modal-header, .tm-shell .modal-footer { border-color: var(--gl-border-card); background: transparent; }
+.tm-shell .modal-header { padding: 16px 20px; }
+.tm-shell .modal-body { padding: 18px 20px; color: var(--gl-fg-3); }
+.tm-shell .modal-footer { padding: 12px 20px; }
 .tm-shell .modal-title { color: var(--gl-brand-yellow); font-size: 16px; font-weight: 700; }
-.tm-shell .modal-body { color: var(--gl-fg-3); }
-.tm-shell .modal .nav-tabs { border-color: var(--gl-border-card); }
-.tm-shell .modal .nav-link { color: var(--gl-fg-3); }
-.tm-shell .modal .nav-link.active { background: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); border-color: var(--gl-brand-yellow); }
+.tm-shell .modal .nav-tabs { gap: 4px; margin-bottom: 16px !important; border-color: var(--gl-border-card); }
+.tm-shell .modal .nav-tabs .nav-item { margin: 0; }
+.tm-shell .modal .nav-tabs .nav-link {
+  padding: 7px 12px !important;
+  border: 1px solid var(--gl-border-card) !important;
+  border-radius: var(--gl-radius-md) !important;
+  background: var(--gl-surface-deepest) !important;
+  color: var(--gl-fg-3) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.tm-shell .modal .nav-tabs .nav-link:hover { color: var(--gl-brand-yellow) !important; border-color: var(--gl-border-card) !important; background: var(--gl-surface-card-hover) !important; }
+.tm-shell .modal .nav-tabs .nav-link.active {
+  background: var(--gl-brand-yellow) !important;
+  border-color: var(--gl-brand-yellow) !important;
+  color: var(--gl-fg-on-yellow) !important;
+}
 .tm-shell .modal .btn-close-white { filter: invert(1) grayscale(100%) brightness(200%); }
+.tm-shell input[type="file"].form-control { color: var(--gl-fg-3) !important; padding: 6px 8px; }
+.tm-shell input[type="file"].form-control::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 10px;
+  border: 1px solid var(--gl-border-card);
+  border-radius: var(--gl-radius-sm);
+  background: var(--gl-surface-card-hover);
+  color: var(--gl-fg-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tm-shell input[type="file"].form-control::file-selector-button:hover { border-color: var(--gl-brand-yellow); color: var(--gl-brand-yellow); }
+
+/* ---------- Профиль команды ---------- */
+
+.tm-profile-hero { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px; padding: 20px; margin-bottom: 18px; background: var(--gl-surface-card); border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-xl); }
+.tm-profile-hero-main { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.tm-profile-logo { flex: 0 0 76px; width: 76px; height: 76px; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-xl); background: var(--gl-surface-deepest); color: var(--gl-brand-yellow); font-size: 26px; }
+.tm-profile-logo img { width: 100%; height: 100%; object-fit: cover; }
+.tm-profile-meta { min-width: 0; }
+.tm-profile-city { margin-top: 4px; color: var(--gl-fg-muted); font-size: 12.5px; }
 .tm-shell .alert { border-radius: var(--gl-radius-lg); font-size: 13px; }
 .tm-messages { margin-bottom: 18px; }
 
