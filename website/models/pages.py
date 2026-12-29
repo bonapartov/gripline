@@ -354,21 +354,30 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
 
+        from website.services.subscriptions import free_trial_state
         from website.services.subscriptions import has_active_subscription
+        from website.services.subscriptions import try_free_read
         from .subscription import SubscriptionSettings
 
         user = getattr(request, 'user', None)
         is_preview = bool(getattr(request, 'is_preview', False))
         settings_obj = SubscriptionSettings.get()
+        is_authenticated = bool(getattr(user, 'is_authenticated', False))
         # Выключенная подписка (кил-свитч) открывает все платные статьи всем.
         unlocked = (
             is_preview
             or not settings_obj.enabled
-            or (
-                getattr(user, 'is_authenticated', False)
-                and (user.is_staff or has_active_subscription(user))
-            )
+            or (is_authenticated and (user.is_staff or has_active_subscription(user)))
         )
+
+        free_state = None
+        if self.is_paid and not unlocked:
+            # Бесплатный пробный доступ: зарегистрированный читатель без
+            # подписки может открыть N статей за 24 часа (однократно).
+            if is_authenticated and try_free_read(user, self):
+                unlocked = True
+            else:
+                free_state = free_trial_state(user)
 
         blocks = list(self.body or [])
         paywall_index = next(
@@ -390,6 +399,7 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         context['article_body_blocks'] = visible_blocks
         context['article_paywall_locked'] = bool(self.is_paid) and not unlocked
         context['subscription_settings'] = settings_obj
+        context['free_trial'] = free_state
         return context
 
 class ArticleIndexPage(TransliteratedSlugMixin, CoderedArticleIndexPage):

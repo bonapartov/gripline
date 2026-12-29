@@ -115,43 +115,149 @@
   }
   .article-card-paid img { display: block; width: 20px; height: 20px; }
 
-  /* Блок-приглашение у обрыва */
-  .gl-paywall-cta {
-    max-width: 800px;
-    margin: 2.5rem auto 0;
-    padding: 2rem 1.5rem;
-    text-align: center;
+  /* Градиентное затухание открытой части у обрыва */
+  .gl-article-body { position: relative; }
+  .gl-article-body--cut .gl-article-fade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 240px;
+    background: linear-gradient(
+      to bottom,
+      rgba(21, 21, 28, 0) 0%,
+      rgba(21, 21, 28, .88) 78%,
+      var(--gl-surface-body, #15151c) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Блок предложения подписки (два варианта: бесплатно / подписка) */
+  .gl-offer { margin: 2.5rem auto 0; max-width: 860px; }
+  .gl-offer__head { text-align: center; margin-bottom: 1.25rem; }
+  .gl-offer__login {
+    margin: 0 0 .35rem;
+    font-size: .95rem;
+    color: var(--gl-fg-3, #b0bec5);
+  }
+  .gl-offer__login a { color: var(--gl-brand-cyan, #0dcaf0); }
+  .gl-offer__heading {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--gl-fg-1, #fff);
+    margin: 0;
+  }
+  .gl-offer__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  @media (max-width: 720px) {
+    .gl-offer__grid { grid-template-columns: 1fr; }
+  }
+  .gl-offer__card {
     background: var(--gl-surface-card, #1a1a25);
     border: 1px solid var(--gl-border-card, #2a2a35);
     border-radius: 10px;
+    padding: 1.5rem 1.4rem;
+    color: var(--gl-fg-2, #eceff1);
   }
-  .gl-paywall-cta img { margin-bottom: .75rem; }
-  .gl-paywall-cta__title {
-    font-size: 1.4rem;
+  .gl-offer__card--paid {
+    border-color: var(--gl-brand-yellow, #ffc107);
+    position: relative;
+  }
+  .gl-offer__badge {
+    position: absolute;
+    top: -12px;
+    left: 1.4rem;
+    background: var(--gl-brand-yellow, #ffc107);
+    color: var(--gl-fg-on-yellow, #1a1a25);
+    font-size: .75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    padding: .2rem .6rem;
+    border-radius: 6px;
+  }
+  .gl-offer__title {
+    font-size: 1.3rem;
     font-weight: 800;
     color: var(--gl-fg-1, #fff);
-    margin-bottom: .75rem;
+    margin: 0 0 .35rem;
   }
-  .gl-paywall-cta__text {
+  .gl-offer__sub {
     color: var(--gl-fg-3, #b0bec5);
-    margin-bottom: 1.25rem;
+    font-size: .95rem;
+    margin: 0 0 1rem;
   }
-  .gl-paywall-cta__btn {
-    display: inline-block;
-    padding: .65rem 1.5rem;
+  .gl-offer__price {
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+    margin: .25rem 0 1rem;
+    flex-wrap: wrap;
+  }
+  .gl-offer__price s { color: var(--gl-fg-muted, #6c757d); font-size: 1.1rem; }
+  .gl-offer__price strong {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gl-brand-yellow, #ffc107);
+  }
+  .gl-offer__price span { color: var(--gl-fg-muted, #6c757d); }
+  .gl-offer__btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    padding: .7rem 1.2rem;
     background: var(--gl-brand-yellow, #ffc107);
     color: var(--gl-fg-on-yellow, #1a1a25) !important;
     font-weight: 700;
+    border: none;
     border-radius: 8px;
     text-decoration: none;
+    cursor: pointer;
   }
-  .gl-paywall-cta__btn:hover { background: var(--gl-brand-yellow-hover, #ffca2c); }
-  .gl-paywall-cta__note {
-    margin-top: .85rem;
-    font-size: .9rem;
+  .gl-offer__btn:hover { background: var(--gl-brand-yellow-hover, #ffca2c); }
+  .gl-offer__btn--outline {
+    background: transparent;
+    color: var(--gl-fg-1, #fff) !important;
+    border: 1px solid var(--gl-border-divider, #3a3a45);
+  }
+  .gl-offer__btn--outline:hover { border-color: var(--gl-brand-yellow, #ffc107); background: transparent; }
+  .gl-offer__details { margin-top: 1rem; }
+  .gl-offer__details summary {
+    cursor: pointer;
     color: var(--gl-fg-muted, #6c757d);
+    font-size: .9rem;
+    text-align: center;
+    list-style: none;
   }
-  .gl-paywall-cta__note a { color: var(--gl-brand-cyan, #0dcaf0); }
+  .gl-offer__details summary::-webkit-details-marker { display: none; }
+  .gl-offer__details summary::after { content: " ▾"; }
+  .gl-offer__details[open] summary::after { content: " ▴"; }
+  .gl-offer__details ul {
+    list-style: none;
+    padding: 0;
+    margin: .75rem 0 0;
+    text-align: left;
+  }
+  .gl-offer__details li {
+    position: relative;
+    padding: .25rem 0 .25rem 1.5rem;
+    font-size: .92rem;
+    color: var(--gl-fg-2, #eceff1);
+  }
+  .gl-offer__details li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--gl-signal-green, #28a745);
+    font-weight: 700;
+  }
+  .gl-offer__more { margin: 1rem 0 0; text-align: center; font-size: .9rem; }
+  .gl-offer__more a { color: var(--gl-brand-cyan, #0dcaf0); }
 </style>
 {% endblock %}
 
@@ -192,11 +298,16 @@
   {# ТЕЛО СТАТЬИ #}
   {% block article_body %}
   <div style="max-width: 800px !important; margin: 0 auto 3rem auto !important; padding: 0 !important;">
-    {% for block in article_body_blocks %}
-    <div style="max-width: 800px !important; margin: 0 auto !important;">
-      {% include_block block with settings=settings %}
+    <div class="gl-article-body{% if article_paywall_locked %} gl-article-body--cut{% endif %}">
+      {% for block in article_body_blocks %}
+      <div style="max-width: 800px !important; margin: 0 auto !important;">
+        {% include_block block with settings=settings %}
+      </div>
+      {% endfor %}
+      {% if article_paywall_locked %}
+        <div class="gl-article-fade" aria-hidden="true"></div>
+      {% endif %}
     </div>
-    {% endfor %}
     {% if article_paywall_locked %}
       {% include "coderedcms/snippets/paywall_cta.html" %}
     {% endif %}

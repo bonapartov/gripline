@@ -388,7 +388,10 @@ class SubscriptionSettingsAdmin(ModelAdmin):
     model = SubscriptionSettings
     menu_label = 'Настройки'
     menu_icon = 'fa-star'
-    list_display = ('enabled', 'price', 'period_days', 'reminder_days_before', 'icon', 'updated_at')
+    list_display = (
+        'enabled', 'price', 'period_days', 'free_trial_enabled',
+        'reminder_days_before', 'icon', 'updated_at',
+    )
 
     def get_queryset(self, request):
         SubscriptionSettings.get()

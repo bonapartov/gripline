@@ -33,6 +33,61 @@ class SubscriptionSettings(models.Model):
         default=7,
         help_text="За сколько дней до конца подписки отправить письмо о продлении.",
     )
+    free_trial_enabled = models.BooleanField(
+        "Бесплатный пробный доступ",
+        default=True,
+        help_text=(
+            "Зарегистрированный читатель без подписки может бесплатно прочитать "
+            "несколько платных статей за ограниченное время — один раз."
+        ),
+    )
+    free_trial_articles = models.PositiveSmallIntegerField(
+        "Сколько статей бесплатно",
+        default=3,
+        help_text="Сколько платных статей можно открыть в пробном доступе.",
+    )
+    free_trial_hours = models.PositiveSmallIntegerField(
+        "Пробный доступ действует, часов",
+        default=24,
+        help_text="Отсчёт начинается с первого открытия платной статьи.",
+    )
+    offer_heading = models.CharField(
+        "Заголовок блока предложения",
+        max_length=255,
+        default="Читайте дальше",
+    )
+    free_offer_subtitle = models.CharField(
+        "Подпись бесплатного блока",
+        max_length=255,
+        default="Просто зарегистрируйтесь",
+    )
+    free_offer_bullets = models.TextField(
+        "Что входит — бесплатный блок (по строке)",
+        blank=True,
+        default=(
+            "Доступ к 3 платным статьям за 24 часа (однократно)\n"
+            "Ограниченный доступ к платным материалам"
+        ),
+        help_text="Каждая строка — отдельный пункт списка «Что входит».",
+    )
+    paid_offer_bullets = models.TextField(
+        "Что входит — подписка (по строке)",
+        blank=True,
+        default=(
+            "Безлимитный доступ ко всем платным статьям\n"
+            "Новые платные материалы по мере выхода\n"
+            "Автопродление раз в год — можно отключить"
+        ),
+        help_text="Каждая строка — отдельный пункт списка «Что входит».",
+    )
+    old_price = models.DecimalField(
+        "Старая цена (зачёркнутая), ₽",
+        max_digits=10,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        help_text="Необязательно: показывается зачёркнутой рядом с ценой (скидка).",
+    )
     icon = models.ForeignKey(
         Image,
         null=True,
@@ -247,3 +302,41 @@ class SubscriptionNotification(models.Model):
 
     def __str__(self):
         return f"{self.get_kind_display()} — {self.user} ({self.get_status_display()})"
+
+
+class FreeArticleRead(models.Model):
+    """Учёт бесплатных прочтений платных статей зарегистрированным
+    пользователем (пробный доступ: N статей за 24 часа, однократно).
+
+    Окно пробного доступа начинается с первого прочтения; повторное открытие
+    той же статьи квоту не тратит. После окончания окна доступ закрывается
+    навсегда — повторно пробный период не выдаётся.
+    """
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="free_article_reads",
+        verbose_name="Пользователь",
+    )
+    article = models.ForeignKey(
+        "website.ArticlePage",
+        on_delete=models.CASCADE,
+        related_name="free_reads",
+        verbose_name="Статья",
+    )
+    created_at = models.DateTimeField("Дата прочтения", auto_now_add=True, db_index=True)
+
+    class Meta:
+        verbose_name = "Бесплатное прочтение платной статьи"
+        verbose_name_plural = "Бесплатные прочтения платных статей"
+        ordering = ("-created_at",)
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "article"],
+                name="unique_free_read_user_article",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.email} — {self.article_id}"

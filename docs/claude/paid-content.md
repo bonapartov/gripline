@@ -81,6 +81,40 @@
   история платежей.
 - `/subscription/checkout/` (POST) — создать заявку на оплату.
 
+## Блок предложения у обрыва и бесплатный пробный доступ (30.12.2026)
+
+Сделано по образцу tkart.it:
+
+- **Градиентное затухание** открытой части: блоки статьи оборачиваются в
+  `.gl-article-body` + `.gl-article-fade` (CSS-градиент в цвет фона), когда
+  `article_paywall_locked=True`.
+- **Два блока с раскрывающимися деталями** (`<details open>` —
+  «Что входит»), шаблон `website/templates/coderedcms/snippets/paywall_cta.html`:
+  - «Бесплатно» — регистрация читателя (ссылка `accounts:reader_register` с
+    `next` на статью); для зарегистрированных — остаток пробного доступа или
+    «Пробный доступ использован»;
+  - «Подписка» — цена (и зачёркнутая старая цена, если задана), кнопка
+    «Оформить подписку» (POST на `subscription_checkout` для авторизованных,
+    для гостей — ссылка на страницу подписки), список «Что входит» и ссылка
+    «Подробнее о подписке».
+- **Пробный доступ** («3 статьи за 24 часа однократно»):
+  - модель `website.models.FreeArticleRead` (user, article, created_at;
+    уникальность user+article);
+  - `website/services/subscriptions.py`: `free_trial_state(user)` и
+    `try_free_read(user, article)` — окно 24 ч начинается с первого
+    прочтения; повторное открытие той же статьи квоту не тратит; после
+    окна или лимита доступ закрывается навсегда (повторно не выдаётся);
+  - проверка в `ArticlePage.get_context()`: staff/подписчик/preview — полный
+    текст; зарегистрированный без подписки — через `try_free_read`;
+    иначе `article_paywall_locked=True` и в контекст кладётся `free_trial`.
+  - настройки в `SubscriptionSettings` (админка): `free_trial_enabled`,
+    `free_trial_articles` (по умолчанию 3), `free_trial_hours` (24),
+    `offer_heading` («Читайте дальше»), `free_offer_subtitle`,
+    `free_offer_bullets`, `paid_offer_bullets` (по строке), `old_price`.
+- Тесты: `website/tests/test_paid_content.py` — два блока и затухание у
+  анонима, 3 статьи за 24 ч, 4-я закрыта, повторное открытие прочитанной
+  в окне, истечение окна, выключенный пробный доступ.
+
 ## Метка платной статьи
 
 `SubscriptionSettings.icon` (одна иконка на все платные статьи) выводится:

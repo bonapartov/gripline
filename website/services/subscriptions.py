@@ -60,3 +60,95 @@ def activate_subscription(
         sub.payment_method_id = payment_method_id
     sub.save()
     return sub
+
+
+def free_trial_state(user, now=None):
+    """Состояние бесплатного пробного доступа пользователя.
+
+    Возвращает dict: enabled, authenticated, started, active, exhausted,
+    articles_read, remaining, expires_at. Пробный доступ — один раз:
+    отсчёт идёт от первого прочтения платной статьи; после окончания окна
+    (free_trial_hours) или исчерпания лимита (free_trial_articles) доступ
+    закрывается навсегда.
+    """
+    from website.models import FreeArticleRead, SubscriptionSettings
+
+    cfg = SubscriptionSettings.get()
+    now = now or timezone.now()
+    state = {
+        "enabled": bool(cfg.free_trial_enabled),
+        "authenticated": bool(getattr(user, "is_authenticated", False)),
+        "started": False,
+        "active": False,
+        "exhausted": False,
+        "articles_read": 0,
+        "remaining": cfg.free_trial_articles if cfg.free_trial_enabled else 0,
+        "expires_at": None,
+    }
+    if not cfg.free_trial_enabled:
+        return state
+    if not state["authenticated"]:
+        # для анонима пробный доступ доступен после регистрации
+        state["active"] = True
+        return state
+
+    reads = list(
+        FreeArticleRead.objects.filter(user=user).order_by("created_at").values_list(
+            "article_id", "created_at"
+        )
+    )
+    if not reads:
+        state["active"] = True
+        return state
+
+    started_at = reads[0][1]
+    expires_at = started_at + timedelta(hours=cfg.free_trial_hours)
+    articles_read = len({row[0] for row in reads})
+    state.update(
+        started=True,
+        articles_read=articles_read,
+        expires_at=expires_at,
+        remaining=max(cfg.free_trial_articles - articles_read, 0),
+    )
+    state["active"] = now < expires_at and articles_read < cfg.free_trial_articles
+    state["exhausted"] = not state["active"]
+    return state
+
+
+def try_free_read(user, article, now=None):
+    """Проверить и зафиксировать бесплатное прочтение платной статьи.
+
+    Возвращает True, если доступ разрешён (и прочтение записано, если статья
+    ещё не читалась в рамках пробного доступа). Анонимам и при выключенном
+    пробном доступе — False.
+    """
+    from website.models import FreeArticleRead, SubscriptionSettings
+
+    if not getattr(user, "is_authenticated", False):
+        return False
+    cfg = SubscriptionSettings.get()
+    if not cfg.free_trial_enabled:
+        return False
+    now = now or timezone.now()
+
+    reads = list(
+        FreeArticleRead.objects.filter(user=user).order_by("created_at").values_list(
+            "article_id", "created_at"
+        )
+    )
+    if not reads:
+        FreeArticleRead.objects.create(user=user, article=article)
+        return True
+
+    started_at = reads[0][1]
+    expires_at = started_at + timedelta(hours=cfg.free_trial_hours)
+    if now >= expires_at:
+        return False
+
+    article_ids = {row[0] for row in reads}
+    if article.pk in article_ids:
+        return True
+    if len(article_ids) >= cfg.free_trial_articles:
+        return False
+    FreeArticleRead.objects.get_or_create(user=user, article=article)
+    return True

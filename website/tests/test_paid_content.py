@@ -168,3 +168,77 @@ def test_search_result_does_not_leak_closed_text(site, client):
     assert resp.status_code == 200
     html = resp.content.decode()
     assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+
+
+@pytest.mark.django_db
+def test_anonymous_sees_two_card_offer_with_fade(site, client):
+    idx = _index(site)
+    article = _article(idx)
+    html = client.get(article.url).content.decode()
+    assert 'gl-article-body--cut' in html
+    assert 'gl-article-fade' in html
+    assert 'gl-offer' in html
+    assert 'Бесплатно' in html and 'Зарегистрироваться' in html
+    assert 'Оформить подписку' in html
+    assert 'Что входит' in html
+    assert 'gl-offer__card--paid' in html
+
+
+@pytest.mark.django_db
+def test_registered_user_free_trial_three_articles_24h(site):
+    idx = _index(site)
+    articles = [_article(idx, slug=f'paid-{i}') for i in range(4)]
+    user = User.objects.create_user('trial@example.ru', email='trial@example.ru', password='x')
+    c = Client(); c.force_login(user)
+
+    for art in articles[:3]:
+        html = c.get(art.url).content.decode()
+        assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in html, f'статья {art.slug} должна открыться бесплатно'
+
+    from website.models import FreeArticleRead
+    assert FreeArticleRead.objects.filter(user=user).count() == 3
+
+    # 4-я статья — закрыта, показывается «использован»
+    html = c.get(articles[3].url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+    assert 'Пробный доступ использован' in html
+
+    # Повторное открытие уже прочитанной статьи в окне — можно
+    html = c.get(articles[0].url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in html
+
+
+@pytest.mark.django_db
+def test_free_trial_expires_after_24h(site):
+    from website.models import FreeArticleRead
+    idx = _index(site)
+    a1 = _article(idx, slug='paid-e1')
+    a2 = _article(idx, slug='paid-e2')
+    user = User.objects.create_user('exp@example.ru', email='exp@example.ru', password='x')
+    c = Client(); c.force_login(user)
+    html = c.get(a1.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in html
+    FreeArticleRead.objects.filter(user=user).update(
+        created_at=timezone.now() - timezone.timedelta(hours=25)
+    )
+    html = c.get(a2.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+    assert 'Пробный доступ использован' in html
+    # даже уже прочитанная ранее статья после окна закрыта
+    html = c.get(a1.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+
+
+@pytest.mark.django_db
+def test_free_trial_disabled_locks_registered_user(site):
+    from website.models import SubscriptionSettings
+    cfg = SubscriptionSettings.get()
+    cfg.free_trial_enabled = False
+    cfg.save()
+    idx = _index(site)
+    article = _article(idx)
+    user = User.objects.create_user('nf@example.ru', email='nf@example.ru', password='x')
+    c = Client(); c.force_login(user)
+    html = c.get(article.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+    assert 'gl-offer__card--paid' in html
