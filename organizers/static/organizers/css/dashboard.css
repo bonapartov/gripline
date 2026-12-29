@@ -1290,6 +1290,21 @@
 .org-num-cell.is-clickable:hover { transform: scale(1.1); z-index: 1; position: relative; }
 .org-num-free { background: var(--gl-surface-card-hover); color: var(--gl-fg-muted); }
 .org-num-reserved { background: var(--gl-surface-divider); color: var(--gl-fg-muted); }
+.org-num-cell.org-num-reserved { position: relative; overflow: hidden; }
+.org-num-cell.org-num-reserved::before,
+.org-num-cell.org-num-reserved::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gl-signal-danger);
+  pointer-events: none;
+}
+.org-num-cell.org-num-reserved::before { transform: rotate(28deg); }
+.org-num-cell.org-num-reserved::after { transform: rotate(-28deg); }
 .org-num-submitted { background: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); }
 .org-num-confirmed { background: var(--gl-signal-green); color: var(--gl-fg-1); }
 .org-num-draft { background: var(--gl-brand-cyan); color: var(--gl-fg-on-yellow); }
