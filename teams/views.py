@@ -229,15 +229,16 @@ def select_team(request):
 def login_view(request):
     """Вход для представителей команд"""
     if request.method == 'POST':
-        email = request.POST.get('email')
+        email = (request.POST.get('email') or '').strip()
         password = request.POST.get('password')
 
         from django.contrib.auth.models import User
-        try:
-            user_obj = User.objects.get(email=email)
-            user = authenticate(request, username=user_obj.username, password=password)
-        except User.DoesNotExist:
-            user = None
+        user = authenticate(request, username=email, password=password)
+        if user is None and email:
+            for user_obj in User.objects.filter(email__iexact=email):
+                user = authenticate(request, username=user_obj.username, password=password)
+                if user is not None:
+                    break
 
         if user is not None:
             if not is_email_verified(user):

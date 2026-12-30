@@ -7,6 +7,7 @@
 import datetime as dt
 
 from django.contrib.auth.models import User
+from django.test import Client
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -36,6 +37,26 @@ from .models import TeamManager
 
 def make_user(email='mgr@example.com'):
     return User.objects.create_user(email, email, 'pw')
+
+
+class TeamLoginDuplicateEmailTests(TestCase):
+    """Вход команды не должен падать, если с одним email есть несколько аккаунтов."""
+
+    def setUp(self):
+        make_site()
+        self.first = User.objects.create_user('team-first', email='shared@example.ru', password='pw-first')
+        self.second = User.objects.create_user('team-second', email='shared@example.ru', password='pw-second')
+
+    def test_wrong_password_with_duplicate_email_shows_error(self):
+        r = self.client.post('/teams/login/', {'email': 'shared@example.ru', 'password': 'wrong'})
+        assert r.status_code == 200
+        assert 'Неверный email или пароль' in r.content.decode()
+
+    def test_correct_password_with_duplicate_email_logs_in(self):
+        c = Client()
+        r = c.post('/teams/login/', {'email': 'shared@example.ru', 'password': 'pw-second'})
+        assert r.status_code == 302
+        assert int(c.session['_auth_user_id']) == self.second.pk
 
 
 def make_driver(first='Анна', last='Иванова', slug=None):
