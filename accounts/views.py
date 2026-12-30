@@ -173,19 +173,30 @@ def _reader_auth_context(request, **overrides):
 @ratelimit_post('reader_register', limit=20, window_seconds=3600)
 def reader_register(request):
     """Регистрация читателя (шаг 1): email → код подтверждения на почту.
-    На странице — вкладки «Вход» и «Регистрация», условия пробного доступа
-    и обязательное согласие с условиями и обработкой персональных данных."""
+    Включается переключателем «Регистрация читателей включена» в настройках подписки."""
+    from urllib.parse import urlencode
+
+    from website.models import SubscriptionSettings
+
     next_url = _safe_next_url(
         request, request.GET.get('next') or request.POST.get('next') or ''
     )
 
+    if request.method == 'GET' and request.GET.get('tab') == 'login':
+        query = {'source': 'reader'}
+        if next_url:
+            query['next'] = next_url
+        return redirect(reverse('accounts:login') + '?' + urlencode(query))
+
+    if not SubscriptionSettings.get().reader_registration_enabled:
+        messages.info(request, 'Регистрация читателей пока недоступна.')
+        query = {'next': next_url} if next_url else {}
+        target = reverse('accounts:login')
+        if query:
+            target += '?' + urlencode(query)
+        return redirect(target)
+
     if request.method == 'GET':
-        if request.GET.get('tab') == 'login':
-            from urllib.parse import urlencode
-            query = {'source': 'reader'}
-            if next_url:
-                query['next'] = next_url
-            return redirect(reverse('accounts:login') + '?' + urlencode(query))
         return render(
             request,
             'accounts/reader_register.html',
@@ -258,6 +269,15 @@ def reader_register(request):
 @ratelimit_post('reader_register_confirm', limit=30, window_seconds=3600)
 def reader_register_confirm(request):
     """Регистрация читателя (шаг 2): код из письма + пароль → аккаунт и вход."""
+    from website.models import SubscriptionSettings
+
+    if not SubscriptionSettings.get().reader_registration_enabled:
+        for key in ('reader_reg_email', 'reader_reg_next', 'reader_reg_newsletter',
+                    'reader_reg_trial_now'):
+            request.session.pop(key, None)
+        messages.info(request, 'Регистрация читателей пока недоступна.')
+        return redirect('accounts:login')
+
     email = request.session.get('reader_reg_email')
     if not email:
         return redirect('accounts:reader_register')

@@ -45,9 +45,11 @@
         <div class="gl-login-section">
             <div class="gl-login-section__title">Нет аккаунта?</div>
             <div class="gl-login-roles">
+                {% if subscription_settings.reader_registration_enabled %}
                 <a class="gl-login-role" href="{% url 'accounts:reader_register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
                     <i class="fas fa-star" aria-hidden="true"></i><span>Читатель</span>
                 </a>
+                {% endif %}
                 <a class="gl-login-role" href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
                     <img src="{% static 'website/img/pilot-logo.svg' %}" class="gl-login-role__pilot-logo" alt="" aria-hidden="true"><span>Пилот</span>
                 </a>
@@ -83,7 +85,7 @@
   .gl-login-section { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--gl-border-card); }
   .gl-login-section__title { margin-bottom: .75rem; color: var(--gl-fg-3); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; text-align: center; }
   .gl-login-section__title span { color: var(--gl-fg-muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
-  .gl-login-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+  .gl-login-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .65rem; }
   .gl-login-roles--demo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .gl-login-role { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 72px; padding: .65rem .5rem; border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); background: var(--gl-surface-inset); color: var(--gl-fg-1); font-size: .85rem; font-weight: 700; text-decoration: none; text-align: center; transition: border-color .15s, transform .15s; }
   .gl-login-role i { color: var(--gl-brand-yellow); font-size: 1.15rem; }

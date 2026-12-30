@@ -25,6 +25,10 @@ def site(db, settings):
     )
     root = Page.add_root(title='Root', slug='root')
     Site.objects.create(hostname='testserver', root_page=root, is_default_site=True)
+    from website.models import SubscriptionSettings
+    cfg = SubscriptionSettings.get()
+    cfg.reader_registration_enabled = True
+    cfg.save()
     return root
 
 
@@ -184,6 +188,21 @@ def test_anonymous_sees_two_card_offer_with_fade(site, client):
     assert 'gl-offer__card--paid' in html
     # Кнопки двух блоков лежат в одинаковых строках сетки карточек
     assert html.count('class="gl-offer__action"') == 2
+
+
+@pytest.mark.django_db
+def test_paywall_hides_free_block_when_reader_registration_disabled(site, client):
+    from website.models import SubscriptionSettings
+    cfg = SubscriptionSettings.get()
+    cfg.reader_registration_enabled = False
+    cfg.save()
+    idx = _index(site)
+    article = _article(idx)
+    html = client.get(article.url).content.decode()
+    assert 'gl-offer__card--paid' in html
+    assert 'Бесплатно' not in html
+    assert 'Войти или зарегистрироваться' not in html
+    assert html.count('class="gl-offer__action"') == 1
 
 
 @pytest.mark.django_db

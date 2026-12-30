@@ -391,7 +391,7 @@ class SubscriptionSettingsAdmin(ModelAdmin):
     menu_label = 'Настройки'
     menu_icon = 'fa-star'
     list_display = (
-        'enabled', 'price', 'period_days', 'free_trial_enabled',
+        'enabled', 'reader_registration_enabled', 'price', 'period_days', 'free_trial_enabled',
         'reminder_days_before', 'icon', 'updated_at',
     )
 

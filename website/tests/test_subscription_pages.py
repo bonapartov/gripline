@@ -28,7 +28,9 @@ def env(db, settings):
 def test_subscription_page_public(env, client):
     r = client.get('/subscription/')
     assert r.status_code == 200
-    assert 'Оформить подписку' in r.content.decode() or 'Зарегистрироваться' in r.content.decode()
+    html = r.content.decode()
+    assert 'Войти' in html
+    assert 'href="/accounts/register/reader/' not in html
 
 @pytest.mark.django_db
 def test_demo_readonly_blocks_post_requests(env):

@@ -15,7 +15,7 @@
   </div>
 
   <div class="gl-offer__grid">
-    {% if subscription_settings.free_trial_enabled %}
+    {% if subscription_settings.free_trial_enabled and subscription_settings.reader_registration_enabled %}
     <div class="gl-offer__card">
       <h3 class="gl-offer__title">{{ offer_settings.free_title }}</h3>
       {% if demo_mode %}

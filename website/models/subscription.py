@@ -17,6 +17,14 @@ class SubscriptionSettings(models.Model):
         default=True,
         help_text="Выключено — платные статьи открываются всем, кнопки оплаты скрыты.",
     )
+    reader_registration_enabled = models.BooleanField(
+        "Регистрация читателей включена",
+        default=False,
+        help_text=(
+            "Выключено — на странице входа скрыта роль «Читатель», закрыта регистрация "
+            "читателей и бесплатный блок у платных статей; существующие читатели могут входить."
+        ),
+    )
     price = models.DecimalField(
         "Цена подписки, ₽",
         max_digits=10,

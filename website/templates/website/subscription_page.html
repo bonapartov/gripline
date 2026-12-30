@@ -45,10 +45,14 @@
       </p>
     {% else %}
       <div class="gl-sub-actions">
-        <a class="gl-sub-btn" href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">Зарегистрироваться</a>
-        <a class="gl-sub-btn gl-sub-btn--ghost" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Войти</a>
+        {% if subscription_settings.reader_registration_enabled %}
+          <a class="gl-sub-btn" href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">Зарегистрироваться</a>
+        {% endif %}
+        <a class="gl-sub-btn{% if subscription_settings.reader_registration_enabled %} gl-sub-btn--ghost{% endif %}" href="{% url 'accounts:login' %}?next={{ request.path|urlencode }}">Войти</a>
       </div>
-      <p class="gl-sub-note">Регистрация читателя — через подтверждение email кодом из письма.</p>
+      {% if subscription_settings.reader_registration_enabled %}
+        <p class="gl-sub-note">Регистрация читателя — через подтверждение email кодом из письма.</p>
+      {% endif %}
     {% endif %}
 
     <p class="gl-sub-terms">

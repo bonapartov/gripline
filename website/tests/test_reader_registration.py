@@ -15,6 +15,7 @@ from wagtail.models import Site
 
 from accounts.models import ReaderEmailCode
 from accounts.models import UserProfile
+from website.models import SubscriptionSettings
 
 
 @pytest.fixture
@@ -27,6 +28,9 @@ def env(db, settings):
     )
     root = Page.add_root(title='Root', slug='root')
     Site.objects.create(hostname='testserver', root_page=root, is_default_site=True)
+    cfg = SubscriptionSettings.get()
+    cfg.reader_registration_enabled = True
+    cfg.save()
     return settings
 
 
@@ -36,6 +40,54 @@ def _code_from_mail():
     m = re.search(r'\b(\d{6})\b', html)
     assert m, 'код не найден в письме'
     return m.group(1)
+
+
+@pytest.mark.django_db
+def test_reader_registration_disabled_hides_entry_points_and_blocks_flow(env, client):
+    cfg = SubscriptionSettings.get()
+    cfg.reader_registration_enabled = False
+    cfg.save()
+
+    login_html = client.get('/accounts/login/').content.decode()
+    assert 'href="/accounts/register/reader/' not in login_html
+    assert '<span>Читатель</span>' not in login_html
+
+    r = client.get('/accounts/register/reader/')
+    assert r.status_code == 302 and r['Location'] == reverse('accounts:login')
+    r = client.post('/accounts/register/reader/', {'email': 'off@example.ru', 'terms': '1'})
+    assert r.status_code == 302 and r['Location'] == reverse('accounts:login')
+    assert not ReaderEmailCode.objects.filter(email='off@example.ru').exists()
+
+    session = client.session
+    session['reader_reg_email'] = 'off@example.ru'
+    session.save()
+    r = client.post('/accounts/register/reader/confirm/', {
+        'code': '123456', 'password1': 'StrongPass123', 'password2': 'StrongPass123',
+    })
+    assert r.status_code == 302 and r['Location'] == reverse('accounts:login')
+    assert not User.objects.filter(email='off@example.ru').exists()
+
+    sub_html = client.get('/subscription/').content.decode()
+    assert 'href="/accounts/register/reader/' not in sub_html
+    assert 'Войти' in sub_html
+
+
+@pytest.mark.django_db
+def test_reader_registration_toggle_shows_entry_points_when_enabled(env, client):
+    cfg = SubscriptionSettings.get()
+    assert cfg.reader_registration_enabled is True
+    login_html = client.get('/accounts/login/').content.decode()
+    assert 'href="/accounts/register/reader/' in login_html
+    assert '<span>Читатель</span>' in login_html
+    assert client.get('/accounts/register/reader/').status_code == 200
+
+
+@pytest.mark.django_db
+def test_reader_registration_toggle_is_exposed_in_admin(env):
+    from website.models import SubscriptionSettings as Model
+    from website.wagtail_hooks import SubscriptionSettingsAdmin
+    assert 'reader_registration_enabled' in SubscriptionSettingsAdmin.list_display
+    assert Model._meta.get_field('reader_registration_enabled').default is False
 
 
 @pytest.mark.django_db
