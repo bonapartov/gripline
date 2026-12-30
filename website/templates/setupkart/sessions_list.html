@@ -13,61 +13,134 @@
 {% endblock %}
 
 {% block cabinet_content %}
-<div>
-    <h1 class="h3 text-warning mb-1">{% if mode == 'team' %}Сессии пилотов команды{% else %}Мои сессии из приложения{% endif %}</h1>
-    <p class="gl-sess-muted mb-3">
-        {% if mode == 'team' %}Сессии из приложения GripLine SetupKart пилотов вашей команды — те, что пилоты открыли команде, и сохранённые вами.
-        {% else %}Копия сессий из приложения GripLine SetupKart: появляется после входа в приложение аккаунтом сайта.{% endif %}
-        <span class="badge bg-secondary gl-badge-tr">Тр</span> — тренировка, личные данные: в результаты, рейтинг и рекорды не попадают, протоколы соревнований главнее.
-    </p>
-
-    {% if mode == 'own' and profile %}
-    <form method="post" class="gl-sess-card d-flex flex-wrap gap-3 align-items-center">
-        {% csrf_token %}
-        <label class="m-0"><input type="checkbox" name="team" value="1" {% if profile.app_sessions_team %}checked{% endif %}> Показывать мои сессии команде</label>
-        <label class="m-0"><input type="checkbox" name="public" value="1" {% if profile.app_sessions_public %}checked{% endif %}> Разрешить показ отмеченных сессий на моей странице</label>
-        <button class="btn btn-sm btn-outline-warning ms-auto">Сохранить</button>
-        <div class="gl-sess-muted w-100">Это общие переключатели. У каждой сессии — свои отметки «Команде» и «На странице» (по умолчанию: команде — да, на странице — нет).</div>
-    </form>
-    {% endif %}
-
+<div class="{{ ui_prefix }}-page-head">
+    <div class="{{ ui_prefix }}-page-head-main">
+        <div>
+            <div class="{{ ui_prefix }}-eyebrow">{% if mode == 'team' %}Команда{% else %}Пилот{% endif %} · SetupKart</div>
+            <h1 class="{{ ui_prefix }}-page-title {{ ui_prefix }}-page-title--sm">{% if mode == 'team' %}Сессии пилотов команды{% else %}Мои сессии из приложения{% endif %}</h1>
+            <p class="{{ ui_prefix }}-page-sub">
+                {% if mode == 'team' %}Сессии из приложения GripLine SetupKart пилотов вашей команды — те, что пилоты открыли команде, и сохранённые вами.
+                {% else %}Копия сессий из приложения GripLine SetupKart: появляется после входа в приложение аккаунтом сайта.{% endif %}
+                <span class="gl-sess-badge" title="Тренировка — личные данные">Тр</span> — тренировка, личные данные: в результаты, рейтинг и рекорды не попадают, протоколы соревнований главнее.
+            </p>
+        </div>
+    </div>
     {% if mode == 'own' and rows %}
-    <div class="d-flex flex-wrap gap-2 mb-3">
-        <a href="{% url 'accounts:app_sessions_analytics' %}" class="btn btn-sm btn-warning">Аналитика</a>
-        <a href="{% url 'accounts:app_sessions_compare' %}" class="btn btn-sm btn-outline-warning">Сравнить две сессии</a>
+    <div class="gl-sess-actions">
+        <a href="{% url 'accounts:app_sessions_analytics' %}" class="{{ ui_prefix }}-btn {{ ui_prefix }}-btn--primary">
+            <i class="fas fa-chart-line" aria-hidden="true"></i>Аналитика
+        </a>
+        <a href="{% url 'accounts:app_sessions_compare' %}" class="{{ ui_prefix }}-btn">
+            <i class="fas fa-clone" aria-hidden="true"></i>Сравнить две сессии
+        </a>
     </div>
     {% endif %}
-    <form method="get" class="gl-sess-card gl-sess-filters d-flex flex-wrap gap-2 align-items-center">
-        <select name="track"><option value="">Все трассы</option>{% for key, name in options.tracks %}<option value="{{ key }}" {% if q.track == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
-        <select name="kart"><option value="">Все карты</option>{% for key, name in options.karts %}<option value="{{ key }}" {% if q.kart == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
-        <select name="class"><option value="">Все классы</option>{% for c in options.classes %}<option {% if q.class == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
-        <input type="date" name="from" value="{{ q.from }}"> — <input type="date" name="to" value="{{ q.to }}">
-        <button class="btn btn-sm btn-warning">Показать</button>
-        {% if q %}<a href="?" class="btn btn-sm btn-outline-secondary">Сбросить</a>{% endif %}
-    </form>
+</div>
 
-    <div class="gl-sess-card gl-sess-scroll">
-        {% if rows %}
+{% if mode == 'own' and profile %}
+<form method="post" class="{{ ui_prefix }}-card">
+    {% csrf_token %}
+    <div class="gl-sess-checks">
+        <label class="gl-sess-check">
+            <input type="checkbox" name="team" value="1" {% if profile.app_sessions_team %}checked{% endif %}>
+            <span>Показывать мои сессии команде</span>
+        </label>
+        <label class="gl-sess-check">
+            <input type="checkbox" name="public" value="1" {% if profile.app_sessions_public %}checked{% endif %}>
+            <span>Разрешить показ отмеченных сессий на моей странице</span>
+        </label>
+    </div>
+    <div class="gl-sess-settings-foot">
+        <div class="gl-sess-muted">Это общие переключатели. У каждой сессии — свои отметки «Команде» и «На странице» (по умолчанию: команде — да, на странице — нет).</div>
+        <button type="submit" class="{{ ui_prefix }}-btn"><i class="fas fa-check" aria-hidden="true"></i>Сохранить</button>
+    </div>
+</form>
+{% endif %}
+
+<form method="get" class="{{ ui_prefix }}-card gl-sess-filters">
+    <div class="gl-sess-field">
+        <label for="glSessTrack">Трасса</label>
+        <select name="track" id="glSessTrack" class="form-select">
+            <option value="">Все трассы</option>
+            {% for key, name in options.tracks %}<option value="{{ key }}" {% if q.track == key %}selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="gl-sess-field">
+        <label for="glSessKart">Карт</label>
+        <select name="kart" id="glSessKart" class="form-select">
+            <option value="">Все карты</option>
+            {% for key, name in options.karts %}<option value="{{ key }}" {% if q.kart == key %}selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="gl-sess-field">
+        <label for="glSessClass">Класс</label>
+        <select name="class" id="glSessClass" class="form-select">
+            <option value="">Все классы</option>
+            {% for c in options.classes %}<option {% if q.class == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="gl-sess-field gl-sess-field--date">
+        <label for="glSessFrom">С даты</label>
+        <input type="date" name="from" id="glSessFrom" value="{{ q.from }}" class="form-control">
+    </div>
+    <div class="gl-sess-field gl-sess-field--date">
+        <label for="glSessTo">По дату</label>
+        <input type="date" name="to" id="glSessTo" value="{{ q.to }}" class="form-control">
+    </div>
+    <div class="gl-sess-filter-actions">
+        <button type="submit" class="{{ ui_prefix }}-btn {{ ui_prefix }}-btn--primary"><i class="fas fa-filter" aria-hidden="true"></i>Показать</button>
+        {% if q %}<a href="?" class="{{ ui_prefix }}-btn {{ ui_prefix }}-btn--ghost">Сбросить</a>{% endif %}
+    </div>
+</form>
+
+<section class="{{ ui_prefix }}-card {{ ui_prefix }}-card--flush">
+    {% if rows %}
+    <div class="gl-sess-scroll">
         <table class="gl-sess-table">
-            <thead><tr><th>Дата</th><th>Сессия</th><th>Трасса</th><th>Пилот</th><th>Класс</th><th>Карт</th><th>Лучший круг</th>{% if mode == 'own' %}<th>Видна</th>{% endif %}</tr></thead>
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Сессия</th>
+                    <th>Трасса</th>
+                    <th>Пилот</th>
+                    <th>Класс</th>
+                    <th>Карт</th>
+                    <th>Лучший круг</th>
+                    {% if mode == 'own' %}<th>Видна</th>{% endif %}
+                </tr>
+            </thead>
             <tbody>
             {% for r in rows %}
             <tr>
-                <td class="gl-sess-nowrap">{{ r.date|date:"d.m.Y H:i"|default:"—" }}</td>
-                <td><span class="badge bg-secondary gl-badge-tr" title="Тренировка — личные данные">Тр</span> <a href="{% url 'accounts:app_session' r.record.uuid %}">{{ r.name|default:"Без названия" }}</a>{% if r.event %}<div class="gl-sess-muted">этап: <a href="{{ r.event.url }}">{{ r.event.event }}</a>{% if r.event.position %} · {{ r.event.position }} место{% elif r.event.status %} · {{ r.event.status }}{% endif %}</div>{% endif %}{% if r.laps %}<div class="gl-sess-muted">{{ r.laps }}</div>{% endif %}</td>
+                <td class="gl-sess-nowrap gl-sess-muted">{{ r.date|date:"d.m.Y H:i"|default:"—" }}</td>
+                <td>
+                    <span class="gl-sess-badge" title="Тренировка — личные данные">Тр</span>
+                    <a href="{% url 'accounts:app_session' r.record.uuid %}">{{ r.name|default:"Без названия" }}</a>
+                    {% if r.event %}<div class="gl-sess-cell-note">этап: <a href="{{ r.event.url }}">{{ r.event.event }}</a>{% if r.event.position %} · {{ r.event.position }} место{% elif r.event.status %} · {{ r.event.status }}{% endif %}</div>{% endif %}
+                    {% if r.laps %}<div class="gl-sess-cell-note">{{ r.laps }}</div>{% endif %}
+                </td>
                 <td>{{ r.track|default:"—" }}</td>
                 <td>{{ r.pilot|default:"—" }}</td>
                 <td>{{ r.race_class|default:"—" }}</td>
-                <td>{{ r.kart|default:"—" }}{% if r.engine %}<div class="gl-sess-muted">{{ r.engine }}</div>{% endif %}</td>
-                <td>{{ r.best|default:"—" }}</td>
-                {% if mode == 'own' %}<td class="gl-sess-muted gl-sess-nowrap">{% if r.record.visible_to_team and profile.app_sessions_team %}команде{% endif %}{% if r.record.public and profile.app_sessions_public %}{% if r.record.visible_to_team and profile.app_sessions_team %} · {% endif %}на странице{% endif %}{% if not r.record.visible_to_team or not profile.app_sessions_team %}{% if not r.record.public or not profile.app_sessions_public %}только вам{% endif %}{% endif %}</td>{% endif %}
+                <td>{{ r.kart|default:"—" }}{% if r.engine %}<div class="gl-sess-cell-note">{{ r.engine }}</div>{% endif %}</td>
+                <td class="gl-sess-nowrap"><span class="gl-sess-time">{{ r.best|default:"—" }}</span></td>
+                {% if mode == 'own' %}
+                <td class="gl-sess-muted gl-sess-nowrap">
+                    {% if r.record.visible_to_team and profile.app_sessions_team %}команде{% endif %}
+                    {% if r.record.public and profile.app_sessions_public %}{% if r.record.visible_to_team and profile.app_sessions_team %} · {% endif %}на странице{% endif %}
+                    {% if not r.record.visible_to_team or not profile.app_sessions_team %}{% if not r.record.public or not profile.app_sessions_public %}только вам{% endif %}{% endif %}
+                </td>
+                {% endif %}
             </tr>
             {% endfor %}
             </tbody>
         </table>
-        {% else %}
-        <p class="mb-0 gl-sess-muted">{% if q %}Нет сессий по этим условиям.{% elif mode == 'team' %}Пилоты команды пока не открыли команде ни одной сессии.{% else %}Сессий пока нет. Войдите в приложение GripLine SetupKart аккаунтом сайта (меню → «Войти») — сохранённые сессии появятся здесь.{% endif %}</p>
-        {% endif %}
     </div>
-</div>
+    {% else %}
+    <div class="{{ ui_prefix }}-empty gl-sess-empty">
+        <i class="fas fa-stopwatch" aria-hidden="true"></i>
+        {% if q %}Нет сессий по этим условиям.{% elif mode == 'team' %}Пилоты команды пока не открыли команде ни одной сессии.{% else %}Сессий пока нет. Войдите в приложение GripLine SetupKart аккаунтом сайта (меню → «Войти») — сохранённые сессии появятся здесь.{% endif %}
+    </div>
+    {% endif %}
+</section>
 {% endblock %}

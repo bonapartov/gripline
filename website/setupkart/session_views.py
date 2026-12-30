@@ -58,6 +58,7 @@ def _pilot_driver(user):
 def _pilot_cabinet_context(user, active_section):
     return {
         'cabinet_base': 'accounts/cabinet_base.html',
+        'ui_prefix': 'pc',
         'active_section': active_section,
         'driver': _pilot_driver(user),
     }
@@ -74,6 +75,7 @@ def _team_cabinet_context(request):
                          .select_related('team').order_by('team__name'))
     return {
         'cabinet_base': 'teams/cabinet_base.html',
+        'ui_prefix': 'tm',
         'team': manager.team,
         'active_section': 'sessions',
         'manager_teams': [m.team for m in manager_teams] if len(manager_teams) > 1 else [],

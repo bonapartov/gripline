@@ -11,78 +11,104 @@
 {% endblock %}
 
 {% block cabinet_content %}
-<div>
-    <a href="{% url 'accounts:app_sessions' %}" class="gl-sess-muted">← Мои сессии</a>
-    <h1 class="h3 text-warning mt-2 mb-1">Аналитика сессий</h1>
-    <p class="gl-sess-muted">По сессиям из приложения ({{ count }} с лучшим кругом). В день этапа время берётся из протокола соревнования (◆), в остальные дни — ваше из приложения (●). Тренировки в рейтинг и результаты не попадают.</p>
-
-    <form method="get" class="gl-sess-card gl-sess-filters d-flex flex-wrap gap-2 align-items-center">
-        <select name="track"><option value="">Все трассы</option>{% for key, name in options.tracks %}<option value="{{ key }}" {% if q.track == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
-        <select name="kart"><option value="">Все карты</option>{% for key, name in options.karts %}<option value="{{ key }}" {% if q.kart == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
-        <select name="class"><option value="">Все классы</option>{% for c in options.classes %}<option {% if q.class == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
-        <select name="x">{% for key, label in params %}<option value="{{ key }}" {% if key == x %}selected{% endif %}>{{ label }}</option>{% empty %}<option value="">нет параметров</option>{% endfor %}</select>
-        <button class="btn btn-sm btn-warning">Показать</button>
-    </form>
-
-    <div class="gl-sess-card">
-        <h2 class="h6 text-warning">Лучший круг в зависимости от параметра{% if x_label %}: {{ x_label }}{% endif %}</h2>
-        {% if scatter|length >= 2 %}
-        <div class="gl-sess-chart"><canvas id="glSessScatter"></canvas></div>
-        {{ scatter|json_script:"glSessScatterData" }}
-        <p class="gl-sess-muted mt-2 mb-0">Выберите одну трассу и один карт — так сравнение честнее: на разных трассах время разное. Нажмите на точку, чтобы открыть сессию.</p>
-        {% else %}
-        <p class="gl-sess-muted mb-0">Нужно хотя бы две сессии с лучшим кругом и разными значениями параметра.</p>
-        {% endif %}
+<div class="{{ ui_prefix }}-page-head">
+    <div class="{{ ui_prefix }}-page-head-main">
+        <div>
+            <div class="{{ ui_prefix }}-eyebrow">Пилот · SetupKart</div>
+            <h1 class="{{ ui_prefix }}-page-title {{ ui_prefix }}-page-title--sm">Аналитика сессий</h1>
+            <p class="{{ ui_prefix }}-page-sub">По сессиям из приложения ({{ count }} с лучшим кругом). В день этапа время берётся из протокола соревнования (◆), в остальные дни — ваше из приложения (●). Тренировки в рейтинг и результаты не попадают.</p>
+        </div>
     </div>
+    <div class="gl-sess-actions">
+        <a href="{% url 'accounts:app_sessions' %}" class="{{ ui_prefix }}-btn"><i class="fas fa-arrow-left" aria-hidden="true"></i>Мои сессии</a>
+        <a href="{% url 'accounts:app_sessions_compare' %}" class="{{ ui_prefix }}-btn"><i class="fas fa-clone" aria-hidden="true"></i>Сравнить две сессии</a>
+    </div>
+</div>
 
-    <div class="gl-sess-card">
-        <h2 class="h6 text-warning">Лучшая сессия на трассе</h2>
-        <form method="get" class="gl-sess-filters d-flex flex-wrap gap-2 align-items-center mb-2">
-            {% for k, v in q.items %}{% if k != 'temp' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
-            <span class="gl-sess-muted">Похожая погода: температура</span>
-            <input type="number" name="temp" step="1" value="{% if temp is not None %}{{ temp|floatformat:0 }}{% endif %}" class="gl-sess-temp"> °C ± 5
-            <button class="btn btn-sm btn-outline-warning">Найти</button>
-        </form>
-        {% with list=best_temp|default_if_none:best %}
-        {% if list %}
+<form method="get" class="{{ ui_prefix }}-card gl-sess-filters">
+    <div class="gl-sess-field">
+        <label for="glSessTrack">Трасса</label>
+        <select name="track" id="glSessTrack" class="form-select"><option value="">Все трассы</option>{% for key, name in options.tracks %}<option value="{{ key }}" {% if q.track == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+    </div>
+    <div class="gl-sess-field">
+        <label for="glSessKart">Карт</label>
+        <select name="kart" id="glSessKart" class="form-select"><option value="">Все карты</option>{% for key, name in options.karts %}<option value="{{ key }}" {% if q.kart == key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+    </div>
+    <div class="gl-sess-field">
+        <label for="glSessClass">Класс</label>
+        <select name="class" id="glSessClass" class="form-select"><option value="">Все классы</option>{% for c in options.classes %}<option {% if q.class == c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+    </div>
+    <div class="gl-sess-field">
+        <label for="glSessX">Параметр</label>
+        <select name="x" id="glSessX" class="form-select">{% for key, label in params %}<option value="{{ key }}" {% if key == x %}selected{% endif %}>{{ label }}</option>{% empty %}<option value="">нет параметров</option>{% endfor %}</select>
+    </div>
+    <div class="gl-sess-filter-actions">
+        <button type="submit" class="{{ ui_prefix }}-btn {{ ui_prefix }}-btn--primary"><i class="fas fa-filter" aria-hidden="true"></i>Показать</button>
+    </div>
+</form>
+
+<section class="{{ ui_prefix }}-card">
+    <h2 class="gl-sess-section-title">Лучший круг в зависимости от параметра{% if x_label %}: {{ x_label }}{% endif %}</h2>
+    {% if scatter|length >= 2 %}
+    <div class="gl-sess-chart"><canvas id="glSessScatter"></canvas></div>
+    {{ scatter|json_script:"glSessScatterData" }}
+    <p class="gl-sess-muted mt-2 mb-0">Выберите одну трассу и один карт — так сравнение честнее: на разных трассах время разное. Нажмите на точку, чтобы открыть сессию.</p>
+    {% else %}
+    <p class="gl-sess-muted mb-0">Нужно хотя бы две сессии с лучшим кругом и разными значениями параметра.</p>
+    {% endif %}
+</section>
+
+<section class="{{ ui_prefix }}-card">
+    <h2 class="gl-sess-section-title">Лучшая сессия на трассе</h2>
+    <form method="get" class="gl-sess-inline-filter">
+        {% for k, v in q.items %}{% if k != 'temp' %}<input type="hidden" name="{{ k }}" value="{{ v }}">{% endif %}{% endfor %}
+        <label class="gl-sess-muted m-0" for="glSessTemp">Похожая погода: температура</label>
+        <input type="number" name="temp" id="glSessTemp" step="1" value="{% if temp is not None %}{{ temp|floatformat:0 }}{% endif %}" class="form-control gl-sess-temp">
+        <span class="gl-sess-muted">°C ± 5</span>
+        <button type="submit" class="{{ ui_prefix }}-btn {{ ui_prefix }}-btn--sm"><i class="fas fa-magnifying-glass" aria-hidden="true"></i>Найти</button>
+    </form>
+    {% with list=best_temp|default_if_none:best %}
+    {% if list %}
+    <div class="gl-sess-scroll">
         <table class="gl-sess-table">
             <thead><tr><th>Трасса</th><th>Лучший круг</th><th>Сессия</th><th>Дата</th><th>Температура</th></tr></thead>
             <tbody>
             {% for p in list %}
             <tr>
                 <td>{{ p.row.track|default:"—" }}</td>
-                <td>{{ p.best_text }}{% if p.official %} ◆{% endif %}</td>
+                <td><span class="gl-sess-time">{{ p.best_text }}{% if p.official %} ◆{% endif %}</span></td>
                 <td><a href="{% url 'accounts:app_session' p.row.record.uuid %}">{{ p.row.name|default:"Без названия" }}</a></td>
-                <td>{{ p.row.date|date:"d.m.Y" }}</td>
+                <td class="gl-sess-nowrap">{{ p.row.date|date:"d.m.Y" }}</td>
                 <td>{% if p.params.day_temp_c is not None %}{{ p.params.day_temp_c|floatformat:0 }} °C{% else %}—{% endif %}</td>
             </tr>
             {% endfor %}
             </tbody>
         </table>
-        {% else %}
-        <p class="gl-sess-muted mb-0">{% if temp is not None %}Нет сессий с температурой {{ temp|floatformat:0 }} ± 5 °C.{% else %}Нет сессий с лучшим кругом.{% endif %}</p>
-        {% endif %}
-        {% endwith %}
     </div>
+    {% else %}
+    <p class="gl-sess-muted mb-0">{% if temp is not None %}Нет сессий с температурой {{ temp|floatformat:0 }} ± 5 °C.{% else %}Нет сессий с лучшим кругом.{% endif %}</p>
+    {% endif %}
+    {% endwith %}
+</section>
 
-    <div class="gl-sess-card">
-        <h2 class="h6 text-warning">Что меняли → что дало</h2>
-        <p class="gl-sess-muted">Соседние сессии одного дня на одной трассе и одном карте.</p>
-        {% for c in changes %}
-        <div class="py-2 gl-sess-changes-row">
-            <div><b>{{ c.when|date:"d.m.Y" }}</b> · {{ c.b.row.track|default:"—" }} · {{ c.b.row.kart }} ·
-                <a href="{% url 'accounts:app_session' c.a.row.record.uuid %}">{{ c.a.row.name|default:"сессия" }}</a> →
-                <a href="{% url 'accounts:app_session' c.b.row.record.uuid %}">{{ c.b.row.name|default:"сессия" }}</a>:
-                <span class="{% if c.delta < 0 %}gl-delta-good{% elif c.delta > 0 %}gl-delta-bad{% endif %}">{% if c.delta > 0 %}+{% endif %}{{ c.delta|floatformat:3 }} с</span>
-                <a class="gl-sess-muted ms-2" href="{% url 'accounts:app_sessions_compare' %}?a={{ c.a.row.record.uuid }}&b={{ c.b.row.record.uuid }}">сравнить</a>
-            </div>
-            <div class="gl-sess-muted">{% for label, old, new in c.diff %}{{ label }}: {{ old }} → {{ new }}{% if not forloop.last %}; {% endif %}{% empty %}настройки не менялись{% endfor %}</div>
+<section class="{{ ui_prefix }}-card">
+    <h2 class="gl-sess-section-title">Что меняли → что дало</h2>
+    <p class="gl-sess-muted">Соседние сессии одного дня на одной трассе и одном карте.</p>
+    {% for c in changes %}
+    <div class="gl-sess-changes-row">
+        <div><b>{{ c.when|date:"d.m.Y" }}</b> · {{ c.b.row.track|default:"—" }} · {{ c.b.row.kart }} ·
+            <a class="gl-sess-name" href="{% url 'accounts:app_session' c.a.row.record.uuid %}">{{ c.a.row.name|default:"сессия" }}</a> →
+            <a class="gl-sess-name" href="{% url 'accounts:app_session' c.b.row.record.uuid %}">{{ c.b.row.name|default:"сессия" }}</a>:
+            <span class="gl-sess-time {% if c.delta < 0 %}gl-delta-good{% elif c.delta > 0 %}gl-delta-bad{% endif %}">{% if c.delta > 0 %}+{% endif %}{{ c.delta|floatformat:3 }} с</span>
+            <a class="gl-sess-muted ms-2" href="{% url 'accounts:app_sessions_compare' %}?a={{ c.a.row.record.uuid }}&b={{ c.b.row.record.uuid }}">сравнить</a>
         </div>
-        {% empty %}
-        <p class="gl-sess-muted mb-0">Пока нет двух сессий подряд в один день на одной трассе и карте.</p>
-        {% endfor %}
+        <div class="gl-sess-muted">{% for label, old, new in c.diff %}{{ label }}: {{ old }} → {{ new }}{% if not forloop.last %}; {% endif %}{% empty %}настройки не менялись{% endfor %}</div>
     </div>
-</div>
+    {% empty %}
+    <p class="gl-sess-muted mb-0">Пока нет двух сессий подряд в один день на одной трассе и карте.</p>
+    {% endfor %}
+</section>
+
 {% if scatter|length >= 2 %}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script>

@@ -1,0 +1,319 @@
+/* Сессии из приложения SetupKart — общие компоненты для ЛК пилота и команды.
+   Каркас, заголовки, карточки и кнопки берутся из pc-*/tm-* соответствующего
+   кабинета; здесь — фильтры, таблица, настройки видимости и детали сессии. */
+
+.gl-sess-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gl-sess-muted {
+  color: var(--gl-fg-muted);
+  font-size: 12.5px;
+}
+
+.gl-sess-cell-note {
+  margin-top: 2px;
+  color: var(--gl-fg-muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+.gl-sess-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border: 1px solid var(--gl-border-mid);
+  border-radius: var(--gl-radius-pill);
+  color: var(--gl-fg-3);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.gl-sess-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.gl-sess-field {
+  flex: 1 1 135px;
+  min-width: 0;
+}
+
+.gl-sess-field--date {
+  flex: 0 1 158px;
+}
+
+.gl-sess-field label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gl-brand-cyan);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .9px;
+  text-transform: uppercase;
+}
+
+.gl-sess-field .form-select,
+.gl-sess-field .form-control {
+  width: 100%;
+  min-height: 38px;
+}
+
+.gl-sess-field input[type="date"] {
+  color-scheme: dark;
+}
+
+.gl-sess-filter-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.gl-sess-inline-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.gl-sess-inline-filter .form-control,
+.gl-sess-temp {
+  width: 90px;
+}
+
+.gl-sess-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+
+.gl-sess-check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0;
+  color: var(--gl-fg-2);
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.gl-sess-check input[type="checkbox"] {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--gl-brand-yellow);
+}
+
+.gl-sess-settings-form {
+  margin: 0;
+}
+
+.gl-sess-settings-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--gl-border-card);
+}
+
+.gl-sess-settings-foot .gl-sess-muted {
+  flex: 1 1 320px;
+}
+
+.gl-sess-scroll {
+  overflow-x: auto;
+}
+
+.gl-sess-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.gl-sess-table th {
+  padding: 9px 10px;
+  color: var(--gl-fg-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .9px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.gl-sess-table td {
+  padding: 11px 10px;
+  border-top: 1px solid var(--gl-border-card);
+  color: var(--gl-fg-2);
+  vertical-align: middle;
+}
+
+.gl-sess-table tr:hover td {
+  background: var(--gl-cyan-tint-10, rgba(13, 202, 240, .10));
+}
+
+.gl-sess-table a {
+  color: var(--gl-fg-1);
+  font-weight: 600;
+}
+
+.gl-sess-table a:hover {
+  color: var(--gl-brand-yellow);
+}
+
+.gl-sess-table small {
+  color: var(--gl-fg-muted);
+}
+
+.gl-sess-name {
+  color: var(--gl-fg-1);
+  font-weight: 600;
+}
+
+.gl-sess-name:hover {
+  color: var(--gl-brand-yellow);
+}
+
+.gl-sess-time {
+  color: var(--gl-fg-1);
+  font-family: var(--gl-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.gl-sess-time.gl-delta-good {
+  color: var(--gl-signal-success);
+}
+
+.gl-sess-time.gl-delta-bad {
+  color: var(--gl-signal-danger);
+}
+
+.gl-sess-nowrap {
+  white-space: nowrap;
+}
+
+.gl-sess-empty {
+  padding: 28px 16px;
+}
+
+.gl-sess-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.gl-sess-section-title {
+  margin: 0 0 12px;
+  color: var(--gl-fg-1);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gl-sess-grid > .tm-card,
+.gl-sess-grid > .pc-card {
+  margin-bottom: 0;
+}
+
+.gl-sess-kv {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--gl-border-card);
+  font-size: 13px;
+}
+
+.gl-sess-kv:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.gl-sess-kv span:first-child {
+  color: var(--gl-fg-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+}
+
+.gl-sess-kv span:last-child {
+  text-align: right;
+  white-space: pre-line;
+}
+
+.gl-sess-chart {
+  position: relative;
+  height: 340px;
+}
+
+.gl-sess-changes-row {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--gl-border-card);
+}
+
+.gl-sess-changes-row:last-child {
+  border-bottom: 0;
+}
+
+.gl-sess-event-card {
+  border-left: 4px solid var(--gl-brand-cyan);
+}
+
+.gl-sess-diff td {
+  color: var(--gl-brand-yellow);
+}
+
+.gl-sess-diff-label {
+  color: var(--gl-fg-3);
+}
+
+.gl-sess-card-title {
+  margin: 0 0 12px;
+}
+
+.gl-sess-link-muted {
+  color: var(--gl-fg-muted) !important;
+  font-weight: 500 !important;
+}
+
+@media (max-width: 720px) {
+  .gl-sess-field,
+  .gl-sess-field--date {
+    flex-basis: 100%;
+  }
+
+  .gl-sess-filter-actions {
+    width: 100%;
+  }
+
+  .gl-sess-filter-actions .tm-btn,
+  .gl-sess-filter-actions .pc-btn {
+    flex: 1 1 auto;
+  }
+
+  .gl-sess-settings-foot .tm-btn,
+  .gl-sess-settings-foot .pc-btn {
+    flex: 1 1 auto;
+  }
+}

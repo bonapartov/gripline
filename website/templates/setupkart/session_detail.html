@@ -11,40 +11,67 @@
 {% endblock %}
 
 {% block cabinet_content %}
-<div>
-    <a href="{% if own %}{% url 'accounts:app_sessions' %}{% else %}{% url 'teams:app_sessions' %}{% endif %}" class="gl-sess-muted">← Все сессии</a>
-    <h1 class="h3 text-warning mt-2 mb-1"><span class="badge bg-secondary gl-badge-tr gl-badge-tr--title" title="Тренировка — личные данные">Тр</span> {{ row.name|default:"Без названия" }}</h1>
-    <p class="gl-sess-muted">{{ row.date|date:"d.m.Y H:i"|default:"" }}{% if row.track %} · {{ row.track }}{% endif %}{% if row.pilot %} · {{ row.pilot }}{% endif %}{% if row.race_class %} · {{ row.race_class }}{% endif %}{% if row.kart %} · {{ row.kart }}{% endif %}{% if row.engine %} · {{ row.engine }}{% endif %}{% if row.best %} · лучший круг {{ row.best }}{% endif %}{% if not own %} · сохранил(а): {{ record.user.get_full_name|default:"пилот" }}{% endif %}</p>
-
-    {% if row.event %}
-    <div class="gl-sess-card gl-sess-event-card">
-        <b>В этот день — этап <a href="{{ row.event.url }}">{{ row.event.event }}</a></b> ({{ row.event.race_class }}).
-        По протоколу: {% if row.event.position %}{{ row.event.position }} место{% elif row.event.status %}{{ row.event.status }}{% else %}место не указано{% endif %}{% if row.event.best_ms %}, лучший круг {{ row.event.best_text }}{% endif %}.
-        <div class="gl-sess-muted mt-1">Официальные результаты — по протоколу соревнования. Круги и настройки ниже — данные из приложения.</div>
-    </div>
-    {% endif %}
-    {% if own %}
-    <p class="mb-3"><a href="{% url 'accounts:app_sessions_compare' %}?a={{ record.uuid }}" class="btn btn-sm btn-outline-warning">Сравнить с другой сессией</a></p>
-    <form method="post" action="{% url 'accounts:app_session_visibility' record.uuid %}" class="gl-sess-card d-flex flex-wrap gap-3 align-items-center">
-        {% csrf_token %}
-        <label class="m-0"><input type="checkbox" name="team" value="1" {% if record.visible_to_team %}checked{% endif %}> Видна команде</label>
-        <label class="m-0"><input type="checkbox" name="public" value="1" {% if record.public %}checked{% endif %}> На моей странице</label>
-        <button class="btn btn-sm btn-outline-warning ms-auto">Сохранить</button>
-        {% if profile and not profile.app_sessions_team %}<div class="gl-sess-muted w-100">Показ команде выключен в общих настройках на странице «Мои сессии».</div>{% endif %}
-        {% if record.public and profile and not profile.app_sessions_public %}<div class="gl-sess-muted w-100">Показ на странице выключен в общих настройках на странице «Мои сессии».</div>{% endif %}
-    </form>
-    {% endif %}
-
-    <div class="gl-sess-grid">
-        {% for title, items in sections %}
-        <div class="gl-sess-card mb-0">
-            <h2 class="h6 text-warning mb-2">{{ title }}</h2>
-            {% for label, value in items %}<div class="gl-sess-kv"><span>{{ label }}</span><span>{{ value }}</span></div>{% endfor %}
+<div class="{{ ui_prefix }}-page-head">
+    <div class="{{ ui_prefix }}-page-head-main">
+        <div>
+            <div class="{{ ui_prefix }}-eyebrow">Сессия SetupKart</div>
+            <h1 class="{{ ui_prefix }}-page-title {{ ui_prefix }}-page-title--sm">
+                <span class="gl-sess-badge" title="Тренировка — личные данные">Тр</span> {{ row.name|default:"Без названия" }}
+            </h1>
+            <p class="{{ ui_prefix }}-page-sub">
+                {{ row.date|date:"d.m.Y H:i"|default:"" }}{% if row.track %} · {{ row.track }}{% endif %}{% if row.pilot %} · {{ row.pilot }}{% endif %}{% if row.race_class %} · {{ row.race_class }}{% endif %}{% if row.kart %} · {{ row.kart }}{% endif %}{% if row.engine %} · {{ row.engine }}{% endif %}{% if row.best %} · лучший круг {{ row.best }}{% endif %}{% if not own %} · сохранил(а): {{ record.user.get_full_name|default:"пилот" }}{% endif %}
+            </p>
         </div>
-        {% empty %}
-        <div class="gl-sess-card gl-sess-muted">В сессии нет заполненных полей.</div>
-        {% endfor %}
     </div>
-    <p class="gl-sess-muted mt-3">Данные введены в приложении GripLine SetupKart и не проверялись. Результаты соревнований — по протоколам.</p>
+    {% if own %}
+    <div class="gl-sess-actions">
+        <a href="{% url 'accounts:app_sessions_compare' %}?a={{ record.uuid }}" class="{{ ui_prefix }}-btn">
+            <i class="fas fa-clone" aria-hidden="true"></i>Сравнить с другой сессией
+        </a>
+    </div>
+    {% endif %}
 </div>
+
+{% if row.event %}
+<section class="{{ ui_prefix }}-card gl-sess-event-card">
+    <b>В этот день — этап <a href="{{ row.event.url }}">{{ row.event.event }}</a></b> ({{ row.event.race_class }}).
+    По протоколу: {% if row.event.position %}{{ row.event.position }} место{% elif row.event.status %}{{ row.event.status }}{% else %}место не указано{% endif %}{% if row.event.best_ms %}, лучший круг {{ row.event.best_text }}{% endif %}.
+    <div class="gl-sess-muted mt-1">Официальные результаты — по протоколу соревнования. Круги и настройки ниже — данные из приложения.</div>
+</section>
+{% endif %}
+
+{% if own %}
+<form method="post" action="{% url 'accounts:app_session_visibility' record.uuid %}" class="{{ ui_prefix }}-card">
+    {% csrf_token %}
+    <div class="gl-sess-checks">
+        <label class="gl-sess-check">
+            <input type="checkbox" name="team" value="1" {% if record.visible_to_team %}checked{% endif %}>
+            <span>Видна команде</span>
+        </label>
+        <label class="gl-sess-check">
+            <input type="checkbox" name="public" value="1" {% if record.public %}checked{% endif %}>
+            <span>На моей странице</span>
+        </label>
+    </div>
+    <div class="gl-sess-settings-foot">
+        <div class="gl-sess-muted">
+            {% if profile and not profile.app_sessions_team %}Показ команде выключен в общих настройках на странице «Мои сессии».{% endif %}
+            {% if record.public and profile and not profile.app_sessions_public %}Показ на странице выключен в общих настройках на странице «Мои сессии».{% endif %}
+        </div>
+        <button type="submit" class="{{ ui_prefix }}-btn"><i class="fas fa-check" aria-hidden="true"></i>Сохранить</button>
+    </div>
+</form>
+{% endif %}
+
+<div class="gl-sess-grid">
+    {% for title, items in sections %}
+    <section class="{{ ui_prefix }}-card">
+        <h2 class="gl-sess-section-title">{{ title }}</h2>
+        {% for label, value in items %}<div class="gl-sess-kv"><span>{{ label }}</span><span>{{ value }}</span></div>{% endfor %}
+    </section>
+    {% empty %}
+    <div class="{{ ui_prefix }}-card gl-sess-muted">В сессии нет заполненных полей.</div>
+    {% endfor %}
+</div>
+<p class="gl-sess-muted">Данные введены в приложении GripLine SetupKart и не проверялись. Результаты соревнований — по протоколам.</p>
 {% endblock %}
