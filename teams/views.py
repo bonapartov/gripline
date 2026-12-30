@@ -125,9 +125,26 @@ def team_verify_email(request, uidb64, token):
     confirm_email(user)
     profile = user.profile
     requested_team_name = profile.pending_team_name
+    if not requested_team_name and profile.pending_team_id:
+        selected_team = profile.pending_team
+        requested_team_name = selected_team.name if selected_team else ''
     if not requested_team_name:
         messages.success(request, 'Email подтверждён! Теперь вы можете войти.')
         return redirect('teams:login')
+
+    if profile.pending_team_id:
+        selected_team = profile.pending_team
+        if selected_team is not None:
+            if not TeamClaim.objects.filter(user=user, status='pending').exists():
+                TeamClaim.objects.create(
+                    user=user, team=selected_team,
+                    requested_team_name=selected_team.name, status='pending',
+                )
+            profile.pending_team = None
+            profile.pending_team_name = ''
+            profile.save(update_fields=['pending_team', 'pending_team_name', 'updated_at'])
+            messages.success(request, 'Email подтверждён! Заявка на управление командой отправлена администратору.')
+            return redirect('teams:login')
 
     if Team.objects.filter(name__icontains=requested_team_name).exists():
         messages.success(request, 'Email подтверждён! Теперь выберите команду.')
@@ -170,7 +187,17 @@ def register(request):
             user.is_active = True
             user.save()
             # название команды — в БД, а не в сессии: ссылку из письма можно открыть в другом браузере
-            mark_unverified(user, pending_team_name=form.cleaned_data['team_name'])
+            profile = mark_unverified(user, pending_team_name=form.cleaned_data['team_name'])
+            team_id = request.POST.get('team_id') or ''
+            if team_id:
+                try:
+                    selected_team = Team.objects.filter(pk=int(team_id)).first()
+                except (TypeError, ValueError):
+                    selected_team = None
+                if selected_team is not None:
+                    profile.pending_team = selected_team
+                    profile.pending_team_name = selected_team.name
+                    profile.save(update_fields=['pending_team', 'pending_team_name', 'updated_at'])
 
             try:
                 send_team_verification_email(user, request)

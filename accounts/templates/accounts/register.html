@@ -21,6 +21,21 @@
             {% csrf_token %}
 
             <div class="form-group">
+                <label for="pilotSearchInput" class="form-label">Найти себя в базе пилотов</label>
+                <div class="gl-search-wrap">
+                    <input type="text" id="pilotSearchInput" class="form-control"
+                           placeholder="Начните вводить имя или фамилию..." autocomplete="off">
+                    <div id="pilotSearchResults" class="gl-search-results" hidden></div>
+                </div>
+                <div id="pilotSelected" class="gl-search-selected" hidden>
+                    <span>Выбран пилот: <strong id="pilotSelectedName"></strong></span>
+                    <button type="button" id="pilotClearSelected" class="gl-search-clear">Сбросить</button>
+                </div>
+                <input type="hidden" name="driver_id" id="id_driver_id" value="{{ request.POST.driver_id|default:'' }}">
+                <div class="form-hint">Если вы уже есть в базе — выберите себя из списка. Если нет — заполните имя и фамилию ниже, заявка уйдёт администратору.</div>
+            </div>
+
+            <div class="form-group">
                 <label for="id_email" class="form-label">Email*</label>
                 <input type="email" name="email" id="id_email" value="{{ form.email.value|default:'' }}" required class="form-control">
                 {% if form.email.errors %}
@@ -75,4 +90,82 @@
         </div>
     </div>
 </div>
+{% endblock %}
+
+{% block custom_scripts %}{{ block.super }}
+<script>
+(function () {
+    var search = document.getElementById('pilotSearchInput');
+    var results = document.getElementById('pilotSearchResults');
+    var hidden = document.getElementById('id_driver_id');
+    var selected = document.getElementById('pilotSelected');
+    var selectedName = document.getElementById('pilotSelectedName');
+    var clearBtn = document.getElementById('pilotClearSelected');
+    var firstInput = document.getElementById('id_first_name');
+    var lastInput = document.getElementById('id_last_name');
+    if (!search || !results || !hidden) return;
+    var timer = null;
+
+    function clearSelection() {
+        hidden.value = '';
+        selected.hidden = true;
+        selectedName.textContent = '';
+    }
+    function choose(driver) {
+        hidden.value = driver.id;
+        if (firstInput) firstInput.value = driver.first_name || '';
+        if (lastInput) lastInput.value = driver.last_name || '';
+        selectedName.textContent = driver.name + (driver.city ? ' — ' + driver.city : '');
+        selected.hidden = false;
+        results.hidden = true;
+        results.innerHTML = '';
+        search.value = '';
+    }
+    function render(items) {
+        results.innerHTML = '';
+        if (!items.length) {
+            var empty = document.createElement('div');
+            empty.className = 'gl-search-empty';
+            empty.textContent = 'Пилоты не найдены';
+            results.appendChild(empty);
+            results.hidden = false;
+            return;
+        }
+        items.forEach(function (driver) {
+            var row = document.createElement('div');
+            row.className = 'gl-search-item';
+            var label = document.createElement('span');
+            label.textContent = driver.name + (driver.city ? ' — ' + driver.city : '');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gl-search-pick';
+            btn.textContent = 'Это я';
+            btn.addEventListener('click', function () { choose(driver); });
+            row.appendChild(label);
+            row.appendChild(btn);
+            results.appendChild(row);
+        });
+        results.hidden = false;
+    }
+    search.addEventListener('input', function () {
+        clearTimeout(timer);
+        var q = search.value.trim();
+        if (q.length < 2) {
+            results.hidden = true;
+            results.innerHTML = '';
+            return;
+        }
+        timer = setTimeout(function () {
+            fetch('{% url "accounts:drivers_search" %}?q=' + encodeURIComponent(q))
+                .then(function (r) { return r.json(); })
+                .then(function (data) { render(data.results || []); })
+                .catch(function () { results.hidden = true; });
+        }, 250);
+    });
+    if (clearBtn) clearBtn.addEventListener('click', clearSelection);
+    [firstInput, lastInput].forEach(function (input) {
+        if (input) input.addEventListener('input', function () { if (hidden.value) clearSelection(); });
+    });
+})();
+</script>
 {% endblock %}

@@ -68,7 +68,16 @@
 
             <div class="form-group">
                 <label for="id_team_name" class="form-label">Название команды*</label>
-                <input type="text" name="team_name" id="id_team_name" value="{{ form.team_name.value|default:'' }}" required class="form-control" placeholder="Например: Rotax Racing">
+                <div class="gl-search-wrap">
+                    <input type="text" name="team_name" id="id_team_name" value="{{ form.team_name.value|default:'' }}" required class="form-control" placeholder="Начните вводить название команды..." autocomplete="off">
+                    <div id="teamSearchResults" class="gl-search-results" hidden></div>
+                </div>
+                <div id="teamSelected" class="gl-search-selected" hidden>
+                    <span>Выбрана команда: <strong id="teamSelectedName"></strong></span>
+                    <button type="button" id="teamClearSelected" class="gl-search-clear">Сбросить</button>
+                </div>
+                <input type="hidden" name="team_id" id="id_team_id" value="{{ request.POST.team_id|default:'' }}">
+                <div class="form-hint">Если команда уже есть в базе — выберите её из списка. Если нет — введите название, заявка уйдёт администратору.</div>
                 {% if form.team_name.errors %}
                     <div class="text-danger small mt-1">{{ form.team_name.errors }}</div>
                 {% endif %}
@@ -113,4 +122,80 @@
     </div>
     {% endif %}
 </div>
+{% endblock %}
+
+{% block custom_scripts %}{{ block.super }}
+<script>
+(function () {
+    var input = document.getElementById('id_team_name');
+    var results = document.getElementById('teamSearchResults');
+    var hidden = document.getElementById('id_team_id');
+    var selected = document.getElementById('teamSelected');
+    var selectedName = document.getElementById('teamSelectedName');
+    var clearBtn = document.getElementById('teamClearSelected');
+    if (!input || !results || !hidden) return;
+    var timer = null;
+
+    function clearSelection() {
+        hidden.value = '';
+        selected.hidden = true;
+        selectedName.textContent = '';
+    }
+    function choose(team) {
+        input.value = team.name;
+        hidden.value = team.id;
+        selectedName.textContent = team.name + (team.city ? ' — ' + team.city : '');
+        selected.hidden = false;
+        results.hidden = true;
+        results.innerHTML = '';
+    }
+    function render(items) {
+        results.innerHTML = '';
+        if (!items.length) {
+            var empty = document.createElement('div');
+            empty.className = 'gl-search-empty';
+            empty.textContent = 'Команды не найдены — можно создать новую';
+            results.appendChild(empty);
+            results.hidden = false;
+            return;
+        }
+        items.forEach(function (team) {
+            var row = document.createElement('div');
+            row.className = 'gl-search-item';
+            var label = document.createElement('span');
+            label.textContent = team.name + (team.city ? ' — ' + team.city : '');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gl-search-pick';
+            btn.textContent = 'Выбрать';
+            btn.addEventListener('click', function () { choose(team); });
+            row.appendChild(label);
+            row.appendChild(btn);
+            results.appendChild(row);
+        });
+        results.hidden = false;
+    }
+    input.addEventListener('input', function () {
+        if (hidden.value) clearSelection();
+        clearTimeout(timer);
+        var q = input.value.trim();
+        if (q.length < 2) {
+            results.hidden = true;
+            results.innerHTML = '';
+            return;
+        }
+        timer = setTimeout(function () {
+            fetch('{% url "accounts:teams_search" %}?q=' + encodeURIComponent(q))
+                .then(function (r) { return r.json(); })
+                .then(function (data) { render(data.results || []); })
+                .catch(function () { results.hidden = true; });
+        }, 250);
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+        clearSelection();
+        input.value = '';
+        input.focus();
+    });
+})();
+</script>
 {% endblock %}

@@ -60,6 +60,16 @@ class UserProfile(models.Model):
         "Название команды из регистрации", max_length=255, blank=True,
         help_text="Хранится до подтверждения email и выбора команды; нужно, чтобы ссылку можно было открыть в другом браузере.",
     )
+    pending_driver = models.ForeignKey(
+        Driver, on_delete=models.SET_NULL, null=True, blank=True, related_name='+',
+        verbose_name="Выбранный пилот при регистрации",
+        help_text="Пилот, выбранный из базы на форме регистрации; заявка создаётся после подтверждения email.",
+    )
+    pending_team = models.ForeignKey(
+        Team, on_delete=models.SET_NULL, null=True, blank=True, related_name='+',
+        verbose_name="Выбранная команда при регистрации",
+        help_text="Команда, выбранная из базы на форме регистрации; заявка создаётся после подтверждения email.",
+    )
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 

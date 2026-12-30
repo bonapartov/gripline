@@ -78,7 +78,16 @@ def register(request):
             user = form.save(commit=False)
             user.is_active = True
             user.save()
-            mark_unverified(user, city=form.cleaned_data.get('city', ''))
+            profile = mark_unverified(user, city=form.cleaned_data.get('city', ''))
+            driver_id = request.POST.get('driver_id') or ''
+            if driver_id:
+                try:
+                    driver = Driver.objects.filter(pk=int(driver_id)).first()
+                except (TypeError, ValueError):
+                    driver = None
+                if driver is not None:
+                    profile.pending_driver = driver
+                    profile.save(update_fields=['pending_driver', 'updated_at'])
 
             try:
                 send_verification_email(user, request)
@@ -342,7 +351,25 @@ def verify_email(request, uidb64, token):
     first_time = confirm_email(user)
     profile = user.profile
 
-    if DriverClaim.objects.filter(user=user).exists() or not (user.first_name and user.last_name):
+    if DriverClaim.objects.filter(user=user).exists():
+        messages.success(request, 'Email подтверждён! Теперь вы можете войти.')
+        return redirect('accounts:login')
+
+    if profile.pending_driver_id:
+        selected_driver = profile.pending_driver
+        if selected_driver is not None:
+            DriverClaim.objects.create(
+                user=user, driver=selected_driver,
+                requested_first_name=selected_driver.first_name,
+                requested_last_name=selected_driver.last_name,
+                requested_city=profile.city, status='pending',
+            )
+            profile.pending_driver = None
+            profile.save(update_fields=['pending_driver', 'updated_at'])
+            messages.success(request, 'Email подтверждён! Заявка на привязку к пилоту отправлена администратору.')
+            return redirect('accounts:login')
+
+    if not (user.first_name and user.last_name):
         messages.success(request, 'Email подтверждён! Теперь вы можете войти.')
         return redirect('accounts:login')
 
@@ -1198,6 +1225,8 @@ def yandex_search_drivers(request):
         {
             'id': d['id'],
             'name': f"{d['first_name']} {d['last_name']}",
+            'first_name': d['first_name'],
+            'last_name': d['last_name'],
             'city': d['city'] or '',
         }
         for d in drivers
@@ -1211,8 +1240,8 @@ def yandex_search_teams(request):
     q = request.GET.get('q', '').strip()
     if len(q) < 2:
         return JsonResponse({'results': []})
-    teams = WebTeam.objects.filter(name__icontains=q).values('id', 'name')[:20]
-    return JsonResponse({'results': list(teams)})
+    teams = WebTeam.objects.filter(name__icontains=q).values('id', 'name', 'city')[:20]
+    return JsonResponse({'results': [{'id': t['id'], 'name': t['name'], 'city': t['city'] or ''} for t in teams]})
 
 
 @login_required
