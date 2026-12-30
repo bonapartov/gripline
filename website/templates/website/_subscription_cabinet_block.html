@@ -1,15 +1,13 @@
 {% comment %}Блок «Подписка» в личных кабинетах пилота, команды и организатора.
 Контекст — из website.context_processors.subscriptions (пользовательская
 подписка и состояние пробного доступа), цена/период — SubscriptionSettings.{% endcomment %}
-{% if subscription_settings and subscription_settings.enabled %}
+{% if subscription_settings and subscription_settings.enabled and not demo_mode %}
 <section class="gl-cab-sub" aria-labelledby="gl-cab-sub-title">
   <div class="gl-cab-sub__head">
     <h2 class="gl-cab-sub__title" id="gl-cab-sub-title">
       <i class="fas fa-star" aria-hidden="true"></i> Подписка
     </h2>
-    {% if demo_mode %}
-      <span class="gl-cab-sub__badge gl-cab-sub__badge--muted">Демо</span>
-    {% elif user_subscription_active %}
+    {% if user_subscription_active %}
       <span class="gl-cab-sub__badge gl-cab-sub__badge--active">{{ user_subscription.status_label }}</span>
     {% elif user_subscription %}
       <span class="gl-cab-sub__badge">{{ user_subscription.status_label }}</span>
@@ -18,9 +16,6 @@
     {% endif %}
   </div>
 
-  {% if demo_mode %}
-    <p class="gl-cab-sub__text">В демо-режиме платная подписка и пробный доступ недоступны.</p>
-  {% else %}
   {% if user_subscription_active %}
     <p class="gl-cab-sub__text">
       Оплачено до <strong>{{ user_subscription.paid_until|date:"d.m.Y" }}</strong>
@@ -81,7 +76,6 @@
       <a class="gl-cab-sub__btn" href="{% url 'subscription_account' %}">Моя подписка</a>
     {% endif %}
   </div>
-  {% endif %}
 </section>
 <style>
   .gl-cab-sub {

@@ -164,20 +164,15 @@
             </div>
             <div class="modal-body">
                 <p class="tm-card-sub mb-3">Выберите пилота — ему придёт приглашение на email и в личный кабинет</p>
-                {% if is_demo_team and all_drivers %}
-                <div class="alert alert-info small py-2 mb-3">
-                    Демо-режим: в списке только демо-пилоты («Пилот1 Демо» и т.д.), настоящих пилотов в демо-команду пригласить нельзя.
-                </div>
-                {% endif %}
                 {% if not all_drivers %}
                 <div class="alert alert-warning small py-2 mb-3">
-                    Список пилотов пуст — приглашать пока некого.{% if is_demo_team %} В демо-режиме доступны только демо-пилоты, привязанные к профилям, а таких нет.{% endif %}
+                    Список пилотов пуст — приглашать пока некого.
                 </div>
                 {% endif %}
                 <div class="tm-field">
                     <label class="tm-label" for="driverSearch">Поиск пилота</label>
                     <input type="text" id="driverSearch" class="form-control" placeholder="Введите имя или фамилию...">
-                    <div id="driverSearchEmpty" class="form-text text-warning d-none">Никого не нашлось{% if is_demo_team %} — в демо-режиме доступны только демо-пилоты{% endif %}</div>
+                    <div id="driverSearchEmpty" class="form-text text-warning d-none">Никого не нашлось</div>
                 </div>
                 <form method="post" action="{% url 'teams:invite_driver' %}" id="add-driver-form">
                     {% csrf_token %}

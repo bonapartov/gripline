@@ -18,9 +18,7 @@
     {% if subscription_settings.free_trial_enabled and subscription_settings.reader_registration_enabled %}
     <div class="gl-offer__card">
       <h3 class="gl-offer__title">{{ offer_settings.free_title }}</h3>
-      {% if demo_mode %}
-        <p class="gl-offer__sub">В демо-режиме пробный доступ и подписка недоступны.</p>
-      {% elif request.user.is_staff %}
+      {% if request.user.is_staff %}
         <p class="gl-offer__sub">{{ offer_settings.staff_note }}</p>
       {% elif not request.user.is_authenticated %}
         <p class="gl-offer__sub">{{ offer_settings.free_offer_subtitle }}</p>

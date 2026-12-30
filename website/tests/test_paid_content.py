@@ -220,7 +220,7 @@ def test_demo_user_cannot_read_paid_article_even_with_subscription(site):
     html = c.get(article.url).content.decode()
     assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
     assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
-    assert 'В демо-режиме пробный доступ и подписка недоступны.' in html
+    assert 'В демо-режиме' not in html
     assert 'action="/subscription/checkout/"' not in html
     assert FreeArticleRead.objects.filter(user=user).count() == 0
 

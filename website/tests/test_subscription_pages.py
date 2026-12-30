@@ -60,6 +60,17 @@ def test_demo_readonly_blocks_post_requests(env):
     assert r.status_code == 403
     assert r.json()['demo_readonly'] is True
 
+    # Форма без AJAX: редирект без дополнительного демо-уведомления —
+    # в интерфейсе остаётся только верхний баннер.
+    r = c.post(
+        '/subscription/checkout/',
+        HTTP_REFERER='http://testserver/subscription/',
+    )
+    assert r.status_code == 302
+    html = c.get(r['Location']).content.decode()
+    assert 'gl-demo-banner' in html
+    assert 'Демо-режим: можно смотреть разделы' not in html
+
 
 @pytest.mark.django_db
 def test_demo_user_login_page_has_no_demo_notice_and_wrong_password(env):
@@ -107,7 +118,7 @@ def test_demo_subscription_page_and_banner(env):
     DemoSlot.objects.create(slot_type='team', slot_number=1, user=user)
     c = Client(); c.force_login(user)
     html = c.get('/subscription/').content.decode()
-    assert 'В демо-режиме оформление подписки и пробный доступ недоступны.' in html
+    assert 'В демо-режиме' not in html
     assert 'action="/subscription/checkout/"' not in html
     assert 'gl-demo-banner' in html
     assert 'Демо-режим.' in html

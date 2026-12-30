@@ -28,14 +28,12 @@
       <li>Автопродление раз в год — можно отключить в любой момент</li>
     </ul>
 
-    {% if demo_mode %}
-      <p class="gl-sub-note">В демо-режиме оформление подписки и пробный доступ недоступны.</p>
-    {% elif subscription_active %}
+    {% if not demo_mode and subscription_active %}
       <p class="gl-sub-note">
         Подписка активна до <strong>{{ subscription.paid_until|date:"d.m.Y" }}</strong>.
       </p>
       <a class="gl-sub-btn" href="{% url 'subscription_account' %}">Моя подписка</a>
-    {% elif request.user.is_authenticated %}
+    {% elif not demo_mode and request.user.is_authenticated %}
       <form method="post" action="{% url 'subscription_checkout' %}">
         {% csrf_token %}
         <button type="submit" class="gl-sub-btn">Оформить подписку</button>
@@ -43,7 +41,7 @@
       <p class="gl-sub-note">
         Уже оплачивали? <a href="{% url 'subscription_account' %}">Проверить статус подписки</a>.
       </p>
-    {% else %}
+    {% elif not demo_mode %}
       <div class="gl-sub-actions">
         {% if subscription_settings.reader_registration_enabled %}
           <a class="gl-sub-btn" href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">Зарегистрироваться</a>

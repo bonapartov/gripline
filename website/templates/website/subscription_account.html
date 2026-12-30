@@ -8,10 +8,6 @@
 
     {% include "accounts/_role_switch_bar.html" with current_role='reader' %}
 
-    {% if demo_mode %}
-      <div class="gl-sub-message">Демо-режим: изменения не сохраняются, платный доступ недоступен.</div>
-    {% endif %}
-
     {% if messages %}
       {% for message in messages %}
         <div class="gl-sub-message">{{ message }}</div>

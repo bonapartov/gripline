@@ -6,7 +6,6 @@
 поэтому прямой POST/curl тоже получает отказ.
 """
 
-from django.contrib import messages
 from django.http import HttpResponseForbidden
 from django.http import JsonResponse
 from django.shortcuts import redirect
@@ -60,7 +59,6 @@ class DemoReadOnlyMiddleware:
                 allowed_hosts={request.get_host()},
                 require_https=request.is_secure(),
             ):
-                messages.warning(request, DEMO_READONLY_MESSAGE)
                 return redirect(referer)
             return HttpResponseForbidden(DEMO_READONLY_MESSAGE)
         return self.get_response(request)
