@@ -10,6 +10,7 @@ import logging
 from django.conf import settings
 
 from website.mail import send_templated_mail
+from website.newsletter import unsubscribe_url
 
 logger = logging.getLogger(__name__)
 
@@ -74,6 +75,7 @@ def subscription_email_context(subscription, extra=None):
         "price": settings_obj.price,
         "account_url": f"{_base_url()}/subscription/account/",
         "subscription_url": f"{_base_url()}{settings_obj.subscription_page_url}",
+        "unsubscribe_url": unsubscribe_url(subscription.user),
     }
     if extra:
         context.update(extra)

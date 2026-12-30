@@ -2,12 +2,15 @@ import pytest
 from django.contrib.auth.models import User
 from django.core import mail
 from django.core.cache import cache
+from django.template.loader import render_to_string
 from django.test import Client
 from django.utils import timezone
 from wagtail.coreutils import get_supported_content_language_variant
 from wagtail.models import Locale, Page, Site
 from website.models import Subscription, SubscriptionNotification, SubscriptionSettings
+from website.newsletter import unsubscribe_url
 from website.services.payments import create_subscription_payment, mark_payment_succeeded
+from website.services.subscriptions import free_trial_state
 
 @pytest.fixture
 def env(db, settings):
@@ -46,6 +49,11 @@ def test_refresh_reminder_command(env):
     call_command('subscription_reminders')
     assert SubscriptionNotification.objects.filter(user=user, kind='reminder', status='sent').exists()
     assert mail.outbox
+    html = mail.outbox[0].alternatives[0][0]
+    text = mail.outbox[0].body
+    assert 'Отписаться от рассылки' in html
+    assert '/subscription/unsubscribe/' in html
+    assert 'Отписаться от рассылки' in text
     mail.outbox.clear()
     call_command('subscription_reminders')
     assert not mail.outbox
@@ -72,3 +80,114 @@ def test_emulate_pay_button_activates_subscription(env):
     html = c.get('/subscription/account/').content.decode()
     assert 'Оплачено' in html
     assert 'Оплатить' not in html
+
+
+@pytest.mark.django_db
+def test_newsletter_toggle_on_account_page(env):
+    user = User.objects.create_user('news@example.ru', email='news@example.ru', password='x')
+    c = Client(); c.force_login(user)
+    html = c.get('/subscription/account/').content.decode()
+    assert 'id="newsletter"' in html
+    assert 'name="newsletter"' in html
+    assert 'name="newsletter" value="1" checked' not in html
+
+    r = c.post('/subscription/account/', {'action': 'set_newsletter', 'newsletter': '1'})
+    assert r.status_code == 302
+    assert r['Location'].endswith('/subscription/account/#newsletter')
+    user.profile.refresh_from_db()
+    assert user.profile.newsletter_opt_in is True
+    html = c.get('/subscription/account/').content.decode()
+    assert 'name="newsletter" value="1" checked' in html
+
+    c.post('/subscription/account/', {'action': 'set_newsletter'})
+    user.profile.refresh_from_db()
+    assert user.profile.newsletter_opt_in is False
+
+
+@pytest.mark.django_db
+def test_cancel_subscription_disables_auto_renew_and_keeps_access(env):
+    user = User.objects.create_user('cancel@example.ru', email='cancel@example.ru', password='x')
+    sub = Subscription.objects.create(
+        user=user, paid_until=timezone.now() + timezone.timedelta(days=10),
+    )
+    c = Client(); c.force_login(user)
+    html = c.get('/subscription/account/').content.decode()
+    assert 'Отменить подписку' in html
+
+    r = c.post('/subscription/account/', {'action': 'disable_auto_renew'})
+    assert r.status_code == 302
+    sub.refresh_from_db()
+    assert sub.auto_renew is False
+    assert sub.is_active
+
+    html = c.get('/subscription/account/').content.decode()
+    assert 'Подписка отменена' in html
+    assert 'Включить автопродление' in html
+    assert 'Отменить подписку' not in html
+
+
+@pytest.mark.django_db
+def test_newsletter_unsubscribe_link_flow(env):
+    user = User.objects.create_user('unsub@example.ru', email='unsub@example.ru', password='x')
+    user.profile.newsletter_opt_in = True
+    user.profile.save(update_fields=['newsletter_opt_in', 'updated_at'])
+    url = unsubscribe_url(user)
+    assert url.startswith('https://gripline.ru/subscription/unsubscribe/')
+    path = url[len('https://gripline.ru'):]
+    c = Client()
+    r = c.get(path)
+    assert r.status_code == 200
+    assert 'Отписаться от рассылки' in r.content.decode()
+
+    r = c.post(path)
+    assert r.status_code == 200
+    user.profile.refresh_from_db()
+    assert user.profile.newsletter_opt_in is False
+    assert 'Вы отписались от рассылки' in r.content.decode()
+
+    r = c.get('/subscription/unsubscribe/bad-token/')
+    assert r.status_code == 400
+    assert 'недействительна' in r.content.decode()
+
+
+@pytest.mark.django_db
+def test_reader_sees_my_subscription_in_navbar(env):
+    user = User.objects.create_user('reader-nav@example.ru', email='reader-nav@example.ru', password='x')
+    user.profile.roles = ['reader']
+    user.profile.save(update_fields=['roles', 'updated_at'])
+    c = Client(); c.force_login(user)
+    html = c.get('/subscription/account/').content.decode()
+    assert 'Моя подписка' in html
+    assert 'href="/subscription/account/"' in html
+    assert 'href="/accounts/profile/"' not in html
+
+
+@pytest.mark.django_db
+def test_subscription_cabinet_block_shows_trial_and_subscribe(env):
+    cfg = SubscriptionSettings.get()
+    user = User.objects.create_user('cab@example.ru', email='cab@example.ru', password='x')
+    html = render_to_string('website/_subscription_cabinet_block.html', {
+        'subscription_settings': cfg,
+        'user_subscription': None,
+        'user_subscription_active': False,
+        'user_free_trial': free_trial_state(user),
+    })
+    assert 'Подписка' in html
+    assert 'Бесплатный пробный доступ' in html
+    assert '24 ч' in html
+    assert 'Оформить подписку' in html
+    assert '/subscription/' in html
+
+    sub = Subscription.objects.create(
+        user=user, paid_until=timezone.now() + timezone.timedelta(days=10),
+    )
+    html = render_to_string('website/_subscription_cabinet_block.html', {
+        'subscription_settings': cfg,
+        'user_subscription': sub,
+        'user_subscription_active': True,
+        'user_free_trial': free_trial_state(user),
+    })
+    assert 'Активна' in html
+    assert 'Оплачено до' in html
+    assert 'Моя подписка' in html
+    assert 'Оформить подписку' not in html

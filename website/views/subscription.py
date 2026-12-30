@@ -6,11 +6,14 @@ from django.http import HttpResponse
 from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.shortcuts import render
+from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
 from wagtailcache.cache import nocache_page
 
 from website.models import SubscriptionSettings
+from website.newsletter import user_from_unsubscribe_token
 from website.services.payments import create_subscription_payment
 from website.services.payments import get_provider
 from website.services.payments import mark_payment_succeeded
@@ -69,10 +72,23 @@ def subscription_account(request):
             if sub.auto_renew:
                 messages.success(request, 'Автопродление включено.')
             else:
+                until = sub.paid_until.strftime('%d.%m.%Y') if sub.paid_until else ''
                 messages.success(
                     request,
-                    'Автопродление выключено. Доступ сохранится до конца оплаченного периода.',
+                    'Подписка отменена: автопродление выключено. '
+                    f'Доступ сохранится до {until}.',
                 )
+        elif action == 'set_newsletter':
+            profile = getattr(request.user, 'profile', None)
+            if profile is not None:
+                enabled = request.POST.get('newsletter') == '1'
+                profile.newsletter_opt_in = enabled
+                profile.save(update_fields=['newsletter_opt_in', 'updated_at'])
+                messages.success(
+                    request,
+                    'Рассылка включена.' if enabled else 'Рассылка отключена.',
+                )
+            return redirect(reverse('subscription_account') + '#newsletter')
         elif action == 'emulate_pay':
             # Эмулятор оплаты для тестов (до подключения реального
             # провайдера): «Оплатить» отмечает ожидающий платёж оплаченным.
@@ -94,12 +110,46 @@ def subscription_account(request):
 
     payments = list(request.user.subscription_payments.select_related('subscription')[:20])
     pending_payment = next((p for p in payments if p.status == 'pending'), None)
+    profile = getattr(request.user, 'profile', None)
     return render(request, 'website/subscription_account.html', {
         'subscription': sub,
         'subscription_active': bool(sub and sub.is_active),
         'subscription_settings': SubscriptionSettings.get(),
         'payments': payments,
         'pending_payment': pending_payment,
+        'newsletter_opt_in': bool(getattr(profile, 'newsletter_opt_in', False)),
+    })
+
+
+@nocache_page
+@require_http_methods(['GET', 'POST'])
+def newsletter_unsubscribe(request, token):
+    """Отписка от новостной рассылки по ссылке из письма (без входа).
+
+    GET показывает подтверждение (почтовые сканеры ссылок не должны
+    отписывать человека), POST выключает рассылку.
+    """
+    user = user_from_unsubscribe_token(token)
+    if user is None:
+        return render(request, 'website/newsletter_unsubscribe.html', {
+            'invalid_token': True,
+        }, status=400)
+
+    profile = getattr(user, 'profile', None)
+    if request.method == 'POST':
+        if profile is None:
+            from accounts.models import UserProfile
+            profile, _ = UserProfile.objects.get_or_create(user=user)
+        profile.newsletter_opt_in = False
+        profile.save(update_fields=['newsletter_opt_in', 'updated_at'])
+        return render(request, 'website/newsletter_unsubscribe.html', {
+            'done': True,
+            'user_email': user.email,
+        })
+
+    return render(request, 'website/newsletter_unsubscribe.html', {
+        'user_email': user.email,
+        'already_unsubscribed': not bool(getattr(profile, 'newsletter_opt_in', False)),
     })
 
 

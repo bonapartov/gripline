@@ -72,6 +72,7 @@ urlpatterns = [
     path("subscription/", views.subscription_page, name="subscription"),
     path("subscription/checkout/", views.subscription_checkout, name="subscription_checkout"),
     path("subscription/account/", views.subscription_account, name="subscription_account"),
+    path("subscription/unsubscribe/<str:token>/", views.newsletter_unsubscribe, name="newsletter_unsubscribe"),
     path("subscription/webhook/<str:provider_code>/", views.subscription_webhook, name="subscription_webhook"),
     path("feedback/", feedback_redirect, name="feedback"),
     path("feedback/send/", web_feedback_submit, name="feedback_submit"),

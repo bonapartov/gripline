@@ -1,0 +1,58 @@
+{% extends "coderedcms/pages/web_page.html" %}
+
+{% block content %}
+<div style="max-width: 620px; margin: 2rem auto; padding: 0 1rem;">
+  <div class="gl-unsub-card">
+    {% if invalid_token %}
+      <h1>Ссылка недействительна</h1>
+      <p>Ссылка для отписки устарела или повреждена. Отключить рассылку можно в «Моей подписке».</p>
+      <a class="gl-unsub-btn" href="{% url 'subscription_account' %}">Моя подписка</a>
+    {% elif done %}
+      <h1>Вы отписались от рассылки</h1>
+      <p>Адрес <strong>{{ user_email }}</strong> больше не будет получать новости и специальные предложения Gripline по email.</p>
+      <a class="gl-unsub-btn" href="{% url 'subscription_account' %}">Моя подписка</a>
+    {% elif already_unsubscribed %}
+      <h1>Вы уже отписаны</h1>
+      <p>Адрес <strong>{{ user_email }}</strong> уже отписан от новостей и специальных предложений Gripline.</p>
+      <a class="gl-unsub-btn" href="{% url 'subscription_account' %}">Моя подписка</a>
+    {% else %}
+      <h1>Отписаться от рассылки?</h1>
+      <p>Отписать <strong>{{ user_email }}</strong> от новостей и специальных предложений Gripline по email?</p>
+      <form method="post" style="margin:0;">
+        {% csrf_token %}
+        <button type="submit" class="gl-unsub-btn gl-unsub-btn--danger">Отписаться от рассылки</button>
+      </form>
+      <p class="gl-unsub-note">Передумали? <a href="{% url 'subscription_account' %}">Вернуться в «Мою подписку»</a></p>
+    {% endif %}
+  </div>
+</div>
+
+<style>
+  .gl-unsub-card {
+    background: var(--gl-surface-card);
+    border: 1px solid var(--gl-border-card);
+    border-radius: 12px;
+    padding: 2rem;
+    color: var(--gl-fg-2);
+  }
+  .gl-unsub-card h1 { font-size: 1.8rem; font-weight: 800; color: var(--gl-fg-1); margin-bottom: 1rem; }
+  .gl-unsub-card p { color: var(--gl-fg-3); }
+  .gl-unsub-btn {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: .6rem 1.3rem;
+    background: var(--gl-brand-yellow);
+    color: var(--gl-fg-on-yellow);
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .gl-unsub-btn:hover { background: var(--gl-brand-yellow-hover); color: var(--gl-fg-on-yellow); }
+  .gl-unsub-btn--danger { background: transparent; color: var(--gl-fg-1); border: 1px solid var(--gl-signal-danger); }
+  .gl-unsub-btn--danger:hover { background: var(--gl-signal-danger); color: var(--gl-fg-1); }
+  .gl-unsub-note { margin-top: 1rem; font-size: .9rem; color: var(--gl-fg-muted); }
+  .gl-unsub-note a { color: var(--gl-brand-cyan); }
+</style>
+{% endblock %}

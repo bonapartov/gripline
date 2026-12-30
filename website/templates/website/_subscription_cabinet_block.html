@@ -1,0 +1,138 @@
+{% comment %}Блок «Подписка» в личных кабинетах пилота, команды и организатора.
+Контекст — из website.context_processors.subscriptions (пользовательская
+подписка и состояние пробного доступа), цена/период — SubscriptionSettings.{% endcomment %}
+{% if subscription_settings and subscription_settings.enabled %}
+<section class="gl-cab-sub" aria-labelledby="gl-cab-sub-title">
+  <div class="gl-cab-sub__head">
+    <h2 class="gl-cab-sub__title" id="gl-cab-sub-title">
+      <i class="fas fa-star" aria-hidden="true"></i> Подписка
+    </h2>
+    {% if user_subscription_active %}
+      <span class="gl-cab-sub__badge gl-cab-sub__badge--active">{{ user_subscription.status_label }}</span>
+    {% elif user_subscription %}
+      <span class="gl-cab-sub__badge">{{ user_subscription.status_label }}</span>
+    {% else %}
+      <span class="gl-cab-sub__badge gl-cab-sub__badge--muted">Не оформлена</span>
+    {% endif %}
+  </div>
+
+  {% if user_subscription_active %}
+    <p class="gl-cab-sub__text">
+      Оплачено до <strong>{{ user_subscription.paid_until|date:"d.m.Y" }}</strong>
+      (ещё {{ user_subscription.days_left }} дн.). Автопродление:
+      {% if user_subscription.auto_renew %}включено{% else %}выключено{% endif %}.
+    </p>
+  {% else %}
+    <p class="gl-cab-sub__text">
+      Доступ ко всем платным статьям сайта:
+      <strong>{{ subscription_settings.price|floatformat:"0" }} ₽</strong> / {{ subscription_settings.period_label }}.
+    </p>
+  {% endif %}
+
+  {% if not user_subscription_active and subscription_settings.free_trial_enabled and user_free_trial %}
+    {% if user_free_trial.exhausted %}
+      <p class="gl-cab-sub__trial gl-cab-sub__trial--used">Пробный доступ использован.</p>
+    {% elif user_free_trial.started %}
+      <p class="gl-cab-sub__trial">
+        Пробный доступ активен: осталось {{ user_free_trial.remaining }} из {{ subscription_settings.free_trial_articles }} материалов{% if user_free_trial.expires_at %} до {{ user_free_trial.expires_at|date:"d.m.Y H:i" }}{% endif %}.
+      </p>
+    {% else %}
+      <p class="gl-cab-sub__trial">
+        Бесплатный пробный доступ: {{ subscription_settings.free_trial_hours }} ч или до {{ subscription_settings.free_trial_articles }} платных материалов — начнётся при первом открытии платной статьи.
+      </p>
+    {% endif %}
+  {% endif %}
+
+  <div class="gl-cab-sub__actions">
+    {% if not user_subscription_active %}
+      <a class="gl-cab-sub__btn gl-cab-sub__btn--primary" href="{% url 'subscription' %}">Оформить подписку</a>
+    {% endif %}
+    {% if user_subscription or user_subscription_active %}
+      <a class="gl-cab-sub__btn" href="{% url 'subscription_account' %}">Моя подписка</a>
+    {% endif %}
+  </div>
+</section>
+<style>
+  .gl-cab-sub {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--gl-surface-card);
+    border: 1px solid var(--gl-border-card);
+    border-radius: var(--gl-radius-lg);
+    color: var(--gl-fg-2);
+  }
+  .gl-cab-sub__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: .6rem;
+  }
+  .gl-cab-sub__title {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin: 0;
+    color: var(--gl-fg-1);
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+  .gl-cab-sub__title i { color: var(--gl-brand-yellow); }
+  .gl-cab-sub__badge {
+    padding: .15rem .55rem;
+    border-radius: 6px;
+    background: var(--gl-surface-inset);
+    color: var(--gl-fg-3);
+    font-size: .78rem;
+    font-weight: 700;
+  }
+  .gl-cab-sub__badge--active {
+    background: var(--gl-signal-success);
+    color: var(--gl-fg-1);
+  }
+  .gl-cab-sub__badge--muted { color: var(--gl-fg-muted); }
+  .gl-cab-sub__text {
+    margin: 0 0 .5rem;
+    color: var(--gl-fg-3);
+    font-size: .95rem;
+  }
+  .gl-cab-sub__trial {
+    margin: .35rem 0 0;
+    color: var(--gl-brand-cyan);
+    font-size: .9rem;
+  }
+  .gl-cab-sub__trial--used { color: var(--gl-fg-muted); }
+  .gl-cab-sub__actions {
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+    margin-top: .9rem;
+  }
+  .gl-cab-sub__btn {
+    display: inline-block;
+    padding: .5rem 1.1rem;
+    border: 1px solid var(--gl-border-divider);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gl-fg-1);
+    font-weight: 700;
+    font-size: .9rem;
+    text-decoration: none;
+  }
+  .gl-cab-sub__btn:hover {
+    border-color: var(--gl-brand-yellow);
+    color: var(--gl-brand-yellow);
+  }
+  .gl-cab-sub__btn--primary {
+    background: var(--gl-brand-yellow);
+    border-color: var(--gl-brand-yellow);
+    color: var(--gl-fg-on-yellow);
+  }
+  .gl-cab-sub__btn--primary:hover {
+    background: var(--gl-brand-yellow-hover);
+    border-color: var(--gl-brand-yellow-hover);
+    color: var(--gl-fg-on-yellow);
+  }
+</style>
+{% endif %}

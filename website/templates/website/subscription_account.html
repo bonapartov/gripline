@@ -32,7 +32,7 @@
           {% csrf_token %}
           {% if subscription.auto_renew %}
             <input type="hidden" name="action" value="disable_auto_renew">
-            <button type="submit" class="gl-sub-btn gl-sub-btn--ghost">Отключить автопродление</button>
+            <button type="submit" class="gl-sub-btn gl-sub-btn--danger">Отменить подписку</button>
           {% else %}
             <input type="hidden" name="action" value="enable_auto_renew">
             <button type="submit" class="gl-sub-btn">Включить автопродление</button>
@@ -42,6 +42,12 @@
       {% if subscription.auto_renew and subscription_active %}
         <p class="gl-sub-note">
           Продление произойдёт автоматически раз в год; за {{ subscription_settings.reminder_days_before }} дн. до даты пришлём напоминание.
+          «Отменить подписку» выключает автопродление — доступ сохранится до конца оплаченного периода.
+        </p>
+      {% elif not subscription.auto_renew and subscription_active %}
+        <p class="gl-sub-note">
+          Подписка отменена: автопродление выключено. Доступ сохранится до
+          <strong>{{ subscription.paid_until|date:"d.m.Y" }}</strong>.
         </p>
       {% endif %}
     {% else %}
@@ -71,6 +77,26 @@
         </form>
       </div>
     {% endif %}
+
+    <div class="gl-sub-newsletter" id="newsletter">
+      <div>
+        <strong>Новости и специальные предложения Gripline по email</strong>
+        <div class="gl-sub-note" style="margin-top:.25rem;">
+          Рассылка с новостями и акциями сайта. Отписаться можно в любой момент — здесь или по ссылке из письма.
+        </div>
+      </div>
+      <form method="post" style="margin:0;">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="set_newsletter">
+        <label class="gl-sub-switch">
+          <input type="checkbox" name="newsletter" value="1"{% if newsletter_opt_in %} checked{% endif %}
+                 onchange="this.form.submit()" aria-label="Получать новости и специальные предложения по email">
+          <span class="gl-sub-switch__track" aria-hidden="true"><span class="gl-sub-switch__thumb"></span></span>
+          <span class="gl-sub-switch__text">{% if newsletter_opt_in %}Включена{% else %}Выключена{% endif %}</span>
+        </label>
+        <noscript><button type="submit" class="gl-sub-btn gl-sub-btn--small">Сохранить</button></noscript>
+      </form>
+    </div>
 
     <h2 class="gl-sub-h2">История платежей</h2>
     {% if payments %}
@@ -160,6 +186,43 @@
     border-radius: 8px;
   }
   .gl-sub-btn--small { padding: .35rem .85rem; font-size: .9rem; }
+  .gl-sub-btn--danger { background: transparent; color: var(--gl-fg-1, #fff) !important; border: 1px solid var(--gl-signal-danger, #dc3545); }
+  .gl-sub-btn--danger:hover { background: var(--gl-signal-danger, #dc3545); }
+  .gl-sub-newsletter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--gl-border-card, #2a2a35);
+  }
+  .gl-sub-switch { display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; user-select: none; }
+  .gl-sub-switch input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; pointer-events: none; }
+  .gl-sub-switch__track {
+    position: relative;
+    flex-shrink: 0;
+    width: 44px;
+    height: 24px;
+    border-radius: 999px;
+    background: var(--gl-border-divider, #3a3a45);
+    transition: background .15s;
+  }
+  .gl-sub-switch__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gl-fg-1, #fff);
+    transition: transform .15s;
+  }
+  .gl-sub-switch input:checked + .gl-sub-switch__track { background: var(--gl-brand-yellow, #ffc107); }
+  .gl-sub-switch input:checked + .gl-sub-switch__track .gl-sub-switch__thumb { transform: translateX(20px); }
+  .gl-sub-switch input:focus-visible + .gl-sub-switch__track { outline: 2px solid var(--gl-brand-cyan, #0dcaf0); outline-offset: 2px; }
+  .gl-sub-switch__text { color: var(--gl-fg-1, #fff); font-weight: 700; }
   .gl-sub-paid { color: var(--gl-signal-green, #28a745); font-weight: 700; }
 </style>
 {% endblock %}

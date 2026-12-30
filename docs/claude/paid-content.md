@@ -179,6 +179,36 @@
   `email_verified=True`, `newsletter_opt_in` из сессии, вход и редирект на
   `next` (если выбрано «Сейчас») или на «Моя подписка».
 - В `accounts/urls.py` имена `reader_register`, `reader_register_confirm`.
+- **Шапка**: у читателя (`roles` содержит `reader`, без пилота/команды/организатора)
+  вместо «Личный кабинет» — кнопка «Моя подписка» (`subscription_account`).
+- **«Моя подписка»** (`/subscription/account/`):
+  - тумблер рассылки (`UserProfile.newsletter_opt_in`, POST
+    `action=set_newsletter`, сохраняет и перезагружает страницу с `#newsletter`);
+  - кнопка «Отменить подписку» (`action=disable_auto_renew`) выключает
+    автопродление, доступ сохраняется до `paid_until`; после отмены показывается
+    «Подписана отменена...» и кнопка «Включить автопродление»;
+  - `action=enable_auto_renew` возвращает автопродление.
+- **Ссылка отписки в письмах** (`website/newsletter.py`):
+  - подписанный токен (`signing.dumps`, salt `gripline-newsletter-unsubscribe`)
+    без персональных данных в URL; страница
+    `/subscription/unsubscribe/<token>/` (`newsletter_unsubscribe`, `@nocache_page`)
+    показывает подтверждение по GET, отписывает по POST (чтобы сканеры ссылок
+    не отписывали случайно), неверный токен — 400 «Ссылка недействительна»;
+  - `templates/emails/base.html` и `templates/emails/_footer.txt` показывают
+    ссылку «Отписаться от рассылки», если в контексте есть `unsubscribe_url`;
+  - `subscription_email_context` передаёт `unsubscribe_url` для писем о подписке
+    (напоминание, успешная оплата, ошибка списания). Для новых рассылок —
+    добавить `unsubscribe_url` в контекст письма.
+- **Блок «Подписка» в ЛК пилота, команды и организатора**
+  (`website/templates/website/_subscription_cabinet_block.html`, подключается на
+  обзоре в `accounts/profile.html`, `teams/dashboard.html`,
+  `organizers/dashboard.html`): статус/срок подписки (или цена и кнопка
+  «Оформить подписку»), ссылка «Моя подписка», а без активной подписки —
+  состояние пробного доступа (доступно/осталось/использован). Данные дают
+  `website/context_processors.py`: `user_subscription`,
+  `user_subscription_active`, `user_free_trial`. Пробный доступ 24 ч /
+  3 платные статьи работает для любого авторизованного не-staff пользователя,
+  включая пилотов, команды и организаторов (он не сбрасывается ролью).
 
 ## Админка
 
@@ -209,7 +239,9 @@ Wagtail Admin → «Подписка» (`website/wagtail_hooks.py`, `Subscriptio
   вкладки «Вход»/«Регистрация», условия и согласия, переключатель «Сейчас»/
   «Позже», согласие на рассылку, вход через вкладку.
 - `website/tests/test_subscription_pages.py` — страница «Подписка», checkout,
-  «Моя подписка», команда напоминаний.
+  «Моя подписка», команда напоминаний, тумблер рассылки, отмена подписки,
+  ссылка отписки в письмах и на отдельной странице, «Моя подписка» в шапке
+  читателя, блок «Подписка» в ЛК (пробный доступ и оформление).
 
 ## Что осталось на потом
 
