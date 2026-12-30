@@ -353,7 +353,9 @@ def test_promo_old_price_and_discount_display(site, client):
     html = client.get(article.url).content.decode()
     assert '<s>4900 ₽</s>' in html
     assert '<strong>3900 ₽</strong>' in html
-    assert 'Скидка 1000 ₽' in html
+    # При скидке суммой процент рассчитывается автоматически (1000 / 4900 ≈ 20,4%)
+    assert 'Скидка 20,4%' in html
+    assert 'Скидка 1000 ₽' not in html
 
     # Без скидки old_price — просто зачёркнутая старая цена, без надписи «Скидка».
     promo.discount_amount = None
@@ -362,7 +364,7 @@ def test_promo_old_price_and_discount_display(site, client):
     html = client.get(article.url).content.decode()
     assert '<s>5900 ₽</s>' in html
     assert '<strong>4900 ₽</strong>' in html
-    assert 'Скидка 1000 ₽' not in html
+    assert 'Скидка 20,4%' not in html
     assert 'Скидка 20%' not in html
 
     # Если заполнены и процент, и сумма — приоритет у процента.
@@ -374,7 +376,7 @@ def test_promo_old_price_and_discount_display(site, client):
     assert '<s>4900 ₽</s>' in html
     assert '<strong>4165 ₽</strong>' in html
     assert 'Скидка 15%' in html
-    assert 'Скидка 1000 ₽' not in html
+    assert 'Скидка 20,4%' not in html
 
     promo.discount_percent = None
     promo.discount_amount = None

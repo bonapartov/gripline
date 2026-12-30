@@ -45,7 +45,7 @@ def get_subscription_price(settings_obj=None, promo_obj=None):
     percent = promo_obj.discount_percent
     amount = promo_obj.discount_amount
 
-    if percent:
+    if percent and percent > 0:
         final = _rub(base * (Decimal("100") - Decimal(percent)) / Decimal("100"))
         return SubscriptionPrice(
             base_price=base,
@@ -54,14 +54,24 @@ def get_subscription_price(settings_obj=None, promo_obj=None):
             has_discount=True,
             discount_label=f"Скидка {percent}%",
         )
-    if amount:
-        final = _rub(base - Decimal(amount))
+    if amount and amount > 0:
+        final = max(_rub(base - Decimal(amount)), Decimal("0"))
+        old = base
+        effective = base - final
+        if base > 0 and effective > 0:
+            calc_percent = (effective / base * Decimal("100")).quantize(
+                Decimal("0.1"), rounding=ROUND_HALF_UP
+            )
+            percent_text = _num(calc_percent).replace(".", ",")
+            label = f"Скидка {percent_text}%"
+        else:
+            label = "Скидка 0%" if base > 0 else ""
         return SubscriptionPrice(
             base_price=base,
-            final_price=max(final, Decimal("0")),
-            old_price=base,
-            has_discount=True,
-            discount_label=f"Скидка {_num(amount)} ₽",
+            final_price=final,
+            old_price=old,
+            has_discount=bool(label),
+            discount_label=label,
         )
     return SubscriptionPrice(
         base_price=base,

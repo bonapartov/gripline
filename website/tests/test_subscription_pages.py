@@ -146,7 +146,33 @@ def test_promo_price_in_cabinet_block(env):
     })
     assert '<s class="gl-cab-sub__old">4900 ₽</s>' in html
     assert '3900 ₽' in html
-    assert 'Скидка 1000 ₽' in html
+    assert 'Скидка 20,4%' in html
+    assert 'Скидка 1000 ₽' not in html
+
+
+@pytest.mark.django_db
+def test_promo_price_amount_calculates_percent_and_crosses_full_price(env):
+    from decimal import Decimal
+    from website.models import SubscriptionPromoSettings
+    from website.services.pricing import get_subscription_price
+    promo = SubscriptionPromoSettings.get()
+    promo.old_price = None
+    promo.discount_percent = None
+    promo.discount_amount = Decimal('1000.00')
+    promo.save()
+
+    price = get_subscription_price()
+    assert price.final_price == Decimal('3900')
+    assert price.old_price == Decimal('4900')
+    assert price.has_discount is True
+    assert price.discount_label == 'Скидка 20,4%'
+
+    # Ровная скидка суммой: 2450 из 4900 — это ровно 50%
+    promo.discount_amount = Decimal('2450.00')
+    promo.save()
+    price = get_subscription_price()
+    assert price.final_price == Decimal('2450')
+    assert price.discount_label == 'Скидка 50%'
 
 
 @pytest.mark.django_db
