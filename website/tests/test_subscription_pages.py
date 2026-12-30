@@ -4,6 +4,7 @@ from django.core import mail
 from django.core.cache import cache
 from django.template.loader import render_to_string
 from django.test import Client
+from django.test import override_settings
 from django.utils import timezone
 from wagtail.coreutils import get_supported_content_language_variant
 from wagtail.models import Locale, Page, Site
@@ -28,6 +29,28 @@ def test_subscription_page_public(env, client):
     r = client.get('/subscription/')
     assert r.status_code == 200
     assert 'Оформить подписку' in r.content.decode() or 'Зарегистрироваться' in r.content.decode()
+
+@pytest.mark.django_db
+def test_subscription_page_authenticated_shows_checkout(env):
+    user = User.objects.create_user('subpage@example.ru', email='subpage@example.ru', password='x')
+    c = Client(); c.force_login(user)
+    r = c.get('/subscription/')
+    assert r.status_code == 200
+    html = r.content.decode()
+    assert 'Оформить подписку' in html
+    assert 'Зарегистрироваться' not in html
+
+
+@pytest.mark.django_db
+@override_settings(WAGTAIL_CACHE=True)
+def test_subscription_page_not_cached(env):
+    """Персональная страница подписки не должна кэшироваться браузером:
+    иначе после входа показывается гостевая версия с кнопками входа."""
+    r = Client().get('/subscription/')
+    assert r.status_code == 200
+    assert 'no-cache' in (r.get('Cache-Control') or '')
+    assert r.get('X-Wagtail-Cache') == 'skip'
+
 
 @pytest.mark.django_db
 def test_subscription_checkout_and_account(env):

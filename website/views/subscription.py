@@ -21,8 +21,14 @@ from website.services.subscriptions import get_subscription
 from website.services.subscriptions import has_active_subscription
 
 
+@nocache_page
 def subscription_page(request):
-    """Публичная страница «Подписка»: цена, условия, кнопка оформления."""
+    """Страница «Подписка»: цена, условия, кнопка оформления.
+
+    Содержимое зависит от пользователя (гостю — вход/регистрация,
+    авторизованному — форма оформления), поэтому страницу нельзя отдавать
+    из кэша: иначе после входа браузер/прокси покажет гостевую версию.
+    """
     settings_obj = SubscriptionSettings.get()
     sub = get_subscription(request.user)
     return render(request, 'website/subscription_page.html', {
