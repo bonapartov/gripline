@@ -146,7 +146,9 @@ def _reader_auth_context(request, **overrides):
         'login_email': overrides.pop('login_email', ''),
         'email': overrides.pop('email', ''),
         'terms_checked': overrides.pop('terms_checked', False),
-        'newsletter_checked': overrides.pop('newsletter_checked', False),
+        # По умолчанию галочка рассылки отмечена; при ошибке формы сохраняем
+        # выбор пользователя (снятую галочку обратно не ставим).
+        'newsletter_checked': overrides.pop('newsletter_checked', True),
         'trial_activation': overrides.pop('trial_activation', 'now'),
         'trial_enabled': cfg.free_trial_enabled,
         'trial_bullets': trial_bullets,

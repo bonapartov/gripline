@@ -54,10 +54,23 @@ def test_reader_register_page_has_tabs_conditions_and_consents(env, client):
     assert 'даётся только один раз' in html
     # Согласия и переключатель активации пробного доступа
     assert 'name="terms"' in html and 'name="newsletter"' in html
+    # Согласие на рассылку отмечено по умолчанию
+    assert 'name="newsletter" value="1" checked' in html
     assert '/legal/terms/' in html and '/legal/privacy/' in html
     assert 'name="trial_activation" value="now"' in html
     assert 'name="trial_activation" value="later"' in html
     assert 'Получить код' in html
+
+
+@pytest.mark.django_db
+def test_reader_register_newsletter_unchecked_stays_unchecked(env, client):
+    """Галочка рассылки включена по умолчанию, но снятый выбор сохраняется
+    при показе ошибки формы."""
+    r = client.post('/accounts/register/reader/', {'email': 'bad', 'terms': '1'})
+    assert r.status_code == 200
+    html = r.content.decode()
+    assert 'name="newsletter"' in html
+    assert 'name="newsletter" value="1" checked' not in html
 
 
 @pytest.mark.django_db
