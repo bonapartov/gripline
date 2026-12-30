@@ -66,6 +66,22 @@
 
 {% include "website/_subscription_cabinet_block.html" %}
 
+{% if not demo_mode and not has_manager_role %}
+<section class="pc-card" id="add-team-role">
+    <div class="pc-card-head">
+        <h2 class="pc-card-title">Руководитель команды</h2>
+    </div>
+    {% if pending_team_claim %}
+        <p class="pc-list-note">Заявка на роль руководителя команды на рассмотрении администратора.</p>
+    {% else %}
+        <p class="pc-list-note" style="margin-bottom:.75rem;">Управляете командой? Добавьте эту роль к текущему аккаунту — заявку подтвердит администратор.</p>
+        <a href="{% url 'teams:add_role' %}?next={{ request.path|urlencode }}" class="pc-btn">
+            <i class="fas fa-users" aria-hidden="true"></i>Стать руководителем команды
+        </a>
+    {% endif %}
+</section>
+{% endif %}
+
 <div class="pc-overview-grid">
     <div class="pc-stack">
         {% if pending_invitations %}

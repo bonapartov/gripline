@@ -21,6 +21,7 @@ from django.utils import timezone
 from django.utils.encoding import force_bytes
 from django.utils.http import urlsafe_base64_encode
 from wagtail.images.models import Image
+from wagtailcache.cache import nocache_page
 
 from accounts.verification import NEUTRAL_RESEND_MESSAGE
 from accounts.verification import confirm_email
@@ -227,37 +228,78 @@ def select_team(request):
 
 
 def login_view(request):
-    """Вход для представителей команд"""
+    """Старый адрес входа команды — открывает единое окно входа."""
+    from accounts.views import login_view as unified_login_view
+    return unified_login_view(request)
+
+
+@login_required
+@nocache_page
+def add_role(request):
+    """Добавление роли руководителя команды к существующему аккаунту."""
+    from urllib.parse import urlencode
+
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    from accounts.roles import ROLE_MANAGER
+    from accounts.roles import default_role_home
+    from accounts.roles import organizer_profile
+    from accounts.roles import role_by_key
+    from website.models import Team
+
+    user = request.user
+    if organizer_profile(user) is not None:
+        return redirect(default_role_home(user))
+    home = default_role_home(user)
+    raw_next = request.POST.get('next') or request.GET.get('next') or ''
+    next_url = raw_next if raw_next and url_has_allowed_host_and_scheme(
+        raw_next, allowed_hosts={request.get_host()}, require_https=request.is_secure(),
+    ) else ''
+
+    if role_by_key(user, ROLE_MANAGER):
+        messages.info(request, 'Роль руководителя команды уже активна.')
+        return redirect(next_url or reverse('teams:dashboard'))
+    if TeamClaim.objects.filter(user=user, status='pending').exists():
+        messages.info(request, 'Заявка на управление командой уже на рассмотрении администратора.')
+        return redirect(next_url or home)
+
     if request.method == 'POST':
-        email = (request.POST.get('email') or '').strip()
-        password = request.POST.get('password')
+        team_id = request.POST.get('team_id')
+        if team_id is not None:
+            team_name = (request.POST.get('team_name') or '').strip()
+            if not team_name:
+                messages.error(request, 'Укажите название команды.')
+                return redirect('teams:add_role')
+            allowed = {str(t.pk): t for t in Team.objects.filter(name__icontains=team_name)}
+            if team_id != 'none' and team_id not in allowed:
+                messages.error(request, 'Выберите команду из списка.')
+                return redirect('teams:add_role')
+            team = None if team_id == 'none' else allowed[team_id]
+            TeamClaim.objects.create(
+                user=user, team=team, requested_team_name=team_name, status='pending',
+            )
+            messages.success(request, 'Заявка на роль руководителя команды отправлена администратору.')
+            return redirect(next_url or home)
 
-        from django.contrib.auth.models import User
-        user = authenticate(request, username=email, password=password)
-        if user is None and email:
-            for user_obj in User.objects.filter(email__iexact=email):
-                user = authenticate(request, username=user_obj.username, password=password)
-                if user is not None:
-                    break
-
-        if user is not None:
-            if not is_email_verified(user):
-                messages.error(request, 'Подтвердите email: мы отправляли письмо со ссылкой. Можно запросить новое.')
-                return redirect('teams:team_resend_verification')
-            if user.is_active:
-                auth_login(request, user)
-                if hasattr(user, 'organizer_profile'):
-                    return redirect('organizers:dashboard')
-                if TeamManager.objects.filter(user=user).exists():
-                    return _redirect_back(request)
-                return redirect('accounts:profile')
-            else:
-                messages.error(request, 'Аккаунт не активирован. Проверьте почту.')
-                return redirect('teams:team_resend_verification')
+        team_name = (request.POST.get('team_name') or '').strip()
+        if not team_name:
+            messages.error(request, 'Укажите название команды.')
         else:
-            messages.error(request, 'Неверный email или пароль')
+            matches = list(Team.objects.filter(name__icontains=team_name).values('id', 'name', 'city')[:20])
+            if matches:
+                return render(request, 'teams/add_role.html', {
+                    'team_name': team_name,
+                    'matches': matches,
+                    'next': next_url,
+                    'back_url': next_url or home,
+                })
+            TeamClaim.objects.create(
+                user=user, requested_team_name=team_name, status='pending',
+            )
+            messages.success(request, 'Заявка на роль руководителя команды отправлена администратору.')
+            return redirect(next_url or home)
 
-    return render(request, 'teams/login.html')
+    return render(request, 'teams/add_role.html', {'next': next_url, 'back_url': next_url or home})
 
 
 # Формы для редактирования команды

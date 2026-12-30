@@ -20,6 +20,10 @@ def _sync_roles(user):
 
     profile, _ = UserProfile.objects.get_or_create(user=user)
 
+    # Роль читателя выставляется вручную при регистрации читателя и не должна
+    # теряться, когда к аккаунту добавляются роли пилота/команды.
+    keep_reader = 'reader' in (profile.roles or [])
+
     roles = []
     driver = None
     team = None
@@ -45,6 +49,9 @@ def _sync_roles(user):
     if active_mgr:
         roles.append('manager')
         team = active_mgr.team
+
+    if keep_reader:
+        roles.append('reader')
 
     UserProfile.objects.filter(pk=profile.pk).update(
         roles=roles,

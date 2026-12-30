@@ -1,0 +1,72 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="force-width-1500 pt-5 pb-5">
+    <div class="register-container gl-auth-card">
+        <h1 class="register-title">Стать пилотом</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if 'error' in message.tags %}error-message{% elif 'success' in message.tags %}success-message{% else %}auth-message-warning{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if candidates %}
+            <p class="select-subtitle">Мы нашли похожих пилотов. Выберите себя или отправьте заявку на нового пилота — её подтвердит администратор.</p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <input type="hidden" name="first_name" value="{{ names.first_name }}">
+                <input type="hidden" name="last_name" value="{{ names.last_name }}">
+                <input type="hidden" name="city" value="{{ names.city }}">
+                {% for driver in candidates %}
+                <div class="driver-option">
+                    <label>
+                        <input type="radio" name="driver_id" value="{{ driver.id }}" required>
+                        <span class="driver-name">{{ driver.name }}</span>
+                        {% if driver.city %}<span class="driver-city"><i class="fas fa-location-dot" aria-hidden="true"></i> {{ driver.city }}</span>{% endif %}
+                    </label>
+                </div>
+                {% endfor %}
+                <div class="driver-none">
+                    <label>
+                        <input type="radio" name="driver_id" value="none" required>
+                        <span class="driver-name">Меня нет в списке</span>
+                        <div class="text-muted-small">Будет создана заявка на нового пилота</div>
+                    </label>
+                </div>
+                <button type="submit" class="btn-select">Отправить заявку</button>
+            </form>
+        {% else %}
+            <p class="auth-links mb-4">Заявка на роль пилота отправляется администратору. Email и подписка аккаунта сохраняются.</p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="form-group">
+                    <label for="id_first_name" class="form-label">Имя*</label>
+                    <input type="text" name="first_name" id="id_first_name" value="{{ form.first_name.value|default:'' }}" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="id_last_name" class="form-label">Фамилия*</label>
+                    <input type="text" name="last_name" id="id_last_name" value="{{ form.last_name.value|default:'' }}" required class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="id_city" class="form-label">Город</label>
+                    <input type="text" name="city" id="id_city" value="{{ form.city.value|default:'' }}" class="form-control">
+                </div>
+                <button type="submit" class="btn-register">Отправить заявку</button>
+            </form>
+        {% endif %}
+
+        <div class="auth-links"><a href="{{ back_url|default:'/' }}">← Вернуться в кабинет</a></div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="force-width-1500 pt-5 pb-5">
+    <div class="login-container">
+        <h1 class="login-title">Выберите аккаунт</h1>
+        <p class="auth-links mb-4">На этот email зарегистрировано несколько аккаунтов, и пароль подошёл к нескольким. Выберите нужный.</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if 'error' in message.tags %}error-message{% else %}auth-message-warning{% endif %}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+            {% for item in accounts %}
+                <label class="role-btn" style="display:flex;align-items:center;gap:.75rem;cursor:pointer;">
+                    <input type="radio" name="user_id" value="{{ item.user.pk }}" required style="accent-color:var(--gl-brand-yellow);">
+                    <span>
+                        <span class="role-label">{{ item.label }}</span>
+                        <span class="role-desc">Аккаунт #{{ item.user.pk }} · {{ item.user.email }}</span>
+                    </span>
+                </label>
+            {% endfor %}
+            <button type="submit" class="btn-login">Продолжить</button>
+        </form>
+        <div class="auth-links"><a href="{% url 'accounts:login' %}">← Вернуться ко входу</a></div>
+    </div>
+</div>
+{% endblock %}

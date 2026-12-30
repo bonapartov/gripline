@@ -57,6 +57,22 @@
 
 {% include "website/_subscription_cabinet_block.html" %}
 
+{% if not demo_mode and not has_pilot_role %}
+<section class="tm-card" id="add-pilot-role">
+    <div class="tm-card-head">
+        <h2 class="tm-card-title">Роль пилота</h2>
+    </div>
+    {% if pending_driver_claim %}
+        <p class="tm-card-note">Заявка на роль пилота на рассмотрении администратора.</p>
+    {% else %}
+        <p class="tm-card-note" style="margin-bottom:.75rem;">Выступаете как пилот? Добавьте роль пилота к текущему аккаунту — заявку подтвердит администратор.</p>
+        <a href="{% url 'accounts:add_pilot_role' %}?next={{ request.path|urlencode }}" class="tm-btn tm-btn--primary">
+            <i class="fas fa-helmet-safety" aria-hidden="true"></i>Стать пилотом
+        </a>
+    {% endif %}
+</section>
+{% endif %}
+
 <div class="tm-overview-grid">
     <div class="tm-stack">
         <section class="tm-card" id="attention">

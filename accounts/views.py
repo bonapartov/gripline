@@ -33,6 +33,7 @@ from website.mail import send_templated_mail
 from website.models import Driver
 from website.services.balance_limits import ratelimit_post
 
+from .forms import AddPilotRoleForm
 from .forms import DriverProfileForm
 from .forms import RegistrationForm
 from .forms import SocialLinkFormSet
@@ -170,11 +171,16 @@ def reader_register(request):
     )
 
     if request.method == 'GET':
-        active_tab = 'login' if request.GET.get('tab') == 'login' else 'register'
+        if request.GET.get('tab') == 'login':
+            from urllib.parse import urlencode
+            query = {'source': 'reader'}
+            if next_url:
+                query['next'] = next_url
+            return redirect(reverse('accounts:login') + '?' + urlencode(query))
         return render(
             request,
             'accounts/reader_register.html',
-            _reader_auth_context(request, active_tab=active_tab, next=next_url),
+            _reader_auth_context(request, next=next_url),
         )
 
     email = (request.POST.get('email') or '').strip().lower()
@@ -207,8 +213,8 @@ def reader_register(request):
         )
         return _render_form()
     if User.objects.filter(email__iexact=email, is_active=True).exists():
-        messages.error(request, 'На этот email уже есть аккаунт — войдите.')
-        return _render_form(active_tab='login', login_email=email)
+        messages.error(request, 'На этот email уже есть аккаунт — войдите в единое окно входа.')
+        return _render_form()
 
     now = timezone.now()
     code = f'{secrets.randbelow(1000000):06d}'
@@ -415,64 +421,267 @@ def select_driver(request):
     })
 
 
+def _resend_url_for(user):
+    from .roles import organizer_profile
+    if organizer_profile(user) is not None:
+        return reverse('organizers:organizer_resend_verification')
+    try:
+        if user.profile.pending_team_name:
+            return reverse('teams:team_resend_verification')
+    except Exception:  # noqa: BLE001
+        pass
+    return reverse('accounts:resend_verification')
+
+
+def _finish_login(request, user, next_url=None, backend=None):
+    """Общая часть успешного входа: проверка почты и маршрут по ролям."""
+    from .roles import get_non_organizer_roles
+    from .roles import organizer_profile
+
+    if not is_email_verified(user):
+        messages.error(request, 'Подтвердите email: мы отправляли письмо со ссылкой. Можно запросить новое.')
+        return redirect(_resend_url_for(user))
+    if not user.is_active:
+        messages.error(request, 'Аккаунт заблокирован. Обратитесь к администратору.')
+        return redirect('accounts:login')
+
+    if next_url is None:
+        raw_next = request.POST.get('next') or request.GET.get('next') or ''
+        next_url = _safe_next_url(request, raw_next)
+
+    if backend:
+        login(request, user, backend=backend)
+    else:
+        login(request, user)
+    request.session.pop('post_login_next', None)
+    org = organizer_profile(user)
+    if org is not None:
+        request.session.pop('active_role', None)
+        if next_url:
+            return redirect(next_url)
+        if org.status == 'active':
+            return redirect('organizers:dashboard')
+        return redirect('organizers:pending')
+
+    roles = get_non_organizer_roles(user)
+    if len(roles) == 1:
+        request.session['active_role'] = roles[0]['key']
+        return redirect(next_url or roles[0]['url'])
+    if len(roles) > 1:
+        request.session.pop('active_role', None)
+        if next_url:
+            request.session['post_login_next'] = next_url
+        return redirect('accounts:role_switch')
+    request.session.pop('active_role', None)
+    return redirect(next_url or reverse('accounts:profile'))
+
+
 def login_view(request):
-    """Вход пользователя"""
+    """Единое окно входа по email и паролю для всех ролей."""
     source = request.POST.get('source') or request.GET.get('source') or ''
+    raw_next = request.POST.get('next') or request.GET.get('next') or ''
+
     if request.method == 'POST':
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        user = authenticate(request, username=email, password=password)
+        email = (request.POST.get('email') or '').strip()
+        password = request.POST.get('password') or ''
+
+        candidates = list(User.objects.filter(email__iexact=email)) if email else []
+        usernames = list(dict.fromkeys(user_obj.username for user_obj in candidates))
+        if not usernames and email:
+            usernames = [email]
+
+        matched = []
+        for username in usernames:
+            user = authenticate(request, username=username, password=password)
+            if user is not None and all(user.pk != other.pk for other in matched):
+                matched.append(user)
+
+        if len(matched) == 1:
+            return _finish_login(request, matched[0])
+
+        if len(matched) > 1:
+            # Старые дубли email: пароль подошёл к нескольким аккаунтам.
+            request.session['login_choice_ids'] = [user.pk for user in matched]
+            request.session['login_choice_next'] = _safe_next_url(request, raw_next)
+            return redirect('accounts:choose_account')
+
+        messages.error(request, 'Неверный email или пароль')
+
+    return render(request, 'accounts/login.html', {
+        'email': (request.POST.get('email') or request.GET.get('email') or '').strip(),
+        'source': source,
+        'next': raw_next,
+    })
+
+
+@nocache_page
+def choose_account(request):
+    """Выбор аккаунта, если старый дубль email совпал по паролю с несколькими."""
+    from .roles import candidate_label
+
+    ids = request.session.get('login_choice_ids') or []
+    if not ids:
+        return redirect('accounts:login')
+    accounts = list(User.objects.filter(pk__in=ids).select_related('profile'))
+    if len(accounts) <= 1:
+        request.session.pop('login_choice_ids', None)
+        if accounts:
+            return _finish_login(
+                request, accounts[0], request.session.pop('login_choice_next', ''),
+                backend='django.contrib.auth.backends.ModelBackend',
+            )
+        return redirect('accounts:login')
+
+    next_url = request.session.get('login_choice_next') or ''
+    if request.method == 'POST':
+        try:
+            pk = int(request.POST.get('user_id', ''))
+        except (TypeError, ValueError):
+            pk = None
+        user = next((item for item in accounts if item.pk == pk), None)
         if user is None:
-            from django.contrib.auth.models import User as AuthUser
-            for candidate in AuthUser.objects.filter(email__iexact=email):
-                user = authenticate(request, username=candidate.username, password=password)
-                if user is not None:
-                    break
-
-        if user is not None:
-            if not is_email_verified(user):
-                messages.error(request, 'Подтвердите email: мы отправляли письмо со ссылкой. Можно запросить новое.')
-                return redirect('accounts:resend_verification')
-            if user.is_active:
-                login(request, user)
-                next_url = request.GET.get('next') or request.POST.get('next')
-                if next_url and url_has_allowed_host_and_scheme(
-                        next_url, allowed_hosts={request.get_host()}, require_https=request.is_secure()):
-                    return redirect(next_url)
-                if hasattr(user, 'organizer_profile'):
-                    return redirect('organizers:dashboard')
-                from teams.models import TeamManager
-                if TeamManager.objects.filter(user=user).exists():
-                    return redirect('teams:dashboard')
-                return redirect('accounts:profile')
-            else:
-                messages.error(request, 'Аккаунт не активирован. Проверьте почту или запросите новое письмо.')
-                return redirect('accounts:resend_verification')
+            messages.error(request, 'Выберите аккаунт из списка.')
         else:
-            messages.error(request, 'Неверный email или пароль')
-            if source == 'reader':
-                # Остаёмся на странице входа/регистрации читателя с активной вкладкой «Вход».
-                return render(
-                    request,
-                    'accounts/reader_register.html',
-                    _reader_auth_context(
-                        request,
-                        active_tab='login',
-                        login_email=(email or '').strip().lower(),
-                        next=request.POST.get('next') or request.GET.get('next') or '',
-                    ),
+            request.session.pop('login_choice_ids', None)
+            request.session.pop('login_choice_next', None)
+            return _finish_login(
+                request, user, next_url,
+                backend='django.contrib.auth.backends.ModelBackend',
+            )
+
+    return render(request, 'accounts/choose_account.html', {
+        'accounts': [{'user': user, 'label': candidate_label(user)} for user in accounts],
+        'next': next_url,
+    })
+
+
+@login_required
+@nocache_page
+def role_switch(request):
+    """Выбор кабинета для аккаунта с несколькими ролями."""
+    from .roles import organizer_profile
+    from .roles import role_by_key
+    from .roles import get_non_organizer_roles
+
+    user = request.user
+    org = organizer_profile(user)
+    if org is not None:
+        return redirect('organizers:dashboard' if org.status == 'active' else 'organizers:pending')
+
+    roles = get_non_organizer_roles(user)
+    next_url = _safe_next_url(
+        request,
+        request.POST.get('next') or request.GET.get('next')
+        or request.session.get('post_login_next') or '',
+    )
+
+    if request.method == 'POST':
+        role = role_by_key(user, request.POST.get('role', ''))
+        if role is None:
+            messages.error(request, 'Эта роль недоступна.')
+            return redirect('accounts:role_switch')
+        request.session['active_role'] = role['key']
+        request.session.pop('post_login_next', None)
+        return redirect(next_url or role['url'])
+
+    if len(roles) == 1:
+        request.session['active_role'] = roles[0]['key']
+        request.session.pop('post_login_next', None)
+        return redirect(next_url or roles[0]['url'])
+    if not roles:
+        return redirect('accounts:profile')
+
+    return render(request, 'accounts/role_switch.html', {
+        'roles': roles,
+        'next': next_url,
+    })
+
+
+@login_required
+@nocache_page
+def add_pilot_role(request):
+    """Добавление роли пилота к существующему аккаунту (читатель/менеджер)."""
+    from .roles import ROLE_PILOT
+    from .roles import default_role_home
+    from .roles import organizer_profile
+    from .roles import role_by_key
+
+    user = request.user
+    if organizer_profile(user) is not None:
+        return redirect(default_role_home(user))
+    home = default_role_home(user)
+    next_url = _safe_next_url(request, request.POST.get('next') or request.GET.get('next') or '')
+
+    if role_by_key(user, ROLE_PILOT):
+        messages.info(request, 'Роль пилота уже активна.')
+        return redirect(next_url or home)
+    if DriverClaim.objects.filter(user=user, status='pending').exists():
+        messages.info(request, 'Заявка на роль пилота уже на рассмотрении администратора.')
+        return redirect(next_url or home)
+
+    candidates = None
+    names = None
+    form = AddPilotRoleForm(request.POST or None, initial={
+        'first_name': user.first_name,
+        'last_name': user.last_name,
+        'city': getattr(getattr(user, 'profile', None), 'city', ''),
+    })
+
+    if request.method == 'POST':
+        driver_id = request.POST.get('driver_id')
+        if driver_id:
+            first_name = (request.POST.get('first_name') or '').strip()
+            last_name = (request.POST.get('last_name') or '').strip()
+            city = (request.POST.get('city') or '').strip()
+            allowed = {
+                str(d.pk): d for d in Driver.objects.filter(
+                    first_name__iexact=first_name, last_name__iexact=last_name,
                 )
+            }
+            if driver_id != 'none' and driver_id not in allowed:
+                messages.error(request, 'Выберите пилота из списка.')
+                return redirect('accounts:add_pilot_role')
+            driver = None if driver_id == 'none' else allowed[driver_id]
+            DriverClaim.objects.create(
+                user=user, driver=driver,
+                requested_first_name=first_name, requested_last_name=last_name,
+                requested_city=city, status='pending',
+            )
+            messages.success(request, 'Заявка на роль пилота отправлена администратору.')
+            return redirect(next_url or home)
 
-    if request.method == 'GET' and source == 'reader':
-        return render(
-            request,
-            'accounts/reader_register.html',
-            _reader_auth_context(
-                request, active_tab='login', next=request.GET.get('next') or '',
-            ),
-        )
+        if form.is_valid():
+            first_name = form.cleaned_data['first_name'].strip()
+            last_name = form.cleaned_data['last_name'].strip()
+            city = form.cleaned_data.get('city', '').strip()
+            matches = list(Driver.objects.filter(
+                first_name__iexact=first_name, last_name__iexact=last_name,
+            ).values('id', 'first_name', 'last_name', 'city'))
+            if matches:
+                candidates = [{
+                    'id': d['id'],
+                    'name': ' '.join(part for part in (d['first_name'], d['last_name']) if part),
+                    'city': d['city'] or '',
+                } for d in matches]
+                names = {'first_name': first_name, 'last_name': last_name, 'city': city}
+            else:
+                DriverClaim.objects.create(
+                    user=user, requested_first_name=first_name,
+                    requested_last_name=last_name, requested_city=city,
+                    status='pending',
+                )
+                messages.success(request, 'Заявка на роль пилота отправлена администратору.')
+                return redirect(next_url or home)
+        else:
+            messages.error(request, 'Пожалуйста, исправьте ошибки в форме.')
 
-    return render(request, 'accounts/login.html')
+    return render(request, 'accounts/add_pilot_role.html', {
+        'form': form,
+        'candidates': candidates,
+        'names': names,
+        'next': next_url,
+        'back_url': next_url or home,
+    })
 
 
 def _documents_context(request):
@@ -1212,15 +1421,8 @@ def yandex_organizer_onboarding(request):
 
 @login_required
 def yandex_role_switch(request):
-    """Страница выбора роли при мультироли (пилот + менеджер команды)"""
-    if request.method == 'POST':
-        role = request.POST.get('role')
-        if role in ('pilot', 'team'):
-            request.session['active_role'] = role
-        if role == 'team':
-            return redirect('teams:dashboard')
-        return redirect('accounts:profile')
-    return render(request, 'accounts/yandex_role_switch.html')
+    """Старый адрес выбора роли — ведёт в единый выбор кабинета."""
+    return role_switch(request)
 
 
 class VerifyingPasswordResetConfirmView(auth_views.PasswordResetConfirmView):

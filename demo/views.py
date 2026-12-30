@@ -9,9 +9,8 @@ from .models import DemoSlot
 
 
 def choose_role(request):
-    from accounts.models import SocialAuthSettings
-    social_auth = SocialAuthSettings.get()
-    return render(request, 'demo/choose_role.html', {'social_auth': social_auth})
+    """Старый выбор роли — теперь ведёт в единое окно входа."""
+    return redirect('accounts:login')
 
 
 REDIRECT_MAP = {

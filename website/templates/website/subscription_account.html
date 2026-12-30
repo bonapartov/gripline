@@ -6,6 +6,8 @@
   <div class="gl-sub-card">
     <h1>Моя подписка</h1>
 
+    {% include "accounts/_role_switch_bar.html" with current_role='reader' %}
+
     {% if demo_mode %}
       <div class="gl-sub-message">Демо-режим: изменения не сохраняются, платный доступ недоступен.</div>
     {% endif %}
@@ -82,6 +84,31 @@
           <button type="submit" class="gl-sub-btn">Оплатить</button>
         </form>
       </div>
+    {% endif %}
+
+    {% if not demo_mode and not has_pilot_role or not demo_mode and not has_manager_role %}
+      {% if not has_pilot_role or not has_manager_role %}
+      <div class="gl-sub-roles" id="additional-roles">
+        <h2 class="gl-sub-h2">Дополнительные роли</h2>
+        <p class="gl-sub-note" style="margin-top:0;">Аккаунт один — к нему можно добавить роль пилота или руководителя команды. Заявку подтверждает администратор.</p>
+        <div class="gl-sub-roles__actions">
+          {% if not has_pilot_role %}
+            {% if pending_driver_claim %}
+              <span class="gl-sub-role-status">Заявка на роль пилота на рассмотрении</span>
+            {% else %}
+              <a class="gl-sub-btn" href="{% url 'accounts:add_pilot_role' %}?next={{ request.path|urlencode }}">Стать пилотом</a>
+            {% endif %}
+          {% endif %}
+          {% if not has_manager_role %}
+            {% if pending_team_claim %}
+              <span class="gl-sub-role-status">Заявка на роль руководителя команды на рассмотрении</span>
+            {% else %}
+              <a class="gl-sub-btn" href="{% url 'teams:add_role' %}?next={{ request.path|urlencode }}">Стать руководителем команды</a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+      {% endif %}
     {% endif %}
 
     <div class="gl-sub-newsletter" id="newsletter">
@@ -230,5 +257,9 @@
   .gl-sub-switch input:focus-visible + .gl-sub-switch__track { outline: 2px solid var(--gl-brand-cyan, #0dcaf0); outline-offset: 2px; }
   .gl-sub-switch__text { color: var(--gl-fg-1, #fff); font-weight: 700; }
   .gl-sub-paid { color: var(--gl-signal-green, #28a745); font-weight: 700; }
+  .gl-sub-roles { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--gl-border-card, #2a2a35); }
+  .gl-sub-roles .gl-sub-h2 { margin-top: 0; }
+  .gl-sub-roles__actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .75rem; }
+  .gl-sub-role-status { padding: .55rem .9rem; border: 1px solid var(--gl-border-divider, #3a3a45); border-radius: 8px; color: var(--gl-fg-muted, #6c757d); font-size: .9rem; }
 </style>
 {% endblock %}

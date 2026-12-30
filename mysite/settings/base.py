@@ -127,6 +127,7 @@ TEMPLATES = [
                 "wagtail.contrib.settings.context_processors.settings",
                 "website.context_processors.seo_site",
                 "website.context_processors.subscriptions",
+                "accounts.context_processors.roles",
                 "social_django.context_processors.backends",
                 "social_django.context_processors.login_redirect",
             ],

@@ -1,0 +1,62 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="force-width-1500 pt-5 pb-5">
+    <div class="register-container gl-auth-card">
+        <h1 class="register-title">Стать руководителем команды</h1>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if 'error' in message.tags %}error-message{% elif 'success' in message.tags %}success-message{% else %}auth-message-warning{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% if matches %}
+            <p class="select-subtitle">Мы нашли команды с похожим названием «{{ team_name }}». Выберите команду или укажите, что создаёте новую — заявку подтвердит администратор.</p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <input type="hidden" name="team_name" value="{{ team_name }}">
+                {% for team in matches %}
+                <div class="team-option">
+                    <label>
+                        <input type="radio" name="team_id" value="{{ team.id }}" required>
+                        <span class="team-name">{{ team.name }}</span>
+                        {% if team.city %}<span class="driver-city">{{ team.city }}</span>{% endif %}
+                    </label>
+                </div>
+                {% endfor %}
+                <div class="team-none">
+                    <label>
+                        <input type="radio" name="team_id" value="none" required>
+                        <span class="team-name">Моей команды нет в списке</span>
+                        <div class="text-muted-small">Будет создана заявка на новую команду</div>
+                    </label>
+                </div>
+                <button type="submit" class="btn-select">Отправить заявку</button>
+            </form>
+        {% else %}
+            <p class="auth-links mb-4">Укажите название команды — заявка на роль руководителя отправится администратору. Email и подписка аккаунта сохраняются.</p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                <div class="form-group">
+                    <label for="id_team_name" class="form-label">Название команды*</label>
+                    <input type="text" name="team_name" id="id_team_name" value="{{ team_name|default:'' }}" required class="form-control" placeholder="Например, Kart Lab">
+                </div>
+                <button type="submit" class="btn-register">Отправить заявку</button>
+            </form>
+        {% endif %}
+
+        <div class="auth-links"><a href="{{ back_url|default:'/' }}">← Вернуться в кабинет</a></div>
+    </div>
+</div>
+{% endblock %}

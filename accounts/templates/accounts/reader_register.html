@@ -19,126 +19,60 @@
             {% endfor %}
         {% endif %}
 
-        <div class="gl-auth-tabs" role="tablist" aria-label="Вход и регистрация">
-            <button type="button" id="gl-auth-tab-login"
-                    class="gl-auth-tab{% if active_tab == 'login' %} is-active{% endif %}"
-                    data-auth-tab="login" role="tab" aria-controls="gl-auth-login"
-                    aria-selected="{% if active_tab == 'login' %}true{% else %}false{% endif %}">
-                {{ offer_settings.login_tab_label }}
-            </button>
-            <button type="button" id="gl-auth-tab-register"
-                    class="gl-auth-tab{% if active_tab != 'login' %} is-active{% endif %}"
-                    data-auth-tab="register" role="tab" aria-controls="gl-auth-register"
-                    aria-selected="{% if active_tab != 'login' %}true{% else %}false{% endif %}">
-                {{ offer_settings.register_tab_label }}
-            </button>
-        </div>
-
         {% if trial_enabled and trial_bullets %}
         <ul class="gl-auth-benefits">
             {% for line in trial_bullets %}<li>{{ line }}</li>{% endfor %}
         </ul>
         {% endif %}
 
-        <section id="gl-auth-login" class="gl-auth-panel" role="tabpanel"
-                 aria-labelledby="gl-auth-tab-login"{% if active_tab != 'login' %} hidden{% endif %}>
-            <form method="post" action="{% url 'accounts:login' %}">
-                {% csrf_token %}
-                <input type="hidden" name="source" value="reader">
-                <input type="hidden" name="next" value="{{ next }}">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
 
-                <div class="form-group">
-                    <label for="login_email" class="form-label">Email*</label>
-                    <input type="email" name="email" id="login_email" value="{{ login_email }}"
-                           required class="form-control" autocomplete="email">
-                </div>
-
-                <div class="form-group">
-                    <label for="login_password" class="form-label">Пароль*</label>
-                    <input type="password" name="password" id="login_password"
-                           required class="form-control" autocomplete="current-password">
-                </div>
-
-                <button type="submit" class="btn-login">{{ offer_settings.login_submit_label }}</button>
-            </form>
-            <div class="auth-links gl-auth-links">
-                <a href="{% url 'password_reset' %}">Забыли пароль?</a>
+            <div class="form-group">
+                <label for="id_email" class="form-label">Email*</label>
+                <input type="email" name="email" id="id_email" value="{{ email }}"
+                       required class="form-control" autocomplete="email">
+                <div class="form-hint">Пришлём код подтверждения на email — пароль зададите на следующем шаге.</div>
             </div>
-        </section>
 
-        <section id="gl-auth-register" class="gl-auth-panel" role="tabpanel"
-                 aria-labelledby="gl-auth-tab-register"{% if active_tab == 'login' %} hidden{% endif %}>
-            <form method="post">
-                {% csrf_token %}
-                <input type="hidden" name="next" value="{{ next }}">
+            <label class="gl-auth-check">
+                <input type="checkbox" name="terms" value="1" required{% if terms_checked %} checked{% endif %}>
+                <span>Я принимаю <a href="/legal/terms/" target="_blank" rel="noopener">Пользовательское соглашение</a>
+                    и даю согласие на <a href="/legal/privacy/" target="_blank" rel="noopener">обработку персональных данных</a>,
+                    подтверждаю, что мне исполнилось 18 лет.</span>
+            </label>
 
-                <div class="form-group">
-                    <label for="id_email" class="form-label">Email*</label>
-                    <input type="email" name="email" id="id_email" value="{{ email }}"
-                           required class="form-control" autocomplete="email">
-                    <div class="form-hint">Пришлём код подтверждения на email — пароль зададите на следующем шаге.</div>
+            <label class="gl-auth-check">
+                <input type="checkbox" name="newsletter" value="1"{% if newsletter_checked %} checked{% endif %}>
+                <span>{{ offer_settings.newsletter_label }}</span>
+            </label>
+
+            {% if trial_enabled %}
+            <div class="gl-auth-trial">
+                <div class="gl-auth-trial__text">{{ trial_activate_text }}</div>
+                <div class="gl-auth-trial__switch" role="radiogroup" aria-label="{{ trial_activate_text }}">
+                    <label class="gl-auth-trial__opt">
+                        <input type="radio" name="trial_activation" value="now"{% if trial_activation != 'later' %} checked{% endif %}>
+                        <span>{{ offer_settings.trial_now_label }}</span>
+                    </label>
+                    <label class="gl-auth-trial__opt">
+                        <input type="radio" name="trial_activation" value="later"{% if trial_activation == 'later' %} checked{% endif %}>
+                        <span>{{ offer_settings.trial_later_label }}</span>
+                    </label>
                 </div>
+            </div>
+            {% endif %}
 
-                <label class="gl-auth-check">
-                    <input type="checkbox" name="terms" value="1" required{% if terms_checked %} checked{% endif %}>
-                    <span>Я принимаю <a href="/legal/terms/" target="_blank" rel="noopener">Пользовательское соглашение</a>
-                        и даю согласие на <a href="/legal/privacy/" target="_blank" rel="noopener">обработку персональных данных</a>,
-                        подтверждаю, что мне исполнилось 18 лет.</span>
-                </label>
-
-                <label class="gl-auth-check">
-                    <input type="checkbox" name="newsletter" value="1"{% if newsletter_checked %} checked{% endif %}>
-                    <span>{{ offer_settings.newsletter_label }}</span>
-                </label>
-
-                {% if trial_enabled %}
-                <div class="gl-auth-trial">
-                    <div class="gl-auth-trial__text">{{ trial_activate_text }}</div>
-                    <div class="gl-auth-trial__switch" role="radiogroup" aria-label="{{ trial_activate_text }}">
-                        <label class="gl-auth-trial__opt">
-                            <input type="radio" name="trial_activation" value="now"{% if trial_activation != 'later' %} checked{% endif %}>
-                            <span>{{ offer_settings.trial_now_label }}</span>
-                        </label>
-                        <label class="gl-auth-trial__opt">
-                            <input type="radio" name="trial_activation" value="later"{% if trial_activation == 'later' %} checked{% endif %}>
-                            <span>{{ offer_settings.trial_later_label }}</span>
-                        </label>
-                    </div>
-                </div>
-                {% endif %}
-
-                <button type="submit" class="btn-register">{{ offer_settings.register_submit_label }}</button>
-            </form>
-        </section>
+            <button type="submit" class="btn-register">{{ offer_settings.register_submit_label }}</button>
+        </form>
 
         <div class="auth-links">
-            Пилот, команда или организатор? <a href="{% url 'choose_role' %}">Выбрать роль</a>
+            Уже есть аккаунт? <a href="{% url 'accounts:login' %}?email={{ email|urlencode }}{% if next %}&next={{ next|urlencode }}{% endif %}">Войти</a>
+        </div>
+        <div class="auth-links">
+            Хотите другую роль? <a href="{% url 'accounts:login' %}">Войти или зарегистрироваться как пилот, команда или организатор</a>
         </div>
     </div>
 </div>
-{% endblock %}
-
-{% block custom_scripts %}{{ block.super }}
-<script>
-(function () {
-    var tabs = document.querySelectorAll('[data-auth-tab]');
-    var panels = {
-        login: document.getElementById('gl-auth-login'),
-        register: document.getElementById('gl-auth-register')
-    };
-    function setTab(name) {
-        tabs.forEach(function (tab) {
-            var active = tab.getAttribute('data-auth-tab') === name;
-            tab.classList.toggle('is-active', active);
-            tab.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
-        Object.keys(panels).forEach(function (key) {
-            if (panels[key]) panels[key].hidden = key !== name;
-        });
-    }
-    tabs.forEach(function (tab) {
-        tab.addEventListener('click', function () { setTab(tab.getAttribute('data-auth-tab')); });
-    });
-})();
-</script>
 {% endblock %}

@@ -448,33 +448,9 @@ def organizer_register(request):
     return render(request, 'organizers/register.html', {'form': form})
 
 def organizer_login(request):
-    if request.method == 'POST':
-        email = request.POST.get('email')
-        password = request.POST.get('password')
-        user = authenticate(request, username=email, password=password)
-        if user is None:
-            for candidate in User.objects.filter(email__iexact=email):
-                user = authenticate(request, username=candidate.username, password=password)
-                if user is not None:
-                    break
-        if user is not None:
-            if not is_email_verified(user):
-                messages.error(request, 'Подтвердите email: мы отправляли письмо со ссылкой. Можно запросить новое.')
-                return redirect('organizers:organizer_resend_verification')
-            if user.is_active:
-                login(request, user)
-                if hasattr(user, 'organizer_profile'):
-                    return redirect('organizers:dashboard')
-                from teams.models import TeamManager
-                if TeamManager.objects.filter(user=user).exists():
-                    return redirect('teams:dashboard')
-                return redirect('accounts:profile')
-            else:
-                messages.error(request, 'Аккаунт не активирован. Проверьте почту.')
-                return redirect('organizers:organizer_resend_verification')
-        else:
-            messages.error(request, 'Неверный email или пароль')
-    return render(request, 'organizers/login.html')
+    """Старый адрес входа организатора — открывает единое окно входа."""
+    from accounts.views import login_view as unified_login_view
+    return unified_login_view(request)
 
 def send_organizer_verification_email(user, request):
     token = default_token_generator.make_token(user)

@@ -33,32 +33,29 @@
         {% if user.is_authenticated %}
           <div class="text-end">
             <div class="small text-muted">Вы вошли как</div>
-            {% if user.profile.driver %}
-              {% if user.team_managers.exists and request.session.active_role == 'team' %}
-                <div class="text-warning fw-bold small">
-                  <i class="fas fa-users me-1"></i>{{ user.team_managers.first.team.name|truncatechars:20 }}
-                </div>
-              {% else %}
-                <div class="text-warning fw-bold small">
-                  <i class="fas fa-helmet-safety me-1"></i>{{ user.profile.driver.full_name|truncatechars:20 }}
-                </div>
-              {% endif %}
-            {% elif user.team_managers.exists %}
-              {% if request.session.active_role == 'pilot' %}
-                <div class="text-warning fw-bold small">
-                  <i class="fas fa-helmet-safety me-1"></i>
-                  {% with claim=user.driverclaim_set.last %}
-                    {% if claim.driver %}{{ claim.driver.full_name|truncatechars:20 }}{% else %}{{ user.first_name }} {{ user.last_name|truncatechars:15 }}{% endif %}
-                  {% endwith %}
-                </div>
-              {% else %}
-                <div class="text-warning fw-bold small">
-                  <i class="fas fa-users me-1"></i>{{ user.team_managers.first.team.name|truncatechars:20 }}
-                </div>
-              {% endif %}
-            {% elif user.organizer_profile %}
+            {% if user.organizer_profile %}
               <div class="text-warning fw-bold small">
                 <i class="fas fa-trophy me-1"></i>{{ user.email|truncatechars:20 }}
+              </div>
+            {% elif active_role_key == 'manager' %}
+              <div class="text-warning fw-bold small">
+                <i class="fas fa-users me-1"></i>{% for role in user_roles %}{% if role.key == 'manager' %}{{ role.title|truncatechars:20 }}{% endif %}{% endfor %}
+              </div>
+            {% elif active_role_key == 'pilot' %}
+              <div class="text-warning fw-bold small">
+                <i class="fas fa-helmet-safety me-1"></i>{% for role in user_roles %}{% if role.key == 'pilot' %}{{ role.title|truncatechars:20 }}{% endif %}{% endfor %}
+              </div>
+            {% elif active_role_key == 'reader' %}
+              <div class="text-warning fw-bold small">
+                <i class="fas fa-star me-1"></i>{{ user.email|truncatechars:20 }}
+              </div>
+            {% elif user.profile.driver %}
+              <div class="text-warning fw-bold small">
+                <i class="fas fa-helmet-safety me-1"></i>{{ user.profile.driver.full_name|truncatechars:20 }}
+              </div>
+            {% elif user.team_managers.exists %}
+              <div class="text-warning fw-bold small">
+                <i class="fas fa-users me-1"></i>{{ user.team_managers.first.team.name|truncatechars:20 }}
               </div>
             {% else %}
               <div class="text-warning fw-bold small">
@@ -68,13 +65,23 @@
           </div>
           {% if user.organizer_profile %}
             <a href="{% url 'organizers:dashboard' %}" class="btn btn-sm btn-outline-success">Личный кабинет</a>
-          {% elif user.team_managers.exists and request.session.active_role != 'pilot' %}
+          {% elif active_role_key == 'manager' %}
+            <a href="{% url 'teams:dashboard' %}" class="btn btn-sm btn-outline-success">Личный кабинет</a>
+          {% elif active_role_key == 'pilot' %}
+            {% document_alert_count user as doc_alerts %}
+            <a href="{% url 'accounts:profile' %}{% if doc_alerts %}#documents{% endif %}" class="btn btn-sm btn-outline-success position-relative">Личный кабинет{% if doc_alerts %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" title="Срок документов истекает — загрузите новые">{{ doc_alerts }}</span>{% endif %}</a>
+          {% elif active_role_key == 'reader' %}
+            <a href="{% url 'subscription_account' %}" class="btn btn-sm btn-outline-success">Моя подписка</a>
+          {% elif user.team_managers.exists %}
             <a href="{% url 'teams:dashboard' %}" class="btn btn-sm btn-outline-success">Личный кабинет</a>
           {% elif 'reader' in user.profile.roles %}
             <a href="{% url 'subscription_account' %}" class="btn btn-sm btn-outline-success">Моя подписка</a>
           {% else %}
             {% document_alert_count user as doc_alerts %}
             <a href="{% url 'accounts:profile' %}{% if doc_alerts %}#documents{% endif %}" class="btn btn-sm btn-outline-success position-relative">Личный кабинет{% if doc_alerts %}<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark" title="Срок документов истекает — загрузите новые">{{ doc_alerts }}</span>{% endif %}</a>
+          {% endif %}
+          {% if user_roles_count > 1 and not user.organizer_profile %}
+            <a href="{% url 'accounts:role_switch' %}" class="btn btn-sm btn-outline-warning" title="Переключить кабинет">Кабинеты</a>
           {% endif %}
           <a href="{% url 'accounts:logout' %}" class="btn btn-sm btn-outline-danger" title="Выйти">
             <i class="fas fa-sign-out-alt"></i>

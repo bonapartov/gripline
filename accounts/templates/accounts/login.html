@@ -1,5 +1,5 @@
 {% extends "coderedcms/pages/web_page.html" %}
-{% load static website_tags %}
+{% load static %}
 
 {% block custom_assets %}
 {{ block.super }}
@@ -8,8 +8,8 @@
 
 {% block content %}
 <div class="force-width-1500 pt-5 pb-5">
-    <div class="login-container">
-        <h1 class="login-title">Вход для пилотов</h1>
+    <div class="login-container gl-login-card">
+        <h1 class="login-title">Вход в Gripline</h1>
 
         {% if messages %}
             {% for message in messages %}
@@ -19,17 +19,21 @@
             {% endfor %}
         {% endif %}
 
-        <form method="post">
+        <form method="post" action="{% url 'accounts:login' %}">
             {% csrf_token %}
+            <input type="hidden" name="source" value="{{ source }}">
+            <input type="hidden" name="next" value="{{ next }}">
 
             <div class="form-group">
                 <label for="email" class="form-label">Email</label>
-                <input type="email" name="email" id="email" required class="form-control" placeholder="your@email.com">
+                <input type="email" name="email" id="email" value="{{ email }}" required
+                       class="form-control" placeholder="your@email.com" autocomplete="email">
             </div>
 
             <div class="form-group">
                 <label for="password" class="form-label">Пароль</label>
-                <input type="password" name="password" id="password" required class="form-control" placeholder="••••••••">
+                <input type="password" name="password" id="password" required
+                       class="form-control" placeholder="••••••••" autocomplete="current-password">
             </div>
 
             <button type="submit" class="btn-login">Войти</button>
@@ -38,9 +42,57 @@
 
         {% include 'accounts/_social_auth_buttons.html' with role='pilot' %}
 
-        <div class="auth-links">
-            Нет аккаунта? <a href="{% url 'accounts:register' %}">Зарегистрироваться</a>
+        <div class="gl-login-section">
+            <div class="gl-login-section__title">Нет аккаунта?</div>
+            <div class="gl-login-roles">
+                <a class="gl-login-role" href="{% url 'accounts:reader_register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+                    <i class="fas fa-star" aria-hidden="true"></i><span>Читатель</span>
+                </a>
+                <a class="gl-login-role" href="{% url 'accounts:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+                    <img src="{% static 'website/img/pilot-logo.svg' %}" class="gl-login-role__pilot-logo" alt="" aria-hidden="true"><span>Пилот</span>
+                </a>
+                <a class="gl-login-role" href="{% url 'teams:register' %}{% if next %}?next={{ next|urlencode }}{% endif %}">
+                    <i class="fas fa-users" aria-hidden="true"></i><span>Команда</span>
+                </a>
+                <a class="gl-login-role" href="{% url 'organizers:register' %}">
+                    <i class="fas fa-trophy" aria-hidden="true"></i><span>Организатор</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="gl-login-section gl-login-demo">
+            <div class="gl-login-section__title">Демо-доступ <span>— без регистрации, только просмотр</span></div>
+            <div class="gl-login-roles gl-login-roles--demo">
+                <a class="gl-login-role" href="{% url 'demo:demo_login' 'pilot' %}">
+                    <img src="{% static 'website/img/pilot-logo.svg' %}" class="gl-login-role__pilot-logo" alt="" aria-hidden="true"><span>Демо-пилот</span>
+                </a>
+                <a class="gl-login-role" href="{% url 'demo:demo_login' 'team' %}">
+                    <i class="fas fa-users" aria-hidden="true"></i><span>Демо-команда</span>
+                </a>
+                <a class="gl-login-role" href="{% url 'demo:demo_login' 'organizer' %}">
+                    <i class="fas fa-trophy" aria-hidden="true"></i><span>Демо-организатор</span>
+                </a>
+            </div>
+            <div class="gl-login-demo__note">Демо открывается на 2 часа: можно смотреть разделы и заполнять формы, изменения не сохраняются.</div>
         </div>
     </div>
 </div>
+
+<style>
+  .gl-login-card { max-width: 640px; }
+  .gl-login-section { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--gl-border-card); }
+  .gl-login-section__title { margin-bottom: .75rem; color: var(--gl-fg-3); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; text-align: center; }
+  .gl-login-section__title span { color: var(--gl-fg-muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
+  .gl-login-roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+  .gl-login-roles--demo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gl-login-role { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; min-height: 72px; padding: .65rem .5rem; border: 1px solid var(--gl-border-card); border-radius: var(--gl-radius-lg); background: var(--gl-surface-inset); color: var(--gl-fg-1); font-size: .85rem; font-weight: 700; text-decoration: none; text-align: center; transition: border-color .15s, transform .15s; }
+  .gl-login-role i { color: var(--gl-brand-yellow); font-size: 1.15rem; }
+  .gl-login-role__pilot-logo { width: auto; height: 20px; display: block; }
+  .gl-login-role:hover { border-color: var(--gl-brand-yellow); color: var(--gl-fg-1); transform: translateY(-2px); text-decoration: none; }
+  .gl-login-demo__note { margin-top: .6rem; color: var(--gl-fg-muted); font-size: .8rem; text-align: center; }
+  @media (max-width: 575px) {
+    .gl-login-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .gl-login-roles--demo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>
 {% endblock %}

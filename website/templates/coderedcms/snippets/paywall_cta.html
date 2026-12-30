@@ -32,7 +32,7 @@
       <div class="gl-offer__action">
         {% if not demo_mode and not request.user.is_staff and not request.user.is_authenticated %}
         <a class="gl-offer__btn gl-offer__btn--outline"
-           href="{% url 'accounts:reader_register' %}?next={{ request.path|urlencode }}">{{ offer_settings.free_button }}</a>
+           href="{% url 'accounts:login' %}?source=reader&next={{ request.path|urlencode }}">{{ offer_settings.free_button }}</a>
         {% endif %}
       </div>
       <details class="gl-offer__details">

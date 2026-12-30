@@ -30,6 +30,7 @@
             </div>
         </header>
         <div class="tm-content">
+            {% include "accounts/_role_switch_bar.html" with current_role='team' %}
             {% if messages %}
             <div class="tm-messages" role="status">
                 {% for message in messages %}

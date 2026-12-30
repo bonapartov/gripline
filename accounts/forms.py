@@ -90,6 +90,16 @@ class RegistrationForm(UserCreationForm):
 
         return user
 
+class AddPilotRoleForm(forms.Form):
+    """Добавление роли пилота к уже существующему аккаунту."""
+    first_name = forms.CharField(max_length=100, required=True, label='Имя',
+                                 widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Иван'}))
+    last_name = forms.CharField(max_length=100, required=True, label='Фамилия',
+                                widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Иванов'}))
+    city = forms.CharField(max_length=100, required=False, label='Город',
+                           widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Москва'}))
+
+
 class DriverSocialLinkForm(forms.ModelForm):
     class Meta:
         model = DriverSocialLink

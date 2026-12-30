@@ -39,15 +39,15 @@ def _code_from_mail():
 
 
 @pytest.mark.django_db
-def test_reader_register_page_has_tabs_conditions_and_consents(env, client):
+def test_reader_register_page_has_conditions_and_consents(env, client):
     r = client.get('/accounts/register/reader/?next=/news/')
     assert r.status_code == 200
     html = r.content.decode()
-    assert 'data-auth-tab="login"' in html and 'data-auth-tab="register"' in html
-    assert 'Регистрация' in html and 'Вход' in html
-    # По умолчанию открыта вкладка регистрации, вход скрыт
-    assert re.search(r'id="gl-auth-login"[^>]*\bhidden\b', html)
-    assert not re.search(r'id="gl-auth-register"[^>]*\bhidden\b', html)
+    # Отдельного окна входа на странице регистрации больше нет — только регистрация читателя
+    assert 'data-auth-tab="login"' not in html
+    assert 'gl-auth-login' not in html
+    assert 'Уже есть аккаунт?' in html
+    assert '/accounts/login/' in html
     # Условия пробного доступа с подставленными 24 ч / 3 статьи
     assert 'банковская карта не нужна' in html
     assert '24 ч' in html and '3' in html
@@ -164,10 +164,9 @@ def test_reader_register_existing_email(env, client):
     assert r.status_code == 200
     html = r.content.decode()
     assert 'уже есть аккаунт' in html.lower()
-    # Открывается вкладка входа с подставленным email
-    assert 'id="gl-auth-login"' in html
-    assert not re.search(r'id="gl-auth-login"[^>]*\bhidden\b', html)
-    assert 'value="exists@example.ru"' in html
+    # Даём ссылку в единое окно входа с подставленным email
+    assert 'href="/accounts/login/?email=exists%40example.ru"' in html
+    assert 'gl-auth-login' not in html
 
 
 @pytest.mark.django_db
@@ -182,8 +181,8 @@ def test_reader_login_via_reader_page(env, client):
     assert r.status_code == 200
     html = r.content.decode()
     assert 'Неверный email или пароль' in html
-    assert 'id="gl-auth-login"' in html
-    assert not re.search(r'id="gl-auth-login"[^>]*\bhidden\b', html)
+    assert 'Вход в Gripline' in html
+    assert 'name="email"' in html and 'value="login@example.ru"' in html
 
     r = client.post('/accounts/login/', {
         'email': 'login@example.ru',
@@ -199,7 +198,8 @@ def test_reader_login_via_reader_page(env, client):
 @pytest.mark.django_db
 def test_reader_register_login_tab_get(env, client):
     r = client.get('/accounts/register/reader/?tab=login&next=/news/')
+    assert r.status_code == 302
+    assert r['Location'] == '/accounts/login/?source=reader&next=%2Fnews%2F'
+    r = client.get(r['Location'])
     assert r.status_code == 200
-    html = r.content.decode()
-    assert not re.search(r'id="gl-auth-login"[^>]*\bhidden\b', html)
-    assert re.search(r'id="gl-auth-register"[^>]*\bhidden\b', html)
+    assert 'Вход в Gripline' in r.content.decode()

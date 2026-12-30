@@ -1,0 +1,28 @@
+{% extends "coderedcms/pages/web_page.html" %}
+{% load static %}
+
+{% block custom_assets %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'website/css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="force-width-1500 pt-5 pb-5">
+    <div class="role-switch-box">
+        <div class="role-switch-title">Выберите кабинет</div>
+        <div class="role-switch-sub">У аккаунта несколько ролей. С какой откроем сессию?</div>
+
+        <form method="post" action="{% url 'accounts:role_switch' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+            {% for role in roles %}
+                <button type="submit" name="role" value="{{ role.key }}" class="role-btn">
+                    <span class="role-icon"><i class="fas {{ role.icon }}" aria-hidden="true"></i></span>
+                    <span class="role-label">{{ role.label }}</span>
+                    <span class="role-desc">{{ role.title }} — {{ role.description }}</span>
+                </button>
+            {% endfor %}
+        </form>
+    </div>
+</div>
+{% endblock %}

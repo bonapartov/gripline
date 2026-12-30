@@ -1,0 +1,47 @@
+{% if user_roles_count > 1 %}
+<div class="gl-role-bar" aria-label="Переключатель кабинетов">
+    <span class="gl-role-bar__label">Другие кабинеты:</span>
+    {% for role in user_roles %}
+        {% if role.key != current_role %}
+        <form method="post" action="{% url 'accounts:role_switch' %}" class="gl-role-bar__form">
+            {% csrf_token %}
+            <input type="hidden" name="role" value="{{ role.key }}">
+            <button type="submit" class="gl-role-bar__btn">
+                <i class="fas {{ role.icon }}" aria-hidden="true"></i>{{ role.label }}
+            </button>
+        </form>
+        {% endif %}
+    {% endfor %}
+</div>
+<style>
+  .gl-role-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0 0 1rem;
+    padding: .65rem .9rem;
+    background: var(--gl-surface-inset);
+    border: 1px solid var(--gl-border-card);
+    border-radius: var(--gl-radius-lg);
+    color: var(--gl-fg-3);
+    font-size: .88rem;
+  }
+  .gl-role-bar__label { color: var(--gl-fg-muted); font-weight: 700; }
+  .gl-role-bar__form { margin: 0; }
+  .gl-role-bar__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .35rem .75rem;
+    border: 1px solid var(--gl-brand-yellow);
+    border-radius: var(--gl-radius-sm);
+    background: transparent;
+    color: var(--gl-brand-yellow);
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .gl-role-bar__btn:hover { background: var(--gl-brand-yellow); color: var(--gl-fg-on-yellow); }
+</style>
+{% endif %}
