@@ -60,6 +60,45 @@ def test_demo_readonly_blocks_post_requests(env):
 
 
 @pytest.mark.django_db
+def test_demo_user_login_page_has_no_demo_notice_and_wrong_password(env):
+    from demo.models import DemoSlot
+    real = User.objects.create_user('real-login@example.ru', email='real-login@example.ru', password='real-pass-123')
+    demo = User.objects.create_user('demo-login@email.ru', email='demo-login@email.ru', password='x')
+    DemoSlot.objects.create(slot_type='pilot', slot_number=2, user=demo)
+    c = Client(); c.force_login(demo)
+
+    html = c.get('/accounts/login/').content.decode()
+    assert 'gl-demo-banner' not in html
+    assert 'Демо-режим' not in html
+
+    r = c.post('/accounts/login/', {'email': real.email, 'password': 'wrong-password'})
+    assert r.status_code == 200
+    body = r.content.decode()
+    assert 'Неверный email или пароль' in body
+    assert 'Демо-режим' not in body
+
+
+@pytest.mark.django_db
+def test_demo_user_login_as_real_releases_slot(env):
+    from demo.models import DemoSlot
+    real = User.objects.create_user('real-switch@example.ru', email='real-switch@example.ru', password='real-pass-123')
+    real.profile.email_verified = True
+    real.profile.save()
+    demo = User.objects.create_user('demo-switch@email.ru', email='demo-switch@email.ru', password='x')
+    slot = DemoSlot.objects.create(
+        slot_type='pilot', slot_number=3, user=demo,
+        is_occupied=True, occupied_until=timezone.now() + timezone.timedelta(hours=2),
+    )
+    c = Client(); c.force_login(demo)
+    r = c.post('/accounts/login/', {'email': real.email, 'password': 'real-pass-123'})
+    assert r.status_code == 302
+    assert int(c.session['_auth_user_id']) == real.pk
+    slot.refresh_from_db()
+    assert slot.is_occupied is False
+    assert slot.occupied_until is None
+
+
+@pytest.mark.django_db
 def test_demo_subscription_page_and_banner(env):
     from demo.models import DemoSlot
     user = User.objects.create_user('demo-view@email.ru', email='demo-view@email.ru', password='x')

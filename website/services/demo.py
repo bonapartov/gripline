@@ -7,6 +7,23 @@ import logging
 DEMO_DRIVER_SLUG_PREFIX = 'demo-pilot-'
 logger = logging.getLogger(__name__)
 
+# Вход, выход и восстановление пароля — не изменение демо-данных: демо-сессия
+# не должна мешать войти в реальный аккаунт или выйти из демо.
+AUTH_PATH_PREFIXES = (
+    '/accounts/login/',
+    '/accounts/logout/',
+    '/accounts/password-reset/',
+    '/teams/login/',
+    '/teams/logout/',
+    '/organizers/login/',
+    '/auth/',
+)
+
+
+def is_auth_path(path):
+    """True для страниц входа/выхода/восстановления пароля."""
+    return bool(path) and path.startswith(AUTH_PATH_PREFIXES)
+
 
 def is_demo_user(user):
     """True для аккаунта из DemoSlot (демо-режим только для просмотра)."""
