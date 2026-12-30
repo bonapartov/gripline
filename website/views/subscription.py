@@ -7,6 +7,8 @@ from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils import timezone
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_http_methods
 from django.views.decorators.http import require_POST
@@ -17,6 +19,7 @@ from website.newsletter import user_from_unsubscribe_token
 from website.services.payments import create_subscription_payment
 from website.services.payments import get_provider
 from website.services.payments import mark_payment_succeeded
+from website.services.subscriptions import free_trial_state
 from website.services.subscriptions import get_subscription
 from website.services.subscriptions import has_active_subscription
 
@@ -125,6 +128,58 @@ def subscription_account(request):
         'pending_payment': pending_payment,
         'newsletter_opt_in': bool(getattr(profile, 'newsletter_opt_in', False)),
     })
+
+
+@login_required
+@require_POST
+@nocache_page
+def subscription_trial_toggle(request):
+    """Включение/выключение пробного доступа 24 ч / 3 материала из ЛК.
+
+    Тумблер в блоке «Подписка» (кабинеты пилота, команды, организатора):
+    включение стартует окно с текущего момента; выключить можно, только пока
+    не прочитана ни одна платная статья. После первого чтения доступ уже
+    расходуется и не сбрасывается.
+    """
+    next_url = request.POST.get('next') or ''
+    if not (next_url and url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    )):
+        next_url = reverse('subscription_account')
+
+    profile = getattr(request.user, 'profile', None)
+    cfg = SubscriptionSettings.get()
+    if profile is None or not cfg.free_trial_enabled:
+        messages.error(request, 'Пробный доступ сейчас недоступен.')
+        return redirect(next_url)
+    if has_active_subscription(request.user):
+        messages.info(request, 'У вас уже есть активная подписка.')
+        return redirect(next_url)
+
+    action = request.POST.get('action')
+    state = free_trial_state(request.user)
+    if action == 'activate':
+        if state['started'] or state['exhausted']:
+            messages.info(request, 'Пробный доступ уже активирован или использован.')
+        else:
+            profile.free_trial_started_at = timezone.now()
+            profile.save(update_fields=['free_trial_started_at', 'updated_at'])
+            messages.success(
+                request,
+                f'Пробный доступ активирован: {cfg.free_trial_hours} ч / '
+                f'{cfg.free_trial_articles} материала.',
+            )
+    elif action == 'disable':
+        if (state['started'] and state['articles_read'] == 0
+                and profile.free_trial_started_at):
+            profile.free_trial_started_at = None
+            profile.save(update_fields=['free_trial_started_at', 'updated_at'])
+            messages.success(request, 'Пробный доступ выключен — его можно включить позже.')
+        else:
+            messages.error(request, 'Пробный доступ уже используется — отключить его нельзя.')
+    return redirect(next_url)
 
 
 @nocache_page

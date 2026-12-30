@@ -50,6 +50,12 @@ class UserProfile(models.Model):
         default=False,
         help_text="Отмечено читателем при регистрации: можно присылать новости и акции по email.",
     )
+    free_trial_started_at = models.DateTimeField(
+        "Пробный доступ активирован",
+        null=True,
+        blank=True,
+        help_text="Момент включения пробного доступа из ЛК; окно 24 ч стартует с него.",
+    )
     pending_team_name = models.CharField(
         "Название команды из регистрации", max_length=255, blank=True,
         help_text="Хранится до подтверждения email и выбора команды; нужно, чтобы ссылку можно было открыть в другом браузере.",

@@ -92,16 +92,19 @@ def free_trial_state(user, now=None):
         state["active"] = True
         return state
 
+    profile = getattr(user, "profile", None)
+    activated_at = getattr(profile, "free_trial_started_at", None)
     reads = list(
         FreeArticleRead.objects.filter(user=user).order_by("created_at").values_list(
             "article_id", "created_at"
         )
     )
-    if not reads:
+    starts = [ts for ts in (activated_at, reads[0][1] if reads else None) if ts]
+    if not starts:
         state["active"] = True
         return state
 
-    started_at = reads[0][1]
+    started_at = min(starts)
     expires_at = started_at + timedelta(hours=cfg.free_trial_hours)
     articles_read = len({row[0] for row in reads})
     state.update(
@@ -131,19 +134,23 @@ def try_free_read(user, article, now=None):
         return False
     now = now or timezone.now()
 
+    profile = getattr(user, "profile", None)
+    activated_at = getattr(profile, "free_trial_started_at", None)
     reads = list(
         FreeArticleRead.objects.filter(user=user).order_by("created_at").values_list(
             "article_id", "created_at"
         )
     )
+    starts = [ts for ts in (activated_at, reads[0][1] if reads else None) if ts]
+    expires_at = (
+        min(starts) + timedelta(hours=cfg.free_trial_hours) if starts else None
+    )
+    if expires_at is not None and now >= expires_at:
+        return False
+
     if not reads:
         FreeArticleRead.objects.create(user=user, article=article)
         return True
-
-    started_at = reads[0][1]
-    expires_at = started_at + timedelta(hours=cfg.free_trial_hours)
-    if now >= expires_at:
-        return False
 
     article_ids = {row[0] for row in reads}
     if article.pk in article_ids:

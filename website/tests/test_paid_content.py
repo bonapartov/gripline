@@ -211,6 +211,28 @@ def test_registered_user_free_trial_three_articles_24h(site):
 
 
 @pytest.mark.django_db
+def test_free_trial_activation_from_cabinet_starts_window(site):
+    idx = _index(site)
+    a1 = _article(idx, slug='paid-cab-1')
+    user = User.objects.create_user('cabstart@example.ru', email='cabstart@example.ru', password='x')
+    c = Client(); c.force_login(user)
+
+    # Активировали 25 часов назад — окно уже истекло, статья закрыта
+    user.profile.free_trial_started_at = timezone.now() - timezone.timedelta(hours=25)
+    user.profile.save(update_fields=['free_trial_started_at', 'updated_at'])
+    html = c.get(a1.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+
+    # Активировали сейчас — статья открывается и расходует пробный доступ
+    user.profile.free_trial_started_at = timezone.now()
+    user.profile.save(update_fields=['free_trial_started_at', 'updated_at'])
+    html = c.get(a1.url).content.decode()
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' in html
+    from website.models import FreeArticleRead
+    assert FreeArticleRead.objects.filter(user=user, article=a1).exists()
+
+
+@pytest.mark.django_db
 def test_free_trial_expires_after_24h(site):
     from website.models import FreeArticleRead
     idx = _index(site)

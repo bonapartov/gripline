@@ -200,6 +200,8 @@ def test_subscription_cabinet_block_shows_trial_and_subscribe(env):
     assert '24 ч' in html
     assert 'Оформить подписку' in html
     assert '/subscription/' in html
+    assert 'name="trial_toggle"' in html
+    assert '/subscription/trial/' in html
 
     sub = Subscription.objects.create(
         user=user, paid_until=timezone.now() + timezone.timedelta(days=10),
@@ -214,3 +216,32 @@ def test_subscription_cabinet_block_shows_trial_and_subscribe(env):
     assert 'Оплачено до' in html
     assert 'Моя подписка' in html
     assert 'Оформить подписку' not in html
+
+
+@pytest.mark.django_db
+def test_trial_toggle_activate_and_disable(env):
+    user = User.objects.create_user('toggler@example.ru', email='toggler@example.ru', password='x')
+    c = Client(); c.force_login(user)
+
+    r = c.post('/subscription/trial/', {'action': 'activate', 'next': '/accounts/profile/'})
+    assert r.status_code == 302
+    assert r['Location'] == '/accounts/profile/'
+    user.profile.refresh_from_db()
+    assert user.profile.free_trial_started_at is not None
+    state = free_trial_state(user)
+    assert state['started'] and state['active']
+
+    html = render_to_string('website/_subscription_cabinet_block.html', {
+        'subscription_settings': SubscriptionSettings.get(),
+        'user_subscription': None,
+        'user_subscription_active': False,
+        'user_free_trial': state,
+    })
+    assert 'name="trial_toggle"' in html
+    assert 'Пробный доступ активен' in html
+
+    r = c.post('/subscription/trial/', {'action': 'disable', 'next': '/accounts/profile/'})
+    assert r.status_code == 302
+    user.profile.refresh_from_db()
+    assert user.profile.free_trial_started_at is None
+    assert not free_trial_state(user)['started']

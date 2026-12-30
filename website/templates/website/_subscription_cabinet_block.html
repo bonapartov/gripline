@@ -32,14 +32,37 @@
   {% if not user_subscription_active and subscription_settings.free_trial_enabled and user_free_trial %}
     {% if user_free_trial.exhausted %}
       <p class="gl-cab-sub__trial gl-cab-sub__trial--used">Пробный доступ использован.</p>
-    {% elif user_free_trial.started %}
-      <p class="gl-cab-sub__trial">
-        Пробный доступ активен: осталось {{ user_free_trial.remaining }} из {{ subscription_settings.free_trial_articles }} материалов{% if user_free_trial.expires_at %} до {{ user_free_trial.expires_at|date:"d.m.Y H:i" }}{% endif %}.
-      </p>
     {% else %}
-      <p class="gl-cab-sub__trial">
-        Бесплатный пробный доступ: {{ subscription_settings.free_trial_hours }} ч или до {{ subscription_settings.free_trial_articles }} платных материалов — начнётся при первом открытии платной статьи.
-      </p>
+      <form method="post" action="{% url 'subscription_trial_toggle' %}" class="gl-cab-sub__trial-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if user_free_trial.started %}
+          <input type="hidden" name="action" value="disable">
+          <label class="gl-cab-sub__trial gl-cab-sub__trial-switch">
+            <input type="checkbox" name="trial_toggle" value="1" checked
+                   {% if user_free_trial.articles_read == 0 %}onchange="this.form.submit()"{% else %}disabled{% endif %}
+                   aria-label="Пробный доступ">
+            <span class="gl-cab-sub__switch-track" aria-hidden="true"></span>
+            <span class="gl-cab-sub__switch-text">
+              Пробный доступ активен: осталось {{ user_free_trial.remaining }} из {{ subscription_settings.free_trial_articles }} материалов{% if user_free_trial.expires_at %} до {{ user_free_trial.expires_at|date:"d.m.Y H:i" }}{% endif %}.
+            </span>
+          </label>
+          {% if user_free_trial.articles_read == 0 %}
+            <noscript><button type="submit" class="gl-cab-sub__switch-btn">Выключить</button></noscript>
+          {% endif %}
+        {% else %}
+          <input type="hidden" name="action" value="activate">
+          <label class="gl-cab-sub__trial gl-cab-sub__trial-switch">
+            <input type="checkbox" name="trial_toggle" value="1" onchange="this.form.submit()"
+                   aria-label="Включить пробный доступ">
+            <span class="gl-cab-sub__switch-track" aria-hidden="true"></span>
+            <span class="gl-cab-sub__switch-text">
+              Бесплатный пробный доступ: {{ subscription_settings.free_trial_hours }} ч или до {{ subscription_settings.free_trial_articles }} платных материалов — включите переключатель, чтобы начать.
+            </span>
+          </label>
+          <noscript><button type="submit" class="gl-cab-sub__switch-btn">Включить</button></noscript>
+        {% endif %}
+      </form>
     {% endif %}
   {% endif %}
 
@@ -103,6 +126,65 @@
     font-size: .9rem;
   }
   .gl-cab-sub__trial--used { color: var(--gl-fg-muted); }
+  .gl-cab-sub__trial-form { margin: .35rem 0 0; }
+  .gl-cab-sub__trial-switch {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    margin: 0;
+    cursor: pointer;
+    user-select: none;
+  }
+  .gl-cab-sub__trial-switch input {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .gl-cab-sub__switch-track {
+    position: relative;
+    flex-shrink: 0;
+    width: 40px;
+    height: 22px;
+    margin-top: .15rem;
+    border-radius: 999px;
+    background: var(--gl-border-divider);
+    transition: background .15s;
+  }
+  .gl-cab-sub__switch-track::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gl-fg-1);
+    transition: transform .15s;
+  }
+  .gl-cab-sub__trial-switch input:checked + .gl-cab-sub__switch-track {
+    background: var(--gl-brand-yellow);
+  }
+  .gl-cab-sub__trial-switch input:checked + .gl-cab-sub__switch-track::after {
+    transform: translateX(18px);
+  }
+  .gl-cab-sub__trial-switch input:disabled + .gl-cab-sub__switch-track { opacity: .7; }
+  .gl-cab-sub__trial-switch input:focus-visible + .gl-cab-sub__switch-track {
+    outline: 2px solid var(--gl-brand-cyan);
+    outline-offset: 2px;
+  }
+  .gl-cab-sub__switch-text { line-height: 1.4; }
+  .gl-cab-sub__switch-btn {
+    margin-top: .5rem;
+    padding: .35rem .8rem;
+    border: 1px solid var(--gl-border-divider);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--gl-fg-1);
+    font-weight: 700;
+    cursor: pointer;
+  }
   .gl-cab-sub__actions {
     display: flex;
     gap: .6rem;
