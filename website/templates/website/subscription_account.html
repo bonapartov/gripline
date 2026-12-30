@@ -56,10 +56,12 @@
       {% endif %}
     {% else %}
       <p class="gl-sub-intro">У вас пока нет подписки.</p>
-      <a class="gl-sub-btn" href="{% url 'subscription' %}">Оформить подписку</a>
+      {% if not pending_payment %}
+        <a class="gl-sub-btn" href="{% url 'subscription' %}">Оформить подписку</a>
+      {% endif %}
     {% endif %}
 
-    {% if subscription and not subscription_active %}
+    {% if subscription and not subscription_active and not pending_payment %}
       <p class="gl-sub-note">
         <a href="{% url 'subscription' %}">Продлить подписку</a>
       </p>

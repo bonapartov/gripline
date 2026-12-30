@@ -167,7 +167,10 @@ def test_subscription_checkout_and_account(env):
     assert r.status_code == 302
     assert user.subscription_payments.filter(status='pending').exists()
     r = c.get('/subscription/account/')
-    assert 'Ожидает оплаты' in r.content.decode()
+    html = r.content.decode()
+    assert 'Ожидает оплаты' in html
+    assert 'Оплатить' in html
+    assert 'Оформить подписку' not in html
 
 @pytest.mark.django_db
 def test_refresh_reminder_command(env):
