@@ -62,21 +62,27 @@
             </div>
         </div>
 
-        <div class="gl-login-section gl-login-demo">
-            <div class="gl-login-section__title">Демо-доступ <span>— без регистрации, только просмотр</span></div>
-            <div class="gl-login-roles gl-login-roles--demo">
-                <a class="gl-login-role" href="{% url 'demo:demo_login' 'pilot' %}">
-                    <img src="{% static 'website/img/pilot-logo.svg' %}" class="gl-login-role__pilot-logo" alt="" aria-hidden="true"><span>Демо-пилот</span>
-                </a>
-                <a class="gl-login-role" href="{% url 'demo:demo_login' 'team' %}">
-                    <i class="fas fa-users" aria-hidden="true"></i><span>Демо-команда</span>
-                </a>
-                <a class="gl-login-role" href="{% url 'demo:demo_login' 'organizer' %}">
-                    <i class="fas fa-trophy" aria-hidden="true"></i><span>Демо-организатор</span>
-                </a>
+        <details class="gl-login-section gl-login-demo">
+            <summary class="gl-login-demo__toggle">
+                <i class="fas fa-chevron-down gl-login-demo__arrow" aria-hidden="true"></i>
+                <span class="gl-login-demo__label">Заглянуть в личные кабинеты</span>
+                <i class="fas fa-chevron-down gl-login-demo__arrow" aria-hidden="true"></i>
+            </summary>
+            <div class="gl-login-demo__body">
+                <div class="gl-login-roles gl-login-roles--demo">
+                    <a class="gl-login-role" href="{% url 'demo:demo_login' 'pilot' %}">
+                        <img src="{% static 'website/img/pilot-logo.svg' %}" class="gl-login-role__pilot-logo" alt="" aria-hidden="true"><span>Демо-пилот</span>
+                    </a>
+                    <a class="gl-login-role" href="{% url 'demo:demo_login' 'team' %}">
+                        <i class="fas fa-users" aria-hidden="true"></i><span>Демо-команда</span>
+                    </a>
+                    <a class="gl-login-role" href="{% url 'demo:demo_login' 'organizer' %}">
+                        <i class="fas fa-trophy" aria-hidden="true"></i><span>Демо-организатор</span>
+                    </a>
+                </div>
+                <div class="gl-login-demo__note">Демо открывается на 2 часа: можно смотреть разделы и заполнять формы, изменения не сохраняются.</div>
             </div>
-            <div class="gl-login-demo__note">Демо открывается на 2 часа: можно смотреть разделы и заполнять формы, изменения не сохраняются.</div>
-        </div>
+        </details>
     </div>
 </div>
 
@@ -91,6 +97,15 @@
   .gl-login-role i { color: var(--gl-brand-yellow); font-size: 1.15rem; }
   .gl-login-role__pilot-logo { width: auto; height: 20px; display: block; }
   .gl-login-role:hover { border-color: var(--gl-brand-yellow); color: var(--gl-fg-1); transform: translateY(-2px); text-decoration: none; }
+  .gl-login-demo__toggle { display: flex; align-items: center; justify-content: center; gap: .75rem; padding: .2rem 0; cursor: pointer; list-style: none; user-select: none; }
+  .gl-login-demo__toggle::-webkit-details-marker { display: none; }
+  .gl-login-demo__toggle:hover .gl-login-demo__label,
+  .gl-login-demo__toggle:hover .gl-login-demo__arrow { color: var(--gl-brand-yellow); }
+  .gl-login-demo__toggle:focus-visible { outline: 2px solid var(--gl-brand-cyan); outline-offset: 4px; border-radius: 4px; }
+  .gl-login-demo__label { color: var(--gl-fg-3); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .gl-login-demo__arrow { color: var(--gl-brand-yellow); font-size: .8rem; transition: transform .18s ease; }
+  .gl-login-demo[open] .gl-login-demo__arrow { transform: rotate(180deg); }
+  .gl-login-demo__body { margin-top: 1rem; }
   .gl-login-demo__note { margin-top: .6rem; color: var(--gl-fg-muted); font-size: .8rem; text-align: center; }
   @media (max-width: 575px) {
     .gl-login-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }

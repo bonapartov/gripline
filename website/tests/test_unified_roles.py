@@ -129,6 +129,15 @@ def test_unified_login_organizer_goes_to_organizer_dashboard(env, client):
 
 
 @pytest.mark.django_db
+def test_unified_login_demo_block_is_collapsed_by_default(env, client):
+    html = client.get('/accounts/login/').content.decode()
+    assert '<details class="gl-login-section gl-login-demo">' in html
+    assert 'Заглянуть в личные кабинеты' in html
+    assert 'gl-login-demo__arrow' in html
+    assert 'Демо-пилот' in html
+
+
+@pytest.mark.django_db
 def test_unified_login_wrong_password_only_shows_error(env, client):
     make_reader('wrong@example.ru')
     r = login(client, 'wrong@example.ru', 'bad-password')
