@@ -31,6 +31,72 @@ def test_subscription_page_public(env, client):
     assert 'Оформить подписку' in r.content.decode() or 'Зарегистрироваться' in r.content.decode()
 
 @pytest.mark.django_db
+def test_demo_readonly_blocks_post_requests(env):
+    from demo.models import DemoSlot
+    user = User.objects.create_user('demo-block@email.ru', email='demo-block@email.ru', password='x')
+    DemoSlot.objects.create(slot_type='pilot', slot_number=1, user=user)
+    c = Client(); c.force_login(user)
+
+    r = c.post('/subscription/trial/', {'action': 'activate', 'next': '/accounts/profile/'})
+    assert r.status_code == 403
+    user.profile.refresh_from_db()
+    assert user.profile.free_trial_started_at is None
+
+    r = c.post('/subscription/checkout/')
+    assert r.status_code == 403
+    assert not user.subscription_payments.exists()
+
+    r = c.post('/subscription/account/', {'action': 'set_newsletter', 'newsletter': '1'})
+    assert r.status_code == 403
+    user.profile.refresh_from_db()
+    assert user.profile.newsletter_opt_in is False
+
+    r = c.post(
+        '/subscription/trial/', {'action': 'activate'},
+        HTTP_X_REQUESTED_WITH='XMLHttpRequest', HTTP_ACCEPT='application/json',
+    )
+    assert r.status_code == 403
+    assert r.json()['demo_readonly'] is True
+
+
+@pytest.mark.django_db
+def test_demo_subscription_page_and_banner(env):
+    from demo.models import DemoSlot
+    user = User.objects.create_user('demo-view@email.ru', email='demo-view@email.ru', password='x')
+    DemoSlot.objects.create(slot_type='team', slot_number=1, user=user)
+    c = Client(); c.force_login(user)
+    html = c.get('/subscription/').content.decode()
+    assert 'В демо-режиме оформление подписки и пробный доступ недоступны.' in html
+    assert 'action="/subscription/checkout/"' not in html
+    assert 'gl-demo-banner' in html
+    assert 'Демо-режим.' in html
+    assert 'name="trial_toggle"' not in html
+
+    # У обычного пользователя баннера нет
+    regular = User.objects.create_user('regular-view@example.ru', email='regular-view@example.ru', password='x')
+    c2 = Client(); c2.force_login(regular)
+    regular_html = c2.get('/subscription/').content.decode()
+    assert 'gl-demo-banner' not in regular_html
+    assert 'action="/subscription/checkout/"' in regular_html
+
+
+@pytest.mark.django_db
+def test_demo_logout_releases_slot(env):
+    from demo.models import DemoSlot
+    user = User.objects.create_user('demo-logout@email.ru', email='demo-logout@email.ru', password='x')
+    slot = DemoSlot.objects.create(
+        slot_type='organizer', slot_number=1, user=user,
+        is_occupied=True, occupied_until=timezone.now() + timezone.timedelta(hours=2),
+    )
+    c = Client(); c.force_login(user)
+    r = c.get('/accounts/logout/')
+    assert r.status_code == 302
+    slot.refresh_from_db()
+    assert slot.is_occupied is False
+    assert slot.occupied_until is None
+
+
+@pytest.mark.django_db
 def test_subscription_page_authenticated_shows_checkout(env):
     user = User.objects.create_user('subpage@example.ru', email='subpage@example.ru', password='x')
     c = Client(); c.force_login(user)

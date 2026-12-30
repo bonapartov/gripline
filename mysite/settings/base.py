@@ -90,6 +90,8 @@ MIDDLEWARE = [
     # Security
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    # Демо-аккаунты — только просмотр и заполнение форм без сохранения.
+    "demo.middleware.DemoReadOnlyMiddleware",
     # Должен идти после AuthenticationMiddleware (требование django-axes) и до
     # FetchFromCacheMiddleware — но т.к. wagtailcache не кэширует POST-запросы
     # (сами login-вьюхи), порядок относительно него не критичен на практике.

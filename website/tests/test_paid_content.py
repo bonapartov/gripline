@@ -187,6 +187,26 @@ def test_anonymous_sees_two_card_offer_with_fade(site, client):
 
 
 @pytest.mark.django_db
+def test_demo_user_cannot_read_paid_article_even_with_subscription(site):
+    from demo.models import DemoSlot
+    from website.models import FreeArticleRead, Subscription
+    idx = _index(site)
+    article = _article(idx)
+    user = User.objects.create_user('demo_pilot_test@email.ru', email='demo_pilot_test@email.ru', password='x')
+    DemoSlot.objects.create(slot_type='pilot', slot_number=99, user=user)
+    Subscription.objects.create(
+        user=user, paid_until=timezone.now() + timezone.timedelta(days=30),
+    )
+    c = Client(); c.force_login(user)
+    html = c.get(article.url).content.decode()
+    assert 'ОТКРЫТАЯ ЧАСТЬ АНОНСА' in html
+    assert 'ЗАКРЫТАЯ ЧАСТЬ ТЕКСТА' not in html
+    assert 'В демо-режиме пробный доступ и подписка недоступны.' in html
+    assert 'action="/subscription/checkout/"' not in html
+    assert FreeArticleRead.objects.filter(user=user).count() == 0
+
+
+@pytest.mark.django_db
 def test_registered_user_free_trial_three_articles_24h(site):
     idx = _index(site)
     articles = [_article(idx, slug=f'paid-{i}') for i in range(4)]

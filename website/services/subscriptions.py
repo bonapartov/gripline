@@ -72,6 +72,7 @@ def free_trial_state(user, now=None):
     закрывается навсегда.
     """
     from website.models import FreeArticleRead, SubscriptionSettings
+    from website.services.demo import is_demo_user
 
     cfg = SubscriptionSettings.get()
     now = now or timezone.now()
@@ -85,6 +86,9 @@ def free_trial_state(user, now=None):
         "remaining": cfg.free_trial_articles if cfg.free_trial_enabled else 0,
         "expires_at": None,
     }
+    if is_demo_user(user):
+        state["exhausted"] = True
+        return state
     if not cfg.free_trial_enabled:
         return state
     if not state["authenticated"]:
@@ -126,8 +130,11 @@ def try_free_read(user, article, now=None):
     пробном доступе — False.
     """
     from website.models import FreeArticleRead, SubscriptionSettings
+    from website.services.demo import is_demo_user
 
     if not getattr(user, "is_authenticated", False):
+        return False
+    if is_demo_user(user):
         return False
     cfg = SubscriptionSettings.get()
     if not cfg.free_trial_enabled:

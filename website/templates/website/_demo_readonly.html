@@ -1,0 +1,126 @@
+{% comment %}Баннер и клиентский перехват изменений в демо-режиме.
+Серверная защита — demo.middleware.DemoReadOnlyMiddleware; этот скрипт
+показывает уведомление и не даёт отправить POST-форму/AJAX, но поля форм
+остаются доступными для заполнения.{% endcomment %}
+<div id="gl-demo-banner" class="gl-demo-banner" role="status">
+  <div class="gl-demo-banner__inner">
+    <i class="fas fa-eye" aria-hidden="true"></i>
+    <span><strong>Демо-режим.</strong> Можно смотреть разделы и заполнять формы, но изменения не сохраняются, а платные статьи недоступны.</span>
+  </div>
+</div>
+<div id="gl-demo-toast" class="gl-demo-toast" role="status" aria-live="polite"></div>
+<style>
+  .gl-demo-banner {
+    background: var(--gl-brand-yellow);
+    color: var(--gl-fg-on-yellow);
+    font-size: .9rem;
+    line-height: 1.35;
+    padding: .55rem 1rem;
+  }
+  .gl-demo-banner__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .gl-demo-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(16px);
+    z-index: 2000;
+    max-width: min(560px, calc(100vw - 32px));
+    padding: .75rem 1.1rem;
+    border-radius: 10px;
+    background: var(--gl-surface-inset);
+    border: 1px solid var(--gl-brand-yellow);
+    color: var(--gl-fg-1);
+    font-size: .9rem;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .15s ease, transform .15s ease;
+    text-align: center;
+  }
+  .gl-demo-toast.is-visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+<script>
+(function () {
+  var message = 'Демо-режим: можно смотреть и заполнять формы, но изменения не сохраняются.';
+  var toastTimer = null;
+  function showNotice() {
+    var el = document.getElementById('gl-demo-toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('is-visible');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-visible'); }, 3200);
+  }
+  function isUnsafeMethod(method) {
+    var m = String(method || 'GET').toUpperCase();
+    return m !== 'GET' && m !== 'HEAD' && m !== 'OPTIONS';
+  }
+  var banner = document.getElementById('gl-demo-banner');
+  var content = document.getElementById('content');
+  if (banner) {
+    if (content && content.parentNode) {
+      content.parentNode.insertBefore(banner, content);
+    } else if (document.body) {
+      document.body.insertBefore(banner, document.body.firstChild);
+    }
+  }
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (!form || !form.tagName || form.tagName.toLowerCase() !== 'form') return;
+    var method = (form.getAttribute('method') || 'get').toLowerCase();
+    if (method !== 'post') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    showNotice();
+  }, true);
+  var nativeSubmit = HTMLFormElement.prototype.submit;
+  HTMLFormElement.prototype.submit = function () {
+    var method = (this.getAttribute('method') || 'get').toLowerCase();
+    if (method === 'post') {
+      showNotice();
+      return;
+    }
+    return nativeSubmit.apply(this, arguments);
+  };
+  if (window.fetch) {
+    var nativeFetch = window.fetch;
+    window.fetch = function (input, init) {
+      var method = (init && init.method) || (input && input.method) || 'GET';
+      if (isUnsafeMethod(method)) {
+        showNotice();
+        return Promise.resolve(new Response(JSON.stringify({
+          success: false,
+          demo_readonly: true,
+          error: message
+        }), { status: 403, headers: { 'Content-Type': 'application/json' } }));
+      }
+      return nativeFetch.apply(this, arguments);
+    };
+  }
+  var nativeOpen = XMLHttpRequest.prototype.open;
+  var nativeSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method) {
+    this._glDemoBlocked = isUnsafeMethod(method);
+    return nativeOpen.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    if (this._glDemoBlocked) {
+      showNotice();
+      return;
+    }
+    return nativeSend.apply(this, arguments);
+  };
+})();
+</script>

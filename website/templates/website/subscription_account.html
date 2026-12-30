@@ -6,6 +6,10 @@
   <div class="gl-sub-card">
     <h1>Моя подписка</h1>
 
+    {% if demo_mode %}
+      <div class="gl-sub-message">Демо-режим: изменения не сохраняются, платный доступ недоступен.</div>
+    {% endif %}
+
     {% if messages %}
       {% for message in messages %}
         <div class="gl-sub-message">{{ message }}</div>

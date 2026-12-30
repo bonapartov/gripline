@@ -28,7 +28,9 @@
       <li>Автопродление раз в год — можно отключить в любой момент</li>
     </ul>
 
-    {% if subscription_active %}
+    {% if demo_mode %}
+      <p class="gl-sub-note">В демо-режиме оформление подписки и пробный доступ недоступны.</p>
+    {% elif subscription_active %}
       <p class="gl-sub-note">
         Подписка активна до <strong>{{ subscription.paid_until|date:"d.m.Y" }}</strong>.
       </p>

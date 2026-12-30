@@ -56,6 +56,7 @@ CLS 0,4 (страница рисовалась без сетки и иконок
 {# Согласие на cookie + Яндекс Метрика (грузится только после согласия на аналитику) #}
 {% include "includes/cookie_consent.html" %}
 {% load feedback_tags %}{% feedback_widget %}
+{% if demo_mode %}{% include "website/_demo_readonly.html" %}{% endif %}
 {% endblock %}
 
 {% block favicon %}

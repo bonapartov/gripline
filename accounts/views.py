@@ -623,7 +623,10 @@ def profile(request, section='overview'):
 
 
 def logout_view(request):
-    """Выход пользователя"""
+    """Выход пользователя. Для демо-аккаунта сразу освобождаем DemoSlot."""
+    if getattr(request.user, 'is_authenticated', False):
+        from website.services.demo import release_demo_slot
+        release_demo_slot(request.user)
     logout(request)
     return redirect('choose_role')
 

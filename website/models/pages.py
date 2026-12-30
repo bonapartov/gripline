@@ -354,6 +354,7 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
 
+        from website.services.demo import is_demo_user
         from website.services.subscriptions import free_trial_state
         from website.services.subscriptions import has_active_subscription
         from website.services.subscriptions import try_free_read
@@ -363,22 +364,30 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         is_preview = bool(getattr(request, 'is_preview', False))
         settings_obj = SubscriptionSettings.get()
         is_authenticated = bool(getattr(user, 'is_authenticated', False))
-        # Выключенная подписка (кил-свитч) открывает все платные статьи всем.
-        # Staff на опубликованной странице видит тот же пейволл, что и читатели;
-        # полный текст редактору доступен в предпросмотре Wagtail (is_preview).
+        demo_mode = is_demo_user(user)
+        # Демо-аккаунты не читают платные статьи: только анонс и пейволл.
+        # Выключенная подписка (кил-свитч) открывает все платные статьи всем,
+        # кроме демо. Staff на опубликованной странице видит тот же пейволл,
+        # что и читатели; полный текст редактору — в предпросмотре Wagtail.
         unlocked = (
             is_preview
-            or not settings_obj.enabled
-            or (is_authenticated and has_active_subscription(user))
+            or (
+                not demo_mode
+                and (
+                    not settings_obj.enabled
+                    or (is_authenticated and has_active_subscription(user))
+                )
+            )
         )
 
         free_state = None
         if self.is_paid and not unlocked:
             # Бесплатный пробный доступ: зарегистрированный читатель без
             # подписки может открыть N статей за 24 часа (однократно).
-            # Staff пробным доступом не пользуется — на живой странице видит
-            # пейволл как читатель (полный текст — в предпросмотре Wagtail).
-            if is_authenticated and not user.is_staff and try_free_read(user, self):
+            # Демо-аккаунты пробный доступ не получают; staff пробным доступом
+            # не пользуется — на живой странице видит пейволл как читатель.
+            if (not demo_mode and is_authenticated and not user.is_staff
+                    and try_free_read(user, self)):
                 unlocked = True
             else:
                 free_state = free_trial_state(user)
@@ -404,6 +413,7 @@ class ArticlePage(TransliteratedSlugMixin, CoderedArticlePage):
         context['article_paywall_locked'] = bool(self.is_paid) and not unlocked
         context['subscription_settings'] = settings_obj
         context['free_trial'] = free_state
+        context['demo_mode'] = demo_mode
 
         # Текст активного пробного доступа с подстановками из настроек.
         if free_state and free_state.get('active') and free_state.get('authenticated'):
