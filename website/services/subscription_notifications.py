@@ -11,6 +11,7 @@ from django.conf import settings
 
 from website.mail import send_templated_mail
 from website.newsletter import unsubscribe_url
+from website.services.pricing import get_subscription_price
 
 logger = logging.getLogger(__name__)
 
@@ -69,10 +70,11 @@ def subscription_email_context(subscription, extra=None):
     from website.models import SubscriptionSettings
 
     settings_obj = SubscriptionSettings.get()
+    price_info = get_subscription_price(settings_obj)
     context = {
         "paid_until": subscription.paid_until.strftime("%d.%m.%Y"),
         "days_left": subscription.days_left,
-        "price": settings_obj.price,
+        "price": price_info.final_price,
         "account_url": f"{_base_url()}/subscription/account/",
         "subscription_url": f"{_base_url()}{settings_obj.subscription_page_url}",
         "unsubscribe_url": unsubscribe_url(subscription.user),
@@ -110,7 +112,7 @@ def send_payment_success(subscription, amount=None):
     from website.models import SubscriptionSettings
 
     settings_obj = SubscriptionSettings.get()
-    amount = settings_obj.price if amount is None else amount
+    amount = get_subscription_price(settings_obj).final_price if amount is None else amount
     context = subscription_email_context(
         subscription,
         {

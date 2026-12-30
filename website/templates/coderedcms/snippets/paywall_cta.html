@@ -49,11 +49,10 @@
       <span class="gl-offer__badge">{{ offer_settings.paid_badge }}</span>
       <h3 class="gl-offer__title">{{ offer_settings.paid_title }}</h3>
       <div class="gl-offer__price">
-        {% if promo_settings.old_price %}<s>{{ promo_settings.old_price|floatformat:"0" }} ₽</s>{% endif %}
-        <strong>{{ subscription_settings.price|floatformat:"0" }} ₽</strong>
+        {% if subscription_price and subscription_price.old_price %}<s>{{ subscription_price.old_price|floatformat:"0" }} ₽</s>{% endif %}
+        <strong>{% if subscription_price %}{{ subscription_price.final_price|floatformat:"0" }}{% else %}{{ subscription_settings.price|floatformat:"0" }}{% endif %} ₽</strong>
         <span>/ {{ subscription_settings.period_label }}</span>
-        {% if promo_settings.discount_percent %}<span class="gl-offer__discount">−{{ promo_settings.discount_percent }}%</span>{% endif %}
-        {% if promo_settings.discount_amount %}<span class="gl-offer__discount">−{{ promo_settings.discount_amount|floatformat:"0" }} ₽</span>{% endif %}
+        {% if subscription_price.has_discount %}<span class="gl-offer__discount">{{ subscription_price.discount_label }}</span>{% endif %}
       </div>
       <div class="gl-offer__action">
         {% if request.user.is_authenticated %}

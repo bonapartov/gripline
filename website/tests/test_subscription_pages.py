@@ -106,6 +106,50 @@ def test_emulate_pay_button_activates_subscription(env):
 
 
 @pytest.mark.django_db
+def test_promo_price_on_subscription_page_and_checkout(env):
+    from decimal import Decimal
+    from website.models import SubscriptionPromoSettings
+    promo = SubscriptionPromoSettings.get()
+    promo.discount_percent = 25
+    promo.save()
+
+    html = Client().get('/subscription/').content.decode()
+    assert '<s class="gl-sub-price__old">4900 ₽</s>' in html
+    assert '3675 ₽' in html
+    assert 'Скидка 25%' in html
+
+    user = User.objects.create_user('promo-buyer@example.ru', email='promo-buyer@example.ru', password='x')
+    c = Client(); c.force_login(user)
+    r = c.post('/subscription/checkout/')
+    assert r.status_code == 302
+    payment = user.subscription_payments.order_by('-created_at').first()
+    assert payment.amount == Decimal('3675')
+    assert 'Скидка 25%' in payment.description
+
+
+@pytest.mark.django_db
+def test_promo_price_in_cabinet_block(env):
+    from decimal import Decimal
+    from website.models import SubscriptionPromoSettings
+    from website.services.pricing import get_subscription_price
+    promo = SubscriptionPromoSettings.get()
+    promo.discount_amount = Decimal('1000.00')
+    promo.save()
+
+    user = User.objects.create_user('promo-cab@example.ru', email='promo-cab@example.ru', password='x')
+    html = render_to_string('website/_subscription_cabinet_block.html', {
+        'subscription_settings': SubscriptionSettings.get(),
+        'subscription_price': get_subscription_price(),
+        'user_subscription': None,
+        'user_subscription_active': False,
+        'user_free_trial': free_trial_state(user),
+    })
+    assert '<s class="gl-cab-sub__old">4900 ₽</s>' in html
+    assert '3900 ₽' in html
+    assert 'Скидка 1000 ₽' in html
+
+
+@pytest.mark.django_db
 def test_newsletter_toggle_on_account_page(env):
     user = User.objects.create_user('news@example.ru', email='news@example.ru', password='x')
     c = Client(); c.force_login(user)

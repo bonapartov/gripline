@@ -70,18 +70,22 @@ def get_provider():
 
 
 def create_subscription_payment(user):
-    """Создать заявку на оплату годовой подписки."""
+    """Создать заявку на оплату годовой подписки (с учётом акции)."""
     from website.models import Payment, SubscriptionSettings
+    from website.services.pricing import get_subscription_price
 
     settings_obj = SubscriptionSettings.get()
+    price_info = get_subscription_price(settings_obj)
     description = f"Подписка Gripline на {settings_obj.period_label}"
+    if price_info.has_discount:
+        description += f" — {price_info.discount_label}"
     # Не плодим дубли: если у пользователя уже есть ожидающий платёж — берём его.
     existing = Payment.objects.filter(
         user=user, status="pending", provider="manual"
     ).order_by("-created_at").first()
     if existing is not None:
         return existing
-    return get_provider().create_payment(user, settings_obj.price, description)
+    return get_provider().create_payment(user, price_info.final_price, description)
 
 
 def mark_payment_succeeded(payment, provider_payment_id="", paid_at=None):
@@ -137,13 +141,14 @@ def mark_payment_failed(payment, error=""):
 def mark_payment_failed_for_subscription(subscription, error=""):
     """Создать запись о неудачной попытке автопродления и уведомить."""
     from website.models import Payment, SubscriptionSettings
+    from website.services.pricing import get_subscription_price
 
     settings_obj = SubscriptionSettings.get()
     payment = Payment.objects.create(
         user=subscription.user,
         subscription=subscription,
         provider=subscription.provider or get_provider().code,
-        amount=settings_obj.price,
+        amount=get_subscription_price(settings_obj).final_price,
         status="canceled",
         description="Автопродление подписки (ошибка списания)",
     )

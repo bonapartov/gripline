@@ -334,24 +334,51 @@ def test_promo_old_price_and_discount_display(site, client):
     from decimal import Decimal
     from website.models import SubscriptionPromoSettings
     promo = SubscriptionPromoSettings.get()
-    promo.old_price = Decimal('5900.00')
-    promo.discount_percent = 20
-    promo.save()
     idx = _index(site)
     article = _article(idx)
-    html = client.get(article.url).content.decode()
-    assert '<s>5900 ₽</s>' in html
-    assert '−20%' in html
 
+    # Скидка в процентах: старая цена (базовая) зачёркнута, новая крупно, надпись «Скидка N%».
+    promo.discount_percent = 20
+    promo.save()
+    html = client.get(article.url).content.decode()
+    assert '<s>4900 ₽</s>' in html
+    assert '<strong>3920 ₽</strong>' in html
+    assert 'Скидка 20%' in html
+    assert '−20%' not in html
+
+    # Скидка суммой: новая цена = базовая − сумма.
     promo.discount_percent = None
     promo.discount_amount = Decimal('1000.00')
     promo.save()
     html = client.get(article.url).content.decode()
-    assert '−1000 ₽' in html
-    assert '−20%' not in html
+    assert '<s>4900 ₽</s>' in html
+    assert '<strong>3900 ₽</strong>' in html
+    assert 'Скидка 1000 ₽' in html
 
+    # Без скидки old_price — просто зачёркнутая старая цена, без надписи «Скидка».
+    promo.discount_amount = None
+    promo.old_price = Decimal('5900.00')
+    promo.save()
+    html = client.get(article.url).content.decode()
+    assert '<s>5900 ₽</s>' in html
+    assert '<strong>4900 ₽</strong>' in html
+    assert 'Скидка 1000 ₽' not in html
+    assert 'Скидка 20%' not in html
+
+    # Если заполнены и процент, и сумма — приоритет у процента.
     promo.old_price = None
+    promo.discount_percent = 15
+    promo.discount_amount = Decimal('1000.00')
+    promo.save()
+    html = client.get(article.url).content.decode()
+    assert '<s>4900 ₽</s>' in html
+    assert '<strong>4165 ₽</strong>' in html
+    assert 'Скидка 15%' in html
+    assert 'Скидка 1000 ₽' not in html
+
+    promo.discount_percent = None
     promo.discount_amount = None
     promo.save()
     html = client.get(article.url).content.decode()
     assert 'class="gl-offer__discount"' not in html
+    assert '<s>' not in html

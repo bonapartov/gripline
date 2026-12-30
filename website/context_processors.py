@@ -34,6 +34,7 @@ def subscriptions(request):
     from .models import PaywallOfferSettings
     from .models import SubscriptionPromoSettings
     from .models import SubscriptionSettings
+    from .services.pricing import get_subscription_price
     from .services.subscriptions import free_trial_state
     from .services.subscriptions import get_subscription
     from .services.subscriptions import has_active_subscription
@@ -51,6 +52,12 @@ def subscriptions(request):
         context["promo_settings"] = SubscriptionPromoSettings.get()
     except Exception:  # noqa: BLE001
         context["promo_settings"] = None
+    try:
+        context["subscription_price"] = get_subscription_price(
+            context.get("subscription_settings"), context.get("promo_settings")
+        )
+    except Exception:  # noqa: BLE001
+        context["subscription_price"] = None
     user = getattr(request, "user", None)
     try:
         context["user_has_subscription"] = has_active_subscription(user)

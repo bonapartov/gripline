@@ -16,8 +16,10 @@
     {% endif %}
 
     <div class="gl-sub-price">
-      <span class="gl-sub-price__amount">{{ subscription_settings.price|floatformat:"0" }} ₽</span>
+      {% if subscription_price and subscription_price.old_price %}<s class="gl-sub-price__old">{{ subscription_price.old_price|floatformat:"0" }} ₽</s>{% endif %}
+      <span class="gl-sub-price__amount">{% if subscription_price %}{{ subscription_price.final_price|floatformat:"0" }}{% else %}{{ subscription_settings.price|floatformat:"0" }}{% endif %} ₽</span>
       <span class="gl-sub-price__period">/ {{ subscription_settings.period_label }}</span>
+      {% if subscription_price.has_discount %}<span class="gl-sub-price__discount">{{ subscription_price.discount_label }}</span>{% endif %}
     </div>
 
     <ul class="gl-sub-benefits">
@@ -65,9 +67,20 @@
   .gl-sub-card h1 { font-size: 2rem; font-weight: 800; color: var(--gl-fg-1, #fff); margin-bottom: 1rem; }
   .gl-sub-intro { color: var(--gl-fg-3, #b0bec5); margin-bottom: 1.25rem; }
   .gl-sub-message { background: var(--gl-surface-card-hover, #2a2a35); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
-  .gl-sub-price { display: flex; align-items: baseline; gap: .4rem; margin: 1.25rem 0; }
+  .gl-sub-price { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; margin: 1.25rem 0; }
   .gl-sub-price__amount { font-size: 2.4rem; font-weight: 900; color: var(--gl-brand-yellow, #ffc107); }
   .gl-sub-price__period { color: var(--gl-fg-muted, #6c757d); font-size: 1.1rem; }
+  .gl-sub-price__old { color: var(--gl-fg-muted); font-size: 1rem; font-weight: 500; }
+  .gl-sub-price__discount {
+    display: inline-block;
+    padding: .15rem .55rem;
+    border-radius: 6px;
+    background: var(--gl-brand-yellow);
+    color: var(--gl-fg-on-yellow);
+    font-size: .85rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
   .gl-sub-benefits { list-style: none; padding: 0; margin: 0 0 1.5rem; }
   .gl-sub-benefits li { padding: .35rem 0; }
   .gl-sub-benefits li::before { content: "✓"; color: var(--gl-brand-yellow, #ffc107); margin-right: .5rem; font-weight: 700; }

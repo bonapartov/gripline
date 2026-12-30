@@ -121,10 +121,21 @@
   `{articles}`), `trial_activate_text`, `trial_now_label`/`trial_later_label`,
   `newsletter_label`.
 - **Акция** — отдельная модель `SubscriptionPromoSettings` (админка:
-  Подписка → **Акция**): `old_price` (зачёркнутая старая цена),
-  `discount_amount` (скидка в ₽ → «−N ₽»), `discount_percent` (скидка в % →
-  «−N%»). Что заполнено — то и показывается в платном блоке. Поля перенесены
-  из `SubscriptionSettings` миграцией `0123` (с копированием данных).
+  Подписка → **Акция**): `old_price`, `discount_amount`, `discount_percent`.
+  Поля перенесены из `SubscriptionSettings` миграцией `0123`.
+  Расчёт — `website/services/pricing.py::get_subscription_price` (кладётся в
+  контекст как `subscription_price`):
+  - `discount_percent` → новая цена `round(price × (100 − percent) / 100) ₽`,
+    старая цена = базовая `SubscriptionSettings.price`, подпись «Скидка N%»;
+  - `discount_amount` → новая цена `max(0, price − amount) ₽`, старая = базовая,
+    подпись «Скидка N ₽»;
+  - если заполнены оба поля — приоритет у процента; скидка не ниже 0 ₽;
+  - без скидки `old_price` показывается зачёркнутой старой ценой рядом с
+    базовой (без подписи «Скидка»).
+  Новая цена выводится крупно жёлтым, старая — мелко серым зачёркнутой в
+  пейволл-CTA, на `/subscription/` и в блоке «Подписка» в ЛК. Оплата
+  (`create_subscription_payment`, `mark_payment_failed_for_subscription`,
+  письма о подписке) использует `final_price` акционной цены.
 - **Пробный доступ** («3 статьи за 24 часа однократно»):
   - модель `website.models.FreeArticleRead` (user, article, created_at;
     уникальность user+article);

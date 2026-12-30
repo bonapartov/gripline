@@ -25,7 +25,9 @@
   {% else %}
     <p class="gl-cab-sub__text">
       Доступ ко всем платным статьям сайта:
-      <strong>{{ subscription_settings.price|floatformat:"0" }} ₽</strong> / {{ subscription_settings.period_label }}.
+      {% if subscription_price and subscription_price.old_price %}<s class="gl-cab-sub__old">{{ subscription_price.old_price|floatformat:"0" }} ₽</s>{% endif %}
+      <strong class="gl-cab-sub__price">{% if subscription_price %}{{ subscription_price.final_price|floatformat:"0" }}{% else %}{{ subscription_settings.price|floatformat:"0" }}{% endif %} ₽</strong> / {{ subscription_settings.period_label }}.
+      {% if subscription_price.has_discount %}<span class="gl-cab-sub__discount">{{ subscription_price.discount_label }}</span>{% endif %}
     </p>
   {% endif %}
 
@@ -119,6 +121,25 @@
     margin: 0 0 .5rem;
     color: var(--gl-fg-3);
     font-size: .95rem;
+  }
+  .gl-cab-sub__old {
+    color: var(--gl-fg-muted);
+    font-size: .9em;
+    font-weight: 500;
+  }
+  .gl-cab-sub__price {
+    color: var(--gl-brand-yellow);
+    font-size: 1.15rem;
+  }
+  .gl-cab-sub__discount {
+    display: inline-block;
+    padding: .1rem .45rem;
+    border-radius: 5px;
+    background: var(--gl-brand-yellow);
+    color: var(--gl-fg-on-yellow);
+    font-size: .78rem;
+    font-weight: 800;
+    line-height: 1.35;
   }
   .gl-cab-sub__trial {
     margin: .35rem 0 0;
