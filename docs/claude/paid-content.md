@@ -257,6 +257,13 @@ Wagtail Admin → «Подписка» (`website/wagtail_hooks.py`, `Subscriptio
 читают и не пишут кэш (`wagtailcache/cache.py: FetchFromCacheMiddleware`),
 поэтому анонимный кэш — версия с анонсом, подписчик получает полную версию
 мимо кэша. Тест: `test_anonymous_cache_not_poisoned_by_subscriber`.
+Страница `/subscription/` отдаётся с `@nocache_page` (у неё разный контент
+для гостя и авторизованного). Сохранение/удаление `SubscriptionSettings`,
+`SubscriptionPromoSettings` и `PaywallOfferSettings` сбрасывает wagtailcache
+(`website/signals.py`) — иначе после отмены акции аноним на закэшированной
+странице статьи продолжает видеть старую скидку/цену. Тесты:
+`test_subscription_settings_save_clears_wagtail_cache`,
+`test_promo_change_clears_cached_article_page`.
 
 ## Тесты
 

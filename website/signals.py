@@ -97,6 +97,37 @@ def _connect_seo_cache_signals():
 _connect_seo_cache_signals()
 
 
+def _clear_subscription_cache(**kwargs):
+    """Настройки подписки/акции/текстов пейволла попадают в готовые страницы
+    статей (wagtailcache) — при правке в админке старый кэш надо сбросить,
+    иначе аноним видит старую цену/скидку до истечения TTL."""
+    try:
+        from wagtailcache.cache import clear_cache
+        clear_cache()
+    except Exception:  # noqa: BLE001 — кэш не причина ронять сохранение в админке
+        logger.exception('subscriptions: не удалось сбросить wagtailcache')
+
+
+def _connect_subscription_cache_signals():
+    from .models import PaywallOfferSettings
+    from .models import SubscriptionPromoSettings
+    from .models import SubscriptionSettings
+    for model in (SubscriptionSettings, SubscriptionPromoSettings, PaywallOfferSettings):
+        post_save.connect(
+            _clear_subscription_cache,
+            sender=model,
+            dispatch_uid=f'subscription_cache_save_{model.__name__}',
+        )
+        post_delete.connect(
+            _clear_subscription_cache,
+            sender=model,
+            dispatch_uid=f'subscription_cache_del_{model.__name__}',
+        )
+
+
+_connect_subscription_cache_signals()
+
+
 def _purge_track_page(sender, instance, **kwargs):
     """Страница трассы и её PDF-схема закэшированы wagtailcache по адресу — после правки трассы
     (поля в админке или схема из редактора) сбросить все варианты (?class=…, scheme.pdf)."""

@@ -330,6 +330,29 @@ def test_offer_texts_editable_from_admin(site, client):
 
 
 @pytest.mark.django_db
+def test_promo_change_clears_cached_article_page(site, settings):
+    """Отмена/смена акции в админке должна сбрасывать wagtailcache, иначе
+    аноним видит старую скидку на закэшированной странице статьи."""
+    from django.core.cache import cache
+    from website.models import SubscriptionPromoSettings
+    settings.WAGTAIL_CACHE = True
+    promo = SubscriptionPromoSettings.get()
+    promo.discount_percent = 50
+    promo.save()
+    cache.clear()
+    idx = _index(site)
+    article = _article(idx)
+    html = Client().get(article.url).content.decode()
+    assert 'Скидка 50%' in html
+
+    promo.discount_percent = None
+    promo.save()
+    html = Client().get(article.url).content.decode()
+    assert 'Скидка 50%' not in html
+    assert '2450 ₽' not in html
+
+
+@pytest.mark.django_db
 def test_promo_old_price_and_discount_display(site, client):
     from decimal import Decimal
     from website.models import SubscriptionPromoSettings

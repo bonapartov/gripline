@@ -151,6 +151,19 @@ def test_promo_price_in_cabinet_block(env):
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize('model_name', [
+    'SubscriptionSettings', 'SubscriptionPromoSettings', 'PaywallOfferSettings',
+])
+def test_subscription_settings_save_clears_wagtail_cache(env, monkeypatch, model_name):
+    from website import models
+    obj = getattr(models, model_name).get()
+    calls = []
+    monkeypatch.setattr('wagtailcache.cache.clear_cache', lambda urls=None: calls.append(urls))
+    obj.save()
+    assert calls
+
+
+@pytest.mark.django_db
 def test_promo_price_amount_calculates_percent_and_crosses_full_price(env):
     from decimal import Decimal
     from website.models import SubscriptionPromoSettings
